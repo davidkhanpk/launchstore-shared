@@ -7,8 +7,6 @@ import 'swiper/css/zoom';
 export interface ImageGalleryFullscreenProps {
     containerWidth: 'full' | 'large' | 'medium' | 'small';
     customWidth?: number;
-    maxHeight?: number;
-    mobileHeight?: number;
     thumbnailsPerView: number;
     thumbnailPosition: 'bottom' | 'left' | 'right';
     thumbnailShape: 'square' | 'rounded' | 'circle';

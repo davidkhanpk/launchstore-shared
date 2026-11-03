@@ -11,7 +11,6 @@ export type ImageGalleryRadius = 'none' | 'sm' | 'md' | 'lg' | 'xl';
 export interface ImageGalleryProps {
   containerWidth: ImageGalleryContainerWidth;
   customWidth: number;
-  maxHeight: number;
   layout: ImageGalleryLayout;
   mainImageAspectRatio: ImageGalleryAspect;
   showThumbnails: boolean;
@@ -27,7 +26,6 @@ export interface ImageGalleryProps {
   enableZoom: boolean;
   maxZoomScale: number;
   loop: boolean;
-  autoHeight: boolean;
   spaceBetween: number;
   borderRadius: ImageGalleryRadius;
   showBorder: boolean;

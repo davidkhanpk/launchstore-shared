@@ -53,8 +53,9 @@ export const ShippingAddress = {
             ? (key, val) => onFormChange({ ...(formData ?? {}), [key]: val })
             : null;
         const v = (key) => formData?.[key] ?? '';
-        const gridCols = layout === 'two-column' ? 'grid-cols-2' : 'grid-cols-1';
-        const cityGrid = layout === 'two-column' ? 'grid-cols-3' : 'grid-cols-1';
+        // Two-column layouts stack to a single column on phones.
+        const gridCols = layout === 'two-column' ? 'grid-cols-1 sm:grid-cols-2' : 'grid-cols-1';
+        const cityGrid = layout === 'two-column' ? 'grid-cols-1 sm:grid-cols-3' : 'grid-cols-1';
         return (_jsxs("div", { className: "border border-gray-200 rounded-lg p-6 bg-white", children: [_jsxs("div", { className: "flex items-center gap-3 mb-6 pb-4 border-b border-gray-200", children: [_jsx(MapPin, {}), _jsx("h2", { className: "text-xl font-semibold text-gray-900", children: "Shipping Address" })] }), savedAddresses.length > 0 && (_jsxs("div", { className: "mb-6 p-4 bg-gray-50 rounded-lg border border-gray-200", children: [_jsx("p", { className: "text-sm text-gray-700 mb-3", children: "Use a saved address:" }), _jsxs("select", { className: "w-full px-4 py-2 border border-gray-300 rounded bg-white focus:outline-none focus:ring-2 focus:ring-blue-500", onChange: (e) => {
                                 const id = e.target.value;
                                 if (!id)

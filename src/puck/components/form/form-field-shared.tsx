@@ -151,8 +151,15 @@ export function FieldShell({
   labelNode: React.ReactNode;
   children: React.ReactNode;
 }) {
+  const isHalf = props.fieldWidth === 'half';
   return (
-    <div className={`mt-${props.marginTop} ${props.fieldWidth === 'half' ? 'w-1/2' : 'w-full'}`}>
+    <div className={`mt-${props.marginTop} ${isHalf ? 'w-1/2 form-field-half' : 'w-full'}`}>
+      {/* Half-width fields go full width on phones (self-contained media
+          query — needs !important against the storefront's important:true
+          Tailwind build). */}
+      {isHalf && (
+        <style>{`@media (max-width: 639px) { .form-field-half { width: 100% !important; } }`}</style>
+      )}
       {labelNode}
       {children}
       {props.helpText && <p className="mt-1 text-xs text-gray-500">{props.helpText}</p>}

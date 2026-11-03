@@ -12,8 +12,6 @@ const RADIO_YES_NO = [{ label: 'Yes', value: true }, { label: 'No', value: false
 const imageGalleryMinimalFields = {
   containerWidth: { type: 'select', label: 'Container Width', options: [{ label: 'Full Width (100%)', value: 'full' }, { label: 'Large (1200px)', value: 'large' }, { label: 'Medium (800px)', value: 'medium' }, { label: 'Small (600px)', value: 'small' }, { label: 'Custom', value: 'custom' }] },
   customWidth: { type: 'number', label: 'Custom Width (px)' },
-  maxHeight: { type: 'number', label: 'Max Height (px) - Desktop' },
-  mobileHeight: { type: 'number', label: 'Height (px) - Mobile' },
   aspectRatio: { type: 'select', label: 'Aspect Ratio', options: [{ label: 'Square (1:1)', value: 'square' }, { label: 'Portrait (3:4)', value: 'portrait' }, { label: 'Landscape (4:3)', value: 'landscape' }, { label: 'Wide (16:9)', value: 'wide' }] },
   imageFit: { type: 'select', label: 'Image Fit', options: [{ label: 'Cover', value: 'cover' }, { label: 'Contain', value: 'contain' }] },
   showNavigation: { type: 'radio', label: 'Navigation Arrows', options: RADIO_YES_NO },
@@ -38,8 +36,6 @@ const aspectMap = { square: 'aspect-square', portrait: 'aspect-[3/4]', landscape
 export interface ImageGalleryMinimalProps {
   containerWidth: 'full' | 'large' | 'medium' | 'small' | 'custom';
   customWidth?: number;
-  maxHeight?: number;
-  mobileHeight?: number;
   aspectRatio: 'square' | 'portrait' | 'landscape' | 'wide';
   showNavigation: boolean;
   navigationStyle: 'minimal' | 'pill' | 'hidden';
@@ -59,9 +55,9 @@ export interface ImageGalleryMinimalWithData extends ImageGalleryMinimalProps {
 export const ImageGalleryMinimal: ComponentConfig<ImageGalleryMinimalWithData> = {
   label: 'Minimal Gallery',
   fields: imageGalleryMinimalFields as ComponentConfig<ImageGalleryMinimalWithData>['fields'],
-  defaultProps: { containerWidth: 'large', maxHeight: 600, mobileHeight: 400, aspectRatio: 'square', showNavigation: true, navigationStyle: 'minimal', showPagination: true, paginationStyle: 'dots', loop: true, autoHeight: false, spacing: 16, imageFit: 'cover', backgroundColor: '#ffffff' },
+  defaultProps: { containerWidth: 'large', aspectRatio: 'square', showNavigation: true, navigationStyle: 'minimal', showPagination: true, paginationStyle: 'dots', loop: true, autoHeight: false, spacing: 16, imageFit: 'cover', backgroundColor: '#ffffff' },
   render: (raw: any) => {
-    const { containerWidth = 'large', customWidth, maxHeight, aspectRatio = 'square', showNavigation, navigationStyle, showPagination, paginationStyle, loop, autoHeight, spacing, imageFit, backgroundColor } = raw as ImageGalleryMinimalWithData;
+    const { containerWidth = 'large', customWidth, aspectRatio = 'square', showNavigation, navigationStyle, showPagination, paginationStyle, loop, autoHeight, spacing, imageFit, backgroundColor } = raw as ImageGalleryMinimalWithData;
     const images: Array<{ url: string; alt: string }> = (raw as any).images ?? PREVIEW;
     const width = containerWidth === 'custom' && customWidth ? `${customWidth}px` : widthMap[containerWidth];
 
@@ -77,8 +73,8 @@ export const ImageGalleryMinimal: ComponentConfig<ImageGalleryMinimalWithData> =
         >
           {images.map((img, i) => (
             <SwiperSlide key={i}>
-              <div className={`${aspectMap[aspectRatio]} w-full`} style={{ maxHeight: maxHeight ? `${maxHeight}px` : undefined }}>
-                <img src={img.url} alt={img.alt} className={`w-full h-full ${imageFit === 'cover' ? 'object-cover' : 'object-contain'}`} />
+              <div className={`${aspectMap[aspectRatio]} w-full overflow-hidden`}>
+                <img src={img.url} alt={img.alt} className={`w-full h-full max-w-full ${imageFit === 'cover' ? 'object-cover' : 'object-contain'}`} />
               </div>
             </SwiperSlide>
           ))}

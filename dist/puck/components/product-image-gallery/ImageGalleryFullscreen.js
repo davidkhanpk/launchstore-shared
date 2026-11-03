@@ -1,5 +1,5 @@
 import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Navigation, Keyboard, Thumbs, FreeMode, Zoom } from 'swiper/modules';
 import 'swiper/css';
@@ -11,8 +11,6 @@ const RADIO_YES_NO = [{ label: 'Yes', value: true }, { label: 'No', value: false
 const imageGalleryFullscreenFields = {
     containerWidth: { type: 'select', label: 'Container Width', options: [{ label: 'Full Width', value: 'full' }, { label: 'Large (1200px)', value: 'large' }, { label: 'Medium (800px)', value: 'medium' }, { label: 'Small (600px)', value: 'small' }] },
     customWidth: { type: 'number', label: 'Custom Width (px)' },
-    maxHeight: { type: 'number', label: 'Max Height (px) - Desktop' },
-    mobileHeight: { type: 'number', label: 'Height (px) - Mobile' },
     thumbnailsPerView: { type: 'number', label: 'Thumbnails Per View' },
     thumbnailPosition: { type: 'select', label: 'Thumbnail Position', options: [{ label: 'Bottom', value: 'bottom' }, { label: 'Left', value: 'left' }, { label: 'Right', value: 'right' }] },
     thumbnailShape: { type: 'select', label: 'Thumbnail Shape', options: [{ label: 'Square', value: 'square' }, { label: 'Rounded', value: 'rounded' }, { label: 'Circle', value: 'circle' }] },
@@ -36,16 +34,29 @@ const Expand = ({ size = 20 }) => (_jsxs("svg", { width: size, height: size, vie
 export const ImageGalleryFullscreen = {
     label: 'Fullscreen Gallery',
     fields: imageGalleryFullscreenFields,
-    defaultProps: { containerWidth: 'large', maxHeight: 700, mobileHeight: 400, thumbnailsPerView: 5, thumbnailPosition: 'bottom', thumbnailShape: 'rounded', navigationStyle: 'minimal', enableZoom: true, maxZoom: 3, showImageCounter: true, enableFullscreen: true, imageFit: 'cover', backgroundColor: '#ffffff' },
+    defaultProps: { containerWidth: 'large', thumbnailsPerView: 5, thumbnailPosition: 'bottom', thumbnailShape: 'rounded', navigationStyle: 'minimal', enableZoom: true, maxZoom: 3, showImageCounter: true, enableFullscreen: true, imageFit: 'cover', backgroundColor: '#ffffff' },
     render: (raw) => {
-        const { containerWidth = 'large', customWidth, maxHeight, thumbnailsPerView = 5, thumbnailPosition = 'bottom', thumbnailShape = 'rounded', navigationStyle, enableZoom, maxZoom = 3, showImageCounter, enableFullscreen, imageFit, backgroundColor } = raw;
+        const { containerWidth = 'large', customWidth, thumbnailsPerView = 5, thumbnailPosition = 'bottom', thumbnailShape = 'rounded', navigationStyle, enableZoom, maxZoom = 3, showImageCounter, enableFullscreen, imageFit, backgroundColor } = raw;
         const images = raw.images ?? PREVIEW;
         const width = containerWidth === 'full' ? '100%' : customWidth ? `${customWidth}px` : widthMap[containerWidth];
         const [thumbsSwiper, setThumbsSwiper] = useState(null);
         const [activeIndex, setActiveIndex] = useState(0);
         const [isFullscreen, setIsFullscreen] = useState(false);
-        const mainSwiper = (_jsx(Swiper, { modules: [Navigation, Keyboard, Thumbs, Zoom], navigation: navigationStyle !== 'hidden', zoom: enableZoom ? { maxRatio: maxZoom } : false, thumbs: { swiper: thumbsSwiper && !thumbsSwiper.destroyed ? thumbsSwiper : null }, onSlideChange: (s) => setActiveIndex(s.activeIndex), style: { maxHeight: maxHeight ? `${maxHeight}px` : undefined }, children: images.map((img, i) => (_jsx(SwiperSlide, { children: _jsx("div", { className: "aspect-square w-full", children: _jsx("div", { className: "swiper-zoom-container w-full h-full", children: _jsx("img", { src: img.url, alt: img.alt, className: `w-full h-full ${imageFit === 'cover' ? 'object-cover' : 'object-contain'}` }) }) }) }, i))) }));
-        return (_jsxs("div", { style: { width, maxWidth: '100%', margin: '0 auto', backgroundColor }, children: [_jsxs("div", { className: `${thumbnailPosition === 'left' ? 'flex gap-4' : thumbnailPosition === 'right' ? 'flex flex-row-reverse gap-4' : ''}`, children: [thumbnailPosition !== 'bottom' && (_jsx(Swiper, { modules: [Thumbs, FreeMode], onSwiper: setThumbsSwiper, direction: "vertical", spaceBetween: 8, slidesPerView: thumbnailsPerView, freeMode: true, watchSlidesProgress: true, className: "thumbnail-swiper", style: { flexBasis: `${thumbnailsPerView * 70}px` }, children: images.map((img, i) => (_jsx(SwiperSlide, { children: _jsx("div", { className: `${shapeMap[thumbnailShape]} overflow-hidden border-2 ${i === activeIndex ? 'border-blue-500' : 'border-transparent'} w-16 h-16`, children: _jsx("img", { src: img.url, alt: img.alt, className: "w-full h-full object-cover" }) }) }, i))) })), _jsxs("div", { className: "flex-1 relative", children: [mainSwiper, enableFullscreen && (_jsx("button", { onClick: () => setIsFullscreen(!isFullscreen), className: "absolute top-2 right-2 z-10 p-2 bg-white/80 rounded shadow hover:bg-white", children: _jsx(Expand, {}) })), showImageCounter && (_jsxs("div", { className: "absolute bottom-2 right-2 z-10 px-2 py-1 bg-black/60 text-white text-sm rounded", children: [activeIndex + 1, " / ", images.length] }))] })] }), thumbnailPosition === 'bottom' && (_jsx(Swiper, { modules: [Thumbs, FreeMode], onSwiper: setThumbsSwiper, spaceBetween: 8, slidesPerView: thumbnailsPerView, freeMode: true, watchSlidesProgress: true, className: "mt-4 thumbnail-swiper", children: images.map((img, i) => (_jsx(SwiperSlide, { children: _jsx("div", { className: `${shapeMap[thumbnailShape]} overflow-hidden border-2 ${i === activeIndex ? 'border-blue-500' : 'border-transparent'} w-16 h-16`, children: _jsx("img", { src: img.url, alt: img.alt, className: "w-full h-full object-cover" }) }) }, i))) })), isFullscreen && (_jsx("div", { className: "fixed inset-0 z-50 bg-black/95 flex items-center justify-center", onClick: () => setIsFullscreen(false), children: _jsx("img", { src: images[activeIndex]?.url, alt: images[activeIndex]?.alt, className: "max-w-full max-h-full object-contain" }) }))] }));
+        // Vertical thumbnail rails collapse to a bottom strip on phones. Decided
+        // via matchMedia because Swiper's vertical mode positions slides with Y
+        // transforms — a CSS flex-direction override would desync the math.
+        const [isMobile, setIsMobile] = useState(false);
+        useEffect(() => {
+            const mq = window.matchMedia('(max-width: 767px)');
+            const update = () => setIsMobile(mq.matches);
+            update();
+            mq.addEventListener('change', update);
+            return () => mq.removeEventListener('change', update);
+        }, []);
+        const requestedVertical = thumbnailPosition === 'left' || thumbnailPosition === 'right';
+        const effectivePosition = isMobile && requestedVertical ? 'bottom' : thumbnailPosition;
+        const mainSwiper = (_jsx(Swiper, { modules: [Navigation, Keyboard, Thumbs, Zoom], navigation: navigationStyle !== 'hidden', zoom: enableZoom ? { maxRatio: maxZoom } : false, thumbs: { swiper: thumbsSwiper && !thumbsSwiper.destroyed ? thumbsSwiper : null }, onSlideChange: (s) => setActiveIndex(s.activeIndex), children: images.map((img, i) => (_jsx(SwiperSlide, { children: _jsx("div", { className: "aspect-square w-full overflow-hidden", children: _jsx("div", { className: "swiper-zoom-container w-full h-full", children: _jsx("img", { src: img.url, alt: img.alt, className: `w-full h-full max-w-full ${imageFit === 'cover' ? 'object-cover' : 'object-contain'}` }) }) }) }, i))) }));
+        return (_jsxs("div", { style: { width, maxWidth: '100%', margin: '0 auto', backgroundColor }, children: [_jsxs("div", { className: `${effectivePosition === 'left' ? 'flex gap-4' : effectivePosition === 'right' ? 'flex flex-row-reverse gap-4' : ''}`, children: [requestedVertical && effectivePosition !== 'bottom' && (_jsx(Swiper, { modules: [Thumbs, FreeMode], onSwiper: setThumbsSwiper, direction: "vertical", spaceBetween: 8, slidesPerView: thumbnailsPerView, freeMode: true, watchSlidesProgress: true, className: "thumbnail-swiper shrink-0 overflow-hidden", style: { flexBasis: `${thumbnailsPerView * 70}px` }, children: images.map((img, i) => (_jsx(SwiperSlide, { children: _jsx("div", { className: `${shapeMap[thumbnailShape]} overflow-hidden border-2 ${i === activeIndex ? 'border-blue-500' : 'border-transparent'} w-16 h-16`, children: _jsx("img", { src: img.url, alt: img.alt, className: "w-full h-full object-cover" }) }) }, i))) })), _jsxs("div", { className: "flex-1 min-w-0 relative", children: [mainSwiper, enableFullscreen && (_jsx("button", { onClick: () => setIsFullscreen(!isFullscreen), className: "absolute top-2 right-2 z-10 p-2 bg-white/80 rounded shadow hover:bg-white", children: _jsx(Expand, {}) })), showImageCounter && (_jsxs("div", { className: "absolute bottom-2 right-2 z-10 px-2 py-1 bg-black/60 text-white text-sm rounded", children: [activeIndex + 1, " / ", images.length] }))] })] }), effectivePosition === 'bottom' && (_jsx(Swiper, { modules: [Thumbs, FreeMode], onSwiper: setThumbsSwiper, spaceBetween: 8, slidesPerView: thumbnailsPerView, freeMode: true, watchSlidesProgress: true, className: "mt-4 thumbnail-swiper", children: images.map((img, i) => (_jsx(SwiperSlide, { children: _jsx("div", { className: `${shapeMap[thumbnailShape]} overflow-hidden border-2 ${i === activeIndex ? 'border-blue-500' : 'border-transparent'} w-16 h-16`, children: _jsx("img", { src: img.url, alt: img.alt, className: "w-full h-full object-cover" }) }) }, i))) })), isFullscreen && (_jsx("div", { className: "fixed inset-0 z-50 bg-black/95 flex items-center justify-center", onClick: () => setIsFullscreen(false), children: _jsx("img", { src: images[activeIndex]?.url, alt: images[activeIndex]?.alt, className: "max-w-full max-h-full object-contain" }) }))] }));
     },
 };
 export default ImageGalleryFullscreen;

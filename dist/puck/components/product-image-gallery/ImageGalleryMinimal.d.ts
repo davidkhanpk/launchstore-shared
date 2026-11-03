@@ -5,8 +5,6 @@ import 'swiper/css/pagination';
 export interface ImageGalleryMinimalProps {
     containerWidth: 'full' | 'large' | 'medium' | 'small' | 'custom';
     customWidth?: number;
-    maxHeight?: number;
-    mobileHeight?: number;
     aspectRatio: 'square' | 'portrait' | 'landscape' | 'wide';
     showNavigation: boolean;
     navigationStyle: 'minimal' | 'pill' | 'hidden';

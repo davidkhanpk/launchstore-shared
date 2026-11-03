@@ -211,9 +211,18 @@ export const Newsletter: ComponentConfig<NewsletterProps> = {
         className="overflow-hidden"
         contentClassName="px-4"
       >
-        <div className={`w-full ${LAYOUT_CLASSES[props.layout] || 'text-center max-w-2xl mx-auto'}`}>
+        {/* Mobile stacking for the split layout via a self-contained media
+            query (overrides need !important — the storefront's Tailwind runs
+            important:true). */}
+        <style>{`
+          @media (max-width: 767px) {
+            .newsletter-split { flex-direction: column !important; }
+            .newsletter-half { width: 100% !important; }
+          }
+        `}</style>
+        <div className={`w-full ${props.layout === 'split' ? 'newsletter-split ' : ''}${LAYOUT_CLASSES[props.layout] || 'text-center max-w-2xl mx-auto'}`}>
           {props.layout === 'split' && props.showImage && (
-            <div className="w-1/2">
+            <div className="newsletter-half w-1/2">
               <img
                 src={props.imageUrl}
                 alt="Newsletter"
@@ -222,7 +231,7 @@ export const Newsletter: ComponentConfig<NewsletterProps> = {
             </div>
           )}
 
-          <div className={props.layout === 'split' ? 'w-1/2' : 'w-full'}>
+          <div className={`newsletter-half ${props.layout === 'split' ? 'w-1/2' : 'w-full'}`}>
             {props.subtitle && (
               <p className={`text-sm font-semibold mb-2 ${subtitleTypography}`} style={fgStyle ? { ...fgStyle, opacity: 0.8 } : { opacity: 0.8 }}>
                 {props.subtitle}
@@ -263,7 +272,7 @@ export const Newsletter: ComponentConfig<NewsletterProps> = {
                   type="email"
                   placeholder={props.placeholderText}
                   required
-                  className={`${props.layout === 'inline' ? 'flex-1' : 'w-full'} px-4 py-3 ${RADIUS_CLASSES[props.borderRadius] || 'rounded-lg'} border-2`}
+                  className={`${props.layout === 'inline' ? 'flex-1 min-w-0' : 'w-full'} px-4 py-3 ${RADIUS_CLASSES[props.borderRadius] || 'rounded-lg'} border-2`}
                   style={{
                     backgroundColor: props.inputBackground,
                     borderColor: props.inputBorder,

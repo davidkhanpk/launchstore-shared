@@ -31,6 +31,7 @@ import {
   sharedBackgroundFields,
   sharedSectionLayoutFields,
   RADIUS_OPTIONS,
+  responsiveGrid,
 } from '../../../design-system';
 import type { TestimonialsProps } from './testimonials.types';
 
@@ -148,7 +149,9 @@ const layoutFields = {
       { label: 'Carousel (Swiper)', value: 'carousel' },
     ],
   },
-  columns: { type: 'number' as const, label: 'Columns (Grid)', min: 1, max: 4 },
+  columns: { type: 'number' as const, label: 'Columns (Grid — Desktop)', min: 1, max: 4 },
+  columnsTablet: { type: 'number' as const, label: 'Columns — Tablet (Grid)', min: 1, max: 3 },
+  columnsMobile: { type: 'number' as const, label: 'Columns — Mobile (Grid)', min: 1, max: 2 },
   slidesPerView: { type: 'number' as const, label: 'Slides Per View (Desktop)', min: 1, max: 3 },
   slidesPerViewTablet: { type: 'number' as const, label: 'Slides Per View (Tablet)', min: 1, max: 2 },
   slidesPerViewMobile: { type: 'number' as const, label: 'Slides Per View (Mobile)', min: 1, max: 1 },
@@ -211,6 +214,8 @@ export const Testimonials: ComponentConfig<TestimonialsProps> = {
     displayMode: 'carousel',
     layout: 'card',
     columns: 3,
+    columnsTablet: 2,
+    columnsMobile: 1,
     maxTestimonials: 6,
     slidesPerView: 2,
     slidesPerViewTablet: 1,
@@ -300,6 +305,16 @@ export const Testimonials: ComponentConfig<TestimonialsProps> = {
       </div>
     );
 
+    // Responsive grid columns (grid display mode): mobile inline (base),
+    // tablet/desktop via generated-class media queries.
+    const grid = responsiveGrid({
+      id: 'testimonials-grid',
+      mobile: props.columnsMobile || 1,
+      tablet: props.columnsTablet || 2,
+      desktop: props.columns,
+      gap: 32,
+    });
+
     return (
       <SectionShell
         {...props}
@@ -321,12 +336,12 @@ export const Testimonials: ComponentConfig<TestimonialsProps> = {
           )}
 
           {props.displayMode === 'grid' ? (
-            <div
-              className="grid gap-8"
-              style={{ gridTemplateColumns: `repeat(${props.columns}, minmax(0, 1fr))` }}
-            >
-              {visibleTestimonials.map(renderTestimonial)}
-            </div>
+            <>
+              {grid.styleElement}
+              <div className={grid.className} style={grid.style}>
+                {visibleTestimonials.map(renderTestimonial)}
+              </div>
+            </>
           ) : (
             <Swiper
               modules={[Navigation, Pagination, Autoplay, EffectFade]}

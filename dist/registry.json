@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "generatedAt": "2026-10-16T14:35:54.711Z",
+  "generatedAt": "2026-11-03T09:11:53.678Z",
   "total": 141,
   "entries": [
     {
@@ -9163,7 +9163,16 @@
         },
         "productsPerRow": {
           "type": "number",
-          "required": true
+          "required": true,
+          "description": "Grid columns on desktop"
+        },
+        "productsPerRowTablet": {
+          "type": "number",
+          "description": "Grid columns on tablet"
+        },
+        "productsPerRowMobile": {
+          "type": "number",
+          "description": "Grid columns on mobile"
         },
         "maxProducts": {
           "type": "number",
@@ -9314,7 +9323,16 @@
         },
         "productsPerRow": {
           "type": "number",
-          "required": true
+          "required": true,
+          "description": "Grid columns on desktop"
+        },
+        "productsPerRowTablet": {
+          "type": "number",
+          "description": "Grid columns on tablet"
+        },
+        "productsPerRowMobile": {
+          "type": "number",
+          "description": "Grid columns on mobile"
         },
         "maxProducts": {
           "type": "number",
@@ -9443,6 +9461,8 @@
         "categoryName": "",
         "displayMode": "grid",
         "productsPerRow": 4,
+        "productsPerRowTablet": 2,
+        "productsPerRowMobile": 1,
         "maxProducts": 12,
         "slidesPerView": 4,
         "slidesPerViewTablet": 3,
@@ -11493,8 +11513,21 @@
         },
         "columns": {
           "type": "number",
+          "description": "Grid columns on desktop",
           "min": 1,
           "max": 4
+        },
+        "columnsTablet": {
+          "type": "number",
+          "description": "Grid columns on tablet",
+          "min": 1,
+          "max": 3
+        },
+        "columnsMobile": {
+          "type": "number",
+          "description": "Grid columns on mobile",
+          "min": 1,
+          "max": 2
         },
         "maxTestimonials": {
           "type": "number",
@@ -11622,8 +11655,21 @@
         },
         "columns": {
           "type": "number",
+          "description": "Grid columns on desktop",
           "min": 1,
           "max": 4
+        },
+        "columnsTablet": {
+          "type": "number",
+          "description": "Grid columns on tablet",
+          "min": 1,
+          "max": 3
+        },
+        "columnsMobile": {
+          "type": "number",
+          "description": "Grid columns on mobile",
+          "min": 1,
+          "max": 2
         },
         "maxTestimonials": {
           "type": "number",
@@ -18786,14 +18832,6 @@
           "type": "number",
           "required": false
         },
-        "maxHeight": {
-          "type": "number",
-          "required": false
-        },
-        "mobileHeight": {
-          "type": "number",
-          "required": false
-        },
         "thumbnailsPerView": {
           "type": "number",
           "required": true
@@ -18869,14 +18907,6 @@
           "type": "number",
           "required": false
         },
-        "maxHeight": {
-          "type": "number",
-          "required": false
-        },
-        "mobileHeight": {
-          "type": "number",
-          "required": false
-        },
         "thumbnailsPerView": {
           "type": "number",
           "required": true
@@ -18939,8 +18969,6 @@
       },
       "defaultProps": {
         "containerWidth": "large",
-        "maxHeight": 700,
-        "mobileHeight": 400,
         "thumbnailsPerView": 5,
         "thumbnailPosition": "bottom",
         "thumbnailShape": "rounded",
@@ -18998,14 +19026,6 @@
           "type": "number",
           "required": false
         },
-        "maxHeight": {
-          "type": "number",
-          "required": false
-        },
-        "mobileHeight": {
-          "type": "number",
-          "required": false
-        },
         "aspectRatio": {
           "type": "enum",
           "required": true,
@@ -19083,14 +19103,6 @@
           "type": "number",
           "required": false
         },
-        "maxHeight": {
-          "type": "number",
-          "required": false
-        },
-        "mobileHeight": {
-          "type": "number",
-          "required": false
-        },
         "aspectRatio": {
           "type": "enum",
           "required": true,
@@ -19154,8 +19166,6 @@
       },
       "defaultProps": {
         "containerWidth": "large",
-        "maxHeight": 600,
-        "mobileHeight": 400,
         "aspectRatio": "square",
         "showNavigation": true,
         "navigationStyle": "minimal",
@@ -19209,14 +19219,6 @@
           ]
         },
         "customWidth": {
-          "type": "number",
-          "required": false
-        },
-        "maxHeight": {
-          "type": "number",
-          "required": false
-        },
-        "mobileHeight": {
           "type": "number",
           "required": false
         },
@@ -19295,14 +19297,6 @@
           "type": "number",
           "required": false
         },
-        "maxHeight": {
-          "type": "number",
-          "required": false
-        },
-        "mobileHeight": {
-          "type": "number",
-          "required": false
-        },
         "maxZoom": {
           "type": "number",
           "required": true
@@ -19365,8 +19359,6 @@
       },
       "defaultProps": {
         "containerWidth": "large",
-        "maxHeight": 600,
-        "mobileHeight": 400,
         "maxZoom": 3,
         "showThumbnails": true,
         "thumbnailsPerView": 4,
@@ -19907,10 +19899,6 @@
           "type": "number",
           "required": true
         },
-        "maxHeight": {
-          "type": "number",
-          "required": true
-        },
         "layout": {
           "type": "enum",
           "required": true,
@@ -19993,10 +19981,6 @@
           "required": true
         },
         "loop": {
-          "type": "boolean",
-          "required": true
-        },
-        "autoHeight": {
           "type": "boolean",
           "required": true
         },
@@ -20044,10 +20028,6 @@
           "type": "number",
           "required": true
         },
-        "maxHeight": {
-          "type": "number",
-          "required": true
-        },
         "layout": {
           "type": "enum",
           "required": true,
@@ -20130,10 +20110,6 @@
           "required": true
         },
         "loop": {
-          "type": "boolean",
-          "required": true
-        },
-        "autoHeight": {
           "type": "boolean",
           "required": true
         },
@@ -30240,7 +30216,16 @@
           },
           "productsPerRow": {
             "type": "number",
-            "required": true
+            "required": true,
+            "description": "Grid columns on desktop"
+          },
+          "productsPerRowTablet": {
+            "type": "number",
+            "description": "Grid columns on tablet"
+          },
+          "productsPerRowMobile": {
+            "type": "number",
+            "description": "Grid columns on mobile"
           },
           "maxProducts": {
             "type": "number",
@@ -30391,7 +30376,16 @@
           },
           "productsPerRow": {
             "type": "number",
-            "required": true
+            "required": true,
+            "description": "Grid columns on desktop"
+          },
+          "productsPerRowTablet": {
+            "type": "number",
+            "description": "Grid columns on tablet"
+          },
+          "productsPerRowMobile": {
+            "type": "number",
+            "description": "Grid columns on mobile"
           },
           "maxProducts": {
             "type": "number",
@@ -30520,6 +30514,8 @@
           "categoryName": "",
           "displayMode": "grid",
           "productsPerRow": 4,
+          "productsPerRowTablet": 2,
+          "productsPerRowMobile": 1,
           "maxProducts": 12,
           "slidesPerView": 4,
           "slidesPerViewTablet": 3,
@@ -32570,8 +32566,21 @@
           },
           "columns": {
             "type": "number",
+            "description": "Grid columns on desktop",
             "min": 1,
             "max": 4
+          },
+          "columnsTablet": {
+            "type": "number",
+            "description": "Grid columns on tablet",
+            "min": 1,
+            "max": 3
+          },
+          "columnsMobile": {
+            "type": "number",
+            "description": "Grid columns on mobile",
+            "min": 1,
+            "max": 2
           },
           "maxTestimonials": {
             "type": "number",
@@ -32699,8 +32708,21 @@
           },
           "columns": {
             "type": "number",
+            "description": "Grid columns on desktop",
             "min": 1,
             "max": 4
+          },
+          "columnsTablet": {
+            "type": "number",
+            "description": "Grid columns on tablet",
+            "min": 1,
+            "max": 3
+          },
+          "columnsMobile": {
+            "type": "number",
+            "description": "Grid columns on mobile",
+            "min": 1,
+            "max": 2
           },
           "maxTestimonials": {
             "type": "number",
@@ -39873,14 +39895,6 @@
             "type": "number",
             "required": false
           },
-          "maxHeight": {
-            "type": "number",
-            "required": false
-          },
-          "mobileHeight": {
-            "type": "number",
-            "required": false
-          },
           "thumbnailsPerView": {
             "type": "number",
             "required": true
@@ -39956,14 +39970,6 @@
             "type": "number",
             "required": false
           },
-          "maxHeight": {
-            "type": "number",
-            "required": false
-          },
-          "mobileHeight": {
-            "type": "number",
-            "required": false
-          },
           "thumbnailsPerView": {
             "type": "number",
             "required": true
@@ -40026,8 +40032,6 @@
         },
         "defaultProps": {
           "containerWidth": "large",
-          "maxHeight": 700,
-          "mobileHeight": 400,
           "thumbnailsPerView": 5,
           "thumbnailPosition": "bottom",
           "thumbnailShape": "rounded",
@@ -40085,14 +40089,6 @@
             "type": "number",
             "required": false
           },
-          "maxHeight": {
-            "type": "number",
-            "required": false
-          },
-          "mobileHeight": {
-            "type": "number",
-            "required": false
-          },
           "aspectRatio": {
             "type": "enum",
             "required": true,
@@ -40170,14 +40166,6 @@
             "type": "number",
             "required": false
           },
-          "maxHeight": {
-            "type": "number",
-            "required": false
-          },
-          "mobileHeight": {
-            "type": "number",
-            "required": false
-          },
           "aspectRatio": {
             "type": "enum",
             "required": true,
@@ -40241,8 +40229,6 @@
         },
         "defaultProps": {
           "containerWidth": "large",
-          "maxHeight": 600,
-          "mobileHeight": 400,
           "aspectRatio": "square",
           "showNavigation": true,
           "navigationStyle": "minimal",
@@ -40296,14 +40282,6 @@
             ]
           },
           "customWidth": {
-            "type": "number",
-            "required": false
-          },
-          "maxHeight": {
-            "type": "number",
-            "required": false
-          },
-          "mobileHeight": {
             "type": "number",
             "required": false
           },
@@ -40382,14 +40360,6 @@
             "type": "number",
             "required": false
           },
-          "maxHeight": {
-            "type": "number",
-            "required": false
-          },
-          "mobileHeight": {
-            "type": "number",
-            "required": false
-          },
           "maxZoom": {
             "type": "number",
             "required": true
@@ -40452,8 +40422,6 @@
         },
         "defaultProps": {
           "containerWidth": "large",
-          "maxHeight": 600,
-          "mobileHeight": 400,
           "maxZoom": 3,
           "showThumbnails": true,
           "thumbnailsPerView": 4,
@@ -40998,10 +40966,6 @@
             "type": "number",
             "required": true
           },
-          "maxHeight": {
-            "type": "number",
-            "required": true
-          },
           "layout": {
             "type": "enum",
             "required": true,
@@ -41084,10 +41048,6 @@
             "required": true
           },
           "loop": {
-            "type": "boolean",
-            "required": true
-          },
-          "autoHeight": {
             "type": "boolean",
             "required": true
           },
@@ -41135,10 +41095,6 @@
             "type": "number",
             "required": true
           },
-          "maxHeight": {
-            "type": "number",
-            "required": true
-          },
           "layout": {
             "type": "enum",
             "required": true,
@@ -41221,10 +41177,6 @@
             "required": true
           },
           "loop": {
-            "type": "boolean",
-            "required": true
-          },
-          "autoHeight": {
             "type": "boolean",
             "required": true
           },
@@ -69831,7 +69783,16 @@
           },
           "productsPerRow": {
             "type": "number",
-            "required": true
+            "required": true,
+            "description": "Grid columns on desktop"
+          },
+          "productsPerRowTablet": {
+            "type": "number",
+            "description": "Grid columns on tablet"
+          },
+          "productsPerRowMobile": {
+            "type": "number",
+            "description": "Grid columns on mobile"
           },
           "maxProducts": {
             "type": "number",
@@ -69982,7 +69943,16 @@
           },
           "productsPerRow": {
             "type": "number",
-            "required": true
+            "required": true,
+            "description": "Grid columns on desktop"
+          },
+          "productsPerRowTablet": {
+            "type": "number",
+            "description": "Grid columns on tablet"
+          },
+          "productsPerRowMobile": {
+            "type": "number",
+            "description": "Grid columns on mobile"
           },
           "maxProducts": {
             "type": "number",
@@ -70111,6 +70081,8 @@
           "categoryName": "",
           "displayMode": "grid",
           "productsPerRow": 4,
+          "productsPerRowTablet": 2,
+          "productsPerRowMobile": 1,
           "maxProducts": 12,
           "slidesPerView": 4,
           "slidesPerViewTablet": 3,
@@ -71102,7 +71074,16 @@
           },
           "productsPerRow": {
             "type": "number",
-            "required": true
+            "required": true,
+            "description": "Grid columns on desktop"
+          },
+          "productsPerRowTablet": {
+            "type": "number",
+            "description": "Grid columns on tablet"
+          },
+          "productsPerRowMobile": {
+            "type": "number",
+            "description": "Grid columns on mobile"
           },
           "maxProducts": {
             "type": "number",
@@ -71253,7 +71234,16 @@
           },
           "productsPerRow": {
             "type": "number",
-            "required": true
+            "required": true,
+            "description": "Grid columns on desktop"
+          },
+          "productsPerRowTablet": {
+            "type": "number",
+            "description": "Grid columns on tablet"
+          },
+          "productsPerRowMobile": {
+            "type": "number",
+            "description": "Grid columns on mobile"
           },
           "maxProducts": {
             "type": "number",
@@ -71382,6 +71372,8 @@
           "categoryName": "",
           "displayMode": "grid",
           "productsPerRow": 4,
+          "productsPerRowTablet": 2,
+          "productsPerRowMobile": 1,
           "maxProducts": 12,
           "slidesPerView": 4,
           "slidesPerViewTablet": 3,
@@ -75204,10 +75196,6 @@
             "type": "number",
             "required": true
           },
-          "maxHeight": {
-            "type": "number",
-            "required": true
-          },
           "layout": {
             "type": "enum",
             "required": true,
@@ -75290,10 +75278,6 @@
             "required": true
           },
           "loop": {
-            "type": "boolean",
-            "required": true
-          },
-          "autoHeight": {
             "type": "boolean",
             "required": true
           },
@@ -75341,10 +75325,6 @@
             "type": "number",
             "required": true
           },
-          "maxHeight": {
-            "type": "number",
-            "required": true
-          },
           "layout": {
             "type": "enum",
             "required": true,
@@ -75427,10 +75407,6 @@
             "required": true
           },
           "loop": {
-            "type": "boolean",
-            "required": true
-          },
-          "autoHeight": {
             "type": "boolean",
             "required": true
           },
@@ -92418,7 +92394,16 @@
           },
           "productsPerRow": {
             "type": "number",
-            "required": true
+            "required": true,
+            "description": "Grid columns on desktop"
+          },
+          "productsPerRowTablet": {
+            "type": "number",
+            "description": "Grid columns on tablet"
+          },
+          "productsPerRowMobile": {
+            "type": "number",
+            "description": "Grid columns on mobile"
           },
           "maxProducts": {
             "type": "number",
@@ -92569,7 +92554,16 @@
           },
           "productsPerRow": {
             "type": "number",
-            "required": true
+            "required": true,
+            "description": "Grid columns on desktop"
+          },
+          "productsPerRowTablet": {
+            "type": "number",
+            "description": "Grid columns on tablet"
+          },
+          "productsPerRowMobile": {
+            "type": "number",
+            "description": "Grid columns on mobile"
           },
           "maxProducts": {
             "type": "number",
@@ -92698,6 +92692,8 @@
           "categoryName": "",
           "displayMode": "grid",
           "productsPerRow": 4,
+          "productsPerRowTablet": 2,
+          "productsPerRowMobile": 1,
           "maxProducts": 12,
           "slidesPerView": 4,
           "slidesPerViewTablet": 3,
@@ -93089,7 +93085,16 @@
           },
           "productsPerRow": {
             "type": "number",
-            "required": true
+            "required": true,
+            "description": "Grid columns on desktop"
+          },
+          "productsPerRowTablet": {
+            "type": "number",
+            "description": "Grid columns on tablet"
+          },
+          "productsPerRowMobile": {
+            "type": "number",
+            "description": "Grid columns on mobile"
           },
           "maxProducts": {
             "type": "number",
@@ -93240,7 +93245,16 @@
           },
           "productsPerRow": {
             "type": "number",
-            "required": true
+            "required": true,
+            "description": "Grid columns on desktop"
+          },
+          "productsPerRowTablet": {
+            "type": "number",
+            "description": "Grid columns on tablet"
+          },
+          "productsPerRowMobile": {
+            "type": "number",
+            "description": "Grid columns on mobile"
           },
           "maxProducts": {
             "type": "number",
@@ -93369,6 +93383,8 @@
           "categoryName": "",
           "displayMode": "grid",
           "productsPerRow": 4,
+          "productsPerRowTablet": 2,
+          "productsPerRowMobile": 1,
           "maxProducts": 12,
           "slidesPerView": 4,
           "slidesPerViewTablet": 3,
@@ -93473,7 +93489,16 @@
           },
           "productsPerRow": {
             "type": "number",
-            "required": true
+            "required": true,
+            "description": "Grid columns on desktop"
+          },
+          "productsPerRowTablet": {
+            "type": "number",
+            "description": "Grid columns on tablet"
+          },
+          "productsPerRowMobile": {
+            "type": "number",
+            "description": "Grid columns on mobile"
           },
           "maxProducts": {
             "type": "number",
@@ -93624,7 +93649,16 @@
           },
           "productsPerRow": {
             "type": "number",
-            "required": true
+            "required": true,
+            "description": "Grid columns on desktop"
+          },
+          "productsPerRowTablet": {
+            "type": "number",
+            "description": "Grid columns on tablet"
+          },
+          "productsPerRowMobile": {
+            "type": "number",
+            "description": "Grid columns on mobile"
           },
           "maxProducts": {
             "type": "number",
@@ -93753,6 +93787,8 @@
           "categoryName": "",
           "displayMode": "grid",
           "productsPerRow": 4,
+          "productsPerRowTablet": 2,
+          "productsPerRowMobile": 1,
           "maxProducts": 12,
           "slidesPerView": 4,
           "slidesPerViewTablet": 3,
@@ -94430,10 +94466,6 @@
             "type": "number",
             "required": true
           },
-          "maxHeight": {
-            "type": "number",
-            "required": true
-          },
           "layout": {
             "type": "enum",
             "required": true,
@@ -94516,10 +94548,6 @@
             "required": true
           },
           "loop": {
-            "type": "boolean",
-            "required": true
-          },
-          "autoHeight": {
             "type": "boolean",
             "required": true
           },
@@ -94567,10 +94595,6 @@
             "type": "number",
             "required": true
           },
-          "maxHeight": {
-            "type": "number",
-            "required": true
-          },
           "layout": {
             "type": "enum",
             "required": true,
@@ -94653,10 +94677,6 @@
             "required": true
           },
           "loop": {
-            "type": "boolean",
-            "required": true
-          },
-          "autoHeight": {
             "type": "boolean",
             "required": true
           },
@@ -95136,7 +95156,16 @@
           },
           "productsPerRow": {
             "type": "number",
-            "required": true
+            "required": true,
+            "description": "Grid columns on desktop"
+          },
+          "productsPerRowTablet": {
+            "type": "number",
+            "description": "Grid columns on tablet"
+          },
+          "productsPerRowMobile": {
+            "type": "number",
+            "description": "Grid columns on mobile"
           },
           "maxProducts": {
             "type": "number",
@@ -95287,7 +95316,16 @@
           },
           "productsPerRow": {
             "type": "number",
-            "required": true
+            "required": true,
+            "description": "Grid columns on desktop"
+          },
+          "productsPerRowTablet": {
+            "type": "number",
+            "description": "Grid columns on tablet"
+          },
+          "productsPerRowMobile": {
+            "type": "number",
+            "description": "Grid columns on mobile"
           },
           "maxProducts": {
             "type": "number",
@@ -95416,6 +95454,8 @@
           "categoryName": "",
           "displayMode": "grid",
           "productsPerRow": 4,
+          "productsPerRowTablet": 2,
+          "productsPerRowMobile": 1,
           "maxProducts": 12,
           "slidesPerView": 4,
           "slidesPerViewTablet": 3,
@@ -102404,8 +102444,21 @@
           },
           "columns": {
             "type": "number",
+            "description": "Grid columns on desktop",
             "min": 1,
             "max": 4
+          },
+          "columnsTablet": {
+            "type": "number",
+            "description": "Grid columns on tablet",
+            "min": 1,
+            "max": 3
+          },
+          "columnsMobile": {
+            "type": "number",
+            "description": "Grid columns on mobile",
+            "min": 1,
+            "max": 2
           },
           "maxTestimonials": {
             "type": "number",
@@ -102533,8 +102586,21 @@
           },
           "columns": {
             "type": "number",
+            "description": "Grid columns on desktop",
             "min": 1,
             "max": 4
+          },
+          "columnsTablet": {
+            "type": "number",
+            "description": "Grid columns on tablet",
+            "min": 1,
+            "max": 3
+          },
+          "columnsMobile": {
+            "type": "number",
+            "description": "Grid columns on mobile",
+            "min": 1,
+            "max": 2
           },
           "maxTestimonials": {
             "type": "number",
@@ -103183,8 +103249,21 @@
           },
           "columns": {
             "type": "number",
+            "description": "Grid columns on desktop",
             "min": 1,
             "max": 4
+          },
+          "columnsTablet": {
+            "type": "number",
+            "description": "Grid columns on tablet",
+            "min": 1,
+            "max": 3
+          },
+          "columnsMobile": {
+            "type": "number",
+            "description": "Grid columns on mobile",
+            "min": 1,
+            "max": 2
           },
           "maxTestimonials": {
             "type": "number",
@@ -103312,8 +103391,21 @@
           },
           "columns": {
             "type": "number",
+            "description": "Grid columns on desktop",
             "min": 1,
             "max": 4
+          },
+          "columnsTablet": {
+            "type": "number",
+            "description": "Grid columns on tablet",
+            "min": 1,
+            "max": 3
+          },
+          "columnsMobile": {
+            "type": "number",
+            "description": "Grid columns on mobile",
+            "min": 1,
+            "max": 2
           },
           "maxTestimonials": {
             "type": "number",
@@ -104211,8 +104303,21 @@
           },
           "columns": {
             "type": "number",
+            "description": "Grid columns on desktop",
             "min": 1,
             "max": 4
+          },
+          "columnsTablet": {
+            "type": "number",
+            "description": "Grid columns on tablet",
+            "min": 1,
+            "max": 3
+          },
+          "columnsMobile": {
+            "type": "number",
+            "description": "Grid columns on mobile",
+            "min": 1,
+            "max": 2
           },
           "maxTestimonials": {
             "type": "number",
@@ -104340,8 +104445,21 @@
           },
           "columns": {
             "type": "number",
+            "description": "Grid columns on desktop",
             "min": 1,
             "max": 4
+          },
+          "columnsTablet": {
+            "type": "number",
+            "description": "Grid columns on tablet",
+            "min": 1,
+            "max": 3
+          },
+          "columnsMobile": {
+            "type": "number",
+            "description": "Grid columns on mobile",
+            "min": 1,
+            "max": 2
           },
           "maxTestimonials": {
             "type": "number",
@@ -104614,8 +104732,21 @@
           },
           "columns": {
             "type": "number",
+            "description": "Grid columns on desktop",
             "min": 1,
             "max": 4
+          },
+          "columnsTablet": {
+            "type": "number",
+            "description": "Grid columns on tablet",
+            "min": 1,
+            "max": 3
+          },
+          "columnsMobile": {
+            "type": "number",
+            "description": "Grid columns on mobile",
+            "min": 1,
+            "max": 2
           },
           "maxTestimonials": {
             "type": "number",
@@ -104743,8 +104874,21 @@
           },
           "columns": {
             "type": "number",
+            "description": "Grid columns on desktop",
             "min": 1,
             "max": 4
+          },
+          "columnsTablet": {
+            "type": "number",
+            "description": "Grid columns on tablet",
+            "min": 1,
+            "max": 3
+          },
+          "columnsMobile": {
+            "type": "number",
+            "description": "Grid columns on mobile",
+            "min": 1,
+            "max": 2
           },
           "maxTestimonials": {
             "type": "number",
@@ -104915,8 +105059,21 @@
           },
           "columns": {
             "type": "number",
+            "description": "Grid columns on desktop",
             "min": 1,
             "max": 4
+          },
+          "columnsTablet": {
+            "type": "number",
+            "description": "Grid columns on tablet",
+            "min": 1,
+            "max": 3
+          },
+          "columnsMobile": {
+            "type": "number",
+            "description": "Grid columns on mobile",
+            "min": 1,
+            "max": 2
           },
           "maxTestimonials": {
             "type": "number",
@@ -105044,8 +105201,21 @@
           },
           "columns": {
             "type": "number",
+            "description": "Grid columns on desktop",
             "min": 1,
             "max": 4
+          },
+          "columnsTablet": {
+            "type": "number",
+            "description": "Grid columns on tablet",
+            "min": 1,
+            "max": 3
+          },
+          "columnsMobile": {
+            "type": "number",
+            "description": "Grid columns on mobile",
+            "min": 1,
+            "max": 2
           },
           "maxTestimonials": {
             "type": "number",
@@ -105216,8 +105386,21 @@
           },
           "columns": {
             "type": "number",
+            "description": "Grid columns on desktop",
             "min": 1,
             "max": 4
+          },
+          "columnsTablet": {
+            "type": "number",
+            "description": "Grid columns on tablet",
+            "min": 1,
+            "max": 3
+          },
+          "columnsMobile": {
+            "type": "number",
+            "description": "Grid columns on mobile",
+            "min": 1,
+            "max": 2
           },
           "maxTestimonials": {
             "type": "number",
@@ -105345,8 +105528,21 @@
           },
           "columns": {
             "type": "number",
+            "description": "Grid columns on desktop",
             "min": 1,
             "max": 4
+          },
+          "columnsTablet": {
+            "type": "number",
+            "description": "Grid columns on tablet",
+            "min": 1,
+            "max": 3
+          },
+          "columnsMobile": {
+            "type": "number",
+            "description": "Grid columns on mobile",
+            "min": 1,
+            "max": 2
           },
           "maxTestimonials": {
             "type": "number",
@@ -127938,14 +128134,6 @@
             "type": "number",
             "required": false
           },
-          "maxHeight": {
-            "type": "number",
-            "required": false
-          },
-          "mobileHeight": {
-            "type": "number",
-            "required": false
-          },
           "thumbnailsPerView": {
             "type": "number",
             "required": true
@@ -128021,14 +128209,6 @@
             "type": "number",
             "required": false
           },
-          "maxHeight": {
-            "type": "number",
-            "required": false
-          },
-          "mobileHeight": {
-            "type": "number",
-            "required": false
-          },
           "thumbnailsPerView": {
             "type": "number",
             "required": true
@@ -128091,8 +128271,6 @@
         },
         "defaultProps": {
           "containerWidth": "large",
-          "maxHeight": 700,
-          "mobileHeight": 400,
           "thumbnailsPerView": 5,
           "thumbnailPosition": "bottom",
           "thumbnailShape": "rounded",
@@ -128150,14 +128328,6 @@
             "type": "number",
             "required": false
           },
-          "maxHeight": {
-            "type": "number",
-            "required": false
-          },
-          "mobileHeight": {
-            "type": "number",
-            "required": false
-          },
           "aspectRatio": {
             "type": "enum",
             "required": true,
@@ -128235,14 +128405,6 @@
             "type": "number",
             "required": false
           },
-          "maxHeight": {
-            "type": "number",
-            "required": false
-          },
-          "mobileHeight": {
-            "type": "number",
-            "required": false
-          },
           "aspectRatio": {
             "type": "enum",
             "required": true,
@@ -128306,8 +128468,6 @@
         },
         "defaultProps": {
           "containerWidth": "large",
-          "maxHeight": 600,
-          "mobileHeight": 400,
           "aspectRatio": "square",
           "showNavigation": true,
           "navigationStyle": "minimal",
@@ -128361,14 +128521,6 @@
             ]
           },
           "customWidth": {
-            "type": "number",
-            "required": false
-          },
-          "maxHeight": {
-            "type": "number",
-            "required": false
-          },
-          "mobileHeight": {
             "type": "number",
             "required": false
           },
@@ -128447,14 +128599,6 @@
             "type": "number",
             "required": false
           },
-          "maxHeight": {
-            "type": "number",
-            "required": false
-          },
-          "mobileHeight": {
-            "type": "number",
-            "required": false
-          },
           "maxZoom": {
             "type": "number",
             "required": true
@@ -128517,8 +128661,6 @@
         },
         "defaultProps": {
           "containerWidth": "large",
-          "maxHeight": 600,
-          "mobileHeight": 400,
           "maxZoom": 3,
           "showThumbnails": true,
           "thumbnailsPerView": 4,
@@ -128579,14 +128721,6 @@
             "type": "number",
             "required": false
           },
-          "maxHeight": {
-            "type": "number",
-            "required": false
-          },
-          "mobileHeight": {
-            "type": "number",
-            "required": false
-          },
           "thumbnailsPerView": {
             "type": "number",
             "required": true
@@ -128662,14 +128796,6 @@
             "type": "number",
             "required": false
           },
-          "maxHeight": {
-            "type": "number",
-            "required": false
-          },
-          "mobileHeight": {
-            "type": "number",
-            "required": false
-          },
           "thumbnailsPerView": {
             "type": "number",
             "required": true
@@ -128732,8 +128858,6 @@
         },
         "defaultProps": {
           "containerWidth": "large",
-          "maxHeight": 700,
-          "mobileHeight": 400,
           "thumbnailsPerView": 5,
           "thumbnailPosition": "bottom",
           "thumbnailShape": "rounded",
@@ -128794,14 +128918,6 @@
             "type": "number",
             "required": false
           },
-          "maxHeight": {
-            "type": "number",
-            "required": false
-          },
-          "mobileHeight": {
-            "type": "number",
-            "required": false
-          },
           "thumbnailsPerView": {
             "type": "number",
             "required": true
@@ -128877,14 +128993,6 @@
             "type": "number",
             "required": false
           },
-          "maxHeight": {
-            "type": "number",
-            "required": false
-          },
-          "mobileHeight": {
-            "type": "number",
-            "required": false
-          },
           "thumbnailsPerView": {
             "type": "number",
             "required": true
@@ -128947,8 +129055,6 @@
         },
         "defaultProps": {
           "containerWidth": "large",
-          "maxHeight": 700,
-          "mobileHeight": 400,
           "thumbnailsPerView": 5,
           "thumbnailPosition": "bottom",
           "thumbnailShape": "rounded",
@@ -129009,14 +129115,6 @@
             "type": "number",
             "required": false
           },
-          "maxHeight": {
-            "type": "number",
-            "required": false
-          },
-          "mobileHeight": {
-            "type": "number",
-            "required": false
-          },
           "thumbnailsPerView": {
             "type": "number",
             "required": true
@@ -129092,14 +129190,6 @@
             "type": "number",
             "required": false
           },
-          "maxHeight": {
-            "type": "number",
-            "required": false
-          },
-          "mobileHeight": {
-            "type": "number",
-            "required": false
-          },
           "thumbnailsPerView": {
             "type": "number",
             "required": true
@@ -129162,8 +129252,6 @@
         },
         "defaultProps": {
           "containerWidth": "large",
-          "maxHeight": 700,
-          "mobileHeight": 400,
           "thumbnailsPerView": 5,
           "thumbnailPosition": "bottom",
           "thumbnailShape": "rounded",
@@ -129221,14 +129309,6 @@
             "type": "number",
             "required": false
           },
-          "maxHeight": {
-            "type": "number",
-            "required": false
-          },
-          "mobileHeight": {
-            "type": "number",
-            "required": false
-          },
           "aspectRatio": {
             "type": "enum",
             "required": true,
@@ -129306,14 +129386,6 @@
             "type": "number",
             "required": false
           },
-          "maxHeight": {
-            "type": "number",
-            "required": false
-          },
-          "mobileHeight": {
-            "type": "number",
-            "required": false
-          },
           "aspectRatio": {
             "type": "enum",
             "required": true,
@@ -129377,8 +129449,6 @@
         },
         "defaultProps": {
           "containerWidth": "large",
-          "maxHeight": 600,
-          "mobileHeight": 400,
           "aspectRatio": "square",
           "showNavigation": true,
           "navigationStyle": "minimal",
@@ -129432,14 +129502,6 @@
             ]
           },
           "customWidth": {
-            "type": "number",
-            "required": false
-          },
-          "maxHeight": {
-            "type": "number",
-            "required": false
-          },
-          "mobileHeight": {
             "type": "number",
             "required": false
           },
@@ -129518,14 +129580,6 @@
             "type": "number",
             "required": false
           },
-          "maxHeight": {
-            "type": "number",
-            "required": false
-          },
-          "mobileHeight": {
-            "type": "number",
-            "required": false
-          },
           "maxZoom": {
             "type": "number",
             "required": true
@@ -129588,8 +129642,6 @@
         },
         "defaultProps": {
           "containerWidth": "large",
-          "maxHeight": 600,
-          "mobileHeight": 400,
           "maxZoom": 3,
           "showThumbnails": true,
           "thumbnailsPerView": 4,
@@ -129912,14 +129964,6 @@
             "type": "number",
             "required": false
           },
-          "maxHeight": {
-            "type": "number",
-            "required": false
-          },
-          "mobileHeight": {
-            "type": "number",
-            "required": false
-          },
           "aspectRatio": {
             "type": "enum",
             "required": true,
@@ -129997,14 +130041,6 @@
             "type": "number",
             "required": false
           },
-          "maxHeight": {
-            "type": "number",
-            "required": false
-          },
-          "mobileHeight": {
-            "type": "number",
-            "required": false
-          },
           "aspectRatio": {
             "type": "enum",
             "required": true,
@@ -130068,8 +130104,6 @@
         },
         "defaultProps": {
           "containerWidth": "large",
-          "maxHeight": 600,
-          "mobileHeight": 400,
           "aspectRatio": "square",
           "showNavigation": true,
           "navigationStyle": "minimal",
@@ -130125,14 +130159,6 @@
             ]
           },
           "customWidth": {
-            "type": "number",
-            "required": false
-          },
-          "maxHeight": {
-            "type": "number",
-            "required": false
-          },
-          "mobileHeight": {
             "type": "number",
             "required": false
           },
@@ -130211,14 +130237,6 @@
             "type": "number",
             "required": false
           },
-          "maxHeight": {
-            "type": "number",
-            "required": false
-          },
-          "mobileHeight": {
-            "type": "number",
-            "required": false
-          },
           "maxZoom": {
             "type": "number",
             "required": true
@@ -130281,8 +130299,6 @@
         },
         "defaultProps": {
           "containerWidth": "large",
-          "maxHeight": 600,
-          "mobileHeight": 400,
           "maxZoom": 3,
           "showThumbnails": true,
           "thumbnailsPerView": 4,
@@ -130994,10 +131010,6 @@
             "type": "number",
             "required": true
           },
-          "maxHeight": {
-            "type": "number",
-            "required": true
-          },
           "layout": {
             "type": "enum",
             "required": true,
@@ -131080,10 +131092,6 @@
             "required": true
           },
           "loop": {
-            "type": "boolean",
-            "required": true
-          },
-          "autoHeight": {
             "type": "boolean",
             "required": true
           },
@@ -131131,10 +131139,6 @@
             "type": "number",
             "required": true
           },
-          "maxHeight": {
-            "type": "number",
-            "required": true
-          },
           "layout": {
             "type": "enum",
             "required": true,
@@ -131217,10 +131221,6 @@
             "required": true
           },
           "loop": {
-            "type": "boolean",
-            "required": true
-          },
-          "autoHeight": {
             "type": "boolean",
             "required": true
           },
@@ -131304,10 +131304,6 @@
             "type": "number",
             "required": true
           },
-          "maxHeight": {
-            "type": "number",
-            "required": true
-          },
           "layout": {
             "type": "enum",
             "required": true,
@@ -131390,10 +131386,6 @@
             "required": true
           },
           "loop": {
-            "type": "boolean",
-            "required": true
-          },
-          "autoHeight": {
             "type": "boolean",
             "required": true
           },
@@ -131441,10 +131433,6 @@
             "type": "number",
             "required": true
           },
-          "maxHeight": {
-            "type": "number",
-            "required": true
-          },
           "layout": {
             "type": "enum",
             "required": true,
@@ -131527,10 +131515,6 @@
             "required": true
           },
           "loop": {
-            "type": "boolean",
-            "required": true
-          },
-          "autoHeight": {
             "type": "boolean",
             "required": true
           },

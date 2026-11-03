@@ -36,7 +36,7 @@ export interface CompiledRegistry {
 }
 export const registry: CompiledRegistry = {
   "version": "1.0.0",
-  "generatedAt": "2026-10-16T14:35:54.711Z",
+  "generatedAt": "2026-11-03T09:11:53.678Z",
   "total": 141,
   "entries": [
     {
@@ -9199,7 +9199,16 @@ export const registry: CompiledRegistry = {
         },
         "productsPerRow": {
           "type": "number",
-          "required": true
+          "required": true,
+          "description": "Grid columns on desktop"
+        },
+        "productsPerRowTablet": {
+          "type": "number",
+          "description": "Grid columns on tablet"
+        },
+        "productsPerRowMobile": {
+          "type": "number",
+          "description": "Grid columns on mobile"
         },
         "maxProducts": {
           "type": "number",
@@ -9350,7 +9359,16 @@ export const registry: CompiledRegistry = {
         },
         "productsPerRow": {
           "type": "number",
-          "required": true
+          "required": true,
+          "description": "Grid columns on desktop"
+        },
+        "productsPerRowTablet": {
+          "type": "number",
+          "description": "Grid columns on tablet"
+        },
+        "productsPerRowMobile": {
+          "type": "number",
+          "description": "Grid columns on mobile"
         },
         "maxProducts": {
           "type": "number",
@@ -9479,6 +9497,8 @@ export const registry: CompiledRegistry = {
         "categoryName": "",
         "displayMode": "grid",
         "productsPerRow": 4,
+        "productsPerRowTablet": 2,
+        "productsPerRowMobile": 1,
         "maxProducts": 12,
         "slidesPerView": 4,
         "slidesPerViewTablet": 3,
@@ -11529,8 +11549,21 @@ export const registry: CompiledRegistry = {
         },
         "columns": {
           "type": "number",
+          "description": "Grid columns on desktop",
           "min": 1,
           "max": 4
+        },
+        "columnsTablet": {
+          "type": "number",
+          "description": "Grid columns on tablet",
+          "min": 1,
+          "max": 3
+        },
+        "columnsMobile": {
+          "type": "number",
+          "description": "Grid columns on mobile",
+          "min": 1,
+          "max": 2
         },
         "maxTestimonials": {
           "type": "number",
@@ -11658,8 +11691,21 @@ export const registry: CompiledRegistry = {
         },
         "columns": {
           "type": "number",
+          "description": "Grid columns on desktop",
           "min": 1,
           "max": 4
+        },
+        "columnsTablet": {
+          "type": "number",
+          "description": "Grid columns on tablet",
+          "min": 1,
+          "max": 3
+        },
+        "columnsMobile": {
+          "type": "number",
+          "description": "Grid columns on mobile",
+          "min": 1,
+          "max": 2
         },
         "maxTestimonials": {
           "type": "number",
@@ -18822,14 +18868,6 @@ export const registry: CompiledRegistry = {
           "type": "number",
           "required": false
         },
-        "maxHeight": {
-          "type": "number",
-          "required": false
-        },
-        "mobileHeight": {
-          "type": "number",
-          "required": false
-        },
         "thumbnailsPerView": {
           "type": "number",
           "required": true
@@ -18905,14 +18943,6 @@ export const registry: CompiledRegistry = {
           "type": "number",
           "required": false
         },
-        "maxHeight": {
-          "type": "number",
-          "required": false
-        },
-        "mobileHeight": {
-          "type": "number",
-          "required": false
-        },
         "thumbnailsPerView": {
           "type": "number",
           "required": true
@@ -18975,8 +19005,6 @@ export const registry: CompiledRegistry = {
       },
       "defaultProps": {
         "containerWidth": "large",
-        "maxHeight": 700,
-        "mobileHeight": 400,
         "thumbnailsPerView": 5,
         "thumbnailPosition": "bottom",
         "thumbnailShape": "rounded",
@@ -19034,14 +19062,6 @@ export const registry: CompiledRegistry = {
           "type": "number",
           "required": false
         },
-        "maxHeight": {
-          "type": "number",
-          "required": false
-        },
-        "mobileHeight": {
-          "type": "number",
-          "required": false
-        },
         "aspectRatio": {
           "type": "enum",
           "required": true,
@@ -19119,14 +19139,6 @@ export const registry: CompiledRegistry = {
           "type": "number",
           "required": false
         },
-        "maxHeight": {
-          "type": "number",
-          "required": false
-        },
-        "mobileHeight": {
-          "type": "number",
-          "required": false
-        },
         "aspectRatio": {
           "type": "enum",
           "required": true,
@@ -19190,8 +19202,6 @@ export const registry: CompiledRegistry = {
       },
       "defaultProps": {
         "containerWidth": "large",
-        "maxHeight": 600,
-        "mobileHeight": 400,
         "aspectRatio": "square",
         "showNavigation": true,
         "navigationStyle": "minimal",
@@ -19245,14 +19255,6 @@ export const registry: CompiledRegistry = {
           ]
         },
         "customWidth": {
-          "type": "number",
-          "required": false
-        },
-        "maxHeight": {
-          "type": "number",
-          "required": false
-        },
-        "mobileHeight": {
           "type": "number",
           "required": false
         },
@@ -19331,14 +19333,6 @@ export const registry: CompiledRegistry = {
           "type": "number",
           "required": false
         },
-        "maxHeight": {
-          "type": "number",
-          "required": false
-        },
-        "mobileHeight": {
-          "type": "number",
-          "required": false
-        },
         "maxZoom": {
           "type": "number",
           "required": true
@@ -19401,8 +19395,6 @@ export const registry: CompiledRegistry = {
       },
       "defaultProps": {
         "containerWidth": "large",
-        "maxHeight": 600,
-        "mobileHeight": 400,
         "maxZoom": 3,
         "showThumbnails": true,
         "thumbnailsPerView": 4,
@@ -19943,10 +19935,6 @@ export const registry: CompiledRegistry = {
           "type": "number",
           "required": true
         },
-        "maxHeight": {
-          "type": "number",
-          "required": true
-        },
         "layout": {
           "type": "enum",
           "required": true,
@@ -20029,10 +20017,6 @@ export const registry: CompiledRegistry = {
           "required": true
         },
         "loop": {
-          "type": "boolean",
-          "required": true
-        },
-        "autoHeight": {
           "type": "boolean",
           "required": true
         },
@@ -20080,10 +20064,6 @@ export const registry: CompiledRegistry = {
           "type": "number",
           "required": true
         },
-        "maxHeight": {
-          "type": "number",
-          "required": true
-        },
         "layout": {
           "type": "enum",
           "required": true,
@@ -20166,10 +20146,6 @@ export const registry: CompiledRegistry = {
           "required": true
         },
         "loop": {
-          "type": "boolean",
-          "required": true
-        },
-        "autoHeight": {
           "type": "boolean",
           "required": true
         },
@@ -30276,7 +30252,16 @@ export const registry: CompiledRegistry = {
           },
           "productsPerRow": {
             "type": "number",
-            "required": true
+            "required": true,
+            "description": "Grid columns on desktop"
+          },
+          "productsPerRowTablet": {
+            "type": "number",
+            "description": "Grid columns on tablet"
+          },
+          "productsPerRowMobile": {
+            "type": "number",
+            "description": "Grid columns on mobile"
           },
           "maxProducts": {
             "type": "number",
@@ -30427,7 +30412,16 @@ export const registry: CompiledRegistry = {
           },
           "productsPerRow": {
             "type": "number",
-            "required": true
+            "required": true,
+            "description": "Grid columns on desktop"
+          },
+          "productsPerRowTablet": {
+            "type": "number",
+            "description": "Grid columns on tablet"
+          },
+          "productsPerRowMobile": {
+            "type": "number",
+            "description": "Grid columns on mobile"
           },
           "maxProducts": {
             "type": "number",
@@ -30556,6 +30550,8 @@ export const registry: CompiledRegistry = {
           "categoryName": "",
           "displayMode": "grid",
           "productsPerRow": 4,
+          "productsPerRowTablet": 2,
+          "productsPerRowMobile": 1,
           "maxProducts": 12,
           "slidesPerView": 4,
           "slidesPerViewTablet": 3,
@@ -32606,8 +32602,21 @@ export const registry: CompiledRegistry = {
           },
           "columns": {
             "type": "number",
+            "description": "Grid columns on desktop",
             "min": 1,
             "max": 4
+          },
+          "columnsTablet": {
+            "type": "number",
+            "description": "Grid columns on tablet",
+            "min": 1,
+            "max": 3
+          },
+          "columnsMobile": {
+            "type": "number",
+            "description": "Grid columns on mobile",
+            "min": 1,
+            "max": 2
           },
           "maxTestimonials": {
             "type": "number",
@@ -32735,8 +32744,21 @@ export const registry: CompiledRegistry = {
           },
           "columns": {
             "type": "number",
+            "description": "Grid columns on desktop",
             "min": 1,
             "max": 4
+          },
+          "columnsTablet": {
+            "type": "number",
+            "description": "Grid columns on tablet",
+            "min": 1,
+            "max": 3
+          },
+          "columnsMobile": {
+            "type": "number",
+            "description": "Grid columns on mobile",
+            "min": 1,
+            "max": 2
           },
           "maxTestimonials": {
             "type": "number",
@@ -39909,14 +39931,6 @@ export const registry: CompiledRegistry = {
             "type": "number",
             "required": false
           },
-          "maxHeight": {
-            "type": "number",
-            "required": false
-          },
-          "mobileHeight": {
-            "type": "number",
-            "required": false
-          },
           "thumbnailsPerView": {
             "type": "number",
             "required": true
@@ -39992,14 +40006,6 @@ export const registry: CompiledRegistry = {
             "type": "number",
             "required": false
           },
-          "maxHeight": {
-            "type": "number",
-            "required": false
-          },
-          "mobileHeight": {
-            "type": "number",
-            "required": false
-          },
           "thumbnailsPerView": {
             "type": "number",
             "required": true
@@ -40062,8 +40068,6 @@ export const registry: CompiledRegistry = {
         },
         "defaultProps": {
           "containerWidth": "large",
-          "maxHeight": 700,
-          "mobileHeight": 400,
           "thumbnailsPerView": 5,
           "thumbnailPosition": "bottom",
           "thumbnailShape": "rounded",
@@ -40121,14 +40125,6 @@ export const registry: CompiledRegistry = {
             "type": "number",
             "required": false
           },
-          "maxHeight": {
-            "type": "number",
-            "required": false
-          },
-          "mobileHeight": {
-            "type": "number",
-            "required": false
-          },
           "aspectRatio": {
             "type": "enum",
             "required": true,
@@ -40206,14 +40202,6 @@ export const registry: CompiledRegistry = {
             "type": "number",
             "required": false
           },
-          "maxHeight": {
-            "type": "number",
-            "required": false
-          },
-          "mobileHeight": {
-            "type": "number",
-            "required": false
-          },
           "aspectRatio": {
             "type": "enum",
             "required": true,
@@ -40277,8 +40265,6 @@ export const registry: CompiledRegistry = {
         },
         "defaultProps": {
           "containerWidth": "large",
-          "maxHeight": 600,
-          "mobileHeight": 400,
           "aspectRatio": "square",
           "showNavigation": true,
           "navigationStyle": "minimal",
@@ -40332,14 +40318,6 @@ export const registry: CompiledRegistry = {
             ]
           },
           "customWidth": {
-            "type": "number",
-            "required": false
-          },
-          "maxHeight": {
-            "type": "number",
-            "required": false
-          },
-          "mobileHeight": {
             "type": "number",
             "required": false
           },
@@ -40418,14 +40396,6 @@ export const registry: CompiledRegistry = {
             "type": "number",
             "required": false
           },
-          "maxHeight": {
-            "type": "number",
-            "required": false
-          },
-          "mobileHeight": {
-            "type": "number",
-            "required": false
-          },
           "maxZoom": {
             "type": "number",
             "required": true
@@ -40488,8 +40458,6 @@ export const registry: CompiledRegistry = {
         },
         "defaultProps": {
           "containerWidth": "large",
-          "maxHeight": 600,
-          "mobileHeight": 400,
           "maxZoom": 3,
           "showThumbnails": true,
           "thumbnailsPerView": 4,
@@ -41034,10 +41002,6 @@ export const registry: CompiledRegistry = {
             "type": "number",
             "required": true
           },
-          "maxHeight": {
-            "type": "number",
-            "required": true
-          },
           "layout": {
             "type": "enum",
             "required": true,
@@ -41120,10 +41084,6 @@ export const registry: CompiledRegistry = {
             "required": true
           },
           "loop": {
-            "type": "boolean",
-            "required": true
-          },
-          "autoHeight": {
             "type": "boolean",
             "required": true
           },
@@ -41171,10 +41131,6 @@ export const registry: CompiledRegistry = {
             "type": "number",
             "required": true
           },
-          "maxHeight": {
-            "type": "number",
-            "required": true
-          },
           "layout": {
             "type": "enum",
             "required": true,
@@ -41257,10 +41213,6 @@ export const registry: CompiledRegistry = {
             "required": true
           },
           "loop": {
-            "type": "boolean",
-            "required": true
-          },
-          "autoHeight": {
             "type": "boolean",
             "required": true
           },
@@ -69867,7 +69819,16 @@ export const registry: CompiledRegistry = {
           },
           "productsPerRow": {
             "type": "number",
-            "required": true
+            "required": true,
+            "description": "Grid columns on desktop"
+          },
+          "productsPerRowTablet": {
+            "type": "number",
+            "description": "Grid columns on tablet"
+          },
+          "productsPerRowMobile": {
+            "type": "number",
+            "description": "Grid columns on mobile"
           },
           "maxProducts": {
             "type": "number",
@@ -70018,7 +69979,16 @@ export const registry: CompiledRegistry = {
           },
           "productsPerRow": {
             "type": "number",
-            "required": true
+            "required": true,
+            "description": "Grid columns on desktop"
+          },
+          "productsPerRowTablet": {
+            "type": "number",
+            "description": "Grid columns on tablet"
+          },
+          "productsPerRowMobile": {
+            "type": "number",
+            "description": "Grid columns on mobile"
           },
           "maxProducts": {
             "type": "number",
@@ -70147,6 +70117,8 @@ export const registry: CompiledRegistry = {
           "categoryName": "",
           "displayMode": "grid",
           "productsPerRow": 4,
+          "productsPerRowTablet": 2,
+          "productsPerRowMobile": 1,
           "maxProducts": 12,
           "slidesPerView": 4,
           "slidesPerViewTablet": 3,
@@ -71138,7 +71110,16 @@ export const registry: CompiledRegistry = {
           },
           "productsPerRow": {
             "type": "number",
-            "required": true
+            "required": true,
+            "description": "Grid columns on desktop"
+          },
+          "productsPerRowTablet": {
+            "type": "number",
+            "description": "Grid columns on tablet"
+          },
+          "productsPerRowMobile": {
+            "type": "number",
+            "description": "Grid columns on mobile"
           },
           "maxProducts": {
             "type": "number",
@@ -71289,7 +71270,16 @@ export const registry: CompiledRegistry = {
           },
           "productsPerRow": {
             "type": "number",
-            "required": true
+            "required": true,
+            "description": "Grid columns on desktop"
+          },
+          "productsPerRowTablet": {
+            "type": "number",
+            "description": "Grid columns on tablet"
+          },
+          "productsPerRowMobile": {
+            "type": "number",
+            "description": "Grid columns on mobile"
           },
           "maxProducts": {
             "type": "number",
@@ -71418,6 +71408,8 @@ export const registry: CompiledRegistry = {
           "categoryName": "",
           "displayMode": "grid",
           "productsPerRow": 4,
+          "productsPerRowTablet": 2,
+          "productsPerRowMobile": 1,
           "maxProducts": 12,
           "slidesPerView": 4,
           "slidesPerViewTablet": 3,
@@ -75240,10 +75232,6 @@ export const registry: CompiledRegistry = {
             "type": "number",
             "required": true
           },
-          "maxHeight": {
-            "type": "number",
-            "required": true
-          },
           "layout": {
             "type": "enum",
             "required": true,
@@ -75326,10 +75314,6 @@ export const registry: CompiledRegistry = {
             "required": true
           },
           "loop": {
-            "type": "boolean",
-            "required": true
-          },
-          "autoHeight": {
             "type": "boolean",
             "required": true
           },
@@ -75377,10 +75361,6 @@ export const registry: CompiledRegistry = {
             "type": "number",
             "required": true
           },
-          "maxHeight": {
-            "type": "number",
-            "required": true
-          },
           "layout": {
             "type": "enum",
             "required": true,
@@ -75463,10 +75443,6 @@ export const registry: CompiledRegistry = {
             "required": true
           },
           "loop": {
-            "type": "boolean",
-            "required": true
-          },
-          "autoHeight": {
             "type": "boolean",
             "required": true
           },
@@ -92454,7 +92430,16 @@ export const registry: CompiledRegistry = {
           },
           "productsPerRow": {
             "type": "number",
-            "required": true
+            "required": true,
+            "description": "Grid columns on desktop"
+          },
+          "productsPerRowTablet": {
+            "type": "number",
+            "description": "Grid columns on tablet"
+          },
+          "productsPerRowMobile": {
+            "type": "number",
+            "description": "Grid columns on mobile"
           },
           "maxProducts": {
             "type": "number",
@@ -92605,7 +92590,16 @@ export const registry: CompiledRegistry = {
           },
           "productsPerRow": {
             "type": "number",
-            "required": true
+            "required": true,
+            "description": "Grid columns on desktop"
+          },
+          "productsPerRowTablet": {
+            "type": "number",
+            "description": "Grid columns on tablet"
+          },
+          "productsPerRowMobile": {
+            "type": "number",
+            "description": "Grid columns on mobile"
           },
           "maxProducts": {
             "type": "number",
@@ -92734,6 +92728,8 @@ export const registry: CompiledRegistry = {
           "categoryName": "",
           "displayMode": "grid",
           "productsPerRow": 4,
+          "productsPerRowTablet": 2,
+          "productsPerRowMobile": 1,
           "maxProducts": 12,
           "slidesPerView": 4,
           "slidesPerViewTablet": 3,
@@ -93125,7 +93121,16 @@ export const registry: CompiledRegistry = {
           },
           "productsPerRow": {
             "type": "number",
-            "required": true
+            "required": true,
+            "description": "Grid columns on desktop"
+          },
+          "productsPerRowTablet": {
+            "type": "number",
+            "description": "Grid columns on tablet"
+          },
+          "productsPerRowMobile": {
+            "type": "number",
+            "description": "Grid columns on mobile"
           },
           "maxProducts": {
             "type": "number",
@@ -93276,7 +93281,16 @@ export const registry: CompiledRegistry = {
           },
           "productsPerRow": {
             "type": "number",
-            "required": true
+            "required": true,
+            "description": "Grid columns on desktop"
+          },
+          "productsPerRowTablet": {
+            "type": "number",
+            "description": "Grid columns on tablet"
+          },
+          "productsPerRowMobile": {
+            "type": "number",
+            "description": "Grid columns on mobile"
           },
           "maxProducts": {
             "type": "number",
@@ -93405,6 +93419,8 @@ export const registry: CompiledRegistry = {
           "categoryName": "",
           "displayMode": "grid",
           "productsPerRow": 4,
+          "productsPerRowTablet": 2,
+          "productsPerRowMobile": 1,
           "maxProducts": 12,
           "slidesPerView": 4,
           "slidesPerViewTablet": 3,
@@ -93509,7 +93525,16 @@ export const registry: CompiledRegistry = {
           },
           "productsPerRow": {
             "type": "number",
-            "required": true
+            "required": true,
+            "description": "Grid columns on desktop"
+          },
+          "productsPerRowTablet": {
+            "type": "number",
+            "description": "Grid columns on tablet"
+          },
+          "productsPerRowMobile": {
+            "type": "number",
+            "description": "Grid columns on mobile"
           },
           "maxProducts": {
             "type": "number",
@@ -93660,7 +93685,16 @@ export const registry: CompiledRegistry = {
           },
           "productsPerRow": {
             "type": "number",
-            "required": true
+            "required": true,
+            "description": "Grid columns on desktop"
+          },
+          "productsPerRowTablet": {
+            "type": "number",
+            "description": "Grid columns on tablet"
+          },
+          "productsPerRowMobile": {
+            "type": "number",
+            "description": "Grid columns on mobile"
           },
           "maxProducts": {
             "type": "number",
@@ -93789,6 +93823,8 @@ export const registry: CompiledRegistry = {
           "categoryName": "",
           "displayMode": "grid",
           "productsPerRow": 4,
+          "productsPerRowTablet": 2,
+          "productsPerRowMobile": 1,
           "maxProducts": 12,
           "slidesPerView": 4,
           "slidesPerViewTablet": 3,
@@ -94466,10 +94502,6 @@ export const registry: CompiledRegistry = {
             "type": "number",
             "required": true
           },
-          "maxHeight": {
-            "type": "number",
-            "required": true
-          },
           "layout": {
             "type": "enum",
             "required": true,
@@ -94552,10 +94584,6 @@ export const registry: CompiledRegistry = {
             "required": true
           },
           "loop": {
-            "type": "boolean",
-            "required": true
-          },
-          "autoHeight": {
             "type": "boolean",
             "required": true
           },
@@ -94603,10 +94631,6 @@ export const registry: CompiledRegistry = {
             "type": "number",
             "required": true
           },
-          "maxHeight": {
-            "type": "number",
-            "required": true
-          },
           "layout": {
             "type": "enum",
             "required": true,
@@ -94689,10 +94713,6 @@ export const registry: CompiledRegistry = {
             "required": true
           },
           "loop": {
-            "type": "boolean",
-            "required": true
-          },
-          "autoHeight": {
             "type": "boolean",
             "required": true
           },
@@ -95172,7 +95192,16 @@ export const registry: CompiledRegistry = {
           },
           "productsPerRow": {
             "type": "number",
-            "required": true
+            "required": true,
+            "description": "Grid columns on desktop"
+          },
+          "productsPerRowTablet": {
+            "type": "number",
+            "description": "Grid columns on tablet"
+          },
+          "productsPerRowMobile": {
+            "type": "number",
+            "description": "Grid columns on mobile"
           },
           "maxProducts": {
             "type": "number",
@@ -95323,7 +95352,16 @@ export const registry: CompiledRegistry = {
           },
           "productsPerRow": {
             "type": "number",
-            "required": true
+            "required": true,
+            "description": "Grid columns on desktop"
+          },
+          "productsPerRowTablet": {
+            "type": "number",
+            "description": "Grid columns on tablet"
+          },
+          "productsPerRowMobile": {
+            "type": "number",
+            "description": "Grid columns on mobile"
           },
           "maxProducts": {
             "type": "number",
@@ -95452,6 +95490,8 @@ export const registry: CompiledRegistry = {
           "categoryName": "",
           "displayMode": "grid",
           "productsPerRow": 4,
+          "productsPerRowTablet": 2,
+          "productsPerRowMobile": 1,
           "maxProducts": 12,
           "slidesPerView": 4,
           "slidesPerViewTablet": 3,
@@ -102440,8 +102480,21 @@ export const registry: CompiledRegistry = {
           },
           "columns": {
             "type": "number",
+            "description": "Grid columns on desktop",
             "min": 1,
             "max": 4
+          },
+          "columnsTablet": {
+            "type": "number",
+            "description": "Grid columns on tablet",
+            "min": 1,
+            "max": 3
+          },
+          "columnsMobile": {
+            "type": "number",
+            "description": "Grid columns on mobile",
+            "min": 1,
+            "max": 2
           },
           "maxTestimonials": {
             "type": "number",
@@ -102569,8 +102622,21 @@ export const registry: CompiledRegistry = {
           },
           "columns": {
             "type": "number",
+            "description": "Grid columns on desktop",
             "min": 1,
             "max": 4
+          },
+          "columnsTablet": {
+            "type": "number",
+            "description": "Grid columns on tablet",
+            "min": 1,
+            "max": 3
+          },
+          "columnsMobile": {
+            "type": "number",
+            "description": "Grid columns on mobile",
+            "min": 1,
+            "max": 2
           },
           "maxTestimonials": {
             "type": "number",
@@ -103219,8 +103285,21 @@ export const registry: CompiledRegistry = {
           },
           "columns": {
             "type": "number",
+            "description": "Grid columns on desktop",
             "min": 1,
             "max": 4
+          },
+          "columnsTablet": {
+            "type": "number",
+            "description": "Grid columns on tablet",
+            "min": 1,
+            "max": 3
+          },
+          "columnsMobile": {
+            "type": "number",
+            "description": "Grid columns on mobile",
+            "min": 1,
+            "max": 2
           },
           "maxTestimonials": {
             "type": "number",
@@ -103348,8 +103427,21 @@ export const registry: CompiledRegistry = {
           },
           "columns": {
             "type": "number",
+            "description": "Grid columns on desktop",
             "min": 1,
             "max": 4
+          },
+          "columnsTablet": {
+            "type": "number",
+            "description": "Grid columns on tablet",
+            "min": 1,
+            "max": 3
+          },
+          "columnsMobile": {
+            "type": "number",
+            "description": "Grid columns on mobile",
+            "min": 1,
+            "max": 2
           },
           "maxTestimonials": {
             "type": "number",
@@ -104247,8 +104339,21 @@ export const registry: CompiledRegistry = {
           },
           "columns": {
             "type": "number",
+            "description": "Grid columns on desktop",
             "min": 1,
             "max": 4
+          },
+          "columnsTablet": {
+            "type": "number",
+            "description": "Grid columns on tablet",
+            "min": 1,
+            "max": 3
+          },
+          "columnsMobile": {
+            "type": "number",
+            "description": "Grid columns on mobile",
+            "min": 1,
+            "max": 2
           },
           "maxTestimonials": {
             "type": "number",
@@ -104376,8 +104481,21 @@ export const registry: CompiledRegistry = {
           },
           "columns": {
             "type": "number",
+            "description": "Grid columns on desktop",
             "min": 1,
             "max": 4
+          },
+          "columnsTablet": {
+            "type": "number",
+            "description": "Grid columns on tablet",
+            "min": 1,
+            "max": 3
+          },
+          "columnsMobile": {
+            "type": "number",
+            "description": "Grid columns on mobile",
+            "min": 1,
+            "max": 2
           },
           "maxTestimonials": {
             "type": "number",
@@ -104650,8 +104768,21 @@ export const registry: CompiledRegistry = {
           },
           "columns": {
             "type": "number",
+            "description": "Grid columns on desktop",
             "min": 1,
             "max": 4
+          },
+          "columnsTablet": {
+            "type": "number",
+            "description": "Grid columns on tablet",
+            "min": 1,
+            "max": 3
+          },
+          "columnsMobile": {
+            "type": "number",
+            "description": "Grid columns on mobile",
+            "min": 1,
+            "max": 2
           },
           "maxTestimonials": {
             "type": "number",
@@ -104779,8 +104910,21 @@ export const registry: CompiledRegistry = {
           },
           "columns": {
             "type": "number",
+            "description": "Grid columns on desktop",
             "min": 1,
             "max": 4
+          },
+          "columnsTablet": {
+            "type": "number",
+            "description": "Grid columns on tablet",
+            "min": 1,
+            "max": 3
+          },
+          "columnsMobile": {
+            "type": "number",
+            "description": "Grid columns on mobile",
+            "min": 1,
+            "max": 2
           },
           "maxTestimonials": {
             "type": "number",
@@ -104951,8 +105095,21 @@ export const registry: CompiledRegistry = {
           },
           "columns": {
             "type": "number",
+            "description": "Grid columns on desktop",
             "min": 1,
             "max": 4
+          },
+          "columnsTablet": {
+            "type": "number",
+            "description": "Grid columns on tablet",
+            "min": 1,
+            "max": 3
+          },
+          "columnsMobile": {
+            "type": "number",
+            "description": "Grid columns on mobile",
+            "min": 1,
+            "max": 2
           },
           "maxTestimonials": {
             "type": "number",
@@ -105080,8 +105237,21 @@ export const registry: CompiledRegistry = {
           },
           "columns": {
             "type": "number",
+            "description": "Grid columns on desktop",
             "min": 1,
             "max": 4
+          },
+          "columnsTablet": {
+            "type": "number",
+            "description": "Grid columns on tablet",
+            "min": 1,
+            "max": 3
+          },
+          "columnsMobile": {
+            "type": "number",
+            "description": "Grid columns on mobile",
+            "min": 1,
+            "max": 2
           },
           "maxTestimonials": {
             "type": "number",
@@ -105252,8 +105422,21 @@ export const registry: CompiledRegistry = {
           },
           "columns": {
             "type": "number",
+            "description": "Grid columns on desktop",
             "min": 1,
             "max": 4
+          },
+          "columnsTablet": {
+            "type": "number",
+            "description": "Grid columns on tablet",
+            "min": 1,
+            "max": 3
+          },
+          "columnsMobile": {
+            "type": "number",
+            "description": "Grid columns on mobile",
+            "min": 1,
+            "max": 2
           },
           "maxTestimonials": {
             "type": "number",
@@ -105381,8 +105564,21 @@ export const registry: CompiledRegistry = {
           },
           "columns": {
             "type": "number",
+            "description": "Grid columns on desktop",
             "min": 1,
             "max": 4
+          },
+          "columnsTablet": {
+            "type": "number",
+            "description": "Grid columns on tablet",
+            "min": 1,
+            "max": 3
+          },
+          "columnsMobile": {
+            "type": "number",
+            "description": "Grid columns on mobile",
+            "min": 1,
+            "max": 2
           },
           "maxTestimonials": {
             "type": "number",
@@ -127974,14 +128170,6 @@ export const registry: CompiledRegistry = {
             "type": "number",
             "required": false
           },
-          "maxHeight": {
-            "type": "number",
-            "required": false
-          },
-          "mobileHeight": {
-            "type": "number",
-            "required": false
-          },
           "thumbnailsPerView": {
             "type": "number",
             "required": true
@@ -128057,14 +128245,6 @@ export const registry: CompiledRegistry = {
             "type": "number",
             "required": false
           },
-          "maxHeight": {
-            "type": "number",
-            "required": false
-          },
-          "mobileHeight": {
-            "type": "number",
-            "required": false
-          },
           "thumbnailsPerView": {
             "type": "number",
             "required": true
@@ -128127,8 +128307,6 @@ export const registry: CompiledRegistry = {
         },
         "defaultProps": {
           "containerWidth": "large",
-          "maxHeight": 700,
-          "mobileHeight": 400,
           "thumbnailsPerView": 5,
           "thumbnailPosition": "bottom",
           "thumbnailShape": "rounded",
@@ -128186,14 +128364,6 @@ export const registry: CompiledRegistry = {
             "type": "number",
             "required": false
           },
-          "maxHeight": {
-            "type": "number",
-            "required": false
-          },
-          "mobileHeight": {
-            "type": "number",
-            "required": false
-          },
           "aspectRatio": {
             "type": "enum",
             "required": true,
@@ -128271,14 +128441,6 @@ export const registry: CompiledRegistry = {
             "type": "number",
             "required": false
           },
-          "maxHeight": {
-            "type": "number",
-            "required": false
-          },
-          "mobileHeight": {
-            "type": "number",
-            "required": false
-          },
           "aspectRatio": {
             "type": "enum",
             "required": true,
@@ -128342,8 +128504,6 @@ export const registry: CompiledRegistry = {
         },
         "defaultProps": {
           "containerWidth": "large",
-          "maxHeight": 600,
-          "mobileHeight": 400,
           "aspectRatio": "square",
           "showNavigation": true,
           "navigationStyle": "minimal",
@@ -128397,14 +128557,6 @@ export const registry: CompiledRegistry = {
             ]
           },
           "customWidth": {
-            "type": "number",
-            "required": false
-          },
-          "maxHeight": {
-            "type": "number",
-            "required": false
-          },
-          "mobileHeight": {
             "type": "number",
             "required": false
           },
@@ -128483,14 +128635,6 @@ export const registry: CompiledRegistry = {
             "type": "number",
             "required": false
           },
-          "maxHeight": {
-            "type": "number",
-            "required": false
-          },
-          "mobileHeight": {
-            "type": "number",
-            "required": false
-          },
           "maxZoom": {
             "type": "number",
             "required": true
@@ -128553,8 +128697,6 @@ export const registry: CompiledRegistry = {
         },
         "defaultProps": {
           "containerWidth": "large",
-          "maxHeight": 600,
-          "mobileHeight": 400,
           "maxZoom": 3,
           "showThumbnails": true,
           "thumbnailsPerView": 4,
@@ -128615,14 +128757,6 @@ export const registry: CompiledRegistry = {
             "type": "number",
             "required": false
           },
-          "maxHeight": {
-            "type": "number",
-            "required": false
-          },
-          "mobileHeight": {
-            "type": "number",
-            "required": false
-          },
           "thumbnailsPerView": {
             "type": "number",
             "required": true
@@ -128698,14 +128832,6 @@ export const registry: CompiledRegistry = {
             "type": "number",
             "required": false
           },
-          "maxHeight": {
-            "type": "number",
-            "required": false
-          },
-          "mobileHeight": {
-            "type": "number",
-            "required": false
-          },
           "thumbnailsPerView": {
             "type": "number",
             "required": true
@@ -128768,8 +128894,6 @@ export const registry: CompiledRegistry = {
         },
         "defaultProps": {
           "containerWidth": "large",
-          "maxHeight": 700,
-          "mobileHeight": 400,
           "thumbnailsPerView": 5,
           "thumbnailPosition": "bottom",
           "thumbnailShape": "rounded",
@@ -128830,14 +128954,6 @@ export const registry: CompiledRegistry = {
             "type": "number",
             "required": false
           },
-          "maxHeight": {
-            "type": "number",
-            "required": false
-          },
-          "mobileHeight": {
-            "type": "number",
-            "required": false
-          },
           "thumbnailsPerView": {
             "type": "number",
             "required": true
@@ -128913,14 +129029,6 @@ export const registry: CompiledRegistry = {
             "type": "number",
             "required": false
           },
-          "maxHeight": {
-            "type": "number",
-            "required": false
-          },
-          "mobileHeight": {
-            "type": "number",
-            "required": false
-          },
           "thumbnailsPerView": {
             "type": "number",
             "required": true
@@ -128983,8 +129091,6 @@ export const registry: CompiledRegistry = {
         },
         "defaultProps": {
           "containerWidth": "large",
-          "maxHeight": 700,
-          "mobileHeight": 400,
           "thumbnailsPerView": 5,
           "thumbnailPosition": "bottom",
           "thumbnailShape": "rounded",
@@ -129045,14 +129151,6 @@ export const registry: CompiledRegistry = {
             "type": "number",
             "required": false
           },
-          "maxHeight": {
-            "type": "number",
-            "required": false
-          },
-          "mobileHeight": {
-            "type": "number",
-            "required": false
-          },
           "thumbnailsPerView": {
             "type": "number",
             "required": true
@@ -129128,14 +129226,6 @@ export const registry: CompiledRegistry = {
             "type": "number",
             "required": false
           },
-          "maxHeight": {
-            "type": "number",
-            "required": false
-          },
-          "mobileHeight": {
-            "type": "number",
-            "required": false
-          },
           "thumbnailsPerView": {
             "type": "number",
             "required": true
@@ -129198,8 +129288,6 @@ export const registry: CompiledRegistry = {
         },
         "defaultProps": {
           "containerWidth": "large",
-          "maxHeight": 700,
-          "mobileHeight": 400,
           "thumbnailsPerView": 5,
           "thumbnailPosition": "bottom",
           "thumbnailShape": "rounded",
@@ -129257,14 +129345,6 @@ export const registry: CompiledRegistry = {
             "type": "number",
             "required": false
           },
-          "maxHeight": {
-            "type": "number",
-            "required": false
-          },
-          "mobileHeight": {
-            "type": "number",
-            "required": false
-          },
           "aspectRatio": {
             "type": "enum",
             "required": true,
@@ -129342,14 +129422,6 @@ export const registry: CompiledRegistry = {
             "type": "number",
             "required": false
           },
-          "maxHeight": {
-            "type": "number",
-            "required": false
-          },
-          "mobileHeight": {
-            "type": "number",
-            "required": false
-          },
           "aspectRatio": {
             "type": "enum",
             "required": true,
@@ -129413,8 +129485,6 @@ export const registry: CompiledRegistry = {
         },
         "defaultProps": {
           "containerWidth": "large",
-          "maxHeight": 600,
-          "mobileHeight": 400,
           "aspectRatio": "square",
           "showNavigation": true,
           "navigationStyle": "minimal",
@@ -129468,14 +129538,6 @@ export const registry: CompiledRegistry = {
             ]
           },
           "customWidth": {
-            "type": "number",
-            "required": false
-          },
-          "maxHeight": {
-            "type": "number",
-            "required": false
-          },
-          "mobileHeight": {
             "type": "number",
             "required": false
           },
@@ -129554,14 +129616,6 @@ export const registry: CompiledRegistry = {
             "type": "number",
             "required": false
           },
-          "maxHeight": {
-            "type": "number",
-            "required": false
-          },
-          "mobileHeight": {
-            "type": "number",
-            "required": false
-          },
           "maxZoom": {
             "type": "number",
             "required": true
@@ -129624,8 +129678,6 @@ export const registry: CompiledRegistry = {
         },
         "defaultProps": {
           "containerWidth": "large",
-          "maxHeight": 600,
-          "mobileHeight": 400,
           "maxZoom": 3,
           "showThumbnails": true,
           "thumbnailsPerView": 4,
@@ -129948,14 +130000,6 @@ export const registry: CompiledRegistry = {
             "type": "number",
             "required": false
           },
-          "maxHeight": {
-            "type": "number",
-            "required": false
-          },
-          "mobileHeight": {
-            "type": "number",
-            "required": false
-          },
           "aspectRatio": {
             "type": "enum",
             "required": true,
@@ -130033,14 +130077,6 @@ export const registry: CompiledRegistry = {
             "type": "number",
             "required": false
           },
-          "maxHeight": {
-            "type": "number",
-            "required": false
-          },
-          "mobileHeight": {
-            "type": "number",
-            "required": false
-          },
           "aspectRatio": {
             "type": "enum",
             "required": true,
@@ -130104,8 +130140,6 @@ export const registry: CompiledRegistry = {
         },
         "defaultProps": {
           "containerWidth": "large",
-          "maxHeight": 600,
-          "mobileHeight": 400,
           "aspectRatio": "square",
           "showNavigation": true,
           "navigationStyle": "minimal",
@@ -130161,14 +130195,6 @@ export const registry: CompiledRegistry = {
             ]
           },
           "customWidth": {
-            "type": "number",
-            "required": false
-          },
-          "maxHeight": {
-            "type": "number",
-            "required": false
-          },
-          "mobileHeight": {
             "type": "number",
             "required": false
           },
@@ -130247,14 +130273,6 @@ export const registry: CompiledRegistry = {
             "type": "number",
             "required": false
           },
-          "maxHeight": {
-            "type": "number",
-            "required": false
-          },
-          "mobileHeight": {
-            "type": "number",
-            "required": false
-          },
           "maxZoom": {
             "type": "number",
             "required": true
@@ -130317,8 +130335,6 @@ export const registry: CompiledRegistry = {
         },
         "defaultProps": {
           "containerWidth": "large",
-          "maxHeight": 600,
-          "mobileHeight": 400,
           "maxZoom": 3,
           "showThumbnails": true,
           "thumbnailsPerView": 4,
@@ -131030,10 +131046,6 @@ export const registry: CompiledRegistry = {
             "type": "number",
             "required": true
           },
-          "maxHeight": {
-            "type": "number",
-            "required": true
-          },
           "layout": {
             "type": "enum",
             "required": true,
@@ -131116,10 +131128,6 @@ export const registry: CompiledRegistry = {
             "required": true
           },
           "loop": {
-            "type": "boolean",
-            "required": true
-          },
-          "autoHeight": {
             "type": "boolean",
             "required": true
           },
@@ -131167,10 +131175,6 @@ export const registry: CompiledRegistry = {
             "type": "number",
             "required": true
           },
-          "maxHeight": {
-            "type": "number",
-            "required": true
-          },
           "layout": {
             "type": "enum",
             "required": true,
@@ -131253,10 +131257,6 @@ export const registry: CompiledRegistry = {
             "required": true
           },
           "loop": {
-            "type": "boolean",
-            "required": true
-          },
-          "autoHeight": {
             "type": "boolean",
             "required": true
           },
@@ -131340,10 +131340,6 @@ export const registry: CompiledRegistry = {
             "type": "number",
             "required": true
           },
-          "maxHeight": {
-            "type": "number",
-            "required": true
-          },
           "layout": {
             "type": "enum",
             "required": true,
@@ -131426,10 +131422,6 @@ export const registry: CompiledRegistry = {
             "required": true
           },
           "loop": {
-            "type": "boolean",
-            "required": true
-          },
-          "autoHeight": {
             "type": "boolean",
             "required": true
           },
@@ -131477,10 +131469,6 @@ export const registry: CompiledRegistry = {
             "type": "number",
             "required": true
           },
-          "maxHeight": {
-            "type": "number",
-            "required": true
-          },
           "layout": {
             "type": "enum",
             "required": true,
@@ -131563,10 +131551,6 @@ export const registry: CompiledRegistry = {
             "required": true
           },
           "loop": {
-            "type": "boolean",
-            "required": true
-          },
-          "autoHeight": {
             "type": "boolean",
             "required": true
           },

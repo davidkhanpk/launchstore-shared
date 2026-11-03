@@ -75,10 +75,10 @@ export const CollectionHeader: ComponentConfig<CollectionHeaderWithData> = {
           </div>
         )}
 
-        <nav className="flex items-center gap-2 text-sm text-gray-600 mt-4">
-          <a href={breadcrumbsHref} className="hover:text-gray-900">Home</a>
+        <nav className="flex flex-wrap items-center gap-2 text-sm text-gray-600 mt-4">
+          <a href={breadcrumbsHref} className="hover:text-gray-900 whitespace-nowrap">Home</a>
           <Chevron />
-          <a href={collectionsHref} className="hover:text-gray-900">Collections</a>
+          <a href={collectionsHref} className="hover:text-gray-900 whitespace-nowrap">Collections</a>
           <Chevron />
           <span className="text-gray-900 font-medium">{title}</span>
         </nav>

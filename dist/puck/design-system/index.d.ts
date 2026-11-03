@@ -2,6 +2,8 @@ export { FONT_SIZE_OPTIONS, FONT_WEIGHT_OPTIONS, TEXT_ALIGN_OPTIONS, SPACING_OPT
 export { sharedTypographyFields, sharedLayoutFields, sharedColorFields, sharedBorderFields, sharedBackgroundFields, sharedSectionLayoutFields, } from './presets';
 export { defaultTypographyProps, defaultLayoutProps, defaultColorProps, defaultBorderProps, } from './presets';
 export { buildTypographyClasses, buildLayoutClasses, buildColorClasses, buildBorderClasses, buildBackground, buildSectionContentClasses, } from './presets';
+export { responsiveGrid } from './responsive-grid';
+export type { ResponsiveGrid, ResponsiveGridOptions } from './responsive-grid';
 export { SectionShell, BackgroundOverlay } from './section-shell';
 export type { SectionShellProps } from './section-shell';
 export { StyledSection } from './StyledSection';

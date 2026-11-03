@@ -8,8 +8,6 @@ import 'swiper/css/free-mode';
 export interface ImageGalleryZoomProps {
     containerWidth: 'full' | 'large' | 'medium' | 'small';
     customWidth?: number;
-    maxHeight?: number;
-    mobileHeight?: number;
     maxZoom: number;
     showThumbnails: boolean;
     thumbnailsPerView: number;

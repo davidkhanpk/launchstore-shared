@@ -5,6 +5,7 @@ import { Navigation, Pagination, Autoplay } from 'swiper/modules';
 import { resolveColor } from '../../../../theme/resolveColor';
 import type { CategoryProductsProps, CategoryProduct } from './categoryproducts.types';
 import {
+  responsiveGrid,
 } from '../../../design-system';
 
 // ── Flat field definitions (referenced by key inside the accordion) ─────────
@@ -17,6 +18,8 @@ const categoryProductsFields = {
   categoryName: { type: 'text', label: 'Category Name (for display)' },
   displayMode: { type: 'select', label: 'Display Mode', options: [{ label: 'Grid', value: 'grid' }, { label: 'Carousel (Swiper)', value: 'carousel' }] },
   productsPerRow: { type: 'number', label: 'Products Per Row (Grid)', min: 2, max: 6 },
+  productsPerRowTablet: { type: 'number', label: 'Products Per Row — Tablet (Grid)', min: 1, max: 4 },
+  productsPerRowMobile: { type: 'number', label: 'Products Per Row — Mobile (Grid)', min: 1, max: 2 },
   maxProducts: { type: 'number', label: 'Maximum Products', min: 1, max: 50 },
   slidesPerView: { type: 'number', label: 'Slides Per View (Desktop)', min: 1, max: 6 },
   slidesPerViewTablet: { type: 'number', label: 'Slides Per View (Tablet)', min: 1, max: 4 },
@@ -128,6 +131,8 @@ export const CategoryProducts: ComponentConfig<CategoryProductsProps> = {
     categoryName: '',
     displayMode: 'grid',
     productsPerRow: 4,
+    productsPerRowTablet: 2,
+    productsPerRowMobile: 1,
     maxProducts: 12,
     slidesPerView: 4,
     slidesPerViewTablet: 3,
@@ -160,7 +165,7 @@ export const CategoryProducts: ComponentConfig<CategoryProductsProps> = {
     const {
       sectionTitle, sectionSubtitle, showTitle,
       categoryId, categoryName,
-      displayMode, productsPerRow, maxProducts,
+      displayMode, productsPerRow, productsPerRowTablet, productsPerRowMobile, maxProducts,
       slidesPerView, slidesPerViewTablet, slidesPerViewMobile, spaceBetween,
       autoplay, autoplayDelay, loop, navigation, pagination, imageAspectRatio,
       showPrice, showAddToCart, showRating, showBadges,
@@ -181,11 +186,33 @@ export const CategoryProducts: ComponentConfig<CategoryProductsProps> = {
 
     const sectionStyle: React.CSSProperties = { backgroundColor: resolveColor(backgroundColor) || backgroundColor };
 
+    // Responsive grid: mobile columns inline (base), tablet/desktop via media
+    // queries — same tiering as FeaturedProducts (512/1024).
+    const grid = responsiveGrid({
+      id: 'catprod-grid',
+      mobile: productsPerRowMobile || 1,
+      tablet: productsPerRowTablet || 2,
+      desktop: productsPerRow,
+      tabletBreakpoint: 512,
+      desktopBreakpoint: 1024,
+      gap: 24,
+    });
+
     if (errMsg) {
       return <div className="category-products-section py-16" style={sectionStyle}><div className="container mx-auto px-4">{Header}<div className="text-center text-red-500"><p>Error: {errMsg}</p></div></div></div>;
     }
     if (isLoading) {
-      return <div className="category-products-section py-16" style={sectionStyle}><div className="container mx-auto px-4">{Header}<div className="grid grid-cols-4 gap-6">{[...Array(maxProducts)].map((_, i) => <div key={i} className="bg-gray-200 animate-pulse h-96 rounded-lg" />)}</div></div></div>;
+      return (
+        <div className="category-products-section py-16" style={sectionStyle}>
+          <div className="container mx-auto px-4">
+            {Header}
+            {grid.styleElement}
+            <div className={grid.className} style={grid.style}>
+              {[...Array(maxProducts)].map((_, i) => <div key={i} className="bg-gray-200 animate-pulse h-96 rounded-lg" />)}
+            </div>
+          </div>
+        </div>
+      );
     }
     if (empty) {
       return <div className="category-products-section py-16" style={sectionStyle}><div className="container mx-auto px-4">{Header}<div className="text-center" style={{ color: textColor }}><p>No products found in this category.</p></div></div></div>;
@@ -204,7 +231,8 @@ export const CategoryProducts: ComponentConfig<CategoryProductsProps> = {
         <div className="category-products-section py-16" style={sectionStyle}>
           <div className="container mx-auto px-4">
             {Header}
-            <div className="grid gap-6" style={{ gridTemplateColumns: `repeat(${productsPerRow}, minmax(0, 1fr))` }}>
+            {grid.styleElement}
+            <div className={grid.className} style={grid.style}>
               {(products || []).map((p: CategoryProduct) => (
                 <div key={p.id} className={`${CARD_STYLE[cardStyle]} ${RADIUS[borderRadius]} overflow-hidden`}>
                   {renderer(p)}

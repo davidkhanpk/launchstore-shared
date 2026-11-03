@@ -22,10 +22,6 @@ export declare const imageGalleryMeta: {
             readonly type: "number";
             readonly required: true;
         };
-        readonly maxHeight: {
-            readonly type: "number";
-            readonly required: true;
-        };
         readonly layout: {
             readonly type: "enum";
             readonly options: readonly ["standard", "thumbnails", "grid"];
@@ -88,10 +84,6 @@ export declare const imageGalleryMeta: {
             readonly required: true;
         };
         readonly loop: {
-            readonly type: "boolean";
-            readonly required: true;
-        };
-        readonly autoHeight: {
             readonly type: "boolean";
             readonly required: true;
         };

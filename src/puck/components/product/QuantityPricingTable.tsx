@@ -1,6 +1,7 @@
 import React from 'react';
 import type { ComponentConfig } from '@puckeditor/core';
 import type { Field } from '@puckeditor/core';
+import { responsiveGrid } from '../../design-system';
 
 const RADIO_YES_NO = [{ label: 'Yes', value: true }, { label: 'No', value: false }];
 
@@ -131,42 +132,58 @@ export const QuantityPricingTable: ComponentConfig<QuantityPricingTableWithData>
             <h3 className="text-base font-bold text-gray-900 dark:text-white">{title}</h3>
           </div>
 
-          <div className="grid gap-3" style={{ gridTemplateColumns: `repeat(${Math.min(allTiers.length, 4)}, minmax(0, 1fr))` }}>
-            {allTiers.map((tier, i) => (
-              <div
-                key={i}
-                className={`relative rounded-lg border p-3 text-center transition-all ${
-                  tier.active
-                    ? 'border-gray-900 dark:border-white bg-gray-50 dark:bg-gray-700/50 ring-2 ring-gray-900/10 dark:ring-white/10'
-                    : tier.isBase
-                      ? 'border-gray-200 dark:border-gray-600 bg-gray-50 dark:bg-gray-750'
-                      : 'border-gray-300 dark:border-gray-500 bg-white dark:bg-gray-800'
-                }`}
-              >
-                {tier.active && (
-                  <span className="absolute -top-2 left-1/2 -translate-x-1/2 bg-gray-900 dark:bg-white text-white dark:text-black text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wide">
-                    Active
-                  </span>
-                )}
+          {(() => {
+            // Responsive tier cards: 1 column on phones, 2 on tablets, the
+            // full count on desktop (generated-class media queries).
+            const grid = responsiveGrid({
+              id: 'qty-pricing-cards',
+              mobile: 1,
+              tablet: Math.min(allTiers.length, 2),
+              desktop: Math.min(allTiers.length, 4),
+              gap: 12,
+            });
+            return (
+              <>
+                {grid.styleElement}
+                <div className={grid.className} style={grid.style}>
+                  {allTiers.map((tier, i) => (
+                    <div
+                      key={i}
+                      className={`relative rounded-lg border p-3 text-center transition-all ${
+                        tier.active
+                          ? 'border-gray-900 dark:border-white bg-gray-50 dark:bg-gray-700/50 ring-2 ring-gray-900/10 dark:ring-white/10'
+                          : tier.isBase
+                            ? 'border-gray-200 dark:border-gray-600 bg-gray-50 dark:bg-gray-750'
+                            : 'border-gray-300 dark:border-gray-500 bg-white dark:bg-gray-800'
+                      }`}
+                    >
+                      {tier.active && (
+                        <span className="absolute -top-2 left-1/2 -translate-x-1/2 bg-gray-900 dark:bg-white text-white dark:text-black text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wide">
+                          Active
+                        </span>
+                      )}
 
-                <p className={`text-xs font-semibold uppercase tracking-wide ${tier.isBase ? 'text-gray-500 dark:text-gray-400' : 'text-gray-900 dark:text-white'}`}>
-                  {tier.label}
-                </p>
+                      <p className={`text-xs font-semibold uppercase tracking-wide ${tier.isBase ? 'text-gray-500 dark:text-gray-400' : 'text-gray-900 dark:text-white'}`}>
+                        {tier.label}
+                      </p>
 
-                <p className={`mt-1 text-lg font-bold ${tier.isBase ? 'text-gray-600 dark:text-gray-300' : 'text-gray-900 dark:text-white'}`}>
-                  {formatPrice(tier.price)}
-                </p>
+                      <p className={`mt-1 text-lg font-bold ${tier.isBase ? 'text-gray-600 dark:text-gray-300' : 'text-gray-900 dark:text-white'}`}>
+                        {formatPrice(tier.price)}
+                      </p>
 
-                <p className="text-[10px] text-gray-500 dark:text-gray-400">each</p>
+                      <p className="text-[10px] text-gray-500 dark:text-gray-400">each</p>
 
-                {showSavings && tier.savings > 0 && (
-                  <p className="mt-1.5 text-xs font-bold text-gray-900 dark:text-white bg-gray-100 dark:bg-gray-700 rounded px-1.5 py-0.5 inline-block">
-                    save {tier.savings}%
-                  </p>
-                )}
-              </div>
-            ))}
-          </div>
+                      {showSavings && tier.savings > 0 && (
+                        <p className="mt-1.5 text-xs font-bold text-gray-900 dark:text-white bg-gray-100 dark:bg-gray-700 rounded px-1.5 py-0.5 inline-block">
+                          save {tier.savings}%
+                        </p>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              </>
+            );
+          })()}
         </div>
       );
     }

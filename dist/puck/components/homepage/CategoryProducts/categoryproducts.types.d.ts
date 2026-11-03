@@ -14,6 +14,8 @@ export interface CategoryProductsProps {
     categoryName: string;
     displayMode: 'grid' | 'carousel';
     productsPerRow: number;
+    productsPerRowTablet?: number;
+    productsPerRowMobile?: number;
     maxProducts: number;
     slidesPerView: number;
     slidesPerViewTablet: number;

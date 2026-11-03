@@ -200,10 +200,18 @@ export const FeaturedProducts: ComponentConfig<FeaturedProductsProps> = {
         <div className="featured-products-section py-16" style={sectionStyle}>
           <div className="container mx-auto px-4">
             {Header}
-            <div className="grid grid-cols-4 gap-6">
+            {/* Skeleton matches the real grid's per-device columns */}
+            <div
+              className={`fp-grid-${productsPerRow}-${productsPerRowTablet || 2}-${productsPerRowMobile || 1} grid gap-6`}
+              style={{ gridTemplateColumns: `repeat(${productsPerRowMobile || 1}, minmax(0, 1fr))` }}
+            >
               {[...Array(maxProducts)].map((_, i) => (
                 <div key={i} className="bg-gray-200 animate-pulse h-96 rounded-lg" />
               ))}
+              <style>{`
+                @media (min-width: 512px) { .fp-grid-${productsPerRow}-${productsPerRowTablet || 2}-${productsPerRowMobile || 1} { grid-template-columns: repeat(${productsPerRowTablet || 2}, minmax(0, 1fr)) !important; } }
+                @media (min-width: 1024px) { .fp-grid-${productsPerRow}-${productsPerRowTablet || 2}-${productsPerRowMobile || 1} { grid-template-columns: repeat(${productsPerRow}, minmax(0, 1fr)) !important; } }
+              `}</style>
             </div>
           </div>
         </div>

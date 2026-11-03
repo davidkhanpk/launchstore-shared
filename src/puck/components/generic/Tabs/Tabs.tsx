@@ -70,9 +70,10 @@ export const Tabs: ComponentConfig<TabsProps> = {
 
     return (
       <div id={id} className={`w-full ${layoutClasses}`}>
-        <div className={`flex ${ALIGN_CLASS[alignment || 'left'] || 'justify-start'} gap-2 ${tabStyle === 'bordered' ? 'border-b border-gray-300 dark:border-gray-700' : ''}`}>
+        {/* Tab bar scrolls horizontally instead of overflowing on narrow screens */}
+        <div className={`flex ${ALIGN_CLASS[alignment || 'left'] || 'justify-start'} gap-2 overflow-x-auto ${tabStyle === 'bordered' ? 'border-b border-gray-300 dark:border-gray-700' : ''}`}>
           {(tabs || []).map((tab: any, i: number) => (
-            <button key={tab.id} onClick={() => setActive(i)} className={getTabClasses(tabStyle, active === i)}>
+            <button key={tab.id} onClick={() => setActive(i)} className={`${getTabClasses(tabStyle, active === i)} whitespace-nowrap shrink-0`}>
               {tab.label}
             </button>
           ))}

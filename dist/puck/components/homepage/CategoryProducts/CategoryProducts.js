@@ -2,6 +2,7 @@ import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Navigation, Pagination, Autoplay } from 'swiper/modules';
 import { resolveColor } from '../../../../theme/resolveColor';
+import { responsiveGrid, } from '../../../design-system';
 // ── Flat field definitions (referenced by key inside the accordion) ─────────
 const categoryProductsFields = {
     sectionTitle: { type: 'text', label: 'Section Title' },
@@ -11,6 +12,8 @@ const categoryProductsFields = {
     categoryName: { type: 'text', label: 'Category Name (for display)' },
     displayMode: { type: 'select', label: 'Display Mode', options: [{ label: 'Grid', value: 'grid' }, { label: 'Carousel (Swiper)', value: 'carousel' }] },
     productsPerRow: { type: 'number', label: 'Products Per Row (Grid)', min: 2, max: 6 },
+    productsPerRowTablet: { type: 'number', label: 'Products Per Row — Tablet (Grid)', min: 1, max: 4 },
+    productsPerRowMobile: { type: 'number', label: 'Products Per Row — Mobile (Grid)', min: 1, max: 2 },
     maxProducts: { type: 'number', label: 'Maximum Products', min: 1, max: 50 },
     slidesPerView: { type: 'number', label: 'Slides Per View (Desktop)', min: 1, max: 6 },
     slidesPerViewTablet: { type: 'number', label: 'Slides Per View (Tablet)', min: 1, max: 4 },
@@ -77,6 +80,8 @@ export const CategoryProducts = {
         categoryName: '',
         displayMode: 'grid',
         productsPerRow: 4,
+        productsPerRowTablet: 2,
+        productsPerRowMobile: 1,
         maxProducts: 12,
         slidesPerView: 4,
         slidesPerViewTablet: 3,
@@ -106,17 +111,28 @@ export const CategoryProducts = {
     },
     render: (rawProps) => {
         const p = rawProps;
-        const { sectionTitle, sectionSubtitle, showTitle, categoryId, categoryName, displayMode, productsPerRow, maxProducts, slidesPerView, slidesPerViewTablet, slidesPerViewMobile, spaceBetween, autoplay, autoplayDelay, loop, navigation, pagination, imageAspectRatio, showPrice, showAddToCart, showRating, showBadges, showViewAllButton, viewAllButtonText, backgroundColor, textColor, cardStyle, borderRadius, buttonColor, buttonTextColor, buttonRadius, products, loading, error, renderProduct, } = p;
+        const { sectionTitle, sectionSubtitle, showTitle, categoryId, categoryName, displayMode, productsPerRow, productsPerRowTablet, productsPerRowMobile, maxProducts, slidesPerView, slidesPerViewTablet, slidesPerViewMobile, spaceBetween, autoplay, autoplayDelay, loop, navigation, pagination, imageAspectRatio, showPrice, showAddToCart, showRating, showBadges, showViewAllButton, viewAllButtonText, backgroundColor, textColor, cardStyle, borderRadius, buttonColor, buttonTextColor, buttonRadius, products, loading, error, renderProduct, } = p;
         const isLoading = !!loading && (!products || products.length === 0);
         const errMsg = error || '';
         const empty = !isLoading && !errMsg && (!products || products.length === 0);
         const Header = showTitle ? (_jsxs("div", { className: "text-center mb-12", children: [_jsx("h2", { className: "text-4xl font-bold mb-2", style: { color: textColor }, children: sectionTitle || categoryName }), sectionSubtitle && _jsx("p", { className: "text-lg opacity-80", style: { color: textColor }, children: sectionSubtitle })] })) : null;
         const sectionStyle = { backgroundColor: resolveColor(backgroundColor) || backgroundColor };
+        // Responsive grid: mobile columns inline (base), tablet/desktop via media
+        // queries — same tiering as FeaturedProducts (512/1024).
+        const grid = responsiveGrid({
+            id: 'catprod-grid',
+            mobile: productsPerRowMobile || 1,
+            tablet: productsPerRowTablet || 2,
+            desktop: productsPerRow,
+            tabletBreakpoint: 512,
+            desktopBreakpoint: 1024,
+            gap: 24,
+        });
         if (errMsg) {
             return _jsx("div", { className: "category-products-section py-16", style: sectionStyle, children: _jsxs("div", { className: "container mx-auto px-4", children: [Header, _jsx("div", { className: "text-center text-red-500", children: _jsxs("p", { children: ["Error: ", errMsg] }) })] }) });
         }
         if (isLoading) {
-            return _jsx("div", { className: "category-products-section py-16", style: sectionStyle, children: _jsxs("div", { className: "container mx-auto px-4", children: [Header, _jsx("div", { className: "grid grid-cols-4 gap-6", children: [...Array(maxProducts)].map((_, i) => _jsx("div", { className: "bg-gray-200 animate-pulse h-96 rounded-lg" }, i)) })] }) });
+            return (_jsx("div", { className: "category-products-section py-16", style: sectionStyle, children: _jsxs("div", { className: "container mx-auto px-4", children: [Header, grid.styleElement, _jsx("div", { className: grid.className, style: grid.style, children: [...Array(maxProducts)].map((_, i) => _jsx("div", { className: "bg-gray-200 animate-pulse h-96 rounded-lg" }, i)) })] }) }));
         }
         if (empty) {
             return _jsx("div", { className: "category-products-section py-16", style: sectionStyle, children: _jsxs("div", { className: "container mx-auto px-4", children: [Header, _jsx("div", { className: "text-center", style: { color: textColor }, children: _jsx("p", { children: "No products found in this category." }) })] }) });
@@ -129,7 +145,7 @@ export const CategoryProducts = {
             backgroundColor, textColor, cardStyle, borderRadius, buttonColor, buttonTextColor, buttonRadius,
         }));
         if (displayMode === 'grid') {
-            return (_jsx("div", { className: "category-products-section py-16", style: sectionStyle, children: _jsxs("div", { className: "container mx-auto px-4", children: [Header, _jsx("div", { className: "grid gap-6", style: { gridTemplateColumns: `repeat(${productsPerRow}, minmax(0, 1fr))` }, children: (products || []).map((p) => (_jsx("div", { className: `${CARD_STYLE[cardStyle]} ${RADIUS[borderRadius]} overflow-hidden`, children: renderer(p) }, p.id))) }), _jsx(ViewAllButton, { props: { categoryId, showViewAllButton, viewAllButtonText, buttonColor, buttonTextColor, buttonRadius } })] }) }));
+            return (_jsx("div", { className: "category-products-section py-16", style: sectionStyle, children: _jsxs("div", { className: "container mx-auto px-4", children: [Header, grid.styleElement, _jsx("div", { className: grid.className, style: grid.style, children: (products || []).map((p) => (_jsx("div", { className: `${CARD_STYLE[cardStyle]} ${RADIUS[borderRadius]} overflow-hidden`, children: renderer(p) }, p.id))) }), _jsx(ViewAllButton, { props: { categoryId, showViewAllButton, viewAllButtonText, buttonColor, buttonTextColor, buttonRadius } })] }) }));
         }
         return (_jsx("div", { className: "category-products-section py-16", style: sectionStyle, children: _jsxs("div", { className: "container mx-auto px-4", children: [Header, _jsx(Swiper, { modules: [Navigation, Pagination, Autoplay], spaceBetween: spaceBetween, slidesPerView: slidesPerViewMobile, navigation: navigation, pagination: pagination ? { clickable: true } : false, autoplay: autoplay ? { delay: autoplayDelay } : false, loop: loop, breakpoints: { 640: { slidesPerView: slidesPerViewTablet }, 1024: { slidesPerView } }, className: "product-carousel", children: (products || []).map((p) => (_jsx(SwiperSlide, { children: _jsx("div", { className: `${CARD_STYLE[cardStyle]} ${RADIUS[borderRadius]} overflow-hidden`, children: renderer(p) }) }, p.id))) }), _jsx(ViewAllButton, { props: { categoryId, showViewAllButton, viewAllButtonText, buttonColor, buttonTextColor, buttonRadius } })] }) }));
     },

@@ -156,16 +156,21 @@ export const Newsletter = {
             textTransform: props.textTransform,
             letterSpacing: props.letterSpacing,
         });
-        return (_jsx(SectionShell, { ...props, className: "overflow-hidden", contentClassName: "px-4", children: _jsxs("div", { className: `w-full ${LAYOUT_CLASSES[props.layout] || 'text-center max-w-2xl mx-auto'}`, children: [props.layout === 'split' && props.showImage && (_jsx("div", { className: "w-1/2", children: _jsx("img", { src: props.imageUrl, alt: "Newsletter", className: `w-full h-auto ${RADIUS_CLASSES[props.borderRadius] || 'rounded-lg'}` }) })), _jsxs("div", { className: props.layout === 'split' ? 'w-1/2' : 'w-full', children: [props.subtitle && (_jsx("p", { className: `text-sm font-semibold mb-2 ${subtitleTypography}`, style: fgStyle ? { ...fgStyle, opacity: 0.8 } : { opacity: 0.8 }, children: props.subtitle })), _jsx("h2", { className: `${titleTypography || 'text-4xl font-bold'} mb-4`, style: fgStyle, children: props.title }), props.description && (_jsx("p", { className: "text-lg mb-6", style: fgStyle ? { ...fgStyle, opacity: 0.9 } : { opacity: 0.9 }, children: props.description })), _jsxs("form", { className: "space-y-4", children: [props.collectName && (_jsx("input", { type: "text", placeholder: "Your name", required: props.nameRequired, className: `w-full px-4 py-3 ${RADIUS_CLASSES[props.borderRadius] || 'rounded-lg'} border-2`, style: {
-                                            backgroundColor: props.inputBackground,
-                                            borderColor: props.inputBorder,
-                                        } })), _jsxs("div", { className: props.layout === 'inline' ? 'flex gap-2' : '', children: [_jsx("input", { type: "email", placeholder: props.placeholderText, required: true, className: `${props.layout === 'inline' ? 'flex-1' : 'w-full'} px-4 py-3 ${RADIUS_CLASSES[props.borderRadius] || 'rounded-lg'} border-2`, style: {
-                                                    backgroundColor: props.inputBackground,
-                                                    borderColor: props.inputBorder,
-                                                } }), _jsx("button", { type: "submit", className: `${props.layout === 'inline' ? '' : 'w-full'} px-8 py-3 font-semibold ${RADIUS_CLASSES[props.borderRadius] || 'rounded-lg'} hover:opacity-90 transition`, style: {
-                                                    backgroundColor: props.buttonBackground,
-                                                    color: props.buttonTextColor,
-                                                }, children: props.buttonText })] }), props.showPrivacyText && (_jsx("p", { className: "text-xs", style: fgStyle ? { ...fgStyle, opacity: 0.7 } : { opacity: 0.7 }, children: props.privacyText }))] })] })] }) }));
+        return (_jsxs(SectionShell, { ...props, className: "overflow-hidden", contentClassName: "px-4", children: [_jsx("style", { children: `
+          @media (max-width: 767px) {
+            .newsletter-split { flex-direction: column !important; }
+            .newsletter-half { width: 100% !important; }
+          }
+        ` }), _jsxs("div", { className: `w-full ${props.layout === 'split' ? 'newsletter-split ' : ''}${LAYOUT_CLASSES[props.layout] || 'text-center max-w-2xl mx-auto'}`, children: [props.layout === 'split' && props.showImage && (_jsx("div", { className: "newsletter-half w-1/2", children: _jsx("img", { src: props.imageUrl, alt: "Newsletter", className: `w-full h-auto ${RADIUS_CLASSES[props.borderRadius] || 'rounded-lg'}` }) })), _jsxs("div", { className: `newsletter-half ${props.layout === 'split' ? 'w-1/2' : 'w-full'}`, children: [props.subtitle && (_jsx("p", { className: `text-sm font-semibold mb-2 ${subtitleTypography}`, style: fgStyle ? { ...fgStyle, opacity: 0.8 } : { opacity: 0.8 }, children: props.subtitle })), _jsx("h2", { className: `${titleTypography || 'text-4xl font-bold'} mb-4`, style: fgStyle, children: props.title }), props.description && (_jsx("p", { className: "text-lg mb-6", style: fgStyle ? { ...fgStyle, opacity: 0.9 } : { opacity: 0.9 }, children: props.description })), _jsxs("form", { className: "space-y-4", children: [props.collectName && (_jsx("input", { type: "text", placeholder: "Your name", required: props.nameRequired, className: `w-full px-4 py-3 ${RADIUS_CLASSES[props.borderRadius] || 'rounded-lg'} border-2`, style: {
+                                                backgroundColor: props.inputBackground,
+                                                borderColor: props.inputBorder,
+                                            } })), _jsxs("div", { className: props.layout === 'inline' ? 'flex gap-2' : '', children: [_jsx("input", { type: "email", placeholder: props.placeholderText, required: true, className: `${props.layout === 'inline' ? 'flex-1 min-w-0' : 'w-full'} px-4 py-3 ${RADIUS_CLASSES[props.borderRadius] || 'rounded-lg'} border-2`, style: {
+                                                        backgroundColor: props.inputBackground,
+                                                        borderColor: props.inputBorder,
+                                                    } }), _jsx("button", { type: "submit", className: `${props.layout === 'inline' ? '' : 'w-full'} px-8 py-3 font-semibold ${RADIUS_CLASSES[props.borderRadius] || 'rounded-lg'} hover:opacity-90 transition`, style: {
+                                                        backgroundColor: props.buttonBackground,
+                                                        color: props.buttonTextColor,
+                                                    }, children: props.buttonText })] }), props.showPrivacyText && (_jsx("p", { className: "text-xs", style: fgStyle ? { ...fgStyle, opacity: 0.7 } : { opacity: 0.7 }, children: props.privacyText }))] })] })] })] }));
     },
 };
 export default Newsletter;

@@ -1,5 +1,5 @@
 'use client';
-import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
+import { jsx as _jsx, jsxs as _jsxs, Fragment as _Fragment } from "react/jsx-runtime";
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Navigation, Pagination, Autoplay, EffectFade } from 'swiper/modules';
 import 'swiper/css';
@@ -7,7 +7,7 @@ import 'swiper/css/navigation';
 import 'swiper/css/pagination';
 import 'swiper/css/effect-fade';
 import { resolveColor } from '../../../../theme/resolveColor';
-import { SectionShell, sharedBackgroundFields, sharedSectionLayoutFields, RADIUS_OPTIONS, } from '../../../design-system';
+import { SectionShell, sharedBackgroundFields, sharedSectionLayoutFields, RADIUS_OPTIONS, responsiveGrid, } from '../../../design-system';
 // Static lookups so Tailwind can see the classes at build time.
 const RADIUS_CLASSES = {
     none: 'rounded-none',
@@ -108,7 +108,9 @@ const layoutFields = {
             { label: 'Carousel (Swiper)', value: 'carousel' },
         ],
     },
-    columns: { type: 'number', label: 'Columns (Grid)', min: 1, max: 4 },
+    columns: { type: 'number', label: 'Columns (Grid — Desktop)', min: 1, max: 4 },
+    columnsTablet: { type: 'number', label: 'Columns — Tablet (Grid)', min: 1, max: 3 },
+    columnsMobile: { type: 'number', label: 'Columns — Mobile (Grid)', min: 1, max: 2 },
     slidesPerView: { type: 'number', label: 'Slides Per View (Desktop)', min: 1, max: 3 },
     slidesPerViewTablet: { type: 'number', label: 'Slides Per View (Tablet)', min: 1, max: 2 },
     slidesPerViewMobile: { type: 'number', label: 'Slides Per View (Mobile)', min: 1, max: 1 },
@@ -165,6 +167,8 @@ export const Testimonials = {
         displayMode: 'carousel',
         layout: 'card',
         columns: 3,
+        columnsTablet: 2,
+        columnsMobile: 1,
         maxTestimonials: 6,
         slidesPerView: 2,
         slidesPerViewTablet: 1,
@@ -211,7 +215,16 @@ export const Testimonials = {
             : (resolveColor(props.textColor) || props.textColor);
         const fgStyle = fg ? { color: fg } : undefined;
         const renderTestimonial = (testimonial) => (_jsxs("div", { className: `testimonial-card p-6 ${RADIUS_CLASSES[props.borderRadius] || 'rounded-lg'} shadow-lg`, style: { backgroundColor: props.cardBackground }, children: [props.showRating && _jsx("div", { className: "mb-4", children: renderStars(testimonial.rating) }), props.layout === 'quote' && (_jsx("div", { className: "text-6xl mb-4", style: { color: props.accentColor, opacity: 0.2 }, children: "\u201C" })), _jsxs("p", { className: "text-lg mb-6 italic", style: fgStyle, children: ["\u201C", testimonial.text, "\u201D"] }), _jsxs("div", { className: "flex items-center gap-4", children: [props.showAvatar && (_jsx("img", { src: testimonial.avatar, alt: testimonial.name, className: "w-12 h-12 rounded-full" })), _jsxs("div", { children: [props.showName && (_jsx("p", { className: "font-bold", style: fgStyle, children: testimonial.name })), props.showRole && (_jsx("p", { className: "text-sm opacity-70", style: fgStyle, children: testimonial.role })), props.showDate && (_jsx("p", { className: "text-xs opacity-50 mt-1", style: fgStyle, children: testimonial.date }))] })] })] }, testimonial.id));
-        return (_jsx(SectionShell, { ...props, className: "overflow-hidden", contentClassName: "px-4", children: _jsxs("div", { className: "w-full", children: [props.showTitle && (_jsxs("div", { className: `${TEXT_ALIGN_CLASSES[props.contentAlign || 'center'] || 'text-center'} mb-12`, children: [_jsx("h2", { className: "text-4xl font-bold mb-2", style: fgStyle, children: props.sectionTitle }), props.sectionSubtitle && (_jsx("p", { className: "text-lg opacity-80", style: fgStyle, children: props.sectionSubtitle }))] })), props.displayMode === 'grid' ? (_jsx("div", { className: "grid gap-8", style: { gridTemplateColumns: `repeat(${props.columns}, minmax(0, 1fr))` }, children: visibleTestimonials.map(renderTestimonial) })) : (_jsx(Swiper, { modules: [Navigation, Pagination, Autoplay, EffectFade], slidesPerView: props.slidesPerViewMobile, spaceBetween: props.spaceBetween, navigation: props.navigation, pagination: props.pagination ? { clickable: true } : false, autoplay: props.autoplay
+        // Responsive grid columns (grid display mode): mobile inline (base),
+        // tablet/desktop via generated-class media queries.
+        const grid = responsiveGrid({
+            id: 'testimonials-grid',
+            mobile: props.columnsMobile || 1,
+            tablet: props.columnsTablet || 2,
+            desktop: props.columns,
+            gap: 32,
+        });
+        return (_jsx(SectionShell, { ...props, className: "overflow-hidden", contentClassName: "px-4", children: _jsxs("div", { className: "w-full", children: [props.showTitle && (_jsxs("div", { className: `${TEXT_ALIGN_CLASSES[props.contentAlign || 'center'] || 'text-center'} mb-12`, children: [_jsx("h2", { className: "text-4xl font-bold mb-2", style: fgStyle, children: props.sectionTitle }), props.sectionSubtitle && (_jsx("p", { className: "text-lg opacity-80", style: fgStyle, children: props.sectionSubtitle }))] })), props.displayMode === 'grid' ? (_jsxs(_Fragment, { children: [grid.styleElement, _jsx("div", { className: grid.className, style: grid.style, children: visibleTestimonials.map(renderTestimonial) })] })) : (_jsx(Swiper, { modules: [Navigation, Pagination, Autoplay, EffectFade], slidesPerView: props.slidesPerViewMobile, spaceBetween: props.spaceBetween, navigation: props.navigation, pagination: props.pagination ? { clickable: true } : false, autoplay: props.autoplay
                             ? { delay: props.autoplayDelay, disableOnInteraction: false }
                             : false, loop: props.loop, effect: props.effect, breakpoints: {
                             640: { slidesPerView: props.slidesPerViewTablet },

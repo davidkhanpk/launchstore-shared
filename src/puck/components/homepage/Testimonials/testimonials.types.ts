@@ -18,6 +18,8 @@ export interface TestimonialsProps {
 
   // Grid Settings
   columns: number;
+  columnsTablet?: number;
+  columnsMobile?: number;
   maxTestimonials: number;
 
   // Carousel Settings (Swiper)

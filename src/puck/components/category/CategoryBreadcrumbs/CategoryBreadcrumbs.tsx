@@ -71,6 +71,7 @@ export const CategoryBreadcrumbs: ComponentConfig<CategoryBreadcrumbsProps> = {
 
     const navStyle: React.CSSProperties = {
       display: 'flex',
+      flexWrap: 'wrap',
       alignItems: 'center',
       gap: '8px',
       color: resolveColor(textColor) || '#666666',

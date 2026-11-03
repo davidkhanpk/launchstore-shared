@@ -22,14 +22,6 @@ export declare const imageGalleryFullscreenMeta: {
             readonly type: "number";
             readonly required: false;
         };
-        readonly maxHeight: {
-            readonly type: "number";
-            readonly required: false;
-        };
-        readonly mobileHeight: {
-            readonly type: "number";
-            readonly required: false;
-        };
         readonly thumbnailsPerView: {
             readonly type: "number";
             readonly required: true;

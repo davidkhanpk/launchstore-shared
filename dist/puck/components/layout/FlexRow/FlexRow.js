@@ -108,7 +108,7 @@ export const FlexRow = {
             maxWidth: fullWidth ? undefined : maxWidth,
             minHeight: '50px',
         };
-        return (_jsxs("div", { className: className, style: style, children: [bg.hasOverlaySource && (_jsx(BackgroundOverlay, { overlayColor: overlayColor, overlayOpacity: overlayOpacity })), _jsx("div", { className: "relative w-full min-w-0", style: flexLayout, children: _jsx(DropZone, { zone: "flex-row-content", disallow: [], style: { ...flexLayout, width: '100%' } }) })] }));
+        return (_jsxs("div", { className: className, style: style, children: [_jsx("style", { children: `@media (max-width: 767px) { .flex-row-wrap-mobile { flex-wrap: wrap !important; } }` }), bg.hasOverlaySource && (_jsx(BackgroundOverlay, { overlayColor: overlayColor, overlayOpacity: overlayOpacity })), _jsx("div", { className: "relative w-full min-w-0 flex-row-wrap-mobile", style: flexLayout, children: _jsx(DropZone, { zone: "flex-row-content", disallow: [], className: "flex-row-wrap-mobile", style: { ...flexLayout, width: '100%' } }) })] }));
     },
 };
 export default FlexRow;

@@ -6,6 +6,8 @@ export { sharedTypographyFields, sharedLayoutFields, sharedColorFields, sharedBo
 export { defaultTypographyProps, defaultLayoutProps, defaultColorProps, defaultBorderProps, } from './presets';
 // Tailwind class builders (for render functions)
 export { buildTypographyClasses, buildLayoutClasses, buildColorClasses, buildBorderClasses, buildBackground, buildSectionContentClasses, } from './presets';
+// Responsive grid (inline media-query columns — consumer-Tailwind-independent)
+export { responsiveGrid } from './responsive-grid';
 // Section skeleton (ecommerce section control model)
 export { SectionShell, BackgroundOverlay } from './section-shell';
 // Styled wrapper (SectionShell + surface extras)

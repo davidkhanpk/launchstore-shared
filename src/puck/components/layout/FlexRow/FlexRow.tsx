@@ -146,11 +146,15 @@ export const FlexRow: ComponentConfig<FlexRowProps> = {
 
     return (
       <div className={className} style={style}>
+        {/* Rows always allow wrapping on phones, even when the desktop wrap
+            behavior is No Wrap — otherwise DropZone children overflow the
+            viewport. !important beats the inline flexWrap style. */}
+        <style>{`@media (max-width: 767px) { .flex-row-wrap-mobile { flex-wrap: wrap !important; } }`}</style>
         {bg.hasOverlaySource && (
           <BackgroundOverlay overlayColor={overlayColor} overlayOpacity={overlayOpacity} />
         )}
-        <div className="relative w-full min-w-0" style={flexLayout}>
-          <DropZone zone="flex-row-content" disallow={[] as any} style={{ ...flexLayout, width: '100%' }} />
+        <div className="relative w-full min-w-0 flex-row-wrap-mobile" style={flexLayout}>
+          <DropZone zone="flex-row-content" disallow={[] as any} className="flex-row-wrap-mobile" style={{ ...flexLayout, width: '100%' }} />
         </div>
       </div>
     );

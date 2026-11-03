@@ -87,6 +87,7 @@ export function FieldLabel({ label, required, labelFontSize, labelFontWeight, la
 }
 /** Wrapper div: field width + top margin + label + control + help text. */
 export function FieldShell({ props, labelNode, children, }) {
-    return (_jsxs("div", { className: `mt-${props.marginTop} ${props.fieldWidth === 'half' ? 'w-1/2' : 'w-full'}`, children: [labelNode, children, props.helpText && _jsx("p", { className: "mt-1 text-xs text-gray-500", children: props.helpText })] }));
+    const isHalf = props.fieldWidth === 'half';
+    return (_jsxs("div", { className: `mt-${props.marginTop} ${isHalf ? 'w-1/2 form-field-half' : 'w-full'}`, children: [isHalf && (_jsx("style", { children: `@media (max-width: 639px) { .form-field-half { width: 100% !important; } }` })), labelNode, children, props.helpText && _jsx("p", { className: "mt-1 text-xs text-gray-500", children: props.helpText })] }));
 }
 //# sourceMappingURL=form-field-shared.js.map

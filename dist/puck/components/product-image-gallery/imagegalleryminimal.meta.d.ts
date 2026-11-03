@@ -22,14 +22,6 @@ export declare const imageGalleryMinimalMeta: {
             readonly type: "number";
             readonly required: false;
         };
-        readonly maxHeight: {
-            readonly type: "number";
-            readonly required: false;
-        };
-        readonly mobileHeight: {
-            readonly type: "number";
-            readonly required: false;
-        };
         readonly aspectRatio: {
             readonly type: "enum";
             readonly options: readonly ["square", "portrait", "landscape", "wide"];

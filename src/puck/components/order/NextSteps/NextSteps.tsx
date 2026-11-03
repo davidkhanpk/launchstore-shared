@@ -47,7 +47,7 @@ export const NextSteps: ComponentConfig<NextStepsProps> = {
     const items = steps && steps.length > 0 ? steps : PLACEHOLDER;
     const horizontal = layout === 'horizontal';
     return (
-      <ol className={`list-none p-0 m-0 flex ${horizontal ? 'flex-row gap-6' : 'flex-col gap-3'}`}>
+      <ol className={`list-none p-0 m-0 flex ${horizontal ? 'flex-row flex-wrap gap-6' : 'flex-col gap-3'}`}>
         {items.map((step, i) => (
           <li key={i} className="flex items-center gap-3">
             <span className="flex items-center justify-center w-9 h-9 rounded-full bg-gray-100 text-gray-700 shrink-0">

@@ -40,11 +40,11 @@ export const CollectionBreadcrumbs: ComponentConfig<CollectionBreadcrumbsWithDat
     const trail = (raw as any).trail ?? [{ label: 'Home', href: '/' }, { label: 'Collections', href: '/collections' }, { label: 'Sample Collection' }];
     const getSep = () => separator === 'arrow' ? <span className="mx-2">→</span> : separator === 'slash' ? <span className="mx-2">/</span> : <Chevron />;
     return (
-      <nav className={`flex items-center ${textSize} ${textColor} ${marginBottom}`}>
+      <nav className={`flex flex-wrap items-center ${textSize} ${textColor} ${marginBottom}`}>
         {trail.map((item: any, i: number) => (
           <React.Fragment key={i}>
             {i === 0 && showHomeIcon && <Home />}
-            {item.href ? <a href={item.href} className="hover:underline flex items-center">{item.label}</a> : <span className="text-gray-900">{item.label}</span>}
+            {item.href ? <a href={item.href} className="hover:underline flex items-center whitespace-nowrap">{item.label}</a> : <span className="text-gray-900 whitespace-nowrap">{item.label}</span>}
             {i < trail.length - 1 && <span className="mx-2">{getSep()}</span>}
           </React.Fragment>
         ))}

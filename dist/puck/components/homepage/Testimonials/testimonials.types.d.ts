@@ -12,6 +12,8 @@ export interface TestimonialsProps {
     displayMode: 'grid' | 'carousel';
     layout: 'card' | 'quote' | 'minimal';
     columns: number;
+    columnsTablet?: number;
+    columnsMobile?: number;
     maxTestimonials: number;
     slidesPerView: number;
     slidesPerViewTablet: number;

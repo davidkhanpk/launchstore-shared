@@ -125,18 +125,23 @@ export const HeroSection = {
             textTransform: props.textTransform,
             letterSpacing: props.letterSpacing,
         });
-        return (_jsx(SectionShell, { ...props, backgroundImage: backgroundImage, className: "overflow-hidden", contentClassName: "px-4", children: _jsxs("div", { className: `flex-1 w-full flex ${isBackground
-                    ? 'flex-col'
-                    : imagePosition === 'left'
-                        ? 'flex-row-reverse'
-                        : 'flex-row'} gap-8 items-center ${textAlignClass}`, children: [_jsxs("div", { className: `flex flex-col ${VERTICAL_JUSTIFY[verticalAlign] || 'justify-center'} ${HORIZONTAL_ITEMS[contentAlign] || 'items-start'} ${isBackground ? 'w-full' : 'w-1/2'}`, children: [props.subtitle && (_jsx("p", { className: `text-sm font-semibold mb-2 ${subtitleTypography}`, style: { color: textColor, opacity: 0.8 }, children: props.subtitle })), _jsx("h1", { className: `${titleTypography || 'text-5xl font-bold'} mb-4`, style: { color: textColor }, children: props.title }), props.description && (_jsx("p", { className: `text-xl mb-8 max-w-2xl ${contentAlign === 'center'
-                                    ? 'mx-auto'
-                                    : contentAlign === 'right'
-                                        ? 'ml-auto'
-                                        : ''}`, style: { color: textColor, opacity: 0.9 }, children: props.description })), _jsxs("div", { className: `flex gap-4 ${BUTTON_JUSTIFY[contentAlign] || 'justify-start'}`, children: [props.showPrimaryButton && (_jsx("a", { href: props.primaryButtonLink, className: "px-8 py-3 bg-white text-black font-semibold rounded-lg hover:bg-gray-100 transition", children: props.primaryButtonText })), props.showSecondaryButton && (_jsx("a", { href: props.secondaryButtonLink, className: "px-8 py-3 border-2 font-semibold rounded-lg hover:bg-white/10 transition", style: {
-                                            borderColor: textColor,
-                                            color: textColor,
-                                        }, children: props.secondaryButtonText }))] })] }), props.showImage && !isBackground && (_jsx("div", { className: "w-1/2 flex items-center justify-center", children: _jsx("img", { src: props.imageUrl, alt: props.imageAlt, className: "max-w-full h-auto rounded-lg shadow-2xl" }) }))] }) }));
+        return (_jsxs(SectionShell, { ...props, backgroundImage: backgroundImage, className: "overflow-hidden", contentClassName: "px-4", children: [_jsx("style", { children: `
+          @media (max-width: 767px) {
+            .hero-split { flex-direction: column !important; }
+            .hero-split-half { width: 100% !important; }
+          }
+        ` }), _jsxs("div", { className: `hero-split flex-1 w-full flex ${isBackground
+                        ? 'flex-col'
+                        : imagePosition === 'left'
+                            ? 'flex-row-reverse'
+                            : 'flex-row'} gap-8 items-center ${textAlignClass}`, children: [_jsxs("div", { className: `hero-split-half flex flex-col ${VERTICAL_JUSTIFY[verticalAlign] || 'justify-center'} ${HORIZONTAL_ITEMS[contentAlign] || 'items-start'} ${isBackground ? 'w-full' : 'w-1/2'}`, children: [props.subtitle && (_jsx("p", { className: `text-sm font-semibold mb-2 ${subtitleTypography}`, style: { color: textColor, opacity: 0.8 }, children: props.subtitle })), _jsx("h1", { className: `${titleTypography || 'text-5xl font-bold'} mb-4`, style: { color: textColor }, children: props.title }), props.description && (_jsx("p", { className: `text-xl mb-8 max-w-2xl ${contentAlign === 'center'
+                                        ? 'mx-auto'
+                                        : contentAlign === 'right'
+                                            ? 'ml-auto'
+                                            : ''}`, style: { color: textColor, opacity: 0.9 }, children: props.description })), _jsxs("div", { className: `flex flex-wrap gap-4 ${BUTTON_JUSTIFY[contentAlign] || 'justify-start'}`, children: [props.showPrimaryButton && (_jsx("a", { href: props.primaryButtonLink, className: "px-8 py-3 bg-white text-black font-semibold rounded-lg hover:bg-gray-100 transition", children: props.primaryButtonText })), props.showSecondaryButton && (_jsx("a", { href: props.secondaryButtonLink, className: "px-8 py-3 border-2 font-semibold rounded-lg hover:bg-white/10 transition", style: {
+                                                borderColor: textColor,
+                                                color: textColor,
+                                            }, children: props.secondaryButtonText }))] })] }), props.showImage && !isBackground && (_jsx("div", { className: "hero-split-half w-1/2 flex items-center justify-center", children: _jsx("img", { src: props.imageUrl, alt: props.imageAlt, className: "max-w-full h-auto rounded-lg shadow-2xl" }) }))] })] }));
     },
 };
 export default HeroSection;

@@ -166,8 +166,10 @@ export const CategoryMegaMenu: React.FC<CategoryMegaMenuProps> = ({
         borderRadius: tokens.borderRadius,
         boxShadow: tokens.boxShadow,
         padding: tokens.padding,
-        minWidth: showFeatured ? '680px' : '520px',
-        maxWidth: '960px',
+        // min() clamps keep the panel inside the viewport on tablets
+        // (768–900px), where the mobile drawer hasn't taken over yet.
+        minWidth: showFeatured ? 'min(680px, calc(100vw - 32px))' : 'min(520px, calc(100vw - 32px))',
+        maxWidth: 'min(960px, calc(100vw - 32px))',
       }}
     >
       <div style={{ display: 'grid', gridTemplateColumns: gridTemplate, gap: tokens.columnGap }}>

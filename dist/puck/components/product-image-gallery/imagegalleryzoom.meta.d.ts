@@ -22,14 +22,6 @@ export declare const imageGalleryZoomMeta: {
             readonly type: "number";
             readonly required: false;
         };
-        readonly maxHeight: {
-            readonly type: "number";
-            readonly required: false;
-        };
-        readonly mobileHeight: {
-            readonly type: "number";
-            readonly required: false;
-        };
         readonly maxZoom: {
             readonly type: "number";
             readonly required: true;

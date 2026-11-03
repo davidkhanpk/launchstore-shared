@@ -69,14 +69,14 @@ export const AccountContent: ComponentConfig<AccountContentProps> = {
         )}
         {showWishlist && (
           <Panel title="Wishlist">
-            <div className="grid grid-cols-3 gap-2">
+            <div className="grid grid-cols-2 md:grid-cols-3 gap-2">
               {[1, 2, 3].map((n) => <div key={n} className="aspect-square bg-gray-100 rounded" />)}
             </div>
           </Panel>
         )}
         {showRecommendations && (
           <Panel title="Recommended for You">
-            <div className="grid grid-cols-4 gap-2">
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
               {[1, 2, 3, 4].map((n) => <div key={n} className="aspect-square bg-gray-100 rounded" />)}
             </div>
           </Panel>

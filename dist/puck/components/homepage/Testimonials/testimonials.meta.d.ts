@@ -60,6 +60,19 @@ export declare const testimonialsMeta: {
             readonly type: "number";
             readonly min: 1;
             readonly max: 4;
+            readonly description: "Grid columns on desktop";
+        };
+        readonly columnsTablet: {
+            readonly type: "number";
+            readonly min: 1;
+            readonly max: 3;
+            readonly description: "Grid columns on tablet";
+        };
+        readonly columnsMobile: {
+            readonly type: "number";
+            readonly min: 1;
+            readonly max: 2;
+            readonly description: "Grid columns on mobile";
         };
         readonly maxTestimonials: {
             readonly type: "number";

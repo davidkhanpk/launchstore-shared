@@ -140,6 +140,12 @@ export const ContentSlider: ComponentConfig<ContentSliderProps> = {
 
     return (
       <div className={wrapperClassName}>
+        {/* Fixed slide heights are capped on phones (Full Screen keeps its
+            viewport height). Needs !important against the storefront's
+            important:true Tailwind build. */}
+        {props.slideHeight !== 'full' && (
+          <style>{`@media (max-width: 767px) { .content-slider-fixed-height { height: min(70vh, 460px) !important; min-height: 340px !important; } }`}</style>
+        )}
         <SwiperBase
           breakpoints={{ mobile: 1, tablet: 1, desktop: 1 }}
           spaceBetween={0}
@@ -152,7 +158,7 @@ export const ContentSlider: ComponentConfig<ContentSliderProps> = {
           paginationType={props.paginationType}
           paginationColor={props.paginationColor}
           autoplay={props.enableAutoplay ? { delay: props.autoplayDelay, disableOnInteraction: false, pauseOnMouseEnter: props.pauseOnHover } : false}
-          className={heightCls}
+          className={`${heightCls}${props.slideHeight !== 'full' ? ' content-slider-fixed-height' : ''}`}
         >
           {slides.map((slide, i) => (
             <SwiperSlide key={i}>

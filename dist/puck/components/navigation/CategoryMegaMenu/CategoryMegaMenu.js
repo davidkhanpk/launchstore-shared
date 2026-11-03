@@ -110,8 +110,10 @@ export const CategoryMegaMenu = ({ item, megaMenu, theme, onLinkClick, }) => {
             borderRadius: tokens.borderRadius,
             boxShadow: tokens.boxShadow,
             padding: tokens.padding,
-            minWidth: showFeatured ? '680px' : '520px',
-            maxWidth: '960px',
+            // min() clamps keep the panel inside the viewport on tablets
+            // (768–900px), where the mobile drawer hasn't taken over yet.
+            minWidth: showFeatured ? 'min(680px, calc(100vw - 32px))' : 'min(520px, calc(100vw - 32px))',
+            maxWidth: 'min(960px, calc(100vw - 32px))',
         }, children: _jsxs("div", { style: { display: 'grid', gridTemplateColumns: gridTemplate, gap: tokens.columnGap }, children: [showSubcategories && subcategories.length > 0 && (_jsxs("div", { style: { gridColumn: `span ${columns}` }, children: [_jsxs("div", { style: headingStyle, children: ["Shop ", categoryData.name] }), _jsx("div", { style: { display: 'grid', gridTemplateColumns: `repeat(${columns}, 1fr)`, gap: tokens.columnGap }, children: subcategories.map((subcategory) => {
                                 const subUrl = subcategory.handle ? `/categories/${subcategory.handle}` : '#';
                                 const isHovered = hoveredId === subcategory.id;

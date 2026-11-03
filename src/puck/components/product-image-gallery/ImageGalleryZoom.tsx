@@ -15,8 +15,6 @@ const RADIO_YES_NO = [{ label: 'Yes', value: true }, { label: 'No', value: false
 const imageGalleryZoomFields = {
   containerWidth: { type: 'select', label: 'Container Width', options: [{ label: 'Full Width', value: 'full' }, { label: 'Large (1200px)', value: 'large' }, { label: 'Medium (800px)', value: 'medium' }, { label: 'Small (600px)', value: 'small' }] },
   customWidth: { type: 'number', label: 'Custom Width (px)' },
-  maxHeight: { type: 'number', label: 'Max Height (px) - Desktop' },
-  mobileHeight: { type: 'number', label: 'Height (px) - Mobile' },
   maxZoom: { type: 'number', label: 'Maximum Zoom Level' },
   showThumbnails: { type: 'radio', label: 'Show Thumbnails', options: RADIO_YES_NO },
   thumbnailsPerView: { type: 'number', label: 'Thumbnails Per View' },
@@ -43,8 +41,6 @@ const shapeMap = { square: 'rounded-none', rounded: 'rounded-md', circle: 'round
 export interface ImageGalleryZoomProps {
   containerWidth: 'full' | 'large' | 'medium' | 'small';
   customWidth?: number;
-  maxHeight?: number;
-  mobileHeight?: number;
   maxZoom: number;
   showThumbnails: boolean;
   thumbnailsPerView: number;
@@ -64,9 +60,9 @@ export interface ImageGalleryZoomWithData extends ImageGalleryZoomProps {
 export const ImageGalleryZoom: ComponentConfig<ImageGalleryZoomWithData> = {
   label: 'Zoom Gallery',
   fields: imageGalleryZoomFields as ComponentConfig<ImageGalleryZoomWithData>['fields'],
-  defaultProps: { containerWidth: 'large', maxHeight: 600, mobileHeight: 400, maxZoom: 3, showThumbnails: true, thumbnailsPerView: 4, thumbnailShape: 'rounded', aspectRatio: 'square', enableDoubleClickZoom: true, spacing: 16, navigationStyle: 'minimal', imageFit: 'cover', backgroundColor: '#ffffff' },
+  defaultProps: { containerWidth: 'large', maxZoom: 3, showThumbnails: true, thumbnailsPerView: 4, thumbnailShape: 'rounded', aspectRatio: 'square', enableDoubleClickZoom: true, spacing: 16, navigationStyle: 'minimal', imageFit: 'cover', backgroundColor: '#ffffff' },
   render: (raw: any) => {
-    const { containerWidth = 'large', customWidth, maxHeight, maxZoom = 3, showThumbnails, thumbnailsPerView = 4, thumbnailShape = 'rounded', aspectRatio = 'square', spacing, navigationStyle, imageFit, backgroundColor } = raw as ImageGalleryZoomWithData;
+    const { containerWidth = 'large', customWidth, maxZoom = 3, showThumbnails, thumbnailsPerView = 4, thumbnailShape = 'rounded', aspectRatio = 'square', spacing, navigationStyle, imageFit, backgroundColor } = raw as ImageGalleryZoomWithData;
     const images: Array<{ url: string; alt: string }> = (raw as any).images ?? PREVIEW;
     const width = containerWidth === 'full' ? '100%' : customWidth ? `${customWidth}px` : widthMap[containerWidth];
     const [thumbsSwiper, setThumbsSwiper] = useState<any>(null);
@@ -85,9 +81,9 @@ export const ImageGalleryZoom: ComponentConfig<ImageGalleryZoomWithData> = {
         >
           {images.map((img, i) => (
             <SwiperSlide key={i}>
-              <div className={`${aspectMap[aspectRatio]} w-full`} style={{ maxHeight: maxHeight ? `${maxHeight}px` : undefined }}>
+              <div className={`${aspectMap[aspectRatio]} w-full overflow-hidden`}>
                 <div className="swiper-zoom-container">
-                  <img src={img.url} alt={img.alt} className={`w-full h-full ${imageFit === 'cover' ? 'object-cover' : 'object-contain'}`} />
+                  <img src={img.url} alt={img.alt} className={`w-full h-full max-w-full ${imageFit === 'cover' ? 'object-cover' : 'object-contain'}`} />
                 </div>
               </div>
             </SwiperSlide>

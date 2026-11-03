@@ -20,6 +20,8 @@ export interface CategoryProductsProps {
   displayMode: 'grid' | 'carousel';
   // Grid Settings
   productsPerRow: number;
+  productsPerRowTablet?: number;
+  productsPerRowMobile?: number;
   maxProducts: number;
   // Carousel Settings
   slidesPerView: number;

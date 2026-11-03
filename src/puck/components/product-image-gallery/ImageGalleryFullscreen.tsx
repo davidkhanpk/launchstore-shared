@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import type { ComponentConfig } from '@puckeditor/core';
 import type { Field } from '@puckeditor/core';
 import { Swiper, SwiperSlide } from 'swiper/react';
@@ -14,8 +14,6 @@ const RADIO_YES_NO = [{ label: 'Yes', value: true }, { label: 'No', value: false
 const imageGalleryFullscreenFields = {
   containerWidth: { type: 'select', label: 'Container Width', options: [{ label: 'Full Width', value: 'full' }, { label: 'Large (1200px)', value: 'large' }, { label: 'Medium (800px)', value: 'medium' }, { label: 'Small (600px)', value: 'small' }] },
   customWidth: { type: 'number', label: 'Custom Width (px)' },
-  maxHeight: { type: 'number', label: 'Max Height (px) - Desktop' },
-  mobileHeight: { type: 'number', label: 'Height (px) - Mobile' },
   thumbnailsPerView: { type: 'number', label: 'Thumbnails Per View' },
   thumbnailPosition: { type: 'select', label: 'Thumbnail Position', options: [{ label: 'Bottom', value: 'bottom' }, { label: 'Left', value: 'left' }, { label: 'Right', value: 'right' }] },
   thumbnailShape: { type: 'select', label: 'Thumbnail Shape', options: [{ label: 'Square', value: 'square' }, { label: 'Rounded', value: 'rounded' }, { label: 'Circle', value: 'circle' }] },
@@ -42,8 +40,6 @@ const Expand = ({ size = 20 }: { size?: number }) => (<svg width={size} height={
 export interface ImageGalleryFullscreenProps {
   containerWidth: 'full' | 'large' | 'medium' | 'small';
   customWidth?: number;
-  maxHeight?: number;
-  mobileHeight?: number;
   thumbnailsPerView: number;
   thumbnailPosition: 'bottom' | 'left' | 'right';
   thumbnailShape: 'square' | 'rounded' | 'circle';
@@ -63,14 +59,27 @@ export interface ImageGalleryFullscreenWithData extends ImageGalleryFullscreenPr
 export const ImageGalleryFullscreen: ComponentConfig<ImageGalleryFullscreenWithData> = {
   label: 'Fullscreen Gallery',
   fields: imageGalleryFullscreenFields as ComponentConfig<ImageGalleryFullscreenWithData>['fields'],
-  defaultProps: { containerWidth: 'large', maxHeight: 700, mobileHeight: 400, thumbnailsPerView: 5, thumbnailPosition: 'bottom', thumbnailShape: 'rounded', navigationStyle: 'minimal', enableZoom: true, maxZoom: 3, showImageCounter: true, enableFullscreen: true, imageFit: 'cover', backgroundColor: '#ffffff' },
+  defaultProps: { containerWidth: 'large', thumbnailsPerView: 5, thumbnailPosition: 'bottom', thumbnailShape: 'rounded', navigationStyle: 'minimal', enableZoom: true, maxZoom: 3, showImageCounter: true, enableFullscreen: true, imageFit: 'cover', backgroundColor: '#ffffff' },
   render: (raw: any) => {
-    const { containerWidth = 'large', customWidth, maxHeight, thumbnailsPerView = 5, thumbnailPosition = 'bottom', thumbnailShape = 'rounded', navigationStyle, enableZoom, maxZoom = 3, showImageCounter, enableFullscreen, imageFit, backgroundColor } = raw as ImageGalleryFullscreenWithData;
+    const { containerWidth = 'large', customWidth, thumbnailsPerView = 5, thumbnailPosition = 'bottom', thumbnailShape = 'rounded', navigationStyle, enableZoom, maxZoom = 3, showImageCounter, enableFullscreen, imageFit, backgroundColor } = raw as ImageGalleryFullscreenWithData;
     const images: Array<{ url: string; alt: string }> = (raw as any).images ?? PREVIEW;
     const width = containerWidth === 'full' ? '100%' : customWidth ? `${customWidth}px` : widthMap[containerWidth];
     const [thumbsSwiper, setThumbsSwiper] = useState<any>(null);
     const [activeIndex, setActiveIndex] = useState(0);
     const [isFullscreen, setIsFullscreen] = useState(false);
+    // Vertical thumbnail rails collapse to a bottom strip on phones. Decided
+    // via matchMedia because Swiper's vertical mode positions slides with Y
+    // transforms — a CSS flex-direction override would desync the math.
+    const [isMobile, setIsMobile] = useState(false);
+    useEffect(() => {
+      const mq = window.matchMedia('(max-width: 767px)');
+      const update = () => setIsMobile(mq.matches);
+      update();
+      mq.addEventListener('change', update);
+      return () => mq.removeEventListener('change', update);
+    }, []);
+    const requestedVertical = thumbnailPosition === 'left' || thumbnailPosition === 'right';
+    const effectivePosition = isMobile && requestedVertical ? 'bottom' : thumbnailPosition;
 
     const mainSwiper = (
       <Swiper
@@ -79,13 +88,12 @@ export const ImageGalleryFullscreen: ComponentConfig<ImageGalleryFullscreenWithD
         zoom={enableZoom ? { maxRatio: maxZoom } : false}
         thumbs={{ swiper: thumbsSwiper && !thumbsSwiper.destroyed ? thumbsSwiper : null }}
         onSlideChange={(s) => setActiveIndex(s.activeIndex)}
-        style={{ maxHeight: maxHeight ? `${maxHeight}px` : undefined }}
       >
         {images.map((img, i) => (
           <SwiperSlide key={i}>
-            <div className="aspect-square w-full">
+            <div className="aspect-square w-full overflow-hidden">
               <div className="swiper-zoom-container w-full h-full">
-                <img src={img.url} alt={img.alt} className={`w-full h-full ${imageFit === 'cover' ? 'object-cover' : 'object-contain'}`} />
+                <img src={img.url} alt={img.alt} className={`w-full h-full max-w-full ${imageFit === 'cover' ? 'object-cover' : 'object-contain'}`} />
               </div>
             </div>
           </SwiperSlide>
@@ -95,9 +103,9 @@ export const ImageGalleryFullscreen: ComponentConfig<ImageGalleryFullscreenWithD
 
     return (
       <div style={{ width, maxWidth: '100%', margin: '0 auto', backgroundColor }}>
-        <div className={`${thumbnailPosition === 'left' ? 'flex gap-4' : thumbnailPosition === 'right' ? 'flex flex-row-reverse gap-4' : ''}`}>
-          {thumbnailPosition !== 'bottom' && (
-            <Swiper modules={[Thumbs, FreeMode]} onSwiper={setThumbsSwiper} direction="vertical" spaceBetween={8} slidesPerView={thumbnailsPerView} freeMode watchSlidesProgress className="thumbnail-swiper" style={{ flexBasis: `${thumbnailsPerView * 70}px` }}>
+        <div className={`${effectivePosition === 'left' ? 'flex gap-4' : effectivePosition === 'right' ? 'flex flex-row-reverse gap-4' : ''}`}>
+          {requestedVertical && effectivePosition !== 'bottom' && (
+            <Swiper modules={[Thumbs, FreeMode]} onSwiper={setThumbsSwiper} direction="vertical" spaceBetween={8} slidesPerView={thumbnailsPerView} freeMode watchSlidesProgress className="thumbnail-swiper shrink-0 overflow-hidden" style={{ flexBasis: `${thumbnailsPerView * 70}px` }}>
               {images.map((img, i) => (
                 <SwiperSlide key={i}>
                   <div className={`${shapeMap[thumbnailShape]} overflow-hidden border-2 ${i === activeIndex ? 'border-blue-500' : 'border-transparent'} w-16 h-16`}>
@@ -107,7 +115,7 @@ export const ImageGalleryFullscreen: ComponentConfig<ImageGalleryFullscreenWithD
               ))}
             </Swiper>
           )}
-          <div className="flex-1 relative">
+          <div className="flex-1 min-w-0 relative">
             {mainSwiper}
             {enableFullscreen && (
               <button onClick={() => setIsFullscreen(!isFullscreen)} className="absolute top-2 right-2 z-10 p-2 bg-white/80 rounded shadow hover:bg-white"><Expand /></button>
@@ -117,7 +125,7 @@ export const ImageGalleryFullscreen: ComponentConfig<ImageGalleryFullscreenWithD
             )}
           </div>
         </div>
-        {thumbnailPosition === 'bottom' && (
+        {effectivePosition === 'bottom' && (
           <Swiper modules={[Thumbs, FreeMode]} onSwiper={setThumbsSwiper} spaceBetween={8} slidesPerView={thumbnailsPerView} freeMode watchSlidesProgress className="mt-4 thumbnail-swiper">
             {images.map((img, i) => (
               <SwiperSlide key={i}>

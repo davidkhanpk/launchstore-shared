@@ -145,8 +145,9 @@ export const ShippingAddress: ComponentConfig<ShippingAddressWithData> = {
       ? (key: keyof ShippingAddressValue, val: string) => onFormChange({ ...(formData ?? {}), [key]: val })
       : null;
     const v = (key: keyof ShippingAddressValue) => (formData?.[key] as string) ?? '';
-    const gridCols = layout === 'two-column' ? 'grid-cols-2' : 'grid-cols-1';
-    const cityGrid = layout === 'two-column' ? 'grid-cols-3' : 'grid-cols-1';
+    // Two-column layouts stack to a single column on phones.
+    const gridCols = layout === 'two-column' ? 'grid-cols-1 sm:grid-cols-2' : 'grid-cols-1';
+    const cityGrid = layout === 'two-column' ? 'grid-cols-1 sm:grid-cols-3' : 'grid-cols-1';
 
     return (
       <div className="border border-gray-200 rounded-lg p-6 bg-white">

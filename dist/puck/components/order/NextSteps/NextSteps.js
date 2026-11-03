@@ -30,7 +30,7 @@ export const NextSteps = {
     render: ({ steps, layout }) => {
         const items = steps && steps.length > 0 ? steps : PLACEHOLDER;
         const horizontal = layout === 'horizontal';
-        return (_jsx("ol", { className: `list-none p-0 m-0 flex ${horizontal ? 'flex-row gap-6' : 'flex-col gap-3'}`, children: items.map((step, i) => (_jsxs("li", { className: "flex items-center gap-3", children: [_jsx("span", { className: "flex items-center justify-center w-9 h-9 rounded-full bg-gray-100 text-gray-700 shrink-0", children: ICON[step?.icon || ''] || _jsx(CheckSvg, {}) }), _jsx("span", { className: "text-sm text-gray-700", children: step?.text || '' })] }, i))) }));
+        return (_jsx("ol", { className: `list-none p-0 m-0 flex ${horizontal ? 'flex-row flex-wrap gap-6' : 'flex-col gap-3'}`, children: items.map((step, i) => (_jsxs("li", { className: "flex items-center gap-3", children: [_jsx("span", { className: "flex items-center justify-center w-9 h-9 rounded-full bg-gray-100 text-gray-700 shrink-0", children: ICON[step?.icon || ''] || _jsx(CheckSvg, {}) }), _jsx("span", { className: "text-sm text-gray-700", children: step?.text || '' })] }, i))) }));
     },
 };
 export default NextSteps;

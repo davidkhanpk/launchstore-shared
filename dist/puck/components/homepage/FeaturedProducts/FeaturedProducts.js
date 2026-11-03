@@ -147,7 +147,10 @@ export const FeaturedProducts = {
             return (_jsx("div", { className: "featured-products-section py-16", style: sectionStyle, children: _jsxs("div", { className: "container mx-auto px-4", children: [Header, _jsx("div", { className: "text-center text-red-500", children: _jsxs("p", { children: ["Error: ", errMsg] }) })] }) }));
         }
         if (isLoading) {
-            return (_jsx("div", { className: "featured-products-section py-16", style: sectionStyle, children: _jsxs("div", { className: "container mx-auto px-4", children: [Header, _jsx("div", { className: "grid grid-cols-4 gap-6", children: [...Array(maxProducts)].map((_, i) => (_jsx("div", { className: "bg-gray-200 animate-pulse h-96 rounded-lg" }, i))) })] }) }));
+            return (_jsx("div", { className: "featured-products-section py-16", style: sectionStyle, children: _jsxs("div", { className: "container mx-auto px-4", children: [Header, _jsxs("div", { className: `fp-grid-${productsPerRow}-${productsPerRowTablet || 2}-${productsPerRowMobile || 1} grid gap-6`, style: { gridTemplateColumns: `repeat(${productsPerRowMobile || 1}, minmax(0, 1fr))` }, children: [[...Array(maxProducts)].map((_, i) => (_jsx("div", { className: "bg-gray-200 animate-pulse h-96 rounded-lg" }, i))), _jsx("style", { children: `
+                @media (min-width: 512px) { .fp-grid-${productsPerRow}-${productsPerRowTablet || 2}-${productsPerRowMobile || 1} { grid-template-columns: repeat(${productsPerRowTablet || 2}, minmax(0, 1fr)) !important; } }
+                @media (min-width: 1024px) { .fp-grid-${productsPerRow}-${productsPerRowTablet || 2}-${productsPerRowMobile || 1} { grid-template-columns: repeat(${productsPerRow}, minmax(0, 1fr)) !important; } }
+              ` })] })] }) }));
         }
         if (empty) {
             return (_jsx("div", { className: "featured-products-section py-16", style: sectionStyle, children: _jsxs("div", { className: "container mx-auto px-4", children: [Header, _jsx("div", { className: "text-center", style: { color: textColor }, children: _jsx("p", { children: "No products found." }) })] }) }));

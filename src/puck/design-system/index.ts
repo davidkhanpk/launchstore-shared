@@ -49,6 +49,10 @@ export {
   buildSectionContentClasses,
 } from './presets';
 
+// Responsive grid (inline media-query columns — consumer-Tailwind-independent)
+export { responsiveGrid } from './responsive-grid';
+export type { ResponsiveGrid, ResponsiveGridOptions } from './responsive-grid';
+
 // Section skeleton (ecommerce section control model)
 export { SectionShell, BackgroundOverlay } from './section-shell';
 export type { SectionShellProps } from './section-shell';

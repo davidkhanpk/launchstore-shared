@@ -46,6 +46,7 @@ export const CategoryBreadcrumbs = {
         ].filter(Boolean).join(' ');
         const navStyle = {
             display: 'flex',
+            flexWrap: 'wrap',
             alignItems: 'center',
             gap: '8px',
             color: resolveColor(textColor) || '#666666',

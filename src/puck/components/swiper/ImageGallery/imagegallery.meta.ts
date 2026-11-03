@@ -16,7 +16,6 @@ export const imageGalleryMeta = {
   props: {
     containerWidth: { type: 'enum', options: ['full', 'large', 'medium', 'small', 'custom'], required: true },
     customWidth: { type: 'number', required: true },
-    maxHeight: { type: 'number', required: true },
     layout: { type: 'enum', options: ['standard', 'thumbnails', 'grid'], required: true },
     mainImageAspectRatio: { type: 'enum', options: ['square', 'portrait', 'landscape', 'wide'], required: true },
     showThumbnails: { type: 'boolean', required: true },
@@ -32,7 +31,6 @@ export const imageGalleryMeta = {
     enableZoom: { type: 'boolean', required: true },
     maxZoomScale: { type: 'number', required: true },
     loop: { type: 'boolean', required: true },
-    autoHeight: { type: 'boolean', required: true },
     spaceBetween: { type: 'number', required: true },
     borderRadius: { type: 'enum', options: ['none', 'sm', 'md', 'lg', 'xl'], required: true },
     showBorder: { type: 'boolean', required: true },

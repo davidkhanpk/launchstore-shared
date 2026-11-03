@@ -18,7 +18,7 @@ export const CollectionBreadcrumbs = {
         const { showHomeIcon, separator = 'chevron', textSize = 'text-sm', textColor = 'text-gray-500', marginBottom = 'mb-4' } = raw;
         const trail = raw.trail ?? [{ label: 'Home', href: '/' }, { label: 'Collections', href: '/collections' }, { label: 'Sample Collection' }];
         const getSep = () => separator === 'arrow' ? _jsx("span", { className: "mx-2", children: "\u2192" }) : separator === 'slash' ? _jsx("span", { className: "mx-2", children: "/" }) : _jsx(Chevron, {});
-        return (_jsx("nav", { className: `flex items-center ${textSize} ${textColor} ${marginBottom}`, children: trail.map((item, i) => (_jsxs(React.Fragment, { children: [i === 0 && showHomeIcon && _jsx(Home, {}), item.href ? _jsx("a", { href: item.href, className: "hover:underline flex items-center", children: item.label }) : _jsx("span", { className: "text-gray-900", children: item.label }), i < trail.length - 1 && _jsx("span", { className: "mx-2", children: getSep() })] }, i))) }));
+        return (_jsx("nav", { className: `flex flex-wrap items-center ${textSize} ${textColor} ${marginBottom}`, children: trail.map((item, i) => (_jsxs(React.Fragment, { children: [i === 0 && showHomeIcon && _jsx(Home, {}), item.href ? _jsx("a", { href: item.href, className: "hover:underline flex items-center whitespace-nowrap", children: item.label }) : _jsx("span", { className: "text-gray-900 whitespace-nowrap", children: item.label }), i < trail.length - 1 && _jsx("span", { className: "mx-2", children: getSep() })] }, i))) }));
     },
 };
 export default CollectionBreadcrumbs;

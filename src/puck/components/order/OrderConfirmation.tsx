@@ -63,7 +63,7 @@ export const OrderConfirmation: ComponentConfig<OrderConfirmationWithData> = {
             </div>
           )}
           {showContinueShopping && (
-            <div className="flex gap-4 justify-center">
+            <div className="flex flex-wrap gap-4 justify-center">
               <a href={viewOrderHref} className="px-6 py-3 bg-black text-white rounded hover:bg-gray-800">View Order Details</a>
               <a href={continueShoppingHref} className="px-6 py-3 border border-gray-300 text-gray-700 rounded hover:bg-gray-50">Continue Shopping</a>
             </div>
@@ -107,7 +107,7 @@ export const OrderConfirmation: ComponentConfig<OrderConfirmationWithData> = {
           </div>
         )}
         {showContinueShopping && (
-          <div className="flex gap-4">
+          <div className="flex flex-wrap gap-4">
             <a href={viewOrderHref} className="flex-1 px-6 py-3 bg-black text-white text-center rounded hover:bg-gray-800">Track Your Order</a>
             <a href={continueShoppingHref} className="flex-1 px-6 py-3 border border-gray-300 text-gray-700 text-center rounded hover:bg-gray-50">Continue Shopping</a>
           </div>

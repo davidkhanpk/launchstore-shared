@@ -40,6 +40,15 @@ export declare const categoryProductsMeta: {
         readonly productsPerRow: {
             readonly type: "number";
             readonly required: true;
+            readonly description: "Grid columns on desktop";
+        };
+        readonly productsPerRowTablet: {
+            readonly type: "number";
+            readonly description: "Grid columns on tablet";
+        };
+        readonly productsPerRowMobile: {
+            readonly type: "number";
+            readonly description: "Grid columns on mobile";
         };
         readonly maxProducts: {
             readonly type: "number";

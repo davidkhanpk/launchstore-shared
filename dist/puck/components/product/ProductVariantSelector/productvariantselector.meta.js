@@ -15,7 +15,6 @@ export const productVariantSelectorMeta = {
     props: {
         selectorStyle: { type: 'enum', options: ['dropdown', 'buttons', 'color-swatches'], required: true },
         showLabels: { type: 'boolean', required: true },
-        showStock: { type: 'boolean', required: true },
         marginTop: { type: 'string', required: true },
         marginBottom: { type: 'string', required: true },
         marginLeft: { type: 'string', required: true },

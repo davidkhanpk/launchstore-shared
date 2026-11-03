@@ -52,6 +52,15 @@ export const evaluateStock = (product, threshold, selectedVariantId) => {
             quantity: 0, isPreOrder,
         };
     }
+    // Purchasable at qty 0 only because backorders are allowed — say so
+    // instead of the misleading "In Stock".
+    if (variant.manage_inventory !== false && variant.allow_backorder === true && qty <= 0) {
+        return {
+            status: 'backorder', text: 'Available on backorder',
+            iconColor: 'text-amber-600', bgColor: 'bg-amber-50', borderColor: 'border-amber-200',
+            quantity: 0, isPreOrder,
+        };
+    }
     // In stock — check if low stock (only for managed inventory with quantity)
     if (variant.manage_inventory !== false && !variant.allow_backorder && qty > 0 && qty <= threshold) {
         return {

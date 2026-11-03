@@ -21,8 +21,9 @@ export declare const stockIndicatorMeta: {
             readonly type: "boolean";
             readonly required: true;
         };
-        readonly showQuantity: {
-            readonly type: "boolean";
+        readonly quantityDisplay: {
+            readonly type: "enum";
+            readonly options: readonly ["always", "low-stock", "never"];
             readonly required: true;
         };
         readonly lowStockThreshold: {

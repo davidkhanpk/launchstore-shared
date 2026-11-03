@@ -2,7 +2,6 @@ export type VariantSelectorStyle = 'dropdown' | 'buttons' | 'color-swatches';
 export interface ProductVariantSelectorProps {
     selectorStyle: VariantSelectorStyle;
     showLabels: boolean;
-    showStock: boolean;
     marginTop?: string;
     marginBottom?: string;
     marginLeft?: string;

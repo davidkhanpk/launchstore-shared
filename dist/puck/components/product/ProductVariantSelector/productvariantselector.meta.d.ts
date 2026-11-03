@@ -22,10 +22,6 @@ export declare const productVariantSelectorMeta: {
             readonly type: "boolean";
             readonly required: true;
         };
-        readonly showStock: {
-            readonly type: "boolean";
-            readonly required: true;
-        };
         readonly marginTop: {
             readonly type: "string";
             readonly required: true;

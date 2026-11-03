@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "generatedAt": "2026-11-03T09:11:53.678Z",
+  "generatedAt": "2026-11-03T13:46:20.252Z",
   "total": 141,
   "entries": [
     {
@@ -17879,10 +17879,6 @@
           "type": "boolean",
           "required": true
         },
-        "showStock": {
-          "type": "boolean",
-          "required": true
-        },
         "marginTop": {
           "type": "string",
           "required": true
@@ -17934,10 +17930,6 @@
           "type": "boolean",
           "required": true
         },
-        "showStock": {
-          "type": "boolean",
-          "required": true
-        },
         "marginTop": {
           "type": "string",
           "required": true
@@ -17978,7 +17970,6 @@
       "defaultProps": {
         "selectorStyle": "buttons",
         "showLabels": true,
-        "showStock": true,
         "marginTop": "mt-4",
         "marginBottom": "mb-4",
         "marginLeft": "ml-0",
@@ -18616,9 +18607,14 @@
           "type": "boolean",
           "required": true
         },
-        "showQuantity": {
-          "type": "boolean",
-          "required": true
+        "quantityDisplay": {
+          "type": "enum",
+          "required": true,
+          "options": [
+            "always",
+            "low-stock",
+            "never"
+          ]
         },
         "lowStockThreshold": {
           "type": "number",
@@ -18647,9 +18643,14 @@
           "type": "boolean",
           "required": true
         },
-        "showQuantity": {
-          "type": "boolean",
-          "required": true
+        "quantityDisplay": {
+          "type": "enum",
+          "required": true,
+          "options": [
+            "always",
+            "low-stock",
+            "never"
+          ]
         },
         "lowStockThreshold": {
           "type": "number",
@@ -38940,10 +38941,6 @@
             "type": "boolean",
             "required": true
           },
-          "showStock": {
-            "type": "boolean",
-            "required": true
-          },
           "marginTop": {
             "type": "string",
             "required": true
@@ -38995,10 +38992,6 @@
             "type": "boolean",
             "required": true
           },
-          "showStock": {
-            "type": "boolean",
-            "required": true
-          },
           "marginTop": {
             "type": "string",
             "required": true
@@ -39039,7 +39032,6 @@
         "defaultProps": {
           "selectorStyle": "buttons",
           "showLabels": true,
-          "showStock": true,
           "marginTop": "mt-4",
           "marginBottom": "mb-4",
           "marginLeft": "ml-0",
@@ -39677,9 +39669,14 @@
             "type": "boolean",
             "required": true
           },
-          "showQuantity": {
-            "type": "boolean",
-            "required": true
+          "quantityDisplay": {
+            "type": "enum",
+            "required": true,
+            "options": [
+              "always",
+              "low-stock",
+              "never"
+            ]
           },
           "lowStockThreshold": {
             "type": "number",
@@ -39708,9 +39705,14 @@
             "type": "boolean",
             "required": true
           },
-          "showQuantity": {
-            "type": "boolean",
-            "required": true
+          "quantityDisplay": {
+            "type": "enum",
+            "required": true,
+            "options": [
+              "always",
+              "low-stock",
+              "never"
+            ]
           },
           "lowStockThreshold": {
             "type": "number",
@@ -120877,10 +120879,6 @@
             "type": "boolean",
             "required": true
           },
-          "showStock": {
-            "type": "boolean",
-            "required": true
-          },
           "marginTop": {
             "type": "string",
             "required": true
@@ -120932,10 +120930,6 @@
             "type": "boolean",
             "required": true
           },
-          "showStock": {
-            "type": "boolean",
-            "required": true
-          },
           "marginTop": {
             "type": "string",
             "required": true
@@ -120976,7 +120970,6 @@
         "defaultProps": {
           "selectorStyle": "buttons",
           "showLabels": true,
-          "showStock": true,
           "marginTop": "mt-4",
           "marginBottom": "mb-4",
           "marginLeft": "ml-0",
@@ -121201,9 +121194,14 @@
             "type": "boolean",
             "required": true
           },
-          "showQuantity": {
-            "type": "boolean",
-            "required": true
+          "quantityDisplay": {
+            "type": "enum",
+            "required": true,
+            "options": [
+              "always",
+              "low-stock",
+              "never"
+            ]
           },
           "lowStockThreshold": {
             "type": "number",
@@ -121232,9 +121230,14 @@
             "type": "boolean",
             "required": true
           },
-          "showQuantity": {
-            "type": "boolean",
-            "required": true
+          "quantityDisplay": {
+            "type": "enum",
+            "required": true,
+            "options": [
+              "always",
+              "low-stock",
+              "never"
+            ]
           },
           "lowStockThreshold": {
             "type": "number",
@@ -124531,10 +124534,6 @@
             "type": "boolean",
             "required": true
           },
-          "showStock": {
-            "type": "boolean",
-            "required": true
-          },
           "marginTop": {
             "type": "string",
             "required": true
@@ -124586,10 +124585,6 @@
             "type": "boolean",
             "required": true
           },
-          "showStock": {
-            "type": "boolean",
-            "required": true
-          },
           "marginTop": {
             "type": "string",
             "required": true
@@ -124630,7 +124625,6 @@
         "defaultProps": {
           "selectorStyle": "buttons",
           "showLabels": true,
-          "showStock": true,
           "marginTop": "mt-4",
           "marginBottom": "mb-4",
           "marginLeft": "ml-0",
@@ -124687,10 +124681,6 @@
             "type": "boolean",
             "required": true
           },
-          "showStock": {
-            "type": "boolean",
-            "required": true
-          },
           "marginTop": {
             "type": "string",
             "required": true
@@ -124742,10 +124732,6 @@
             "type": "boolean",
             "required": true
           },
-          "showStock": {
-            "type": "boolean",
-            "required": true
-          },
           "marginTop": {
             "type": "string",
             "required": true
@@ -124786,7 +124772,6 @@
         "defaultProps": {
           "selectorStyle": "buttons",
           "showLabels": true,
-          "showStock": true,
           "marginTop": "mt-4",
           "marginBottom": "mb-4",
           "marginLeft": "ml-0",
@@ -124843,10 +124828,6 @@
             "type": "boolean",
             "required": true
           },
-          "showStock": {
-            "type": "boolean",
-            "required": true
-          },
           "marginTop": {
             "type": "string",
             "required": true
@@ -124898,10 +124879,6 @@
             "type": "boolean",
             "required": true
           },
-          "showStock": {
-            "type": "boolean",
-            "required": true
-          },
           "marginTop": {
             "type": "string",
             "required": true
@@ -124942,7 +124919,6 @@
         "defaultProps": {
           "selectorStyle": "buttons",
           "showLabels": true,
-          "showStock": true,
           "marginTop": "mt-4",
           "marginBottom": "mb-4",
           "marginLeft": "ml-0",
@@ -124999,10 +124975,6 @@
             "type": "boolean",
             "required": true
           },
-          "showStock": {
-            "type": "boolean",
-            "required": true
-          },
           "marginTop": {
             "type": "string",
             "required": true
@@ -125054,10 +125026,6 @@
             "type": "boolean",
             "required": true
           },
-          "showStock": {
-            "type": "boolean",
-            "required": true
-          },
           "marginTop": {
             "type": "string",
             "required": true
@@ -125098,7 +125066,6 @@
         "defaultProps": {
           "selectorStyle": "buttons",
           "showLabels": true,
-          "showStock": true,
           "marginTop": "mt-4",
           "marginBottom": "mb-4",
           "marginLeft": "ml-0",
@@ -127511,9 +127478,14 @@
             "type": "boolean",
             "required": true
           },
-          "showQuantity": {
-            "type": "boolean",
-            "required": true
+          "quantityDisplay": {
+            "type": "enum",
+            "required": true,
+            "options": [
+              "always",
+              "low-stock",
+              "never"
+            ]
           },
           "lowStockThreshold": {
             "type": "number",
@@ -127542,9 +127514,14 @@
             "type": "boolean",
             "required": true
           },
-          "showQuantity": {
-            "type": "boolean",
-            "required": true
+          "quantityDisplay": {
+            "type": "enum",
+            "required": true,
+            "options": [
+              "always",
+              "low-stock",
+              "never"
+            ]
           },
           "lowStockThreshold": {
             "type": "number",
@@ -127606,9 +127583,14 @@
             "type": "boolean",
             "required": true
           },
-          "showQuantity": {
-            "type": "boolean",
-            "required": true
+          "quantityDisplay": {
+            "type": "enum",
+            "required": true,
+            "options": [
+              "always",
+              "low-stock",
+              "never"
+            ]
           },
           "lowStockThreshold": {
             "type": "number",
@@ -127637,9 +127619,14 @@
             "type": "boolean",
             "required": true
           },
-          "showQuantity": {
-            "type": "boolean",
-            "required": true
+          "quantityDisplay": {
+            "type": "enum",
+            "required": true,
+            "options": [
+              "always",
+              "low-stock",
+              "never"
+            ]
           },
           "lowStockThreshold": {
             "type": "number",
@@ -127701,9 +127688,14 @@
             "type": "boolean",
             "required": true
           },
-          "showQuantity": {
-            "type": "boolean",
-            "required": true
+          "quantityDisplay": {
+            "type": "enum",
+            "required": true,
+            "options": [
+              "always",
+              "low-stock",
+              "never"
+            ]
           },
           "lowStockThreshold": {
             "type": "number",
@@ -127732,9 +127724,14 @@
             "type": "boolean",
             "required": true
           },
-          "showQuantity": {
-            "type": "boolean",
-            "required": true
+          "quantityDisplay": {
+            "type": "enum",
+            "required": true,
+            "options": [
+              "always",
+              "low-stock",
+              "never"
+            ]
           },
           "lowStockThreshold": {
             "type": "number",
@@ -127796,9 +127793,14 @@
             "type": "boolean",
             "required": true
           },
-          "showQuantity": {
-            "type": "boolean",
-            "required": true
+          "quantityDisplay": {
+            "type": "enum",
+            "required": true,
+            "options": [
+              "always",
+              "low-stock",
+              "never"
+            ]
           },
           "lowStockThreshold": {
             "type": "number",
@@ -127827,9 +127829,14 @@
             "type": "boolean",
             "required": true
           },
-          "showQuantity": {
-            "type": "boolean",
-            "required": true
+          "quantityDisplay": {
+            "type": "enum",
+            "required": true,
+            "options": [
+              "always",
+              "low-stock",
+              "never"
+            ]
           },
           "lowStockThreshold": {
             "type": "number",

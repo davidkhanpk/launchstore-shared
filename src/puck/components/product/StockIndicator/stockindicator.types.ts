@@ -1,12 +1,15 @@
 export type { ProductData, ProductDataVariant } from '../ProductData';
 
 export type StockIndicatorStyle = 'default' | 'badge' | 'minimal';
-export type StockStatus = 'in-stock' | 'low-stock' | 'out-of-stock' | 'pre-order';
+export type StockStatus = 'in-stock' | 'low-stock' | 'out-of-stock' | 'backorder' | 'pre-order';
+export type StockQuantityDisplay = 'always' | 'low-stock' | 'never';
 
 export interface StockIndicatorProps {
   showIcon: boolean;
   showText: boolean;
-  showQuantity: boolean;
+  /** When the available count is shown: at all times, only in the
+   * low-stock state (urgency), or never (status text only). */
+  quantityDisplay: StockQuantityDisplay;
   lowStockThreshold: number;
   style: StockIndicatorStyle;
 }
@@ -81,6 +84,16 @@ export const evaluateStock = (
     return {
       status: 'out-of-stock', text: 'Out of Stock',
       iconColor: 'text-red-600', bgColor: 'bg-red-50', borderColor: 'border-red-200',
+      quantity: 0, isPreOrder,
+    };
+  }
+
+  // Purchasable at qty 0 only because backorders are allowed — say so
+  // instead of the misleading "In Stock".
+  if (variant.manage_inventory !== false && variant.allow_backorder === true && qty <= 0) {
+    return {
+      status: 'backorder', text: 'Available on backorder',
+      iconColor: 'text-amber-600', bgColor: 'bg-amber-50', borderColor: 'border-amber-200',
       quantity: 0, isPreOrder,
     };
   }

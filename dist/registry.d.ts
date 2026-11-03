@@ -36,7 +36,7 @@ export interface CompiledRegistry {
 }
 export const registry: CompiledRegistry = {
   "version": "1.0.0",
-  "generatedAt": "2026-11-03T09:11:53.678Z",
+  "generatedAt": "2026-11-03T13:46:20.252Z",
   "total": 141,
   "entries": [
     {
@@ -17915,10 +17915,6 @@ export const registry: CompiledRegistry = {
           "type": "boolean",
           "required": true
         },
-        "showStock": {
-          "type": "boolean",
-          "required": true
-        },
         "marginTop": {
           "type": "string",
           "required": true
@@ -17970,10 +17966,6 @@ export const registry: CompiledRegistry = {
           "type": "boolean",
           "required": true
         },
-        "showStock": {
-          "type": "boolean",
-          "required": true
-        },
         "marginTop": {
           "type": "string",
           "required": true
@@ -18014,7 +18006,6 @@ export const registry: CompiledRegistry = {
       "defaultProps": {
         "selectorStyle": "buttons",
         "showLabels": true,
-        "showStock": true,
         "marginTop": "mt-4",
         "marginBottom": "mb-4",
         "marginLeft": "ml-0",
@@ -18652,9 +18643,14 @@ export const registry: CompiledRegistry = {
           "type": "boolean",
           "required": true
         },
-        "showQuantity": {
-          "type": "boolean",
-          "required": true
+        "quantityDisplay": {
+          "type": "enum",
+          "required": true,
+          "options": [
+            "always",
+            "low-stock",
+            "never"
+          ]
         },
         "lowStockThreshold": {
           "type": "number",
@@ -18683,9 +18679,14 @@ export const registry: CompiledRegistry = {
           "type": "boolean",
           "required": true
         },
-        "showQuantity": {
-          "type": "boolean",
-          "required": true
+        "quantityDisplay": {
+          "type": "enum",
+          "required": true,
+          "options": [
+            "always",
+            "low-stock",
+            "never"
+          ]
         },
         "lowStockThreshold": {
           "type": "number",
@@ -38976,10 +38977,6 @@ export const registry: CompiledRegistry = {
             "type": "boolean",
             "required": true
           },
-          "showStock": {
-            "type": "boolean",
-            "required": true
-          },
           "marginTop": {
             "type": "string",
             "required": true
@@ -39031,10 +39028,6 @@ export const registry: CompiledRegistry = {
             "type": "boolean",
             "required": true
           },
-          "showStock": {
-            "type": "boolean",
-            "required": true
-          },
           "marginTop": {
             "type": "string",
             "required": true
@@ -39075,7 +39068,6 @@ export const registry: CompiledRegistry = {
         "defaultProps": {
           "selectorStyle": "buttons",
           "showLabels": true,
-          "showStock": true,
           "marginTop": "mt-4",
           "marginBottom": "mb-4",
           "marginLeft": "ml-0",
@@ -39713,9 +39705,14 @@ export const registry: CompiledRegistry = {
             "type": "boolean",
             "required": true
           },
-          "showQuantity": {
-            "type": "boolean",
-            "required": true
+          "quantityDisplay": {
+            "type": "enum",
+            "required": true,
+            "options": [
+              "always",
+              "low-stock",
+              "never"
+            ]
           },
           "lowStockThreshold": {
             "type": "number",
@@ -39744,9 +39741,14 @@ export const registry: CompiledRegistry = {
             "type": "boolean",
             "required": true
           },
-          "showQuantity": {
-            "type": "boolean",
-            "required": true
+          "quantityDisplay": {
+            "type": "enum",
+            "required": true,
+            "options": [
+              "always",
+              "low-stock",
+              "never"
+            ]
           },
           "lowStockThreshold": {
             "type": "number",
@@ -120913,10 +120915,6 @@ export const registry: CompiledRegistry = {
             "type": "boolean",
             "required": true
           },
-          "showStock": {
-            "type": "boolean",
-            "required": true
-          },
           "marginTop": {
             "type": "string",
             "required": true
@@ -120968,10 +120966,6 @@ export const registry: CompiledRegistry = {
             "type": "boolean",
             "required": true
           },
-          "showStock": {
-            "type": "boolean",
-            "required": true
-          },
           "marginTop": {
             "type": "string",
             "required": true
@@ -121012,7 +121006,6 @@ export const registry: CompiledRegistry = {
         "defaultProps": {
           "selectorStyle": "buttons",
           "showLabels": true,
-          "showStock": true,
           "marginTop": "mt-4",
           "marginBottom": "mb-4",
           "marginLeft": "ml-0",
@@ -121237,9 +121230,14 @@ export const registry: CompiledRegistry = {
             "type": "boolean",
             "required": true
           },
-          "showQuantity": {
-            "type": "boolean",
-            "required": true
+          "quantityDisplay": {
+            "type": "enum",
+            "required": true,
+            "options": [
+              "always",
+              "low-stock",
+              "never"
+            ]
           },
           "lowStockThreshold": {
             "type": "number",
@@ -121268,9 +121266,14 @@ export const registry: CompiledRegistry = {
             "type": "boolean",
             "required": true
           },
-          "showQuantity": {
-            "type": "boolean",
-            "required": true
+          "quantityDisplay": {
+            "type": "enum",
+            "required": true,
+            "options": [
+              "always",
+              "low-stock",
+              "never"
+            ]
           },
           "lowStockThreshold": {
             "type": "number",
@@ -124567,10 +124570,6 @@ export const registry: CompiledRegistry = {
             "type": "boolean",
             "required": true
           },
-          "showStock": {
-            "type": "boolean",
-            "required": true
-          },
           "marginTop": {
             "type": "string",
             "required": true
@@ -124622,10 +124621,6 @@ export const registry: CompiledRegistry = {
             "type": "boolean",
             "required": true
           },
-          "showStock": {
-            "type": "boolean",
-            "required": true
-          },
           "marginTop": {
             "type": "string",
             "required": true
@@ -124666,7 +124661,6 @@ export const registry: CompiledRegistry = {
         "defaultProps": {
           "selectorStyle": "buttons",
           "showLabels": true,
-          "showStock": true,
           "marginTop": "mt-4",
           "marginBottom": "mb-4",
           "marginLeft": "ml-0",
@@ -124723,10 +124717,6 @@ export const registry: CompiledRegistry = {
             "type": "boolean",
             "required": true
           },
-          "showStock": {
-            "type": "boolean",
-            "required": true
-          },
           "marginTop": {
             "type": "string",
             "required": true
@@ -124778,10 +124768,6 @@ export const registry: CompiledRegistry = {
             "type": "boolean",
             "required": true
           },
-          "showStock": {
-            "type": "boolean",
-            "required": true
-          },
           "marginTop": {
             "type": "string",
             "required": true
@@ -124822,7 +124808,6 @@ export const registry: CompiledRegistry = {
         "defaultProps": {
           "selectorStyle": "buttons",
           "showLabels": true,
-          "showStock": true,
           "marginTop": "mt-4",
           "marginBottom": "mb-4",
           "marginLeft": "ml-0",
@@ -124879,10 +124864,6 @@ export const registry: CompiledRegistry = {
             "type": "boolean",
             "required": true
           },
-          "showStock": {
-            "type": "boolean",
-            "required": true
-          },
           "marginTop": {
             "type": "string",
             "required": true
@@ -124934,10 +124915,6 @@ export const registry: CompiledRegistry = {
             "type": "boolean",
             "required": true
           },
-          "showStock": {
-            "type": "boolean",
-            "required": true
-          },
           "marginTop": {
             "type": "string",
             "required": true
@@ -124978,7 +124955,6 @@ export const registry: CompiledRegistry = {
         "defaultProps": {
           "selectorStyle": "buttons",
           "showLabels": true,
-          "showStock": true,
           "marginTop": "mt-4",
           "marginBottom": "mb-4",
           "marginLeft": "ml-0",
@@ -125035,10 +125011,6 @@ export const registry: CompiledRegistry = {
             "type": "boolean",
             "required": true
           },
-          "showStock": {
-            "type": "boolean",
-            "required": true
-          },
           "marginTop": {
             "type": "string",
             "required": true
@@ -125090,10 +125062,6 @@ export const registry: CompiledRegistry = {
             "type": "boolean",
             "required": true
           },
-          "showStock": {
-            "type": "boolean",
-            "required": true
-          },
           "marginTop": {
             "type": "string",
             "required": true
@@ -125134,7 +125102,6 @@ export const registry: CompiledRegistry = {
         "defaultProps": {
           "selectorStyle": "buttons",
           "showLabels": true,
-          "showStock": true,
           "marginTop": "mt-4",
           "marginBottom": "mb-4",
           "marginLeft": "ml-0",
@@ -127547,9 +127514,14 @@ export const registry: CompiledRegistry = {
             "type": "boolean",
             "required": true
           },
-          "showQuantity": {
-            "type": "boolean",
-            "required": true
+          "quantityDisplay": {
+            "type": "enum",
+            "required": true,
+            "options": [
+              "always",
+              "low-stock",
+              "never"
+            ]
           },
           "lowStockThreshold": {
             "type": "number",
@@ -127578,9 +127550,14 @@ export const registry: CompiledRegistry = {
             "type": "boolean",
             "required": true
           },
-          "showQuantity": {
-            "type": "boolean",
-            "required": true
+          "quantityDisplay": {
+            "type": "enum",
+            "required": true,
+            "options": [
+              "always",
+              "low-stock",
+              "never"
+            ]
           },
           "lowStockThreshold": {
             "type": "number",
@@ -127642,9 +127619,14 @@ export const registry: CompiledRegistry = {
             "type": "boolean",
             "required": true
           },
-          "showQuantity": {
-            "type": "boolean",
-            "required": true
+          "quantityDisplay": {
+            "type": "enum",
+            "required": true,
+            "options": [
+              "always",
+              "low-stock",
+              "never"
+            ]
           },
           "lowStockThreshold": {
             "type": "number",
@@ -127673,9 +127655,14 @@ export const registry: CompiledRegistry = {
             "type": "boolean",
             "required": true
           },
-          "showQuantity": {
-            "type": "boolean",
-            "required": true
+          "quantityDisplay": {
+            "type": "enum",
+            "required": true,
+            "options": [
+              "always",
+              "low-stock",
+              "never"
+            ]
           },
           "lowStockThreshold": {
             "type": "number",
@@ -127737,9 +127724,14 @@ export const registry: CompiledRegistry = {
             "type": "boolean",
             "required": true
           },
-          "showQuantity": {
-            "type": "boolean",
-            "required": true
+          "quantityDisplay": {
+            "type": "enum",
+            "required": true,
+            "options": [
+              "always",
+              "low-stock",
+              "never"
+            ]
           },
           "lowStockThreshold": {
             "type": "number",
@@ -127768,9 +127760,14 @@ export const registry: CompiledRegistry = {
             "type": "boolean",
             "required": true
           },
-          "showQuantity": {
-            "type": "boolean",
-            "required": true
+          "quantityDisplay": {
+            "type": "enum",
+            "required": true,
+            "options": [
+              "always",
+              "low-stock",
+              "never"
+            ]
           },
           "lowStockThreshold": {
             "type": "number",
@@ -127832,9 +127829,14 @@ export const registry: CompiledRegistry = {
             "type": "boolean",
             "required": true
           },
-          "showQuantity": {
-            "type": "boolean",
-            "required": true
+          "quantityDisplay": {
+            "type": "enum",
+            "required": true,
+            "options": [
+              "always",
+              "low-stock",
+              "never"
+            ]
           },
           "lowStockThreshold": {
             "type": "number",
@@ -127863,9 +127865,14 @@ export const registry: CompiledRegistry = {
             "type": "boolean",
             "required": true
           },
-          "showQuantity": {
-            "type": "boolean",
-            "required": true
+          "quantityDisplay": {
+            "type": "enum",
+            "required": true,
+            "options": [
+              "always",
+              "low-stock",
+              "never"
+            ]
           },
           "lowStockThreshold": {
             "type": "number",

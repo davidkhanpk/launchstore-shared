@@ -16,7 +16,7 @@ export const stockIndicatorMeta = {
   props: {
     showIcon: { type: 'boolean', required: true },
     showText: { type: 'boolean', required: true },
-    showQuantity: { type: 'boolean', required: true },
+    quantityDisplay: { type: 'enum', options: ['always', 'low-stock', 'never'], required: true },
     lowStockThreshold: { type: 'number', required: true },
     style: { type: 'enum', options: ['default', 'badge', 'minimal'], required: true },
     product: { type: 'object', required: false },

@@ -15,6 +15,7 @@ const StockIcon = ({ status, size = 20 }: { status: StockStatus; size?: number }
   if (status === 'out-of-stock') return (
     <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /><line x1="15" y1="9" x2="9" y2="15" /><line x1="9" y1="9" x2="15" y2="15" /></svg>
   );
+  // backorder + pre-order: waiting semantics
   return (
     <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /><polyline points="12 6 12 12 16 14" /></svg>
   );
@@ -23,6 +24,9 @@ import type { ProductData } from '../ProductData';
 
 export interface StockIndicatorWithProduct extends StockIndicatorProps {
   product?: ProductData | null;
+  /** Id of the currently selected variant (consumer-injected). Falls back
+   * to the product's first variant when absent. */
+  selectedVariantId?: string | null;
 }
 
 // ── All flat fields ─────────────────────────────────────────────────────────
@@ -36,9 +40,13 @@ const allFields = {
     type: 'radio' as const, label: 'Show Text',
     options: [{ label: 'Yes', value: true }, { label: 'No', value: false }],
   },
-  showQuantity: {
-    type: 'radio' as const, label: 'Show Quantity Available',
-    options: [{ label: 'Yes', value: true }, { label: 'No', value: false }],
+  quantityDisplay: {
+    type: 'select' as const, label: 'Show Quantity Available',
+    options: [
+      { label: 'Only When Low Stock', value: 'low-stock' },
+      { label: 'Always', value: 'always' },
+      { label: 'Never', value: 'never' },
+    ],
   },
   lowStockThreshold: { type: 'number' as const, label: 'Low Stock Threshold' },
   style: {
@@ -51,23 +59,35 @@ export const StockIndicator: ComponentConfig<StockIndicatorWithProduct> = {
   label: 'Stock Indicator',
   fields: allFields as any,
   defaultProps: {
-    showIcon: true, showText: true, showQuantity: true,
+    showIcon: true, showText: true, quantityDisplay: 'low-stock',
     lowStockThreshold: 10, style: 'default',
   } as StockIndicatorProps,
   render: (rawProps: any) => {
-    const { showIcon, showText, showQuantity, lowStockThreshold = 10, style = 'default', product } = rawProps as StockIndicatorWithProduct;
+    const { showIcon, showText, quantityDisplay = 'low-stock', lowStockThreshold = 10, style = 'default', product, selectedVariantId } = rawProps as StockIndicatorWithProduct;
     if (!product) return <></>;
 
-    const resolved = evaluateStock(product, lowStockThreshold);
+    const resolved = evaluateStock(product, lowStockThreshold, selectedVariantId ?? undefined);
     const sty = (style as StockIndicatorStyle) || 'default';
+
+    // Count visibility per the owner's display mode. Never shows for
+    // qty 0 (out-of-stock/backorder/untracked) — "(0 available)" is noise.
+    const countableStatus = resolved.status === 'in-stock' || resolved.status === 'low-stock';
+    const showCount =
+      !resolved.isPreOrder &&
+      resolved.quantity > 0 &&
+      countableStatus &&
+      (quantityDisplay === 'always' || (quantityDisplay === 'low-stock' && resolved.status === 'low-stock'));
+    const countLabel = resolved.status === 'low-stock'
+      ? `(only ${resolved.quantity} left)`
+      : `(${resolved.quantity} available)`;
 
     if (sty === 'badge') {
       return (
         <span className={`stock-indicator inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium ${resolved.iconColor} ${resolved.bgColor}`}>
           {showIcon && <span className="flex-shrink-0"><StockIcon status={resolved.status} /></span>}
           {showText && <span>{resolved.text}</span>}
-          {showQuantity && resolved.quantity > 0 && !resolved.isPreOrder && (
-            <span>• {resolved.quantity}</span>
+          {showCount && (
+            <span>• {countLabel}</span>
           )}
         </span>
       );
@@ -77,8 +97,8 @@ export const StockIndicator: ComponentConfig<StockIndicatorWithProduct> = {
         <div className={`stock-indicator flex items-center gap-2 text-sm ${resolved.iconColor}`}>
           {showIcon && <span className="flex-shrink-0"><StockIcon status={resolved.status} /></span>}
           {showText && <span className="font-medium">{resolved.text}</span>}
-          {showQuantity && resolved.quantity > 0 && !resolved.isPreOrder && (
-            <span className="text-xs opacity-75">({resolved.quantity} available)</span>
+          {showCount && (
+            <span className="text-xs opacity-75">{countLabel}</span>
           )}
         </div>
       );
@@ -89,8 +109,8 @@ export const StockIndicator: ComponentConfig<StockIndicatorWithProduct> = {
         {showIcon && <span className="flex-shrink-0"><StockIcon status={resolved.status} /></span>}
         <div className="flex-1">
           {showText && <span className="font-medium text-sm">{resolved.text}</span>}
-          {showQuantity && resolved.quantity > 0 && !resolved.isPreOrder && (
-            <span className="text-xs ml-2">({resolved.quantity} available)</span>
+          {showCount && (
+            <span className="text-xs ml-2">{countLabel}</span>
           )}
         </div>
       </div>

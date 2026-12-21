@@ -6,6 +6,7 @@ const RADIO_YES_NO = [{ label: 'Yes', value: true }, { label: 'No', value: false
 const allFields = {
     text: { type: 'text', label: 'Button Text' },
     preorderText: { type: 'text', label: 'Pre-order Button Text' },
+    viewOptionsText: { type: 'text', label: 'View Options Button Text' },
     variant: {
         type: 'select', label: 'Style',
         options: [
@@ -16,7 +17,6 @@ const allFields = {
             { label: 'Custom Colors', value: 'custom' },
         ],
     },
-    useThemeColors: { type: 'radio', label: 'Use Theme Colors', options: RADIO_YES_NO },
     backgroundColor: { type: 'text', label: 'Background Color (hex, rgb, or theme token)' },
     textColor: { type: 'text', label: 'Text Color (hex, rgb, or theme token)' },
     hoverBackgroundColor: { type: 'text', label: 'Hover Background Color' },
@@ -101,16 +101,18 @@ export const AddToCart = {
     label: 'Add to Cart Button',
     fields: allFields,
     defaultProps: {
-        text: 'Add to Cart', preorderText: 'Pre-order',
+        text: 'Add to Cart', preorderText: 'Pre-order', viewOptionsText: 'View Options',
         variant: 'primary', size: 'md', fullWidth: false, showIcon: true, disabled: false,
-        backgroundColor: '#000000', textColor: '#ffffff',
+        // Colors intentionally empty — the variant resolves through the theme's
+        // button.* tokens (same contract as the generic Button). Explicit color
+        // props still override per instance.
+        backgroundColor: '', textColor: '',
         hoverBackgroundColor: '', hoverTextColor: '', borderColor: '',
-        useThemeColors: false,
         marginTop: 'mt-4', marginBottom: 'mb-4', marginLeft: 'ml-0', marginRight: 'mr-0',
         paddingX: 'px-6', paddingY: 'py-3', borderRadius: 'rounded-lg',
     },
     render: (rawProps) => {
-        const { text, preorderText, variant = 'primary', size = 'md', fullWidth = false, showIcon = true, disabled = false, backgroundColor = '', textColor = '', hoverBackgroundColor = '#1f2937', hoverTextColor = '#ffffff', borderColor = '#000000', useThemeColors = false, marginTop = 'mt-4', marginBottom = 'mb-4', marginLeft = 'ml-0', marginRight = 'mr-0', paddingX = 'px-6', paddingY = 'py-3', borderRadius = 'rounded-lg', selectedVariantId, quantity = 1, onAdd, isLoading = false, inStock = true, isPreorder = false, preorderAvailableDate, theme, } = rawProps;
+        const { text, preorderText, viewOptionsText, variant = 'primary', size = 'md', fullWidth = false, showIcon = true, disabled = false, backgroundColor = '', textColor = '', hoverBackgroundColor = '#1f2937', hoverTextColor = '#ffffff', borderColor = '#000000', marginTop = 'mt-4', marginBottom = 'mb-4', marginLeft = 'ml-0', marginRight = 'mr-0', paddingX = 'px-6', paddingY = 'py-3', borderRadius = 'rounded-lg', selectedVariantId, quantity = 1, onAdd, isLoading = false, inStock = true, isPreorder = false, preorderAvailableDate, theme, viewOptionsHref, } = rawProps;
         const [justAdded, setJustAdded] = useState(false);
         const [isHovered, setIsHovered] = useState(false);
         const hasVariant = !!selectedVariantId;
@@ -125,7 +127,7 @@ export const AddToCart = {
             }
             catch { }
         };
-        const resolve = (color) => useThemeColors ? resolveColor(color) : color;
+        const resolve = (color) => resolveColor(color);
         // Custom color styles — ALWAYS applied (regardless of `variant`), so that
         // the color overrides take effect on the canvas even when the user has
         // `variant` set to 'primary' / 'secondary' / 'outline' / 'ghost'.
@@ -160,6 +162,20 @@ export const AddToCart = {
             customStyles.borderColor = resolve(borderColor);
             customStyles.borderWidth = '2px';
             customStyles.borderStyle = 'solid';
+        }
+        // Card mode "View Options" — a navigation link styled exactly like the
+        // Add to Cart button, routing to the product page where the shopper
+        // picks options. Always enabled (it's navigation, not an action); the
+        // consumer only injects viewOptionsHref when the product is sellable.
+        if (viewOptionsHref) {
+            return (_jsxs("a", { href: viewOptionsHref, className: `
+            ${SIZE[size || 'md']} ${fullWidth ? 'w-full' : ''}
+            ${marginTop} ${marginBottom} ${marginLeft} ${marginRight}
+            ${paddingX} ${paddingY} ${borderRadius}
+            font-medium transition-all duration-200
+            flex items-center justify-center gap-2
+            ${variant === 'outline' ? 'border-2' : ''}
+          `, style: customStyles, children: [showIcon && _jsx(CartSvg, {}), _jsx("span", { children: viewOptionsText || 'View Options' })] }));
         }
         // Editor preview OR live render with no variant selected yet (multi-variant
         // product, user hasn't picked). Same UI: the button is disabled because

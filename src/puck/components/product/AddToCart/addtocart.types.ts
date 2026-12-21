@@ -14,7 +14,7 @@ export interface AddToCartProps {
   hoverBackgroundColor?: string;
   hoverTextColor?: string;
   borderColor?: string;
-  useThemeColors: boolean;
+
   marginTop?: string;
   marginBottom?: string;
   marginLeft?: string;

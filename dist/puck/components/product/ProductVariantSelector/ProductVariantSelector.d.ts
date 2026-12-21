@@ -7,6 +7,10 @@ export interface ProductVariantSelectorWithState extends ProductVariantSelectorP
     setSelectedOptions?: SetSelectedOptions;
     selectedVariant?: ProductVariantSelectorVariantLike | null;
     setSelectedVariant?: SetSelectedVariant;
+    /** Seed the first value of each option on load (default true). Cards pass
+     * false so nothing is selected until the shopper picks — the card button
+     * then shows "View Options" until an explicit choice is made. */
+    autoSelect?: boolean;
 }
 export declare const ProductVariantSelector: ComponentConfig<ProductVariantSelectorWithState>;
 export default ProductVariantSelector;

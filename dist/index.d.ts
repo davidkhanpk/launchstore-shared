@@ -14,4 +14,6 @@ export declare const SHARED_PUCK_VERSION = "0.0.1";
 export * from './puck/components';
 export * from './puck/payment-info';
 export { resolveColor, resolveColors, isTokenPath } from './theme/resolveColor';
+export { buildThemeBridgeCSS, buildWebfontHref } from './theme/theme-bridge';
+export type { ThemeBridgeTypography, ThemeBridgeLayout } from './theme/theme-bridge';
 //# sourceMappingURL=index.d.ts.map

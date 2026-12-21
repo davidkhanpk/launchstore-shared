@@ -1,7 +1,7 @@
 export declare const addToCartMeta: {
     readonly name: "AddToCart";
     readonly label: "Add to Cart Button";
-    readonly description: "Add-to-cart button with 5 visual styles (primary/secondary/outline/ghost/custom), 3 sizes, hover state, success state, optional preorder indicator. Cart-library-agnostic: takes onAdd(variantId, quantity), isLoading, inStock, isPreorder, preorderAvailableDate. Lucide ShoppingCart/Check/Clock replaced with inline SVG. Theme color resolution via shared resolveColor() if useThemeColors enabled.";
+    readonly description: "Add-to-cart button with 5 visual styles (primary/secondary/outline/ghost/custom), 3 sizes, hover state, success state, optional preorder indicator. Cart-library-agnostic: takes onAdd(variantId, quantity), isLoading, inStock, isPreorder, preorderAvailableDate. Lucide ShoppingCart/Check/Clock replaced with inline SVG. Theme color resolution via shared resolveColor()";
     readonly category: "product";
     readonly intent: readonly ["cart", "add-to-cart", "checkout", "cta", "buy"];
     readonly visualRole: "inline";
@@ -61,10 +61,6 @@ export declare const addToCartMeta: {
         };
         readonly borderColor: {
             readonly type: "string";
-            readonly required: true;
-        };
-        readonly useThemeColors: {
-            readonly type: "boolean";
             readonly required: true;
         };
         readonly marginTop: {

@@ -121,5 +121,27 @@ check('StockIndicator fields: quantityDisplay, no showQuantity',
   !Object.keys((StockIndicator as any).fields).includes('showQuantity'));
 check('PVS fields: no showStock', !Object.keys((ProductVariantSelector as any).fields).includes('showStock'));
 
+// ── 5. Card mode "View Options" link ───────────────────────────────────────
+const viewOptionsHtml = renderToStaticMarkup(
+  React.createElement(AddToCart.render, {
+    ...(AddToCart as any).defaultProps,
+    selectedVariantId: 'v1', quantity: 1, inStock: true, onAdd: async () => {},
+    viewOptionsHref: '/products/test-handle',
+  } as any)
+);
+check('AddToCart renders View Options link when viewOptionsHref set',
+  viewOptionsHtml.includes('<a') &&
+  viewOptionsHtml.includes('href="/products/test-handle"') &&
+  viewOptionsHtml.includes('View Options') &&
+  !/<button/.test(viewOptionsHtml));
+const customLabelHtml = renderToStaticMarkup(
+  React.createElement(AddToCart.render, {
+    ...(AddToCart as any).defaultProps,
+    selectedVariantId: 'v1', quantity: 1, inStock: true, onAdd: async () => {},
+    viewOptionsHref: '/products/x', viewOptionsText: 'See Sizes',
+  } as any)
+);
+check('AddToCart View Options label is merchant-controlled', customLabelHtml.includes('See Sizes'));
+
 if (failures) { console.log(`\n${failures} failure(s)`); process.exit(1); }
 console.log('\nAll stock UX checks passed.');

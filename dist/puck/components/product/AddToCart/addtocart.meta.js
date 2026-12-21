@@ -1,7 +1,7 @@
 export const addToCartMeta = {
     name: 'AddToCart',
     label: 'Add to Cart Button',
-    description: 'Add-to-cart button with 5 visual styles (primary/secondary/outline/ghost/custom), 3 sizes, hover state, success state, optional preorder indicator. Cart-library-agnostic: takes onAdd(variantId, quantity), isLoading, inStock, isPreorder, preorderAvailableDate. Lucide ShoppingCart/Check/Clock replaced with inline SVG. Theme color resolution via shared resolveColor() if useThemeColors enabled.',
+    description: 'Add-to-cart button with 5 visual styles (primary/secondary/outline/ghost/custom), 3 sizes, hover state, success state, optional preorder indicator. Cart-library-agnostic: takes onAdd(variantId, quantity), isLoading, inStock, isPreorder, preorderAvailableDate. Lucide ShoppingCart/Check/Clock replaced with inline SVG. Theme color resolution via shared resolveColor()',
     category: 'product',
     intent: ['cart', 'add-to-cart', 'checkout', 'cta', 'buy'],
     visualRole: 'inline',
@@ -25,7 +25,6 @@ export const addToCartMeta = {
         hoverBackgroundColor: { type: 'string', required: true },
         hoverTextColor: { type: 'string', required: true },
         borderColor: { type: 'string', required: true },
-        useThemeColors: { type: 'boolean', required: true },
         marginTop: { type: 'string', required: true },
         marginBottom: { type: 'string', required: true },
         marginLeft: { type: 'string', required: true },

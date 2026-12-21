@@ -36,7 +36,7 @@ export interface CompiledRegistry {
 }
 export const registry: CompiledRegistry = {
   "version": "1.0.0",
-  "generatedAt": "2026-11-03T13:46:20.252Z",
+  "generatedAt": "2026-12-21T18:13:02.053Z",
   "total": 141,
   "entries": [
     {
@@ -16108,7 +16108,7 @@ export const registry: CompiledRegistry = {
     {
       "name": "AddToCart",
       "label": "Add to Cart Button",
-      "description": "Add-to-cart button with 5 visual styles (primary/secondary/outline/ghost/custom), 3 sizes, hover state, success state, optional preorder indicator. Cart-library-agnostic: takes onAdd(variantId, quantity), isLoading, inStock, isPreorder, preorderAvailableDate. Lucide ShoppingCart/Check/Clock replaced with inline SVG. Theme color resolution via shared resolveColor() if useThemeColors enabled.",
+      "description": "Add-to-cart button with 5 visual styles (primary/secondary/outline/ghost/custom), 3 sizes, hover state, success state, optional preorder indicator. Cart-library-agnostic: takes onAdd(variantId, quantity), isLoading, inStock, isPreorder, preorderAvailableDate. Lucide ShoppingCart/Check/Clock replaced with inline SVG. Theme color resolution via shared resolveColor()",
       "category": "product",
       "intent": [
         "cart",
@@ -16205,10 +16205,6 @@ export const registry: CompiledRegistry = {
           "type": "string",
           "required": true
         },
-        "useThemeColors": {
-          "type": "boolean",
-          "required": true
-        },
         "marginTop": {
           "type": "string",
           "required": true
@@ -16299,10 +16295,6 @@ export const registry: CompiledRegistry = {
           "type": "string",
           "required": true
         },
-        "useThemeColors": {
-          "type": "boolean",
-          "required": true
-        },
         "marginTop": {
           "type": "string",
           "required": true
@@ -16335,17 +16327,17 @@ export const registry: CompiledRegistry = {
       "defaultProps": {
         "text": "Add to Cart",
         "preorderText": "Pre-order",
+        "viewOptionsText": "View Options",
         "variant": "primary",
         "size": "md",
         "fullWidth": false,
         "showIcon": true,
         "disabled": false,
-        "backgroundColor": "#000000",
-        "textColor": "#ffffff",
+        "backgroundColor": "",
+        "textColor": "",
         "hoverBackgroundColor": "",
         "hoverTextColor": "",
         "borderColor": "",
-        "useThemeColors": false,
         "marginTop": "mt-4",
         "marginBottom": "mb-4",
         "marginLeft": "ml-0",
@@ -37170,7 +37162,7 @@ export const registry: CompiledRegistry = {
       {
         "name": "AddToCart",
         "label": "Add to Cart Button",
-        "description": "Add-to-cart button with 5 visual styles (primary/secondary/outline/ghost/custom), 3 sizes, hover state, success state, optional preorder indicator. Cart-library-agnostic: takes onAdd(variantId, quantity), isLoading, inStock, isPreorder, preorderAvailableDate. Lucide ShoppingCart/Check/Clock replaced with inline SVG. Theme color resolution via shared resolveColor() if useThemeColors enabled.",
+        "description": "Add-to-cart button with 5 visual styles (primary/secondary/outline/ghost/custom), 3 sizes, hover state, success state, optional preorder indicator. Cart-library-agnostic: takes onAdd(variantId, quantity), isLoading, inStock, isPreorder, preorderAvailableDate. Lucide ShoppingCart/Check/Clock replaced with inline SVG. Theme color resolution via shared resolveColor()",
         "category": "product",
         "intent": [
           "cart",
@@ -37267,10 +37259,6 @@ export const registry: CompiledRegistry = {
             "type": "string",
             "required": true
           },
-          "useThemeColors": {
-            "type": "boolean",
-            "required": true
-          },
           "marginTop": {
             "type": "string",
             "required": true
@@ -37361,10 +37349,6 @@ export const registry: CompiledRegistry = {
             "type": "string",
             "required": true
           },
-          "useThemeColors": {
-            "type": "boolean",
-            "required": true
-          },
           "marginTop": {
             "type": "string",
             "required": true
@@ -37397,17 +37381,17 @@ export const registry: CompiledRegistry = {
         "defaultProps": {
           "text": "Add to Cart",
           "preorderText": "Pre-order",
+          "viewOptionsText": "View Options",
           "variant": "primary",
           "size": "md",
           "fullWidth": false,
           "showIcon": true,
           "disabled": false,
-          "backgroundColor": "#000000",
-          "textColor": "#ffffff",
+          "backgroundColor": "",
+          "textColor": "",
           "hoverBackgroundColor": "",
           "hoverTextColor": "",
           "borderColor": "",
-          "useThemeColors": false,
           "marginTop": "mt-4",
           "marginBottom": "mb-4",
           "marginLeft": "ml-0",
@@ -48200,7 +48184,7 @@ export const registry: CompiledRegistry = {
       {
         "name": "AddToCart",
         "label": "Add to Cart Button",
-        "description": "Add-to-cart button with 5 visual styles (primary/secondary/outline/ghost/custom), 3 sizes, hover state, success state, optional preorder indicator. Cart-library-agnostic: takes onAdd(variantId, quantity), isLoading, inStock, isPreorder, preorderAvailableDate. Lucide ShoppingCart/Check/Clock replaced with inline SVG. Theme color resolution via shared resolveColor() if useThemeColors enabled.",
+        "description": "Add-to-cart button with 5 visual styles (primary/secondary/outline/ghost/custom), 3 sizes, hover state, success state, optional preorder indicator. Cart-library-agnostic: takes onAdd(variantId, quantity), isLoading, inStock, isPreorder, preorderAvailableDate. Lucide ShoppingCart/Check/Clock replaced with inline SVG. Theme color resolution via shared resolveColor()",
         "category": "product",
         "intent": [
           "cart",
@@ -48297,10 +48281,6 @@ export const registry: CompiledRegistry = {
             "type": "string",
             "required": true
           },
-          "useThemeColors": {
-            "type": "boolean",
-            "required": true
-          },
           "marginTop": {
             "type": "string",
             "required": true
@@ -48391,10 +48371,6 @@ export const registry: CompiledRegistry = {
             "type": "string",
             "required": true
           },
-          "useThemeColors": {
-            "type": "boolean",
-            "required": true
-          },
           "marginTop": {
             "type": "string",
             "required": true
@@ -48427,17 +48403,17 @@ export const registry: CompiledRegistry = {
         "defaultProps": {
           "text": "Add to Cart",
           "preorderText": "Pre-order",
+          "viewOptionsText": "View Options",
           "variant": "primary",
           "size": "md",
           "fullWidth": false,
           "showIcon": true,
           "disabled": false,
-          "backgroundColor": "#000000",
-          "textColor": "#ffffff",
+          "backgroundColor": "",
+          "textColor": "",
           "hoverBackgroundColor": "",
           "hoverTextColor": "",
           "borderColor": "",
-          "useThemeColors": false,
           "marginTop": "mt-4",
           "marginBottom": "mb-4",
           "marginLeft": "ml-0",
@@ -50923,7 +50899,7 @@ export const registry: CompiledRegistry = {
       {
         "name": "AddToCart",
         "label": "Add to Cart Button",
-        "description": "Add-to-cart button with 5 visual styles (primary/secondary/outline/ghost/custom), 3 sizes, hover state, success state, optional preorder indicator. Cart-library-agnostic: takes onAdd(variantId, quantity), isLoading, inStock, isPreorder, preorderAvailableDate. Lucide ShoppingCart/Check/Clock replaced with inline SVG. Theme color resolution via shared resolveColor() if useThemeColors enabled.",
+        "description": "Add-to-cart button with 5 visual styles (primary/secondary/outline/ghost/custom), 3 sizes, hover state, success state, optional preorder indicator. Cart-library-agnostic: takes onAdd(variantId, quantity), isLoading, inStock, isPreorder, preorderAvailableDate. Lucide ShoppingCart/Check/Clock replaced with inline SVG. Theme color resolution via shared resolveColor()",
         "category": "product",
         "intent": [
           "cart",
@@ -51020,10 +50996,6 @@ export const registry: CompiledRegistry = {
             "type": "string",
             "required": true
           },
-          "useThemeColors": {
-            "type": "boolean",
-            "required": true
-          },
           "marginTop": {
             "type": "string",
             "required": true
@@ -51114,10 +51086,6 @@ export const registry: CompiledRegistry = {
             "type": "string",
             "required": true
           },
-          "useThemeColors": {
-            "type": "boolean",
-            "required": true
-          },
           "marginTop": {
             "type": "string",
             "required": true
@@ -51150,17 +51118,17 @@ export const registry: CompiledRegistry = {
         "defaultProps": {
           "text": "Add to Cart",
           "preorderText": "Pre-order",
+          "viewOptionsText": "View Options",
           "variant": "primary",
           "size": "md",
           "fullWidth": false,
           "showIcon": true,
           "disabled": false,
-          "backgroundColor": "#000000",
-          "textColor": "#ffffff",
+          "backgroundColor": "",
+          "textColor": "",
           "hoverBackgroundColor": "",
           "hoverTextColor": "",
           "borderColor": "",
-          "useThemeColors": false,
           "marginTop": "mt-4",
           "marginBottom": "mb-4",
           "marginLeft": "ml-0",
@@ -53511,7 +53479,7 @@ export const registry: CompiledRegistry = {
       {
         "name": "AddToCart",
         "label": "Add to Cart Button",
-        "description": "Add-to-cart button with 5 visual styles (primary/secondary/outline/ghost/custom), 3 sizes, hover state, success state, optional preorder indicator. Cart-library-agnostic: takes onAdd(variantId, quantity), isLoading, inStock, isPreorder, preorderAvailableDate. Lucide ShoppingCart/Check/Clock replaced with inline SVG. Theme color resolution via shared resolveColor() if useThemeColors enabled.",
+        "description": "Add-to-cart button with 5 visual styles (primary/secondary/outline/ghost/custom), 3 sizes, hover state, success state, optional preorder indicator. Cart-library-agnostic: takes onAdd(variantId, quantity), isLoading, inStock, isPreorder, preorderAvailableDate. Lucide ShoppingCart/Check/Clock replaced with inline SVG. Theme color resolution via shared resolveColor()",
         "category": "product",
         "intent": [
           "cart",
@@ -53608,10 +53576,6 @@ export const registry: CompiledRegistry = {
             "type": "string",
             "required": true
           },
-          "useThemeColors": {
-            "type": "boolean",
-            "required": true
-          },
           "marginTop": {
             "type": "string",
             "required": true
@@ -53702,10 +53666,6 @@ export const registry: CompiledRegistry = {
             "type": "string",
             "required": true
           },
-          "useThemeColors": {
-            "type": "boolean",
-            "required": true
-          },
           "marginTop": {
             "type": "string",
             "required": true
@@ -53738,17 +53698,17 @@ export const registry: CompiledRegistry = {
         "defaultProps": {
           "text": "Add to Cart",
           "preorderText": "Pre-order",
+          "viewOptionsText": "View Options",
           "variant": "primary",
           "size": "md",
           "fullWidth": false,
           "showIcon": true,
           "disabled": false,
-          "backgroundColor": "#000000",
-          "textColor": "#ffffff",
+          "backgroundColor": "",
+          "textColor": "",
           "hoverBackgroundColor": "",
           "hoverTextColor": "",
           "borderColor": "",
-          "useThemeColors": false,
           "marginTop": "mt-4",
           "marginBottom": "mb-4",
           "marginLeft": "ml-0",
@@ -118851,7 +118811,7 @@ export const registry: CompiledRegistry = {
       {
         "name": "AddToCart",
         "label": "Add to Cart Button",
-        "description": "Add-to-cart button with 5 visual styles (primary/secondary/outline/ghost/custom), 3 sizes, hover state, success state, optional preorder indicator. Cart-library-agnostic: takes onAdd(variantId, quantity), isLoading, inStock, isPreorder, preorderAvailableDate. Lucide ShoppingCart/Check/Clock replaced with inline SVG. Theme color resolution via shared resolveColor() if useThemeColors enabled.",
+        "description": "Add-to-cart button with 5 visual styles (primary/secondary/outline/ghost/custom), 3 sizes, hover state, success state, optional preorder indicator. Cart-library-agnostic: takes onAdd(variantId, quantity), isLoading, inStock, isPreorder, preorderAvailableDate. Lucide ShoppingCart/Check/Clock replaced with inline SVG. Theme color resolution via shared resolveColor()",
         "category": "product",
         "intent": [
           "cart",
@@ -118948,10 +118908,6 @@ export const registry: CompiledRegistry = {
             "type": "string",
             "required": true
           },
-          "useThemeColors": {
-            "type": "boolean",
-            "required": true
-          },
           "marginTop": {
             "type": "string",
             "required": true
@@ -119042,10 +118998,6 @@ export const registry: CompiledRegistry = {
             "type": "string",
             "required": true
           },
-          "useThemeColors": {
-            "type": "boolean",
-            "required": true
-          },
           "marginTop": {
             "type": "string",
             "required": true
@@ -119078,17 +119030,17 @@ export const registry: CompiledRegistry = {
         "defaultProps": {
           "text": "Add to Cart",
           "preorderText": "Pre-order",
+          "viewOptionsText": "View Options",
           "variant": "primary",
           "size": "md",
           "fullWidth": false,
           "showIcon": true,
           "disabled": false,
-          "backgroundColor": "#000000",
-          "textColor": "#ffffff",
+          "backgroundColor": "",
+          "textColor": "",
           "hoverBackgroundColor": "",
           "hoverTextColor": "",
           "borderColor": "",
-          "useThemeColors": false,
           "marginTop": "mt-4",
           "marginBottom": "mb-4",
           "marginLeft": "ml-0",
@@ -119106,7 +119058,7 @@ export const registry: CompiledRegistry = {
       {
         "name": "AddToCart",
         "label": "Add to Cart Button",
-        "description": "Add-to-cart button with 5 visual styles (primary/secondary/outline/ghost/custom), 3 sizes, hover state, success state, optional preorder indicator. Cart-library-agnostic: takes onAdd(variantId, quantity), isLoading, inStock, isPreorder, preorderAvailableDate. Lucide ShoppingCart/Check/Clock replaced with inline SVG. Theme color resolution via shared resolveColor() if useThemeColors enabled.",
+        "description": "Add-to-cart button with 5 visual styles (primary/secondary/outline/ghost/custom), 3 sizes, hover state, success state, optional preorder indicator. Cart-library-agnostic: takes onAdd(variantId, quantity), isLoading, inStock, isPreorder, preorderAvailableDate. Lucide ShoppingCart/Check/Clock replaced with inline SVG. Theme color resolution via shared resolveColor()",
         "category": "product",
         "intent": [
           "cart",
@@ -119203,10 +119155,6 @@ export const registry: CompiledRegistry = {
             "type": "string",
             "required": true
           },
-          "useThemeColors": {
-            "type": "boolean",
-            "required": true
-          },
           "marginTop": {
             "type": "string",
             "required": true
@@ -119297,10 +119245,6 @@ export const registry: CompiledRegistry = {
             "type": "string",
             "required": true
           },
-          "useThemeColors": {
-            "type": "boolean",
-            "required": true
-          },
           "marginTop": {
             "type": "string",
             "required": true
@@ -119333,17 +119277,17 @@ export const registry: CompiledRegistry = {
         "defaultProps": {
           "text": "Add to Cart",
           "preorderText": "Pre-order",
+          "viewOptionsText": "View Options",
           "variant": "primary",
           "size": "md",
           "fullWidth": false,
           "showIcon": true,
           "disabled": false,
-          "backgroundColor": "#000000",
-          "textColor": "#ffffff",
+          "backgroundColor": "",
+          "textColor": "",
           "hoverBackgroundColor": "",
           "hoverTextColor": "",
           "borderColor": "",
-          "useThemeColors": false,
           "marginTop": "mt-4",
           "marginBottom": "mb-4",
           "marginLeft": "ml-0",

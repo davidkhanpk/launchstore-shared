@@ -106,6 +106,10 @@ export interface ProductVariantSelectorWithState extends ProductVariantSelectorP
   setSelectedOptions?: SetSelectedOptions;
   selectedVariant?: ProductVariantSelectorVariantLike | null;
   setSelectedVariant?: SetSelectedVariant;
+  /** Seed the first value of each option on load (default true). Cards pass
+   * false so nothing is selected until the shopper picks — the card button
+   * then shows "View Options" until an explicit choice is made. */
+  autoSelect?: boolean;
 }
 
 export const ProductVariantSelector: ComponentConfig<ProductVariantSelectorWithState> = {
@@ -121,7 +125,7 @@ export const ProductVariantSelector: ComponentConfig<ProductVariantSelectorWithS
       selectorStyle = 'buttons', showLabels, marginTop, marginBottom,
       marginLeft, marginRight, paddingX, paddingY,
       product, selectedOptions: externalOpts, setSelectedOptions: externalSetOpts,
-      setSelectedVariant: externalSetVariant,
+      setSelectedVariant: externalSetVariant, autoSelect = true,
     } = rawProps as ProductVariantSelectorWithState;
 
     const controlled = externalOpts !== undefined && typeof externalSetOpts === 'function';
@@ -141,7 +145,7 @@ export const ProductVariantSelector: ComponentConfig<ProductVariantSelectorWithS
     // returns above the hooks would change the hook count between renders
     // (React "rendered more hooks" error) when data arrives async.
     useEffect(() => {
-      if (options.length > 0 && Object.keys(selectedOptions).length === 0) {
+      if (autoSelect && options.length > 0 && Object.keys(selectedOptions).length === 0) {
         const init: SelectedOptions = {};
         options.forEach((opt) => {
           if (opt.values && opt.values.length > 0) init[opt.id] = opt.values[0].value;
@@ -149,7 +153,7 @@ export const ProductVariantSelector: ComponentConfig<ProductVariantSelectorWithS
         setOptions(init);
       }
       // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [options.length]);
+    }, [options.length, autoSelect]);
 
     // Find matching variant when options change. For products with no
     // selectable options this resolves to no match and writes null —

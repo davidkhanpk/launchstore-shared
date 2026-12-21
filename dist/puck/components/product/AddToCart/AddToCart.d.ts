@@ -17,6 +17,13 @@ export interface AddToCartWithData extends AddToCartProps {
     preorderAvailableDate?: string;
     /** Optional theme object for color token resolution. */
     theme?: any;
+    /** When set, renders a link to this URL styled exactly like the button
+     * (e.g. a product card's "View Options" routing to the product page for
+     * multi-variant products). Consumers inject this; the label comes from
+     * the viewOptionsText field. */
+    viewOptionsHref?: string;
+    /** Label for the View Options link. Defaults to "View Options". */
+    viewOptionsText?: string;
 }
 export declare const AddToCart: ComponentConfig<AddToCartWithData>;
 export default AddToCart;

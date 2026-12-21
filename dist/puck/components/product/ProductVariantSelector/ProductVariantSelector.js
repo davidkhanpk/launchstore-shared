@@ -54,7 +54,7 @@ export const ProductVariantSelector = {
         paddingX: 'px-0', paddingY: 'py-0',
     },
     render: (rawProps) => {
-        const { selectorStyle = 'buttons', showLabels, marginTop, marginBottom, marginLeft, marginRight, paddingX, paddingY, product, selectedOptions: externalOpts, setSelectedOptions: externalSetOpts, setSelectedVariant: externalSetVariant, } = rawProps;
+        const { selectorStyle = 'buttons', showLabels, marginTop, marginBottom, marginLeft, marginRight, paddingX, paddingY, product, selectedOptions: externalOpts, setSelectedOptions: externalSetOpts, setSelectedVariant: externalSetVariant, autoSelect = true, } = rawProps;
         const controlled = externalOpts !== undefined && typeof externalSetOpts === 'function';
         const [localOpts, setLocalOpts] = useState({});
         const selectedOptions = controlled ? externalOpts : localOpts;
@@ -70,7 +70,7 @@ export const ProductVariantSelector = {
         // returns above the hooks would change the hook count between renders
         // (React "rendered more hooks" error) when data arrives async.
         useEffect(() => {
-            if (options.length > 0 && Object.keys(selectedOptions).length === 0) {
+            if (autoSelect && options.length > 0 && Object.keys(selectedOptions).length === 0) {
                 const init = {};
                 options.forEach((opt) => {
                     if (opt.values && opt.values.length > 0)
@@ -79,7 +79,7 @@ export const ProductVariantSelector = {
                 setOptions(init);
             }
             // eslint-disable-next-line react-hooks/exhaustive-deps
-        }, [options.length]);
+        }, [options.length, autoSelect]);
         // Find matching variant when options change. For products with no
         // selectable options this resolves to no match and writes null —
         // consumers (AddToCart, StockIndicator) then fall back to the first

@@ -31,23 +31,27 @@ jobs:
       - name: Validate registry JSON
         run: node -e "
           const r = require('./dist/registry.json');
-          const components = r.components || [];
-          if (!Array.isArray(components)) {
-            console.error('registry.json: components must be an array');
-            process.exit(1);
+          const fail = (message) => { console.error(message); process.exit(1); };
+          if (!Array.isArray(r.entries) || r.entries.length !== r.total) {
+            fail('registry.json: entries must be an array of length total');
           }
-          const ids = new Set();
-          for (const c of components) {
-            if (!c.id) { console.error('missing id:', JSON.stringify(c)); process.exit(1); }
-            if (!c.category) { console.error('missing category:', c.id); process.exit(1); }
-            if (!c.fields || typeof c.fields !== 'object') {
-              console.error('missing fields object:', c.id);
-              process.exit(1);
+          if (!r.byPageType || typeof r.byPageType !== 'object') {
+            fail('registry.json: missing byPageType');
+          }
+          const names = new Set();
+          for (const e of r.entries) {
+            for (const key of ['name', 'label', 'description', 'category']) {
+              if (!e[key]) fail('missing ' + key + ': ' + JSON.stringify(e).slice(0, 200));
             }
-            if (ids.has(c.id)) { console.error('duplicate id:', c.id); process.exit(1); }
-            ids.add(c.id);
+            if (names.has(e.name)) fail('duplicate name: ' + e.name);
+            names.add(e.name);
+            if (!e.propSchema || typeof e.propSchema !== 'object') fail('missing propSchema: ' + e.name);
+            if (!Array.isArray(e.pageTypes) || e.pageTypes.length === 0) fail('no page type holds this block: ' + e.name);
+            for (const page of e.pageTypes) {
+              if (!r.byPageType[page]) fail('unknown page type ' + page + ' on ' + e.name);
+            }
           }
-          console.log('registry OK: ' + components.length + ' components');
+          console.log('registry OK: ' + r.entries.length + ' blocks on ' + Object.keys(r.byPageType).length + ' page types');
         "
 
       - name: Upload dist artifact

@@ -11,6 +11,10 @@
  *   - Sortable by category → name
  *   - Per-category groupings for Tier 3 discovery
  *   - Emits a `propSchema` snapshot for the backend's procedural judges
+ *   - Completes each meta's props from the block itself: its fields and its
+ *     defaults, read from the source without running the block, spreads
+ *     followed into the modules they come from. And `byPageType`, which pages
+ *     hold which blocks (E09-T01)
  *
  * T-003 next steps (T-006, future epics):
  *   - Auto-embed each component for semantic `discover_components` search
@@ -18,10 +22,11 @@
  */
 
 import { writeFileSync, mkdirSync, existsSync, readdirSync, statSync, readFileSync } from 'node:fs';
-import { join, dirname, relative, sep } from 'node:path';
+import { join, dirname, basename, relative, sep } from 'node:path';
 import { pathToFileURL, fileURLToPath } from 'node:url';
 import { z } from 'zod';
 import ts from 'typescript';
+import { RULE_PAGE_TYPES, categoriesForPageType, pageTypesOfCategory } from '../src/puck/page-type-scoping';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -42,6 +47,9 @@ const PropDefSchema = z.object({
 
 const MetaSchema = z.object({
   name: z.string().min(1),
+  // Other names a consumer may register this block under. Saved templates
+  // keep whichever name they were built with.
+  aliases: z.array(z.string().min(1)).default([]),
   label: z.string().min(1),
   description: z.string().min(1),
   category: z.string().min(1),
@@ -74,9 +82,12 @@ function walkMetaFiles(dir: string, accumulator: string[] = []): string[] {
 
 interface CompiledEntry {
   name: string;
+  aliases: string[];
   label: string;
   description: string;
   category: string;
+  /** The page types of a theme that hold this block, from its category (E09-T01). Filled in `main`. */
+  pageTypes?: string[];
   intent: string[];
   visualRole?: string;
   dataDeps: string[];
@@ -85,11 +96,11 @@ interface CompiledEntry {
   a11yRisk: 'low' | 'medium' | 'high';
   mobileBehavior?: string;
   searchTags: string[];
-  /** Map of prop name → serializable prop definition (drives the AI prompt) */
+  /** Map of prop name → serializable prop definition (drives the AI prompt): what the meta declares, completed from the block's fields */
   propSchema: Record<string, z.infer<typeof PropDefSchema>>;
   /** Map of prop name → JSON Schema (for the procedural judge's T-016 validator) */
   jsonSchema: Record<string, unknown>;
-  /** Real default props from the component's ComponentConfig (fills AI inserts). */
+  /** Real default props from the component's ComponentConfig (fills AI inserts), read as the block has them. */
   defaultProps?: Record<string, unknown>;
   /** True if the component renders one or more Puck <DropZone>s (can hold children). */
   isContainer: boolean;
@@ -114,6 +125,8 @@ interface CompiledRegistry {
   byCategory: Record<string, CompiledEntry[]>;
   /** Grouped by intent for the AI prompt's intent matching (E2 T-006) */
   byIntent: Record<string, CompiledEntry[]>;
+  /** The page types of a theme and the categories of blocks each holds: the one rule (E09-T01) */
+  byPageType: Record<string, readonly string[]>;
 }
 
 // ─── Compile ─────────────────────────────────────────────────────────────
@@ -141,8 +154,13 @@ async function compileOne(metaPath: string): Promise<CompiledEntry> {
   }
 
   const m = parsed.data;
+  // The block sits next to its meta. Its fields and defaults complete what the meta says.
+  const blockFile = blockFileOf(metaPath, m.name);
+  const block = blockFile ? loadBlock(blockFile) : null;
+  const propSchema = completeProps(m.props, block);
   return {
     name: m.name,
+    aliases: m.aliases,
     label: m.label,
     description: m.description,
     category: m.category,
@@ -154,9 +172,9 @@ async function compileOne(metaPath: string): Promise<CompiledEntry> {
     a11yRisk: m.a11yRisk,
     mobileBehavior: m.mobileBehavior,
     searchTags: m.searchTags,
-    propSchema: m.props,
-    jsonSchema: zodPropsToJsonSchema(m.props),
-    defaultProps: loadDefaultProps(metaPath, m.name),
+    propSchema,
+    jsonSchema: zodPropsToJsonSchema(propSchema),
+    defaultProps: block?.defaultProps,
     ...loadZones(metaPath, m.name),
     metaPath: relative(PKG_ROOT, metaPath),
   };
@@ -239,15 +257,10 @@ function extractZonesFromSource(
  * when present, always takes precedence (richer description/intent).
  */
 function deriveEntryFromComponent(tsxPath: string): CompiledEntry | null {
-  let src: string;
-  try {
-    src = readFileSync(tsxPath, 'utf-8');
-  } catch {
-    return null;
-  }
-  const sf = ts.createSourceFile(tsxPath, src, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
+  const sf = sourceOf(tsxPath);
+  if (!sf) return null;
 
-  let cfg: { name: string; label: string; defaultProps: Record<string, unknown> } | null = null;
+  let cfg: { name: string; label: string; fields: Record<string, unknown>; defaultProps: Record<string, unknown> } | null = null;
   const visit = (node: ts.Node): void => {
     if (cfg) return;
     if (
@@ -275,11 +288,15 @@ function deriveEntryFromComponent(tsxPath: string): CompiledEntry | null {
           const dpProp = obj.properties.find(
             (p) => ts.isPropertyAssignment(p) && p.name?.getText(sf) === 'defaultProps',
           );
-          const defaultProps =
-            dpProp && ts.isPropertyAssignment(dpProp) && ts.isObjectLiteralExpression(dpProp.initializer)
-              ? objectLiteralToValue(dpProp.initializer, sf)
-              : {};
-          cfg = { name: decl.name.text, label, defaultProps };
+          const fieldsProp = obj.properties.find(
+            (p) => ts.isPropertyAssignment(p) && p.name?.getText(sf) === 'fields',
+          );
+          // Read as the block has them, its spreads included.
+          const read = (prop: ts.ObjectLiteralElementLike | undefined): Record<string, unknown> => {
+            const value = prop && ts.isPropertyAssignment(prop) ? readValue(prop.initializer, sf) : {};
+            return isPlainObject(value) ? value : {};
+          };
+          cfg = { name: decl.name.text, label, fields: read(fieldsProp), defaultProps: read(dpProp) };
           return;
         }
       }
@@ -288,14 +305,15 @@ function deriveEntryFromComponent(tsxPath: string): CompiledEntry | null {
   };
   visit(sf);
   if (!cfg) return null;
-  const c = cfg as { name: string; label: string; defaultProps: Record<string, unknown> };
+  const c = cfg as { name: string; label: string; fields: Record<string, unknown>; defaultProps: Record<string, unknown> };
 
   const zoneInfo = extractZonesFromSource(sf);
-  const propSchema = derivePropSchema(c.defaultProps);
+  const propSchema = completeProps({}, c);
   const words = c.name.replace(/([a-z0-9])([A-Z])/g, '$1 $2').toLowerCase().split(/\s+/).filter(Boolean);
 
   return {
     name: c.name,
+    aliases: [],
     label: c.label,
     description: `${c.label} component (auto-derived).`,
     category: categoryFromPath(tsxPath),
@@ -313,23 +331,6 @@ function deriveEntryFromComponent(tsxPath: string): CompiledEntry | null {
     ...(zoneInfo.dynamicZonePrefix ? { dynamicZonePrefix: zoneInfo.dynamicZonePrefix } : {}),
     metaPath: `${relative(PKG_ROOT, tsxPath)} (auto-derived)`,
   };
-}
-
-/** Derive a prop schema from default-prop value types (best-effort). */
-function derivePropSchema(
-  defaultProps: Record<string, unknown>,
-): Record<string, z.infer<typeof PropDefSchema>> {
-  const out: Record<string, z.infer<typeof PropDefSchema>> = {};
-  for (const [k, v] of Object.entries(defaultProps ?? {})) {
-    let type: z.infer<typeof PropDefSchema>['type'] = 'string';
-    if (typeof v === 'number') type = 'number';
-    else if (typeof v === 'boolean') type = 'boolean';
-    else if (Array.isArray(v)) type = 'array';
-    else if (v && typeof v === 'object') type = 'object';
-    else if (typeof v === 'string' && /^#(?:[0-9a-f]{3,8})$/i.test(v)) type = 'color';
-    out[k] = { type } as z.infer<typeof PropDefSchema>;
-  }
-  return out;
 }
 
 /** Category = the path segment immediately under components/. */
@@ -352,55 +353,166 @@ function walkComponentFiles(dir: string, acc: string[] = []): string[] {
 }
 
 
-/**
- * Extract the component's ComponentConfig `defaultProps` so the backend AI can
- * fill inserted nodes with a complete, renderable prop set.
- *
- * Uses static TypeScript AST parsing rather than importing the module: many
- * components do side-effect imports (e.g. `import 'swiper/css'`) that a Node
- * build script cannot execute. Parsing the source avoids running any component
- * code. Best-effort: object literals with non-literal values (spreads, computed
- * refs) skip those keys.
- */
-function loadDefaultProps(
-  metaPath: string,
-  name: string,
-): Record<string, unknown> | undefined {
-  const dir = dirname(metaPath);
-  const candidates = [join(dir, `${name}.tsx`), join(dir, `${name}.ts`)];
-  for (const file of candidates) {
-    if (!existsSync(file)) continue;
+// ─── Reading a block ─────────────────────────────────────────────────────
+
+type PropDef = z.infer<typeof PropDefSchema>;
+
+/** The fields and the defaults of a block, as far as the reader could make them out. */
+type Block = { fields: Record<string, unknown>; defaultProps: Record<string, unknown> };
+
+/** A value the reader could not make out. It is left out, never guessed. */
+const UNKNOWN = Symbol('unknown');
+
+const isPlainObject = (value: unknown): value is Record<string, unknown> =>
+  typeof value === 'object' && value !== null && !Array.isArray(value);
+
+const sourceCache = new Map<string, ts.SourceFile | null>();
+
+/** The source file at a path, parsed once. Null when there is none. */
+function sourceOf(file: string): ts.SourceFile | null {
+  if (sourceCache.has(file)) return sourceCache.get(file) ?? null;
+  let sf: ts.SourceFile | null = null;
+  if (existsSync(file) && statSync(file).isFile()) {
     try {
-      const src = readFileSync(file, 'utf-8');
-      const sf = ts.createSourceFile(file, src, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
-      const dp = findDefaultPropsObject(sf);
-      if (dp) return dp;
-    } catch (err: any) {
-      console.warn(`[build-registry] could not parse defaultProps for ${name} from ${file}: ${err.message}`);
+      sf = ts.createSourceFile(file, readFileSync(file, 'utf-8'), ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
+    } catch {
+      sf = null;
     }
   }
-  return undefined;
+  sourceCache.set(file, sf);
+  return sf;
 }
 
-/** Find the ComponentConfig object literal (has both `render` + `defaultProps`) and return its defaults. */
-function findDefaultPropsObject(sf: ts.SourceFile): Record<string, unknown> | undefined {
-  let found: Record<string, unknown> | undefined;
+/** Where a relative import leads: the file with either extension, or the folder's index. */
+function resolveImport(specifier: string, fromFile: string): string | null {
+  if (!specifier.startsWith('.')) return null;
+  const base = join(dirname(fromFile), specifier);
+  for (const file of [`${base}.ts`, `${base}.tsx`, join(base, 'index.ts'), join(base, 'index.tsx'), base]) {
+    if (existsSync(file) && statSync(file).isFile()) return file;
+  }
+  return null;
+}
+
+/** The module a statement imports a name from, and the name there. Null when it does not. */
+function importOf(statement: ts.Statement, name: string): { from: string; name: string } | null {
+  if (ts.isImportDeclaration(statement) && statement.importClause) {
+    const clause = statement.importClause;
+    const from = (statement.moduleSpecifier as ts.StringLiteral).text;
+    if (clause.name && clause.name.text === name) return { from, name: 'default' };
+    if (clause.namedBindings && ts.isNamedImports(clause.namedBindings)) {
+      for (const spec of clause.namedBindings.elements) {
+        if (spec.name.text === name) return { from, name: spec.propertyName?.text ?? name };
+      }
+    }
+  }
+  if (ts.isExportDeclaration(statement) && statement.moduleSpecifier && statement.exportClause && ts.isNamedExports(statement.exportClause)) {
+    const from = (statement.moduleSpecifier as ts.StringLiteral).text;
+    for (const spec of statement.exportClause.elements) {
+      if (spec.name.text === name) return { from, name: spec.propertyName?.text ?? name };
+    }
+  }
+  return null;
+}
+
+/** The value of a constant: declared in the file, or imported from another. */
+function readConstant(name: string, sf: ts.SourceFile, depth: number, trail: readonly string[]): unknown {
+  if (depth > 40 || trail.includes(sf.fileName)) return UNKNOWN;
+  for (const statement of sf.statements) {
+    if (!ts.isVariableStatement(statement)) continue;
+    for (const decl of statement.declarationList.declarations) {
+      if (ts.isIdentifier(decl.name) && decl.name.text === name && decl.initializer) {
+        return readValue(decl.initializer, sf, depth + 1, trail);
+      }
+    }
+  }
+  if (name === 'default') {
+    for (const statement of sf.statements) {
+      if (ts.isExportAssignment(statement) && !statement.isExportEquals) return readValue(statement.expression, sf, depth + 1, trail);
+    }
+  }
+  for (const statement of sf.statements) {
+    const imported = importOf(statement, name);
+    if (!imported) continue;
+    const file = resolveImport(imported.from, sf.fileName);
+    const target = file ? sourceOf(file) : null;
+    return target ? readConstant(imported.name, target, depth + 1, [...trail, sf.fileName]) : UNKNOWN;
+  }
+  return UNKNOWN;
+}
+
+/**
+ * What an expression in a source file stands for: literals, arrays, objects,
+ * constants and the spreads of both, here or in a module the file imports.
+ * Anything else is `UNKNOWN`.
+ */
+function readValue(node: ts.Expression, sf: ts.SourceFile, depth = 0, trail: readonly string[] = []): unknown {
+  if (depth > 40) return UNKNOWN;
+  if (
+    ts.isParenthesizedExpression(node) ||
+    ts.isAsExpression(node) ||
+    ts.isSatisfiesExpression(node) ||
+    ts.isTypeAssertionExpression(node) ||
+    ts.isNonNullExpression(node)
+  ) {
+    return readValue(node.expression, sf, depth + 1, trail);
+  }
+  if (ts.isStringLiteralLike(node) || ts.isNoSubstitutionTemplateLiteral(node)) return node.text;
+  if (ts.isNumericLiteral(node)) return Number(node.text);
+  if (node.kind === ts.SyntaxKind.TrueKeyword) return true;
+  if (node.kind === ts.SyntaxKind.FalseKeyword) return false;
+  if (node.kind === ts.SyntaxKind.NullKeyword) return null;
+  if (ts.isPrefixUnaryExpression(node) && node.operator === ts.SyntaxKind.MinusToken) {
+    const inner = readValue(node.operand, sf, depth + 1, trail);
+    return typeof inner === 'number' ? -inner : UNKNOWN;
+  }
+  if (ts.isArrayLiteralExpression(node)) {
+    const out: unknown[] = [];
+    for (const element of node.elements) {
+      if (ts.isSpreadElement(element)) {
+        const spread = readValue(element.expression, sf, depth + 1, trail);
+        if (Array.isArray(spread)) out.push(...spread);
+        continue;
+      }
+      const value = readValue(element, sf, depth + 1, trail);
+      if (value !== UNKNOWN) out.push(value);
+    }
+    return out;
+  }
+  if (ts.isObjectLiteralExpression(node)) {
+    const out: Record<string, unknown> = {};
+    for (const prop of node.properties) {
+      if (ts.isSpreadAssignment(prop)) {
+        const spread = readValue(prop.expression, sf, depth + 1, trail);
+        if (isPlainObject(spread)) Object.assign(out, spread);
+        continue;
+      }
+      if (!ts.isPropertyAssignment(prop) || !(ts.isIdentifier(prop.name) || ts.isStringLiteralLike(prop.name))) continue;
+      const value = readValue(prop.initializer, sf, depth + 1, trail);
+      if (value !== UNKNOWN) out[prop.name.text] = value;
+    }
+    return out;
+  }
+  if (ts.isIdentifier(node)) return readConstant(node.text, sf, depth + 1, trail);
+  if (
+    ts.isCallExpression(node) &&
+    node.arguments.length === 1 &&
+    ts.isPropertyAccessExpression(node.expression) &&
+    node.expression.getText(sf) === 'Object.freeze'
+  ) {
+    return readValue(node.arguments[0], sf, depth + 1, trail);
+  }
+  return UNKNOWN;
+}
+
+/** The ComponentConfig of a source file: the object literal that has a `render`. */
+function findConfig(sf: ts.SourceFile): ts.ObjectLiteralExpression | null {
+  let found: ts.ObjectLiteralExpression | null = null;
   const visit = (node: ts.Node): void => {
     if (found) return;
     if (ts.isObjectLiteralExpression(node)) {
-      const hasRender = node.properties.some(
-        (p) => (ts.isPropertyAssignment(p) || ts.isMethodDeclaration(p)) && p.name?.getText(sf) === 'render',
-      );
-      const dpProp = node.properties.find(
-        (p) => ts.isPropertyAssignment(p) && p.name?.getText(sf) === 'defaultProps',
-      );
-      if (
-        hasRender &&
-        dpProp &&
-        ts.isPropertyAssignment(dpProp) &&
-        ts.isObjectLiteralExpression(dpProp.initializer)
-      ) {
-        found = objectLiteralToValue(dpProp.initializer, sf);
+      const names = new Set(node.properties.filter((p) => p.name).map((p) => p.name!.getText(sf)));
+      if (names.has('render') && (names.has('defaultProps') || names.has('fields'))) {
+        found = node;
         return;
       }
     }
@@ -410,42 +522,129 @@ function findDefaultPropsObject(sf: ts.SourceFile): Record<string, unknown> | un
   return found;
 }
 
-function objectLiteralToValue(
-  obj: ts.ObjectLiteralExpression,
-  sf: ts.SourceFile,
-): Record<string, unknown> {
-  const out: Record<string, unknown> = {};
-  for (const prop of obj.properties) {
-    if (!ts.isPropertyAssignment(prop) || !prop.name) continue;
-    const key = ts.isStringLiteralLike(prop.name)
-      ? prop.name.text
-      : ts.isIdentifier(prop.name)
-        ? prop.name.text
-        : prop.name.getText(sf);
-    const value = literalToValue(prop.initializer, sf);
-    if (value !== SKIP) out[key] = value;
+function propOf(config: ts.ObjectLiteralExpression, key: string): ts.Expression | undefined {
+  for (const prop of config.properties) {
+    if (ts.isPropertyAssignment(prop) && (ts.isIdentifier(prop.name) || ts.isStringLiteralLike(prop.name)) && prop.name.text === key) {
+      return prop.initializer;
+    }
+  }
+  return undefined;
+}
+
+/**
+ * The fields and the defaultProps of a block, read from its source without
+ * running it. Many blocks import a stylesheet for its side effect, which a
+ * build cannot execute. The reader follows a spread into the module it comes
+ * from, so a shared group of fields is read as the block has it.
+ */
+function loadBlock(file: string): Block | null {
+  const sf = sourceOf(file);
+  const config = sf ? findConfig(sf) : null;
+  if (!sf || !config) return null;
+  const read = (key: string): Record<string, unknown> => {
+    const init = propOf(config, key);
+    const value = init ? readValue(init, sf) : {};
+    return isPlainObject(value) ? value : {};
+  };
+  return { fields: read('fields'), defaultProps: read('defaultProps') };
+}
+
+/** The label of a field as a sentence: the first word as it is, the others in lower case unless they carry more (IDs, URL). */
+function sentence(label: string): string {
+  const text = label.trim().replace(/[.\s]+$/, '');
+  if (!text) return '';
+  const words = text.split(' ').map((word, i) => (i > 0 && /^[A-Z][a-z]{1,}[),.]?$/.test(word) ? word.toLowerCase() : word));
+  return `${words.join(' ')}.`;
+}
+
+/** The prop a field of a block describes. */
+function propDefOf(key: string, field: Record<string, unknown>, hasDefault: boolean): PropDef {
+  const kind = typeof field.type === 'string' ? field.type : '';
+  const options = (Array.isArray(field.options) ? field.options : [])
+    .map((option) => (isPlainObject(option) ? option.value : option))
+    .filter((option): option is string | number | boolean => ['string', 'number', 'boolean'].includes(typeof option))
+    .map(String);
+  let type: PropDef['type'] = 'string';
+  if (kind === 'number') type = 'number';
+  else if (kind === 'checkbox') type = 'boolean';
+  else if (kind === 'radio') type = options.every((option) => option === 'true' || option === 'false') ? 'boolean' : 'enum';
+  else if (kind === 'select') type = 'enum';
+  else if (kind === 'array') type = 'array';
+  else if (kind === 'object') type = 'object';
+  else if (/color$/i.test(key) || /^gradient(From|To)$/i.test(key)) type = 'color';
+
+  const def: PropDef = { type, required: hasDefault } as PropDef;
+  const label = typeof field.label === 'string' ? sentence(field.label) : '';
+  if (label) def.description = label;
+  if (type === 'enum' && options.length > 0) def.options = options;
+  if (typeof field.min === 'number') def.min = field.min;
+  if (typeof field.max === 'number') def.max = field.max;
+  return def;
+}
+
+let completedBlocks = 0;
+let completedProps = 0;
+let unreadProps = 0;
+
+/**
+ * The props of the registry: those the meta declares, then those the block
+ * reads and the meta does not say. The metas were written before the blocks
+ * took their shared groups of fields, and lagged by hundreds of props (E04,
+ * open item 2). A prop the meta declares keeps what the meta says of it.
+ */
+function completeProps(declared: Record<string, PropDef>, block: Block | null): Record<string, PropDef> {
+  const out: Record<string, PropDef> = { ...declared };
+  if (!block) return out;
+  const before = Object.keys(out).length;
+  // Counted for the log: a data prop the block reads from its page, or a name the block no longer has.
+  if (before > 0) unreadProps += Object.keys(out).filter((key) => !(key in block.fields) && !(key in block.defaultProps)).length;
+  for (const [key, field] of Object.entries(block.fields)) {
+    if (!(key in out) && isPlainObject(field)) out[key] = propDefOf(key, field, key in block.defaultProps);
+  }
+  for (const [key, value] of Object.entries(block.defaultProps)) {
+    if (key in out || value === undefined) continue;
+    const type: PropDef['type'] =
+      typeof value === 'number' ? 'number' : typeof value === 'boolean' ? 'boolean' : Array.isArray(value) ? 'array' : isPlainObject(value) ? 'object' : 'string';
+    out[key] = { type, required: true } as PropDef;
+  }
+  const added = Object.keys(out).length - before;
+  // Counted for the log: what a meta left out and the block said.
+  if (added > 0 && before > 0) {
+    completedBlocks++;
+    completedProps += added;
   }
   return out;
 }
 
-const SKIP = Symbol('skip');
-
-function literalToValue(node: ts.Expression, sf: ts.SourceFile): unknown {
-  if (ts.isStringLiteralLike(node)) return node.text;
-  if (ts.isNumericLiteral(node)) return Number(node.text);
-  if (node.kind === ts.SyntaxKind.TrueKeyword) return true;
-  if (node.kind === ts.SyntaxKind.FalseKeyword) return false;
-  if (node.kind === ts.SyntaxKind.NullKeyword) return null;
-  if (ts.isPrefixUnaryExpression(node) && node.operator === ts.SyntaxKind.MinusToken) {
-    const inner = literalToValue(node.operand, sf);
-    return typeof inner === 'number' ? -inner : SKIP;
+/**
+ * The file of a block next to its meta. It is named after the block, or after
+ * the meta (`hero.meta.ts` for `Hero.tsx`), in the folder of the meta or in a
+ * folder of its own; a folder that holds one block gives that one. Null when
+ * there is none.
+ */
+function blockFileOf(metaPath: string, name: string): string | null {
+  const dir = dirname(metaPath);
+  const stem = basename(metaPath).replace(/\.meta\.ts$/, '');
+  const pascal = (text: string) => text.split(/[-_.]+/).map((part) => part.charAt(0).toUpperCase() + part.slice(1)).join('');
+  const fromStem = pascal(stem);
+  const candidates = [
+    join(dir, `${name}.tsx`),
+    join(dir, `${name}.ts`),
+    join(dir, `${fromStem}.tsx`),
+    join(dir, `${fromStem}.ts`),
+    join(dir, name, `${name}.tsx`),
+    join(dir, pascal(name), `${pascal(name)}.tsx`),
+    join(dir, fromStem, `${fromStem}.tsx`),
+  ];
+  for (const file of candidates) {
+    const sf = sourceOf(file);
+    if (sf && findConfig(sf)) return file;
   }
-  if (ts.isArrayLiteralExpression(node)) {
-    return node.elements.map((el) => literalToValue(el, sf)).filter((v) => v !== SKIP);
-  }
-  if (ts.isObjectLiteralExpression(node)) return objectLiteralToValue(node, sf);
-  // Identifiers, computed refs, template expressions with substitutions, etc.
-  return SKIP;
+  const blocks = readdirSync(dir)
+    .filter((entry) => entry.endsWith('.tsx'))
+    .map((entry) => join(dir, entry))
+    .filter((file) => findConfig(sourceOf(file)!));
+  return blocks.length === 1 ? blocks[0] : null;
 }
 
 function zodPropsToJsonSchema(props: Record<string, z.infer<typeof PropDefSchema>>): Record<string, unknown> {
@@ -493,13 +692,26 @@ async function main() {
     console.log(`[build-registry] auto-derived ${derivedCount} meta-less component(s)`);
   }
 
-  // Validate uniqueness
-  const seen = new Set<string>();
+  // Validate uniqueness. Consumers look a block up by name or by alias, so a
+  // name, an alias and another entry's name must never collide.
+  const names = new Set<string>();
   for (const e of entries) {
-    if (seen.has(e.name)) {
+    if (names.has(e.name)) {
       throw new Error(`Duplicate component name: ${e.name}`);
     }
-    seen.add(e.name);
+    names.add(e.name);
+  }
+  const aliasOwners = new Map<string, string>();
+  for (const e of entries) {
+    for (const alias of e.aliases) {
+      if (names.has(alias)) {
+        throw new Error(`Alias "${alias}" of ${e.name} is already a component name`);
+      }
+      if (aliasOwners.has(alias)) {
+        throw new Error(`Alias "${alias}" is declared by both ${aliasOwners.get(alias)} and ${e.name}`);
+      }
+      aliasOwners.set(alias, e.name);
+    }
   }
 
   // Sort + group
@@ -507,6 +719,15 @@ async function main() {
     if (a.category !== b.category) return a.category.localeCompare(b.category);
     return a.name.localeCompare(b.name);
   });
+
+  // Which pages hold each block comes from the one rule, not from a copy in a consumer (E09-T01).
+  // The backend reads only this file, so the rule travels in it: whole, with the page types
+  // of the old editors, which it still scopes.
+  for (const e of entries) e.pageTypes = pageTypesOfCategory(e.category);
+  const byPageType: Record<string, readonly string[]> = {};
+  for (const pageType of RULE_PAGE_TYPES) {
+    byPageType[pageType] = categoriesForPageType(pageType) as readonly string[];
+  }
 
   const byCategory: Record<string, CompiledEntry[]> = {};
   const byIntent: Record<string, CompiledEntry[]> = {};
@@ -524,6 +745,7 @@ async function main() {
     entries,
     byCategory,
     byIntent,
+    byPageType,
   };
 
   writeFileSync(join(DIST_DIR, 'registry.json'), JSON.stringify(registry, null, 2) + '\n');
@@ -532,9 +754,11 @@ async function main() {
 export const REGISTRY_VERSION = '1.0.0';
 export interface CompiledEntry {
   name: string;
+  aliases: string[];
   label: string;
   description: string;
   category: string;
+  pageTypes: string[];
   intent: string[];
   visualRole?: string;
   dataDeps: string[];
@@ -563,6 +787,8 @@ export interface CompiledRegistry {
   entries: CompiledEntry[];
   byCategory: Record<string, CompiledEntry[]>;
   byIntent: Record<string, CompiledEntry[]>;
+  /** The page types of a theme and the categories of blocks each holds: the one rule (E09-T01). */
+  byPageType: Record<string, readonly string[]>;
 }
 export const registry: CompiledRegistry = ${JSON.stringify(registry, null, 2)} as const;
 `;
@@ -571,6 +797,10 @@ export const registry: CompiledRegistry = ${JSON.stringify(registry, null, 2)} a
   console.log(
     `[build-registry] compiled ${entries.length} component(s) across ${Object.keys(byCategory).length} categor(ies)`,
   );
+  if (completedProps > 0) {
+    console.log(`[build-registry] completed ${completedProps} prop(s) from the blocks, in ${completedBlocks} meta(s) that did not declare them`);
+  }
+  console.log(`[build-registry] declared by a meta and on no block: ${unreadProps} (a data prop the block reads from its page, or a name the block no longer has)`);
 }
 
 main().catch((err) => {

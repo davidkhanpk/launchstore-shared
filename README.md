@@ -1,20 +1,99 @@
 # @launchstore/shared-puck
 
-> Single source of truth for Puck components and the AI capability registry,
-> shared between `launchstore-frontend` (Puck editor), `launchstore-storefront`
-> (renderer), and `launchstore` (backend AI registry).
+One implementation of every block a storefront page is built from, and the registry
+that says what each block is. Three apps take it:
 
-**This is a standalone git repository** (`launchstore-shared` was extracted from
-the `launchstore` monorepo on 2026-07-06 to give component versioning its own
-release cadence).
-
-## Consumers
-
-| App | What it imports | How |
+| App | What it takes | How |
 |---|---|---|
-| `launchstore-frontend` | Puck components + fields config + types | `npm` `file:../launchstore-shared` (dev) or `github:launchstore/shared-puck` (CI) |
-| `launchstore-storefront` | Puck components (renderer variant) — connects to live cart/product APIs | `file:` (dev) or `github:` (CI) |
-| `launchstore` (backend) | `dist/registry.json` — drives the AI prompt's "what can you build" knowledge | `file:` (dev) or `github:` (CI) |
+| `launchstore-frontend` (the dashboard) | the blocks, for the editors | `github:davidkhanpk/launchstore-shared#v<version>` |
+| `launchstore-storefront` | the blocks, to render a page | the same |
+| `launchstore` (the backend) | `dist/registry.json`, for the AI assistant and the theme page validator | the same |
+
+It is a repository of its own, so the blocks get a release of their own.
+
+## What a block is
+
+A block is one presentational implementation: a Puck `ComponentConfig` with its
+fields, its defaults and a `render` that draws what it is given. A block fetches
+nothing and knows no store.
+
+- **The storefront wraps `render`** to inject live data: a product grid lists the
+  products of the collection, a navigation reads the store's menu. Those wrappers
+  live in `launchstore-storefront/src/lib/puck/components/`.
+- **The dashboard re-exports the blocks** for its editors in
+  `components/page-builder/components/`. The theme editor rebuilds two of them in
+  `lib/theme-editor/editor-config.tsx`.
+- **The registry is the contract.** The backend does not run the blocks: it reads
+  `dist/registry.json` to know which block exists, which props it takes, and which
+  page types hold it.
+
+## Layout
+
+```
+src/
+├── index.ts                 the package root: every block, the design system, the theme helpers
+├── rsc.ts                   the entry for React Server Components: the pure modules only
+├── theme/
+│   ├── resolveColor.ts      a token path ("brand.primary") as a CSS variable
+│   ├── theme-bridge.ts      the typography and the layout of a theme as CSS
+│   └── default-tokens.ts    the default color tokens of a theme
+└── puck/
+    ├── page-type-scoping.ts which blocks belong on which page type of a theme
+    ├── payment-info.tsx     names and icons of payment providers
+    ├── design-system/       shared fields, options, outline icons, the shell of a section
+    └── components/
+        └── <category>/
+            ├── <Component>/
+            │   ├── <Component>.tsx       the block
+            │   ├── <component>.meta.ts   what the registry says of the block
+            │   ├── <component>.types.ts  its types and constants, for some blocks
+            │   └── index.ts
+            └── <Component>.tsx           a block that sits directly in the category
+```
+
+The category is the folder under `components/`: `homepage`, `product`, `collection`,
+`form`, `navigation`, and so on. It decides where a block is offered.
+
+## The registry
+
+`scripts/build-registry.ts` runs before every build and writes `dist/registry.json`
+and `dist/registry.d.ts`. For each block it holds one entry:
+
+- what the meta says: the name and its aliases, the label, a description, the
+  category, intents, search tags, which props carry copy and which take a theme
+  color;
+- `propSchema`: every prop the block reads, with its type and options;
+- `defaultProps`: the defaults of the block;
+- the drop zones it renders, and `pageTypes`, the page types of a theme that hold it.
+
+The entries are grouped three ways: `byCategory`, `byIntent` and `byPageType`.
+
+**A meta does not list what a block says of itself.** The build reads the block's
+source, following a shared group of fields into the module it comes from, and
+completes the meta with the block's fields and defaults. So the registry cannot lag
+behind a block. A meta adds what a block cannot say: a description, data props the
+block reads from its page, and the intents it is found by. The build prints how many
+props it completed.
+
+## Colors
+
+A prop that takes a color holds a hex value or the path of a token of the theme,
+as `brand.primary`. `resolveColor` turns a token path into its CSS variable and gives
+it the color of the token on the default theme as its fallback:
+`var(--theme-brand-primary, #000000)`. A theme sets its variables where it is shown,
+on the storefront and on the canvas of the theme editor. Elsewhere the fallback is
+what shows.
+
+## Server code
+
+- The root of the package evaluates every block. In a server module it is its entry
+  for React Server Components (`dist/rsc.js`, the `react-server` condition), which
+  holds the pure theme modules and the page-type rule only.
+- **Never import a block, or any value the entry does not list, from the package
+  root in a server module.** The build only warns, and the name is `undefined` when
+  the page runs.
+- `@launchstore/shared-puck/theme` is `resolveColor` and its two helpers, for any
+  module.
 
 ## Build
 
@@ -23,70 +102,28 @@ npm install
 npm run build
 ```
 
-Produces:
-- `dist/index.js` + `dist/index.d.ts` — main entry
-- `dist/registry.json` — AI capability registry (auto-generated by `scripts/build-registry.ts`)
+It builds the registry first, then compiles to `dist/`. `dist/` is committed: an
+install from GitHub does not build.
 
-## Layout
+## Add or change a block
 
-```
-src/
-└── puck/
-    └── components/
-        └── <category>/
-            └── <Component>/
-                ├── index.ts              ← public re-exports
-                ├── <Component>.tsx       ← editor variant (stub data, Puck editor)
-                ├── <Component>Client.tsx ← renderer variant (live APIs — storefront only)
-                ├── <component>.meta.ts   ← Puck field schema + AI capability descriptor
-                ├── <component>.fields.ts ← re-export from meta for legacy consumers
-                └── <component>.types.ts  ← zod schemas + TS types
-```
+1. Write the block in its category, with its fields and its defaults.
+2. Write its meta next to it: the name, the label, a description, the category and
+   the intents. Do not list the props there unless the meta must say something of
+   one the block does not.
+3. `npm run build`. The block is in the registry, on the page types its category
+   allows (`src/puck/page-type-scoping.ts`).
+4. In a consumer, a test checks that every block of the registry is registered.
 
-## Adding a component
+## Release
 
-1. Create the directory at `src/puck/components/<category>/<Component>/`
-2. Add `<component>.meta.ts` with the Puck field schema AND the AI capability descriptor
-3. Move the React component + add a `*Client.tsx` variant if it talks to live APIs
-4. Re-export from the local `index.ts`
-5. `npm run build` — registry auto-updates
-6. PR title: `feat(shared): add <Component>` — fires CI which validates registry shape
-
-See `MIGRATION.md` for the queue of components waiting to land here.
-
-## Adding a new consumer
-
-In the consumer's `package.json`:
-```json
-{
-  "dependencies": {
-    "@launchstore/shared-puck": "file:../launchstore-shared"
-  }
-}
-```
-
-In the consumer's `tsconfig.json`:
-```json
-{
-  "compilerOptions": {
-    "paths": {
-      "@launchstore/shared-puck": ["../launchstore-shared/dist/index.d.ts"],
-      "@launchstore/shared-puck/*": ["../launchstore-shared/dist/*"]
-    }
-  }
-}
-```
-
-CI swaps `file:` for `github:launchstore/shared-puck#v0.0.x`.
+`publish.bat` bumps the version, builds, commits `src/`, `dist/`, `package.json`
+and `package-lock.json`, tags, pushes, and installs the new version in the three
+consumers. It stops before it changes anything while another file is modified:
+commit those first. Agents never run it; the owner of the repository does.
 
 ## CI
 
-GitHub Actions at `.github/workflows/ci.yml` — runs `npm run build` on every PR
-to `main`, fails if `dist/registry.json` shape is invalid (no missing fields, no
-duplicate component IDs).
-
-## Versioning
-
-Currently `0.0.1` (WIP). Bump manually in `package.json` when shipping a batch
-of components. No semver enforcement yet — add `changesets` or `release-please`
-when release cadence stabilizes.
+GitHub Actions at `.github/workflows/ci.yml` builds the package on every push to
+`main` and every pull request, and fails when `dist/registry.json` is not the shape
+above.

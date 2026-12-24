@@ -12,6 +12,10 @@ setlocal enabledelayedexpansion
 :: install step — every release ships the new version to every consumer
 :: automatically.
 ::
+:: The release commit stages only src/, dist/, package.json and
+:: package-lock.json. If any other file is modified or untracked, the script
+:: stops before it changes anything. Commit or stash those files first.
+::
 :: Usage:
 ::   publish.bat              [default: patch bump + install in all consumers]
 ::   publish.bat patch        [explicit patch bump]
@@ -56,19 +60,48 @@ echo   cwd: %ROOT_DIR%
 echo ============================================================
 echo.
 
-:: ---- Step 1: Bump version in package.json ---------------------------
-echo [1/6] Bumping version ...
+:: ---- Step 1: Refuse to release with unrelated changes ----------------
+:: The release commit stages only src/, dist/, package.json and
+:: package-lock.json. Anything else that is modified or untracked stops the
+:: script here, before the version is bumped, so unrelated work is never
+:: swept into a release commit.
+echo [1/7] Checking for changes outside the release paths ...
+set "UNRELATED_FILE=%TEMP%\launchstore-shared-unrelated.txt"
+git status --porcelain -- . ":(exclude)src" ":(exclude)dist" ":(exclude)package.json" ":(exclude)package-lock.json" > "%UNRELATED_FILE%"
+if errorlevel 1 (
+    echo [FAIL] git status failed
+    del "%UNRELATED_FILE%" >nul 2>&1
+    exit /b 1
+)
+set "UNRELATED_SIZE=0"
+for %%F in ("%UNRELATED_FILE%") do set "UNRELATED_SIZE=%%~zF"
+if not "!UNRELATED_SIZE!"=="0" (
+    echo [FAIL] Changes outside the release paths. Nothing was changed.
+    echo        Commit or stash these first:
+    echo.
+    type "%UNRELATED_FILE%"
+    echo.
+    echo        Release paths: src/, dist/, package.json, package-lock.json
+    del "%UNRELATED_FILE%" >nul 2>&1
+    exit /b 1
+)
+del "%UNRELATED_FILE%" >nul 2>&1
+echo        [OK] no unrelated changes
+echo.
+
+:: ---- Step 2: Bump version in package.json ---------------------------
+echo [2/7] Bumping version ...
 for /f "tokens=*" %%i in ('node -e "var p=require('./package.json');var v=p.version.split('.').map(Number);if(process.argv[1]==='major')v[0]++;else if(process.argv[1]==='minor')v[1]++;else v[2]++;var nv=v.join('.');p.version=nv;require('fs').writeFileSync('package.json',JSON.stringify(p,null,2)+'\n');console.log(nv);" %BUMP_TYPE%') do set "NEW_VERSION=%%i"
 if !errorlevel! neq 0 goto :fail
 echo        new version: %NEW_VERSION%
 echo.
 
-:: ---- Step 2: npm run build ------------------------------------------
+:: ---- Step 3: npm run build ------------------------------------------
 if "%SHOULD_BUILD%"=="1" goto :run_build
-echo [2/6] Skipping npm run build (--skip-build)
+echo [3/7] Skipping npm run build (--skip-build)
 goto :build_done
 :run_build
-echo [2/6] Running npm run build ...
+echo [3/7] Running npm run build ...
 :: Always clean first — `tsc` is incremental and a stale tsconfig.tsbuildinfo
 :: can otherwise cause it to emit NOTHING, shipping an empty dist/.
 call npm run clean
@@ -83,10 +116,13 @@ echo        [OK] dist/ built
 :build_done
 echo.
 
-:: ---- Step 3: git add + commit ---------------------------------------
-echo [3/6] Committing changes ...
+:: ---- Step 4: git add + commit ---------------------------------------
+:: Stage the release paths by name. Never `git add -A` here: it sweeps
+:: unrelated in-flight work into the release commit. Step 1 has already
+:: confirmed that nothing else is dirty.
+echo [4/7] Committing changes ...
 set "COMMIT_MSG=chore: release v%NEW_VERSION%"
-git add -A
+git add -- src dist package.json package-lock.json
 if !errorlevel! neq 0 (
     echo [FAIL] git add failed
     exit /b 1
@@ -99,9 +135,9 @@ if !errorlevel! neq 0 (
 )
 echo.
 
-:: ---- Step 4: git tag -----------------------------------------------
-echo [4/6] Tagging v%NEW_VERSION% ...
+:: ---- Step 5: git tag -----------------------------------------------
 :: Use -a -m before the tag name so Windows git parses args correctly.
+echo [5/7] Tagging v%NEW_VERSION% ...
 git tag -a v%NEW_VERSION% -m "Release v%NEW_VERSION%"
 if !errorlevel! neq 0 (
     echo [FAIL] git tag failed
@@ -110,9 +146,9 @@ if !errorlevel! neq 0 (
 echo        [OK] tag created
 echo.
 
-:: ---- Step 5: git push (branch + tag) -------------------------------
+:: ---- Step 6: git push (branch + tag) -------------------------------
 if "%SHOULD_PUSH%"=="0" goto :skip_push
-echo [5/6] Pushing to origin ...
+echo [6/7] Pushing to origin ...
 for /f "tokens=*" %%b in ('git rev-parse --abbrev-ref HEAD') do set "BRANCH=%%b"
 echo        pushing branch: %BRANCH%
 git push origin %BRANCH%
@@ -129,11 +165,11 @@ if !errorlevel! neq 0 (
 echo.
 goto :install_phase
 :skip_push
-echo [5/6] Skipping push, --no-push was set
+echo [6/7] Skipping push, --no-push was set
 echo.
 :install_phase
 
-:: ---- Step 6: Focused install of @launchstore/shared-puck in every consumer -----
+:: ---- Step 7: Focused install of @launchstore/shared-puck in every consumer -----
 :: Always runs. Every publish ships the new version to every consumer
 :: without manual intervention. We use `npm install @launchstore/shared-puck@<spec>`
 :: (NOT a bare `npm install`) — this updates only the one package entry in
@@ -143,7 +179,7 @@ echo.
 ::
 :: The backend gets --legacy-peer-deps to work around the zod 3 vs 4 peer
 :: dep conflict with @langchain.
-echo [6/6] Installing v%NEW_VERSION% in consumer repos ...
+echo [7/7] Installing v%NEW_VERSION% in consumer repos ...
 echo.
 set "HAD_FAIL=0"
 set "SHARED_SPEC=@launchstore/shared-puck@github:davidkhanpk/launchstore-shared#v%NEW_VERSION%"

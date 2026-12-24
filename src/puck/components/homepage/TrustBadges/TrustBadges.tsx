@@ -10,33 +10,23 @@ import {
   RADIUS_OPTIONS,
 } from '../../../design-system';
 import type { TrustBadgesProps, TrustBadgeItem } from './trustbadges.types';
+import { OutlineIcon } from '../../../design-system/OutlineIcon';
 
-/**
- * TrustBadges emoji icon dictionary (13 icons — see fields config below for
- * the canonical list). Drift decision: storefront had 13, frontend had 10
- * (missing card, shield, refresh, support). Shared uses 13 = superset.
- */
-const ICON_EMOJI: Record<string, string> = {
-  truck: '🚚', lock: '🔒', return: '↩️', star: '⭐',
-  card: '💳', package: '📦', check: '✓', chat: '💬',
-  globe: '🌍', lightning: '⚡', shield: '🛡️', refresh: '🔄',
-  support: '🎧',
-};
-
+// The names are those the badges stored while the icons were emoji (E05, open item 5).
 const ICON_OPTIONS = [
-  { label: '🚚 Truck (Free Shipping)', value: 'truck' },
-  { label: '🔒 Lock (Secure)', value: 'lock' },
-  { label: '↩️ Return (Easy Returns)', value: 'return' },
-  { label: '⭐ Star (Quality)', value: 'star' },
-  { label: '💳 Card (Payment)', value: 'card' },
-  { label: '📦 Package', value: 'package' },
-  { label: '✓ Check (Verified)', value: 'check' },
-  { label: '💬 Chat (Support)', value: 'chat' },
-  { label: '🌍 Globe (Worldwide)', value: 'globe' },
-  { label: '⚡ Lightning (Fast)', value: 'lightning' },
-  { label: '🛡️ Shield (Protected)', value: 'shield' },
-  { label: '🔄 Refresh (Update)', value: 'refresh' },
-  { label: '🎧 Support (24/7)', value: 'support' },
+  { label: 'Truck (Free Shipping)', value: 'truck' },
+  { label: 'Lock (Secure)', value: 'lock' },
+  { label: 'Return (Easy Returns)', value: 'return' },
+  { label: 'Star (Quality)', value: 'star' },
+  { label: 'Card (Payment)', value: 'card' },
+  { label: 'Package', value: 'package' },
+  { label: 'Check (Verified)', value: 'check' },
+  { label: 'Chat (Support)', value: 'chat' },
+  { label: 'Globe (Worldwide)', value: 'globe' },
+  { label: 'Lightning (Fast)', value: 'lightning' },
+  { label: 'Shield (Protected)', value: 'shield' },
+  { label: 'Refresh (Update)', value: 'refresh' },
+  { label: 'Support (24/7)', value: 'support' },
 ];
 
 // Static lookup for responsive column classes so Tailwind can see them
@@ -279,7 +269,7 @@ export const TrustBadges: ComponentConfig<TrustBadgesProps> = {
                   className={`text-4xl ${layout === 'stacked' ? 'mr-4' : 'mb-3'}`}
                   style={{ color: badge.iconColor }}
                 >
-                  {ICON_EMOJI[badge.icon] || '✓'}
+                  <OutlineIcon name={badge.icon} />
                 </div>
                 <div className={layout === 'stacked' ? 'flex-1' : ''}>
                   <h3 className="font-semibold text-base mb-1" style={fgStyle}>

@@ -87,8 +87,8 @@ export * from './layout/Columns';
 export * from './layout/Section';
 export * from './layout/FlexRow';
 export * from './layout/FlexColumn';
-export * from './layout/Header';
-export * from './layout/Footer';
+// layout/Header and layout/Footer removed — neither consumer registers them;
+// headers and footers are composed from the navigation and footer blocks.
 export * from './footer/ContactInfo';
 export * from './footer/Copyright';
 export * from './footer/SocialIcons';

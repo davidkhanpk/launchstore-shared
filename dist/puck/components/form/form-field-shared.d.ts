@@ -14,7 +14,12 @@ export declare const FIELD_WIDTH_OPTIONS: {
 }[];
 /** Fields shared by every input component. */
 export declare const commonInputFields: Record<string, Field>;
-/** Default props matching commonInputFields. */
+/**
+ * Default props matching commonInputFields. The colors are tokens of the
+ * theme, so a field follows the theme it is shown in until a merchant sets a
+ * color of its own (E08-T03). Before, they were the fixed colors the default
+ * theme gives those tokens.
+ */
 export declare const commonInputDefaultProps: {
     label: string;
     helpText: string;

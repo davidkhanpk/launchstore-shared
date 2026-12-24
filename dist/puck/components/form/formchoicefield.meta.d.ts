@@ -7,7 +7,7 @@ export declare const formChoiceFieldMeta: {
     readonly visualRole: "block";
     readonly dataDeps: readonly [];
     readonly copyFields: readonly ["label", "helpText"];
-    readonly themeable: readonly ["labelColor", "accentColor"];
+    readonly themeable: readonly ["labelColor", "accentColor", "inputBackgroundColor", "inputBorderColor", "focusBorderColor"];
     readonly a11yRisk: "medium";
     readonly a11yNotes: "Real <input type=\"radio\">/type=\"checkbox\">. ColorField → text+resolveColor.";
     readonly mobileBehavior: "responsive";

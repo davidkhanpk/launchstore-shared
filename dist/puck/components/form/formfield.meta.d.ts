@@ -7,7 +7,7 @@ export declare const formFieldMeta: {
     readonly visualRole: "inline";
     readonly dataDeps: readonly [];
     readonly copyFields: readonly ["label", "placeholder", "helpText"];
-    readonly themeable: readonly ["labelColor", "inputBackground", "borderColor"];
+    readonly themeable: readonly ["labelColor", "inputBackgroundColor", "inputTextColor", "inputBorderColor", "focusBorderColor"];
     readonly a11yRisk: "low";
     readonly a11yNotes: "Real <input>/<textarea> with type. Required indicator via red asterisk. ColorField → text+resolveColor.";
     readonly mobileBehavior: "responsive";

@@ -46,7 +46,7 @@ export const FormChoiceField: ComponentConfig<FormChoiceFieldProps> = {
   defaultProps: {
     choiceType: 'radio',
     options: [{ label: 'Option 1' }, { label: 'Option 2' }, { label: 'Option 3' }],
-    accentColor: '#2563eb',
+    accentColor: 'brand.accent',
     ...commonInputDefaultProps,
   },
   render: (props: FormChoiceFieldProps) => (

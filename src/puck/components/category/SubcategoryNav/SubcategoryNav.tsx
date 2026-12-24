@@ -34,7 +34,11 @@ export const SubcategoryNav: ComponentConfig<SubcategoryNavProps> = {
     alignment: 'center',
   },
   render: ({ layout, alignment, items }) => {
-    const list = items && items.length > 0 ? items : PLACEHOLDER;
+    // The placeholder is for the editor, where nobody gives the block its
+    // items. A list that is given and is empty, as the storefront gives it
+    // when a category has no subcategories, shows nothing.
+    if (items !== undefined && items.length === 0) return <></>;
+    const list = items ?? PLACEHOLDER;
     const isVertical = layout === 'vertical';
     const isPills = layout === 'pills';
     return (

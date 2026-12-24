@@ -22,7 +22,7 @@ export const FormHeading = {
         fontWeight: 'semibold',
         textAlign: 'left',
         lineHeight: 'normal',
-        textColor: '#111827',
+        textColor: 'text.primary',
         marginBottom: '2',
     },
     render: ({ text, fontSize, fontWeight, textAlign, lineHeight, textColor, marginBottom }) => (_jsx("p", { className: `text-${fontSize} font-${fontWeight} text-${textAlign} leading-${lineHeight} mb-${marginBottom}`, style: { color: resolveColor(textColor) }, children: text })),

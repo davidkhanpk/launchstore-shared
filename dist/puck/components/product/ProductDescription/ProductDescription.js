@@ -51,7 +51,10 @@ export const ProductDescription = {
                 overflow: 'hidden',
             }
             : { color };
-        if (!product || !product.description) {
+        // The placeholder is for the editor, where nobody gives the block a product.
+        // The storefront gives it one, null when the page has none; a product
+        // without a description shows nothing.
+        if (product === undefined) {
             const placeholderStyle = {
                 ...contentStyle,
                 color: '#9ca3af',
@@ -59,6 +62,8 @@ export const ProductDescription = {
             };
             return (_jsx("div", { className: className, style: placeholderStyle, children: PLACEHOLDER }));
         }
+        if (!product || !product.description)
+            return _jsx(_Fragment, {});
         return (_jsx("div", { className: className, style: contentStyle, dangerouslySetInnerHTML: { __html: product.description } }));
     },
 };

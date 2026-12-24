@@ -1,5 +1,7 @@
 import type { ComponentConfig } from '@puckeditor/core';
 export interface FormEmbedProps {
+    /** The theme slot the form sits in, such as "contact". The storefront shows the store's form in that slot. Read before `formId`. */
+    formKey?: string;
     formId: string;
     maxWidth: string;
     paddingX: string;

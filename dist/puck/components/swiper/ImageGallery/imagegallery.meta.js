@@ -1,5 +1,7 @@
 export const imageGalleryMeta = {
     name: 'ImageGallery',
+    // The editor registers this block as ProductImageGallery.
+    aliases: ['ProductImageGallery'],
     label: 'Image Gallery (Swiper)',
     description: 'Standalone product image gallery with standard/thumbnails/grid layouts, optional zoom, navigation, and pagination. Reads images from the `images` prop (consumer wrapper injects product.images). Uses the shared SwiperBase utility for unified config across all swiper components.',
     category: 'swiper',

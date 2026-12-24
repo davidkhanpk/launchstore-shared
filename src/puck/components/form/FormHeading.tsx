@@ -43,7 +43,7 @@ export const FormHeading: ComponentConfig<FormHeadingProps> = {
     fontWeight: 'semibold',
     textAlign: 'left',
     lineHeight: 'normal',
-    textColor: '#111827',
+    textColor: 'text.primary',
     marginBottom: '2',
   },
   render: ({ text, fontSize, fontWeight, textAlign, lineHeight, textColor, marginBottom }: FormHeadingProps) => (

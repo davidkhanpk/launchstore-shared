@@ -55,7 +55,10 @@ export const CategoryGrid: ComponentConfig<CategoryGridProps> = {
     cardStyle: 'standard',
   },
   render: ({ columns, gap, showImages, showCounts, showDescriptions, cardStyle, categories }) => {
-    const items = categories && categories.length > 0 ? categories : PLACEHOLDER;
+    // The placeholder is for the editor, where nobody gives the block its
+    // categories. A list that is given and is empty shows nothing.
+    if (categories !== undefined && categories.length === 0) return <></>;
+    const items = categories ?? PLACEHOLDER;
 
     const makePlaceholder = (name: string) =>
       `data:image/svg+xml,${encodeURIComponent(

@@ -87,7 +87,10 @@ export const ProductDescription: ComponentConfig<ProductDescriptionWithProduct> 
         }
       : { color };
 
-    if (!product || !product.description) {
+    // The placeholder is for the editor, where nobody gives the block a product.
+    // The storefront gives it one, null when the page has none; a product
+    // without a description shows nothing.
+    if (product === undefined) {
       const placeholderStyle: React.CSSProperties = {
         ...contentStyle,
         color: '#9ca3af',
@@ -99,6 +102,8 @@ export const ProductDescription: ComponentConfig<ProductDescriptionWithProduct> 
         </div>
       );
     }
+
+    if (!product || !product.description) return <></>;
 
     return (
       <div

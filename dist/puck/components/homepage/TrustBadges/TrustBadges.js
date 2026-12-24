@@ -2,31 +2,22 @@
 import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
 import { resolveColor } from '../../../../theme/resolveColor';
 import { SectionShell, sharedBackgroundFields, sharedSectionLayoutFields, RADIUS_OPTIONS, } from '../../../design-system';
-/**
- * TrustBadges emoji icon dictionary (13 icons — see fields config below for
- * the canonical list). Drift decision: storefront had 13, frontend had 10
- * (missing card, shield, refresh, support). Shared uses 13 = superset.
- */
-const ICON_EMOJI = {
-    truck: '🚚', lock: '🔒', return: '↩️', star: '⭐',
-    card: '💳', package: '📦', check: '✓', chat: '💬',
-    globe: '🌍', lightning: '⚡', shield: '🛡️', refresh: '🔄',
-    support: '🎧',
-};
+import { OutlineIcon } from '../../../design-system/OutlineIcon';
+// The names are those the badges stored while the icons were emoji (E05, open item 5).
 const ICON_OPTIONS = [
-    { label: '🚚 Truck (Free Shipping)', value: 'truck' },
-    { label: '🔒 Lock (Secure)', value: 'lock' },
-    { label: '↩️ Return (Easy Returns)', value: 'return' },
-    { label: '⭐ Star (Quality)', value: 'star' },
-    { label: '💳 Card (Payment)', value: 'card' },
-    { label: '📦 Package', value: 'package' },
-    { label: '✓ Check (Verified)', value: 'check' },
-    { label: '💬 Chat (Support)', value: 'chat' },
-    { label: '🌍 Globe (Worldwide)', value: 'globe' },
-    { label: '⚡ Lightning (Fast)', value: 'lightning' },
-    { label: '🛡️ Shield (Protected)', value: 'shield' },
-    { label: '🔄 Refresh (Update)', value: 'refresh' },
-    { label: '🎧 Support (24/7)', value: 'support' },
+    { label: 'Truck (Free Shipping)', value: 'truck' },
+    { label: 'Lock (Secure)', value: 'lock' },
+    { label: 'Return (Easy Returns)', value: 'return' },
+    { label: 'Star (Quality)', value: 'star' },
+    { label: 'Card (Payment)', value: 'card' },
+    { label: 'Package', value: 'package' },
+    { label: 'Check (Verified)', value: 'check' },
+    { label: 'Chat (Support)', value: 'chat' },
+    { label: 'Globe (Worldwide)', value: 'globe' },
+    { label: 'Lightning (Fast)', value: 'lightning' },
+    { label: 'Shield (Protected)', value: 'shield' },
+    { label: 'Refresh (Update)', value: 'refresh' },
+    { label: 'Support (24/7)', value: 'support' },
 ];
 // Static lookup for responsive column classes so Tailwind can see them
 // at build time (dynamic `md:grid-cols-${n}` template literals are purged).
@@ -162,7 +153,7 @@ export const TrustBadges = {
                             ? `grid-cols-1 ${COLS[columns] || COLS['4']}`
                             : layout === 'grid'
                                 ? `grid-cols-2 ${COLS[columns] || COLS['4']}`
-                                : 'grid-cols-1 max-w-md mx-auto'}`, children: (badges || []).map((badge) => (_jsxs("div", { className: `flex ${layout === 'stacked' ? 'flex-row items-center' : 'flex-col items-center'} ${TEXT_ALIGN_CLASSES[contentAlign || 'center'] || 'text-center'} ${RADIUS_CLASSES[borderRadius || 'none'] || 'rounded-none'} p-4 transition-transform hover:scale-105`, children: [_jsx("div", { className: `text-4xl ${layout === 'stacked' ? 'mr-4' : 'mb-3'}`, style: { color: badge.iconColor }, children: ICON_EMOJI[badge.icon] || '✓' }), _jsxs("div", { className: layout === 'stacked' ? 'flex-1' : '', children: [_jsx("h3", { className: "font-semibold text-base mb-1", style: fgStyle, children: badge.title }), _jsx("p", { className: "text-sm opacity-75", style: fgStyle, children: badge.description })] })] }, badge.id))) })] }) }));
+                                : 'grid-cols-1 max-w-md mx-auto'}`, children: (badges || []).map((badge) => (_jsxs("div", { className: `flex ${layout === 'stacked' ? 'flex-row items-center' : 'flex-col items-center'} ${TEXT_ALIGN_CLASSES[contentAlign || 'center'] || 'text-center'} ${RADIUS_CLASSES[borderRadius || 'none'] || 'rounded-none'} p-4 transition-transform hover:scale-105`, children: [_jsx("div", { className: `text-4xl ${layout === 'stacked' ? 'mr-4' : 'mb-3'}`, style: { color: badge.iconColor }, children: _jsx(OutlineIcon, { name: badge.icon }) }), _jsxs("div", { className: layout === 'stacked' ? 'flex-1' : '', children: [_jsx("h3", { className: "font-semibold text-base mb-1", style: fgStyle, children: badge.title }), _jsx("p", { className: "text-sm opacity-75", style: fgStyle, children: badge.description })] })] }, badge.id))) })] }) }));
     },
 };
 export default TrustBadges;

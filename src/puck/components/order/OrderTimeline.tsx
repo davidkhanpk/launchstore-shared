@@ -1,6 +1,7 @@
 import React from 'react';
 import type { ComponentConfig } from '@puckeditor/core';
 import type { Field } from '@puckeditor/core';
+import { OutlineIcon } from '../../design-system/OutlineIcon';
 
 const RADIO_YES_NO = [{ label: 'Yes', value: true }, { label: 'No', value: false }];
 
@@ -136,7 +137,7 @@ export const OrderTimeline: ComponentConfig<OrderTimelineWithData> = {
                     {style === 'detailed' && step.completed && (
                       <div className="mt-3 bg-gray-50 rounded-lg p-3 text-xs text-gray-600">
                         <p>✓ Status updated successfully</p>
-                        {step.id === 'shipped' && <p className="mt-1">📦 Package handed to carrier</p>}
+                        {step.id === 'shipped' && <p className="mt-1"><OutlineIcon name="package" className="mr-1" />Package handed to carrier</p>}
                       </div>
                     )}
                   </div>

@@ -1,2 +1,45 @@
-export const formContainerMeta = { name: 'FormContainer', label: 'Form Container', description: 'Form container with DropZone for FormField/FormHeading/FormDivider children. Theme tokens via resolveColor.', category: 'form', intent: ['form', 'container'], visualRole: 'block', dataDeps: ['children (Puck DropZone)'], copyFields: ['submitButtonText', 'successMessage'], themeable: ['backgroundColor'], a11yRisk: 'low', a11yNotes: 'Container with Puck DropZone. ColorField replaced with text+resolveColor().', mobileBehavior: 'responsive', searchTags: ['form', 'container', 'dropzone'], props: { formId: { type: 'string', required: true }, formName: { type: 'string', required: true }, submitButtonText: { type: 'string', required: true }, successMessage: { type: 'string', required: true }, padding: { type: 'enum', options: ['none', 'sm', 'md', 'lg', 'xl'], required: true }, backgroundColor: { type: 'string', required: true }, borderRadius: { type: 'enum', options: ['none', 'sm', 'md', 'lg', 'xl'], required: true }, maxWidth: { type: 'enum', options: ['sm', 'md', 'lg', 'xl', 'full'], required: true } } };
+export const formContainerMeta = {
+    name: 'FormContainer',
+    label: 'Form Container',
+    description: 'Form container with DropZone for FormField/FormHeading/FormDivider children. Theme tokens via resolveColor.',
+    category: 'form',
+    intent: ['form', 'container'],
+    visualRole: 'block',
+    dataDeps: ['children (Puck DropZone)'],
+    copyFields: [],
+    themeable: ['backgroundColor', 'borderColor'],
+    a11yRisk: 'low',
+    a11yNotes: 'Container with Puck DropZone. ColorField replaced with text+resolveColor().',
+    mobileBehavior: 'responsive',
+    searchTags: ['form', 'container', 'dropzone'],
+    props: {
+        maxWidth: {
+            type: 'enum',
+            options: ['full', 'sm', 'md', 'lg', 'xl', '2xl'],
+            required: true,
+            description: 'Max width.',
+        },
+        gap: { type: 'enum', options: ['0', '1', '2', '4', '6', '8'], required: true, description: 'Field spacing.' },
+        paddingX: { type: 'enum', options: ['0', '1', '2', '4', '6', '8'], required: true, description: 'Padding X.' },
+        paddingY: { type: 'enum', options: ['0', '1', '2', '4', '6', '8'], required: true, description: 'Padding Y.' },
+        marginTop: { type: 'enum', options: ['0', '1', '2', '4', '6', '8'], required: true, description: 'Margin top.' },
+        marginBottom: {
+            type: 'enum',
+            options: ['0', '1', '2', '4', '6', '8'],
+            required: true,
+            description: 'Margin bottom.',
+        },
+        backgroundColor: { type: 'color', required: true, description: 'Background color (token or hex).' },
+        borderWidth: { type: 'enum', options: ['0', '', '2', '4'], required: true, description: 'Border width.' },
+        borderColor: { type: 'color', required: true, description: 'Border color (token or hex).' },
+        borderRadius: {
+            type: 'enum',
+            options: ['none', 'sm', 'md', 'lg', 'xl', 'full'],
+            required: true,
+            description: 'Border radius.',
+        },
+        shadow: { type: 'enum', options: ['none', 'sm', 'md', 'lg', 'xl'], required: true, description: 'Shadow.' },
+        formId: { type: 'string', required: true, description: 'The form the block belongs to. The page sets it.' },
+    },
+};
 //# sourceMappingURL=formcontainer.meta.js.map

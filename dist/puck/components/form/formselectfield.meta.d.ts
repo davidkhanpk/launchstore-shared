@@ -7,7 +7,7 @@ export declare const formSelectFieldMeta: {
     readonly visualRole: "inline";
     readonly dataDeps: readonly [];
     readonly copyFields: readonly ["label", "placeholder", "helpText"];
-    readonly themeable: readonly ["labelColor", "inputBackground", "borderColor"];
+    readonly themeable: readonly ["labelColor", "inputBackgroundColor", "inputTextColor", "inputBorderColor", "focusBorderColor"];
     readonly a11yRisk: "low";
     readonly a11yNotes: "Real <select> with <option> children. ColorField → text+resolveColor.";
     readonly mobileBehavior: "responsive";

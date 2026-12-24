@@ -16,4 +16,8 @@ export * from './puck/payment-info';
 export { resolveColor, resolveColors, isTokenPath } from './theme/resolveColor';
 export { buildThemeBridgeCSS, buildWebfontHref } from './theme/theme-bridge';
 export type { ThemeBridgeTypography, ThemeBridgeLayout } from './theme/theme-bridge';
+export { PAGE_TYPE_CATEGORIES, RULE_PAGE_TYPES, THEME_PAGE_TYPES, categoriesForPageType, isCategoryOnPageType, pageTypesOfCategory } from './puck/page-type-scoping';
+export type { ThemePageType } from './puck/page-type-scoping';
+export { BASE_TOKEN_GROUPS, DEFAULT_THEME_TOKENS, effectiveThemeTokens, themeTokensOf, themeTokensToCSSVars } from './theme/default-tokens';
+export type { ThemeTokenTree } from './theme/default-tokens';
 //# sourceMappingURL=index.d.ts.map

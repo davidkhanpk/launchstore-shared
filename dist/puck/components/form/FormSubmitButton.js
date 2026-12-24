@@ -42,9 +42,10 @@ export const FormSubmitButton = {
         successRedirectUrl: '',
         fontSize: 'sm',
         fontWeight: 'semibold',
-        backgroundColor: '#111827',
-        textColor: '#ffffff',
-        hoverBackgroundColor: '#1f2937',
+        // Tokens of the theme, so the button follows the theme it is shown in (E08-T03).
+        backgroundColor: 'brand.primary',
+        textColor: 'text.inverse',
+        hoverBackgroundColor: 'brand.secondary',
         borderRadius: 'md',
         shadow: 'sm',
         paddingX: '4',

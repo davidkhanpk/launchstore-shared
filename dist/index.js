@@ -15,4 +15,8 @@ export * from './puck/components';
 export * from './puck/payment-info';
 export { resolveColor, resolveColors, isTokenPath } from './theme/resolveColor';
 export { buildThemeBridgeCSS, buildWebfontHref } from './theme/theme-bridge';
+// Which blocks belong on which page: the one rule, for the editor, the storefront and the backend (D57).
+export { PAGE_TYPE_CATEGORIES, RULE_PAGE_TYPES, THEME_PAGE_TYPES, categoriesForPageType, isCategoryOnPageType, pageTypesOfCategory } from './puck/page-type-scoping';
+// The default color tokens of a theme: the one copy (D57).
+export { BASE_TOKEN_GROUPS, DEFAULT_THEME_TOKENS, effectiveThemeTokens, themeTokensOf, themeTokensToCSSVars } from './theme/default-tokens';
 //# sourceMappingURL=index.js.map

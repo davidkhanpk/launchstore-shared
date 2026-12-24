@@ -1,4 +1,4 @@
-import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
+import { Fragment as _Fragment, jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
 const GAP = { sm: 'gap-2', md: 'gap-4', lg: 'gap-6', xl: 'gap-8', '2xl': 'gap-12' };
 const COLS = { 2: 'grid-cols-2', 3: 'grid-cols-2 md:grid-cols-3', 4: 'grid-cols-2 md:grid-cols-4', 5: 'grid-cols-2 md:grid-cols-5', 6: 'grid-cols-3 md:grid-cols-6' };
 const CARD = {
@@ -39,7 +39,11 @@ export const CategoryGrid = {
         cardStyle: 'standard',
     },
     render: ({ columns, gap, showImages, showCounts, showDescriptions, cardStyle, categories }) => {
-        const items = categories && categories.length > 0 ? categories : PLACEHOLDER;
+        // The placeholder is for the editor, where nobody gives the block its
+        // categories. A list that is given and is empty shows nothing.
+        if (categories !== undefined && categories.length === 0)
+            return _jsx(_Fragment, {});
+        const items = categories ?? PLACEHOLDER;
         const makePlaceholder = (name) => `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400"><rect width="400" height="400" fill="#f3f4f6"/><text x="50%" y="50%" font-size="48" fill="#d1d5db" text-anchor="middle" dy=".35em" font-family="sans-serif">${(name || '?')[0]}</text></svg>`)}`;
         return (_jsx("div", { className: `grid ${COLS[columns] || COLS[4]} ${GAP[gap] || 'gap-6'}`, children: items.map((cat) => {
                 const placeholder = makePlaceholder(cat.name);

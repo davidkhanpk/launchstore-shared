@@ -3,23 +3,19 @@ import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
 import { useState, useEffect, useRef } from 'react';
 import { resolveColor } from '../../../../theme/resolveColor';
 import { SectionShell, sharedBackgroundFields, sharedSectionLayoutFields, RADIUS_OPTIONS, } from '../../../design-system';
-/** Emoji icon dictionary for StatsSection icons. */
-const ICON_EMOJI = {
-    people: '👥', star: '⭐', trophy: '🏆', briefcase: '💼',
-    globe: '🌍', package: '📦', target: '🎯', diamond: '💎',
-    rocket: '🚀', check: '✓',
-};
+import { OutlineIcon } from '../../../design-system/OutlineIcon';
+// The names are those the statistics stored while the icons were emoji (E05, open item 5).
 const ICON_OPTIONS = [
-    { label: '👥 People', value: 'people' },
-    { label: '⭐ Star', value: 'star' },
-    { label: '🏆 Trophy', value: 'trophy' },
-    { label: '💼 Briefcase', value: 'briefcase' },
-    { label: '🌍 Globe', value: 'globe' },
-    { label: '📦 Package', value: 'package' },
-    { label: '🎯 Target', value: 'target' },
-    { label: '💎 Diamond', value: 'diamond' },
-    { label: '🚀 Rocket', value: 'rocket' },
-    { label: '✓ Check', value: 'check' },
+    { label: 'People', value: 'people' },
+    { label: 'Star', value: 'star' },
+    { label: 'Trophy', value: 'trophy' },
+    { label: 'Briefcase', value: 'briefcase' },
+    { label: 'Globe', value: 'globe' },
+    { label: 'Package', value: 'package' },
+    { label: 'Bar chart (Target)', value: 'target' },
+    { label: 'Sparkles (Premium)', value: 'diamond' },
+    { label: 'Trend (Growth)', value: 'rocket' },
+    { label: 'Check', value: 'check' },
 ];
 // Static lookups so Tailwind can see the classes at build time.
 const RADIUS_CLASSES = {
@@ -150,7 +146,7 @@ export const StatsSection = {
                                     'grid-cols-2 md:grid-cols-4'}`, children: (stats || []).map((stat, index) => {
                                 const isLast = index === (stats || []).length - 1;
                                 const borderClass = showDividers && !isLast ? 'md:border-r border-gray-200' : '';
-                                return (_jsxs("div", { className: `relative ${borderClass} ${RADIUS_CLASSES[borderRadius || 'md'] || 'rounded-md'} p-6`, children: [_jsx("div", { className: "text-4xl mb-2", style: { color: stat.iconColor }, children: ICON_EMOJI[stat.icon] || '📊' }), _jsx("div", { className: "text-5xl font-bold mb-2", style: { color: numberColor }, children: stat.number }), _jsx("div", { className: "text-base font-semibold mb-1", style: fgStyle, children: stat.label }), stat.description && (_jsx("div", { className: "text-sm opacity-75", style: fgStyle, children: stat.description }))] }, stat.id));
+                                return (_jsxs("div", { className: `relative ${borderClass} ${RADIUS_CLASSES[borderRadius || 'md'] || 'rounded-md'} p-6`, children: [_jsx("div", { className: "text-4xl mb-2", style: { color: stat.iconColor }, children: _jsx(OutlineIcon, { name: stat.icon }) }), _jsx("div", { className: "text-5xl font-bold mb-2", style: { color: numberColor }, children: stat.number }), _jsx("div", { className: "text-base font-semibold mb-1", style: fgStyle, children: stat.label }), stat.description && (_jsx("div", { className: "text-sm opacity-75", style: fgStyle, children: stat.description }))] }, stat.id));
                             }) })] }) }) }));
     },
 };

@@ -1,2 +1,45 @@
-export const formHeadingMeta = { name: 'FormHeading', label: 'Form Heading / Instruction', description: 'Form section heading or instruction text. 5 sizes, theme color, bottom margin.', category: 'form', intent: ['form', 'heading', 'instruction'], visualRole: 'block', dataDeps: [], copyFields: ['text'], themeable: ['color'], a11yRisk: 'low', a11yNotes: 'Plain <p>. ColorField → text+resolveColor.', mobileBehavior: 'responsive', searchTags: ['form', 'heading', 'instruction'], props: { text: { type: 'string', required: true }, size: { type: 'enum', options: ['xs', 'sm', 'md', 'lg', 'xl'], required: true }, color: { type: 'string', required: true }, marginBottom: { type: 'enum', options: ['none', 'sm', 'md', 'lg'], required: true } } };
+export const formHeadingMeta = {
+    name: 'FormHeading',
+    label: 'Form Heading / Instruction',
+    description: 'Form section heading or instruction text. Nine sizes, the color of the theme, a bottom margin.',
+    category: 'form',
+    intent: ['form', 'heading', 'instruction'],
+    visualRole: 'block',
+    dataDeps: [],
+    copyFields: ['text'],
+    themeable: ['textColor'],
+    a11yRisk: 'low',
+    a11yNotes: 'Plain <p>. ColorField → text+resolveColor.',
+    mobileBehavior: 'responsive',
+    searchTags: ['form', 'heading', 'instruction'],
+    props: {
+        text: { type: 'string', required: true, description: 'Text.' },
+        fontSize: {
+            type: 'enum',
+            options: ['xs', 'sm', 'base', 'lg', 'xl', '2xl', '3xl', '4xl', '5xl'],
+            required: true,
+            description: 'Font size.',
+        },
+        fontWeight: {
+            type: 'enum',
+            options: ['light', 'normal', 'medium', 'semibold', 'bold'],
+            required: true,
+            description: 'Font weight.',
+        },
+        textAlign: { type: 'enum', options: ['left', 'center', 'right'], required: true, description: 'Text align.' },
+        lineHeight: {
+            type: 'enum',
+            options: ['tight', 'snug', 'normal', 'relaxed', 'loose'],
+            required: true,
+            description: 'Line height.',
+        },
+        textColor: { type: 'color', required: true, description: 'Text color (token or hex).' },
+        marginBottom: {
+            type: 'enum',
+            options: ['0', '1', '2', '4', '6', '8'],
+            required: true,
+            description: 'Margin bottom.',
+        },
+    },
+};
 //# sourceMappingURL=formheading.meta.js.map

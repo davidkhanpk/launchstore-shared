@@ -14,4 +14,6 @@ export { SectionShell, BackgroundOverlay } from './section-shell';
 export { StyledSection } from './StyledSection';
 // Color resolver (hex/token → CSS color — the only inline style usage)
 export { resolveColor } from './presets';
+// Icons drawn as outlines, in the color of their element (no emoji in the UI)
+export { OutlineIcon, isOutlineIcon, OUTLINE_ICON_PATHS } from './OutlineIcon';
 //# sourceMappingURL=index.js.map

@@ -9,6 +9,7 @@ const Clipboard = ({ size = 32 }: { size?: number }) => (
 );
 
 const formEmbedFields = {
+  formKey: { type: 'text', label: 'Form slot (contact, newsletter)' },
   formId: { type: 'text', label: 'Form ID' },
   maxWidth: { type: 'select', label: 'Max Width', options: MAX_WIDTH_OPTIONS },
   paddingX: { type: 'select', label: 'Padding X', options: SPACING_OPTIONS },
@@ -18,6 +19,8 @@ const formEmbedFields = {
 } as Record<string, Field>;
 
 export interface FormEmbedProps {
+  /** The theme slot the form sits in, such as "contact". The storefront shows the store's form in that slot. Read before `formId`. */
+  formKey?: string;
   formId: string;
   maxWidth: string;
   paddingX: string;

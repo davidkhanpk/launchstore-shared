@@ -3,6 +3,7 @@ import { SPACING_OPTIONS, RADIUS_OPTIONS, resolveColor } from '../../design-syst
 import { MAX_WIDTH_OPTIONS } from './FormContainer';
 const Clipboard = ({ size = 32 }) => (_jsxs("svg", { width: size, height: size, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: "2", children: [_jsx("path", { d: "M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2" }), _jsx("rect", { x: "9", y: "3", width: "6", height: "4", rx: "1" })] }));
 const formEmbedFields = {
+    formKey: { type: 'text', label: 'Form slot (contact, newsletter)' },
     formId: { type: 'text', label: 'Form ID' },
     maxWidth: { type: 'select', label: 'Max Width', options: MAX_WIDTH_OPTIONS },
     paddingX: { type: 'select', label: 'Padding X', options: SPACING_OPTIONS },

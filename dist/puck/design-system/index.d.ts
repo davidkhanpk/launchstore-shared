@@ -9,4 +9,6 @@ export type { SectionShellProps } from './section-shell';
 export { StyledSection } from './StyledSection';
 export type { StyledSectionProps } from './StyledSection';
 export { resolveColor } from './presets';
+export { OutlineIcon, isOutlineIcon, OUTLINE_ICON_PATHS } from './OutlineIcon';
+export type { OutlineIconProps } from './OutlineIcon';
 //# sourceMappingURL=index.d.ts.map

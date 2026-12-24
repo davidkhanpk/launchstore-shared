@@ -1,2 +1,52 @@
-export const formSubmitButtonMeta = { name: 'FormSubmitButton', label: 'Form Submit Button', description: 'Submit button with theme colors, full-width option, 5 border-radius values. ColorField → text+resolveColor.', category: 'form', intent: ['form', 'submit', 'button'], visualRole: 'inline', dataDeps: [], copyFields: ['label'], themeable: ['backgroundColor', 'textColor'], a11yRisk: 'low', a11yNotes: 'Real <button type="submit">.', mobileBehavior: 'responsive', searchTags: ['form', 'submit', 'button'], props: { label: { type: 'string', required: true }, backgroundColor: { type: 'string', required: true }, textColor: { type: 'string', required: true }, fullWidth: { type: 'boolean', required: true }, borderRadius: { type: 'enum', options: ['none', 'sm', 'md', 'lg', 'full'], required: true } } } as const;
+export const formSubmitButtonMeta = {
+  name: 'FormSubmitButton',
+  label: 'Form Submit Button',
+  description:
+    'Submit button with theme colors, full-width option, 5 border-radius values. ColorField → text+resolveColor.',
+  category: 'form',
+  intent: ['form', 'submit', 'button'],
+  visualRole: 'inline',
+  dataDeps: [],
+  copyFields: ['buttonText', 'successMessage'],
+  themeable: ['backgroundColor', 'textColor', 'hoverBackgroundColor'],
+  a11yRisk: 'low',
+  a11yNotes: 'Real <button type="submit">.',
+  mobileBehavior: 'responsive',
+  searchTags: ['form', 'submit', 'button'],
+  props: {
+    buttonText: { type: 'string', required: true, description: 'Button text.' },
+    fullWidth: { type: 'boolean', required: true, description: 'Full width.' },
+    successMessage: { type: 'string', required: true, description: 'Success message (shown after submit).' },
+    successRedirectUrl: {
+      type: 'string',
+      required: true,
+      description: 'Success redirect URL (optional — overrides message).',
+    },
+    fontSize: {
+      type: 'enum',
+      options: ['xs', 'sm', 'base', 'lg', 'xl', '2xl', '3xl', '4xl', '5xl'],
+      required: true,
+      description: 'Font size.',
+    },
+    fontWeight: {
+      type: 'enum',
+      options: ['light', 'normal', 'medium', 'semibold', 'bold'],
+      required: true,
+      description: 'Font weight.',
+    },
+    backgroundColor: { type: 'color', required: true, description: 'Background color (token or hex).' },
+    textColor: { type: 'color', required: true, description: 'Text color (token or hex).' },
+    hoverBackgroundColor: { type: 'color', required: true, description: 'Hover background (token or hex).' },
+    borderRadius: {
+      type: 'enum',
+      options: ['none', 'sm', 'md', 'lg', 'xl', 'full'],
+      required: true,
+      description: 'Border radius.',
+    },
+    shadow: { type: 'enum', options: ['none', 'sm', 'md', 'lg', 'xl'], required: true, description: 'Shadow.' },
+    paddingX: { type: 'enum', options: ['0', '1', '2', '4', '6', '8'], required: true, description: 'Padding X.' },
+    paddingY: { type: 'enum', options: ['0', '1', '2', '4', '6', '8'], required: true, description: 'Padding Y.' },
+    marginTop: { type: 'enum', options: ['0', '1', '2', '4', '6', '8'], required: true, description: 'Margin top.' },
+  },
+} as const;
 export type FormSubmitButtonMeta = typeof formSubmitButtonMeta;

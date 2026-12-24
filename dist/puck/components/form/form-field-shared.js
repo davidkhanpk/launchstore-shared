@@ -35,7 +35,12 @@ export const commonInputFields = {
     fieldWidth: { type: 'select', label: 'Field Width', options: FIELD_WIDTH_OPTIONS },
     marginTop: { type: 'select', label: 'Margin Top', options: SPACING_OPTIONS },
 };
-/** Default props matching commonInputFields. */
+/**
+ * Default props matching commonInputFields. The colors are tokens of the
+ * theme, so a field follows the theme it is shown in until a merchant sets a
+ * color of its own (E08-T03). Before, they were the fixed colors the default
+ * theme gives those tokens.
+ */
 export const commonInputDefaultProps = {
     label: 'Field Label',
     helpText: '',
@@ -45,15 +50,15 @@ export const commonInputDefaultProps = {
     maxLength: 0,
     labelFontSize: 'sm',
     labelFontWeight: 'medium',
-    labelColor: '#111827',
-    inputBackgroundColor: '#ffffff',
-    inputTextColor: '#111827',
-    inputBorderColor: '#d1d5db',
+    labelColor: 'text.primary',
+    inputBackgroundColor: 'ui.background',
+    inputTextColor: 'text.primary',
+    inputBorderColor: 'ui.border',
     inputBorderWidth: '',
     inputBorderRadius: 'md',
     inputPaddingX: '3',
     inputPaddingY: '2',
-    focusBorderColor: '#2563eb',
+    focusBorderColor: 'brand.accent',
     fieldWidth: 'full',
     marginTop: '0',
 };

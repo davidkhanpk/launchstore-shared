@@ -30,7 +30,7 @@ export const FormChoiceField = {
     defaultProps: {
         choiceType: 'radio',
         options: [{ label: 'Option 1' }, { label: 'Option 2' }, { label: 'Option 3' }],
-        accentColor: '#2563eb',
+        accentColor: 'brand.accent',
         ...commonInputDefaultProps,
     },
     render: (props) => (_jsx(FieldShell, { props: props, labelNode: _jsx(FieldLabel, { label: props.label, required: props.required, labelFontSize: props.labelFontSize, labelFontWeight: props.labelFontWeight, labelColor: props.labelColor }), children: _jsx("div", { className: "flex flex-col gap-2", children: (props.options || []).map((opt, i) => (_jsxs("label", { className: "flex items-center gap-2 text-sm", style: { color: resolveColor(props.inputTextColor) }, children: [_jsx("input", { type: props.choiceType, name: `choice-${props.label}`, value: opt.label, style: { accentColor: resolveColor(props.accentColor) }, readOnly: true }), opt.label] }, i))) }) })),

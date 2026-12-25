@@ -52,7 +52,7 @@ export const CategoryTitle: ComponentConfig<CategoryTitleProps> = {
     ...defaultTypographyProps,
     fontSize: '2xl',
     fontWeight: 'bold',
-    textColor: '#000000',
+    textColor: 'text.primary',
     textAlign: 'left',
     ...defaultLayoutProps,
     marginBottom: 'sm',

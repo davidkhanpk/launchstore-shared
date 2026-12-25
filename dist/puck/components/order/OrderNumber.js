@@ -13,7 +13,7 @@ export const orderNumberFields = {
 export const OrderNumber = {
     label: 'Order Number',
     fields: orderNumberFields,
-    defaultProps: { label: 'Order', fontSize: 'lg', color: '#111827', alignment: 'center', fontWeight: 'semibold' },
+    defaultProps: { label: 'Order', fontSize: 'lg', color: 'text.primary', alignment: 'center', fontWeight: 'semibold' },
     render: ({ label, fontSize, color, alignment, fontWeight, orderNumber }) => (_jsxs("p", { className: `${FONT[fontSize] || 'text-lg'} ${ALIGN[alignment] || 'text-center'} ${WEIGHT[fontWeight] || 'font-semibold'} m-0`, style: { color: resolveColor(color) || color }, children: [label ? `${label} ` : '', orderNumber || '#00000'] })),
 };
 export default OrderNumber;

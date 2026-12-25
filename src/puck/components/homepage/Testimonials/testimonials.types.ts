@@ -3,6 +3,18 @@
  * The editor layer (launchstore-frontend) and the renderer layer
  * (launchstore-storefront) both consume this type.
  */
+
+/** One review, as the merchant writes it in the block. */
+export interface TestimonialItem {
+  id?: string;
+  name: string;
+  role: string;
+  text: string;
+  rating: number;
+  avatar: string;
+  date: string;
+}
+
 export interface TestimonialsProps {
   /** Unique id used by Puck patch operations */
   id?: string;
@@ -11,6 +23,8 @@ export interface TestimonialsProps {
   sectionTitle: string;
   sectionSubtitle: string;
   showTitle: boolean;
+  /** The reviews to show. A block that has none shows an empty state. */
+  testimonials?: TestimonialItem[];
 
   // Display Mode
   displayMode: 'grid' | 'carousel';

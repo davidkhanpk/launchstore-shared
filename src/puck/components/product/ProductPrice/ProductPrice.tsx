@@ -86,7 +86,7 @@ export const ProductPrice: ComponentConfig<ProductPriceWithProduct> = {
     showSavingsBadge: true,
     layout: 'horizontal',
     fontWeight: 'semibold',
-    textColor: '#111827',
+    textColor: 'text.primary',
     ...defaultLayoutProps,
   } as ProductPriceProps,
   render: (rawProps: any) => {
@@ -101,7 +101,7 @@ export const ProductPrice: ComponentConfig<ProductPriceWithProduct> = {
     ].filter(Boolean).join(' ');
 
     const placeholderStyle: React.CSSProperties = {
-      color: '#9ca3af',
+      color: resolveColor('text.muted'),
     };
 
     if (!product || !product.variants || product.variants.length === 0) {
@@ -135,15 +135,16 @@ export const ProductPrice: ComponentConfig<ProductPriceWithProduct> = {
 
     const isOnSale = priceData.price_type === 'sale' && !!priceData.percentage_diff;
 
+    // The struck-out price and the badge take their colors from the theme (D81).
     const compareStyle: React.CSSProperties = {
-      color: '#6b7280',
+      color: resolveColor('text.muted'),
       textDecoration: 'line-through',
       fontSize: '0.875rem',
     };
 
     const badgeStyle: React.CSSProperties = {
-      backgroundColor: '#fee2e2',
-      color: '#dc2626',
+      backgroundColor: `color-mix(in srgb, ${resolveColor('status.error')} 10%, transparent)`,
+      color: resolveColor('status.error'),
       padding: '4px 8px',
       borderRadius: '4px',
       fontSize: '0.75rem',

@@ -233,11 +233,13 @@ export const sharedSectionLayoutFields: Record<string, Field> = {
 
 // ── Default prop values (spread into defaultProps) ─────────────────────────
 
+// Color defaults are theme token paths (D81): every block that spreads these
+// either overrides the color with its own token or resolves it before use.
 export const defaultTypographyProps = {
   fontSize: 'base',
   fontWeight: 'normal',
   textAlign: 'left',
-  textColor: '#111827',
+  textColor: 'text.primary',
   lineHeight: 'normal',
 };
 
@@ -255,7 +257,7 @@ export const defaultColorProps = {
 
 export const defaultBorderProps = {
   borderWidth: '0',
-  borderColor: '#e5e7eb',
+  borderColor: 'ui.border',
 };
 
 // ── Helper: build Tailwind classes from prop values ────────────────────────

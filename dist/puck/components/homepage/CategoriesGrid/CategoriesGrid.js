@@ -105,8 +105,8 @@ export const CategoriesGrid = {
         showCategoryName: true,
         showProductCount: true,
         imageAspectRatio: 'square',
-        backgroundColor: '#f9fafb',
-        textColor: '#000000',
+        backgroundColor: 'ui.surface',
+        textColor: 'text.primary',
         cardStyle: 'shadow',
         borderRadius: 'lg',
         hoverEffect: 'scale',
@@ -115,7 +115,10 @@ export const CategoriesGrid = {
         loading: false,
         error: '',
     },
-    render: ({ sectionTitle, sectionSubtitle, showTitle, columns, columnsTablet, columnsMobile, gap, showCategoryImage, showCategoryName, showProductCount, imageAspectRatio, backgroundColor, textColor, cardStyle, borderRadius, hoverEffect, categorySource, selectedCategoryIds, categories, loading, error, }) => {
+    render: ({ sectionTitle, sectionSubtitle, showTitle, columns, columnsTablet, columnsMobile, gap, showCategoryImage, showCategoryName, showProductCount, imageAspectRatio, backgroundColor, textColor: textColorValue, cardStyle, borderRadius, hoverEffect, categorySource, selectedCategoryIds, categories, loading, error, }) => {
+        const textColor = resolveColor(textColorValue);
+        // Over an image the name reads in the inverse color, whatever the plain text color is.
+        const overlayText = resolveColor('text.inverse');
         const isLoading = !!loading && (!categories || categories.length === 0);
         const errMsg = error || '';
         const empty = !isLoading && !errMsg && (!categories || categories.length === 0);
@@ -157,7 +160,7 @@ export const CategoriesGrid = {
                                 // Shows the category initial on a gray background.
                                 const placeholder = `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400"><rect width="400" height="400" fill="#f3f4f6"/><text x="50%" y="50%" font-size="48" fill="#d1d5db" text-anchor="middle" dy=".35em" font-family="sans-serif">${(category.name || '?')[0]}</text></svg>`)}`;
                                 const imageSrc = category.image || placeholder;
-                                return (_jsxs("a", { href: `/categories/${category.handle}`, className: `category-card ${CARD_STYLE[cardStyle]} ${RADIUS[borderRadius]} ${HOVER[hoverEffect]} transition-all duration-300 overflow-hidden group cursor-pointer`, children: [showCategoryImage && (_jsxs("div", { className: `${ASPECT[imageAspectRatio]} overflow-hidden bg-gray-100`, children: [_jsx("img", { src: imageSrc, alt: category.name, className: "w-full h-full object-cover group-hover:scale-110 transition-transform duration-500", onError: (e) => { e.currentTarget.src = placeholder; } }), cardStyle === 'overlay' && _jsx("div", { className: "absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" })] })), _jsxs("div", { className: `p-4 ${cardStyle === 'overlay' ? 'absolute bottom-0 left-0 right-0 text-white' : ''}`, children: [showCategoryName && (_jsx("h3", { className: "text-xl font-bold mb-1", style: { color: cardStyle === 'overlay' ? '#ffffff' : textColor }, children: category.name })), showProductCount && (_jsxs("p", { className: "text-sm opacity-80", style: { color: cardStyle === 'overlay' ? '#ffffff' : textColor }, children: [category.productCount ?? 0, " products"] }))] })] }, category.id));
+                                return (_jsxs("a", { href: `/categories/${category.handle}`, className: `category-card ${CARD_STYLE[cardStyle]} ${RADIUS[borderRadius]} ${HOVER[hoverEffect]} transition-all duration-300 overflow-hidden group cursor-pointer`, children: [showCategoryImage && (_jsxs("div", { className: `${ASPECT[imageAspectRatio]} overflow-hidden bg-gray-100`, children: [_jsx("img", { src: imageSrc, alt: category.name, className: "w-full h-full object-cover group-hover:scale-110 transition-transform duration-500", onError: (e) => { e.currentTarget.src = placeholder; } }), cardStyle === 'overlay' && _jsx("div", { className: "absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" })] })), _jsxs("div", { className: `p-4 ${cardStyle === 'overlay' ? 'absolute bottom-0 left-0 right-0 text-white' : ''}`, children: [showCategoryName && (_jsx("h3", { className: "text-xl font-bold mb-1", style: { color: cardStyle === 'overlay' ? overlayText : textColor }, children: category.name })), showProductCount && (_jsxs("p", { className: "text-sm opacity-80", style: { color: cardStyle === 'overlay' ? overlayText : textColor }, children: [category.productCount ?? 0, " products"] }))] })] }, category.id));
                             }) })] })] }));
     },
 };

@@ -42,7 +42,7 @@ const STATS_ARRAY_FIELDS = {
   label: { type: 'text' as const, label: 'Label' },
   description: { type: 'text' as const, label: 'Description' },
   icon: { type: 'select' as const, label: 'Icon', options: ICON_OPTIONS },
-  iconColor: { type: 'text' as const, label: 'Icon Color' },
+  iconColor: { type: 'text' as const, label: 'Icon Color (hex or theme token)' },
 } as any;
 
 /**
@@ -61,7 +61,7 @@ function renderStatsArray({ value, onChange }: { value: any; onChange: (v: any) 
   const add = () =>
     onChange([
       ...items,
-      { id: String(Date.now()), number: '100+', label: 'New Stat', description: '', icon: 'star', iconColor: '#3b82f6' },
+      { id: String(Date.now()), number: '', label: 'New statistic', description: '', icon: 'check', iconColor: 'brand.accent' },
     ]);
 
   return (
@@ -142,18 +142,14 @@ export const StatsSection: ComponentConfig<StatsSectionProps> = {
   label: 'Stats Section',
   fields: allFields as any,
   defaultProps: {
-    title: 'Our Impact',
-    subtitle: 'Trusted by thousands',
+    // The statistics are the merchant's own: none ship with the block (D88).
+    title: 'Our impact',
+    subtitle: '',
     columns: '4',
-    stats: [
-      { id: '1', number: '10K+', label: 'Happy Customers', icon: 'people', iconColor: '#3b82f6' },
-      { id: '2', number: '500+', label: 'Products', icon: 'package', iconColor: '#3b82f6' },
-      { id: '3', number: '50+', label: 'Countries', icon: 'globe', iconColor: '#3b82f6' },
-      { id: '4', number: '99%', label: 'Satisfaction', icon: 'star', iconColor: '#3b82f6' },
-    ],
-    backgroundColor: '#ffffff',
-    textColor: '#000000',
-    numberColor: '#3b82f6',
+    stats: [],
+    backgroundColor: 'ui.background',
+    textColor: 'text.primary',
+    numberColor: 'brand.accent',
     showDividers: true,
     borderRadius: 'md',
 
@@ -235,6 +231,9 @@ export const StatsSection: ComponentConfig<StatsSectionProps> = {
                 'grid-cols-2 md:grid-cols-4'
               }`}
             >
+              {(stats || []).length === 0 && (
+                <p className="col-span-full text-center opacity-75" style={fgStyle}>No statistics yet.</p>
+              )}
               {(stats || []).map((stat, index) => {
                 const isLast = index === (stats || []).length - 1;
                 const borderClass = showDividers && !isLast ? 'md:border-r border-gray-200' : '';
@@ -243,10 +242,10 @@ export const StatsSection: ComponentConfig<StatsSectionProps> = {
                     key={stat.id}
                     className={`relative ${borderClass} ${RADIUS_CLASSES[borderRadius || 'md'] || 'rounded-md'} p-6`}
                   >
-                    <div className="text-4xl mb-2" style={{ color: stat.iconColor }}>
+                    <div className="text-4xl mb-2" style={{ color: resolveColor(stat.iconColor) || stat.iconColor }}>
                       <OutlineIcon name={stat.icon} />
                     </div>
-                    <div className="text-5xl font-bold mb-2" style={{ color: numberColor }}>
+                    <div className="text-5xl font-bold mb-2" style={{ color: resolveColor(numberColor) || numberColor }}>
                       {stat.number}
                     </div>
                     <div className="text-base font-semibold mb-1" style={fgStyle}>

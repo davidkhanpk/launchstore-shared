@@ -1,12 +1,12 @@
 export declare const testimonialCarouselMeta: {
     readonly name: "TestimonialCarousel";
     readonly label: "Testimonial Carousel (Swiper)";
-    readonly description: "Customer-testimonial carousel with card/quote/minimal layout variants, optional avatars and star ratings. Falls back to 5 mock testimonials when items prop is omitted (Puck canvas preview). 5 lucide StarIcon replaced with inline SVG. Uses SwiperBase for shared Swiper config.";
+    readonly description: "Customer-testimonial carousel with card/quote/minimal layout variants, optional avatars and star ratings. The testimonials are written in the block, and none ship with it. 5 lucide StarIcon replaced with inline SVG. Uses SwiperBase for shared Swiper config.";
     readonly category: "swiper";
     readonly intent: readonly ["testimonial", "review", "social-proof", "quote"];
     readonly visualRole: "block";
     readonly dataDeps: readonly ["items (optional)"];
-    readonly copyFields: readonly [];
+    readonly copyFields: readonly ["items.name", "items.role", "items.text"];
     readonly themeable: readonly ["backgroundColor", "cardBackground", "textColor", "accentColor"];
     readonly a11yRisk: "low";
     readonly a11yNotes: "Avatars have alt text. Star ratings are visual; for screen reader use aria-label on the rating container (e.g. \"Rated 5 out of 5\"). Consumer can layer that on.";

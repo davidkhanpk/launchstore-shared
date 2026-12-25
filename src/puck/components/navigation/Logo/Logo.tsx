@@ -56,7 +56,7 @@ export const Logo: ComponentConfig<LogoProps> = {
     text: 'My Store',
     textPosition: 'right',
     textSize: 'xl',
-    textColor: '#000000',
+    textColor: 'text.primary',
     textWeight: 'bold',
   } as LogoProps,
   render: (rawProps: any) => {

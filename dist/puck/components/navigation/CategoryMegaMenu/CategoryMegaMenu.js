@@ -1,11 +1,12 @@
 import { jsx as _jsx, jsxs as _jsxs, Fragment as _Fragment } from "react/jsx-runtime";
 import { useState } from 'react';
 import { resolveColor } from '../../../../theme/resolveColor';
+// Used when the consumer hands no theme. Token paths, so the panel follows the theme.
 const FALLBACK = {
-    background: '#ffffff',
-    sectionHeading: '#111827',
-    linkText: '#6b7280',
-    linkHover: '#3b82f6',
+    background: 'ui.background',
+    sectionHeading: 'text.primary',
+    linkText: 'text.muted',
+    linkHover: 'brand.accent',
     headingFontSize: '11px',
     headingFontWeight: 700,
     linkFontSize: '13px',
@@ -39,6 +40,8 @@ const FeaturedCell = ({ imageUrl, category, tokens, onLinkClick }) => {
     const url = `/categories/${category.handle}`;
     if (!imageUrl)
         return null;
+    // Inverse text on the cell's own dark scrim, whatever the theme.
+    const text = resolveColor('text.inverse');
     return (_jsx("a", { href: url, onClick: onLinkClick, style: {
             display: 'flex',
             flexDirection: 'column',
@@ -49,9 +52,9 @@ const FeaturedCell = ({ imageUrl, category, tokens, onLinkClick }) => {
             overflow: 'hidden',
             position: 'relative',
             textDecoration: 'none',
-            background: `linear-gradient(135deg, ${tokens.sectionHeading}22, ${tokens.linkHover}22), url(${imageUrl}) center/cover`,
+            background: `linear-gradient(135deg, color-mix(in srgb, ${tokens.sectionHeading} 13%, transparent), color-mix(in srgb, ${tokens.linkHover} 13%, transparent)), url(${imageUrl}) center/cover`,
             minHeight: '100%',
-        }, children: _jsxs("div", { style: { padding: '16px', background: 'linear-gradient(to top, rgba(0,0,0,0.6), transparent)' }, children: [_jsxs("div", { style: { color: '#ffffff', fontSize: '14px', fontWeight: 700, marginBottom: '4px' }, children: ["Shop ", category.name] }), _jsxs("div", { style: { display: 'flex', alignItems: 'center', gap: '4px', color: '#ffffff', fontSize: '12px', fontWeight: 600 }, children: ["View all ", _jsx(ArrowRight, { size: 12 })] })] }) }));
+        }, children: _jsxs("div", { style: { padding: '16px', background: 'linear-gradient(to top, rgba(0,0,0,0.6), transparent)' }, children: [_jsxs("div", { style: { color: text, fontSize: '14px', fontWeight: 700, marginBottom: '4px' }, children: ["Shop ", category.name] }), _jsxs("div", { style: { display: 'flex', alignItems: 'center', gap: '4px', color: text, fontSize: '12px', fontWeight: 600 }, children: ["View all ", _jsx(ArrowRight, { size: 12 })] })] }) }));
 };
 /**
  * CategoryMegaMenu — the mega-menu overlay panel rendered inside MenuNavigation
@@ -94,7 +97,7 @@ export const CategoryMegaMenu = ({ item, megaMenu, theme, onLinkClick, }) => {
         letterSpacing: '0.05em',
         marginBottom: '12px',
         paddingBottom: '8px',
-        borderBottom: `1px solid ${tokens.sectionHeading}22`,
+        borderBottom: `1px solid color-mix(in srgb, ${tokens.sectionHeading} 13%, transparent)`,
     };
     const linkBase = {
         color: tokens.linkText,
@@ -120,7 +123,7 @@ export const CategoryMegaMenu = ({ item, megaMenu, theme, onLinkClick, }) => {
                                 return (_jsxs("a", { href: subUrl, style: {
                                         ...linkBase,
                                         color: isHovered ? tokens.linkHover : tokens.linkText,
-                                    }, onMouseEnter: () => setHoveredId(subcategory.id), onMouseLeave: () => setHoveredId((cur) => (cur === subcategory.id ? null : cur)), onClick: onLinkClick, children: [subcategory.name, showDescriptions && subcategory.description && (_jsx("p", { style: { fontSize: '11px', color: `${tokens.linkText}aa`, marginTop: '2px', lineHeight: '1.4', fontWeight: 400 }, children: subcategory.description.length > 60
+                                    }, onMouseEnter: () => setHoveredId(subcategory.id), onMouseLeave: () => setHoveredId((cur) => (cur === subcategory.id ? null : cur)), onClick: onLinkClick, children: [subcategory.name, showDescriptions && subcategory.description && (_jsx("p", { style: { fontSize: '11px', color: `color-mix(in srgb, ${tokens.linkText} 67%, transparent)`, marginTop: '2px', lineHeight: '1.4', fontWeight: 400 }, children: subcategory.description.length > 60
                                                 ? `${subcategory.description.slice(0, 60)}…`
                                                 : subcategory.description }))] }, subcategory.id));
                             }) }), _jsxs("a", { href: mainUrl, onClick: onLinkClick, style: {

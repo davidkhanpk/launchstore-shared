@@ -11,11 +11,11 @@
  *   - launchstore-frontend (Puck editor) — extends color fields with ColorField
  *   - launchstore-storefront (renderer) — uses the base fields as-is
  *
- * KNOWN LIMITATION: neither source version exposes a real `testimonials: T[]`
- * data array. The component hardcodes 4 mock testimonials and slices to
- * `props.maxTestimonials`. When a real data source is needed (e.g. reviews
- * collection from Medusa), add a `testimonials?: Testimonial[]` prop with a
- * default of `[]` and let `mockTestimonials` serve as the fallback.
+ * The reviews are the `testimonials` list of the block: the merchant writes them
+ * in the editor, and a consumer may hand in a list of the same shape. A new
+ * block starts empty and shows an empty state, so a store never shows a review
+ * that nobody wrote (E12-T03, D88). The block used to carry four invented
+ * reviews with photos from a third-party site.
  */
 import React from 'react';
 import type { ComponentConfig } from '@puckeditor/core';
@@ -33,7 +33,7 @@ import {
   RADIUS_OPTIONS,
   responsiveGrid,
 } from '../../../design-system';
-import type { TestimonialsProps } from './testimonials.types';
+import type { TestimonialItem, TestimonialsProps } from './testimonials.types';
 
 // Static lookups so Tailwind can see the classes at build time.
 const RADIUS_CLASSES: Record<string, string> = {
@@ -48,56 +48,27 @@ const TEXT_ALIGN_CLASSES: Record<string, string> = {
   left: 'text-left', center: 'text-center', right: 'text-right',
 };
 
-const MOCK_TESTIMONIALS = [
-  {
-    id: 1,
-    name: 'Sarah Johnson',
-    role: 'Fashion Designer',
-    avatar: 'https://i.pravatar.cc/150?img=1',
-    rating: 5,
-    date: '2 days ago',
-    text: 'Absolutely love the quality and fast shipping! The products exceeded my expectations. Will definitely order again.',
-  },
-  {
-    id: 2,
-    name: 'Michael Chen',
-    role: 'Tech Entrepreneur',
-    avatar: 'https://i.pravatar.cc/150?img=2',
-    rating: 5,
-    date: '1 week ago',
-    text: "Best customer service I've ever experienced. They went above and beyond to make sure I was satisfied with my purchase.",
-  },
-  {
-    id: 3,
-    name: 'Emma Rodriguez',
-    role: 'Marketing Manager',
-    avatar: 'https://i.pravatar.cc/150?img=3',
-    rating: 4,
-    date: '2 weeks ago',
-    text: 'Great selection of products and very user-friendly website. The checkout process was smooth and hassle-free.',
-  },
-  {
-    id: 4,
-    name: 'James Wilson',
-    role: 'Software Developer',
-    avatar: 'https://i.pravatar.cc/150?img=4',
-    rating: 5,
-    date: '3 weeks ago',
-    text: "I'm impressed by the attention to detail and quality. The packaging was beautiful too!",
-  },
-];
-
-function renderStars(rating: number) {
+function renderStars(rating: number, filled: string, empty: string) {
+  const count = Math.min(5, Math.max(0, Math.round(rating || 0)));
   return (
-    <div className="flex gap-1">
+    <div className="flex gap-1" role="img" aria-label={`${count} out of 5 stars`}>
       {Array.from({ length: 5 }).map((_, i) => (
-        <span key={i} className={i < rating ? 'text-yellow-400' : 'text-gray-300'}>
+        <span key={i} style={{ color: i < count ? filled : empty }}>
           ★
         </span>
       ))}
     </div>
   );
 }
+
+const testimonialItemFields = {
+  name: { type: 'text' as const, label: 'Name' },
+  role: { type: 'text' as const, label: 'Role or company' },
+  text: { type: 'textarea' as const, label: 'Review' },
+  rating: { type: 'number' as const, label: 'Rating (1 to 5)', min: 1, max: 5 },
+  avatar: { type: 'text' as const, label: 'Avatar URL (optional)' },
+  date: { type: 'text' as const, label: 'Date (optional)' },
+};
 
 // ── Content fields (section header + display toggles) ───────────────────────
 
@@ -107,6 +78,13 @@ const contentFields = {
   showTitle: {
     type: 'radio' as const, label: 'Show Section Title',
     options: [{ label: 'Yes', value: true }, { label: 'No', value: false }],
+  },
+  testimonials: {
+    type: 'array' as const,
+    label: 'Testimonials',
+    arrayFields: testimonialItemFields,
+    defaultItemProps: { name: '', role: '', text: '', rating: 5, avatar: '', date: '' },
+    getItemSummary: (item: TestimonialItem) => item?.name || item?.text || 'Testimonial',
   },
   layout: {
     type: 'select' as const, label: 'Testimonial Layout',
@@ -153,8 +131,8 @@ const layoutFields = {
   columnsTablet: { type: 'number' as const, label: 'Columns — Tablet (Grid)', min: 1, max: 3 },
   columnsMobile: { type: 'number' as const, label: 'Columns — Mobile (Grid)', min: 1, max: 2 },
   slidesPerView: { type: 'number' as const, label: 'Slides Per View (Desktop)', min: 1, max: 3 },
-  slidesPerViewTablet: { type: 'number' as const, label: 'Slides Per View (Tablet)', min: 1, max: 2 },
-  slidesPerViewMobile: { type: 'number' as const, label: 'Slides Per View (Mobile)', min: 1, max: 1 },
+  slidesPerViewTablet: { type: 'number' as const, label: 'Slides Per View — Tablet', min: 1, max: 2 },
+  slidesPerViewMobile: { type: 'number' as const, label: 'Slides Per View — Mobile', min: 1, max: 1 },
   spaceBetween: { type: 'number' as const, label: 'Space Between Slides (px)', min: 0, max: 100 },
   autoplay: {
     type: 'radio' as const, label: 'Auto-play Carousel',
@@ -207,11 +185,15 @@ const allFields = {
 export const Testimonials: ComponentConfig<TestimonialsProps> = {
   label: 'Testimonials',
   fields: allFields as any,
+  // A new block has no reviews of its own to show, and what it shows is a
+  // still grid that does not move under the pointer (E12-T03). Its colors
+  // follow the theme (D81).
   defaultProps: {
-    sectionTitle: 'What Our Customers Say',
-    sectionSubtitle: 'Real reviews from real customers',
+    sectionTitle: 'What customers say',
+    sectionSubtitle: '',
     showTitle: true,
-    displayMode: 'carousel',
+    testimonials: [],
+    displayMode: 'grid',
     layout: 'card',
     columns: 3,
     columnsTablet: 2,
@@ -221,9 +203,9 @@ export const Testimonials: ComponentConfig<TestimonialsProps> = {
     slidesPerViewTablet: 1,
     slidesPerViewMobile: 1,
     spaceBetween: 32,
-    autoplay: true,
+    autoplay: false,
     autoplayDelay: 5000,
-    loop: true,
+    loop: false,
     navigation: true,
     pagination: true,
     effect: 'slide',
@@ -232,10 +214,10 @@ export const Testimonials: ComponentConfig<TestimonialsProps> = {
     showRole: true,
     showRating: true,
     showDate: false,
-    backgroundColor: '#f9fafb',
-    textColor: '#000000',
-    cardBackground: '#ffffff',
-    accentColor: '#3b82f6',
+    backgroundColor: 'ui.surface',
+    textColor: 'text.primary',
+    cardBackground: 'ui.background',
+    accentColor: 'brand.accent',
     borderRadius: 'lg',
 
     // Background (shared section control model)
@@ -256,52 +238,91 @@ export const Testimonials: ComponentConfig<TestimonialsProps> = {
     minHeight: '',
   } as TestimonialsProps,
   render: (props) => {
-    const visibleTestimonials = MOCK_TESTIMONIALS.slice(0, props.maxTestimonials);
-
     // When a scheme is active its text color flows from SectionShell; the
     // explicit textColor prop only applies on plain/gradient backgrounds.
     const fg = props.backgroundScheme
       ? undefined
       : (resolveColor(props.textColor) || props.textColor);
     const fgStyle = fg ? { color: fg } : undefined;
+    const cardStyle: React.CSSProperties = {
+      backgroundColor: resolveColor(props.cardBackground) || props.cardBackground,
+    };
+    const accent = resolveColor(props.accentColor) || props.accentColor;
+    const muted = resolveColor('text.muted') ?? '';
 
-    const renderTestimonial = (testimonial: typeof MOCK_TESTIMONIALS[number]) => (
+    // A review without text is one the merchant has not written yet; it is skipped.
+    const testimonials = (props.testimonials || [])
+      .filter((testimonial) => !!testimonial?.text?.trim())
+      .slice(0, props.maxTestimonials);
+
+    const headerAlign = TEXT_ALIGN_CLASSES[props.contentAlign || 'center'] || 'text-center';
+
+    if (testimonials.length === 0) {
+      return (
+        <SectionShell
+          {...props}
+          className="overflow-hidden"
+          contentClassName="px-4"
+        >
+          <div className="w-full">
+            {props.showTitle && (
+              <div className={`${headerAlign} mb-6`}>
+                <h2 className="text-4xl font-bold mb-2" style={fgStyle}>
+                  {props.sectionTitle}
+                </h2>
+                {props.sectionSubtitle && (
+                  <p className="text-lg opacity-80" style={fgStyle}>
+                    {props.sectionSubtitle}
+                  </p>
+                )}
+              </div>
+            )}
+            <p className={`${headerAlign} text-lg`} style={{ color: muted }}>No testimonials yet.</p>
+          </div>
+        </SectionShell>
+      );
+    }
+
+    const renderTestimonial = (testimonial: TestimonialItem, index: number) => (
       <div
-        key={testimonial.id}
+        key={testimonial.id || index}
         className={`testimonial-card p-6 ${RADIUS_CLASSES[props.borderRadius] || 'rounded-lg'} shadow-lg`}
-        style={{ backgroundColor: props.cardBackground }}
+        style={cardStyle}
       >
-        {props.showRating && <div className="mb-4">{renderStars(testimonial.rating)}</div>}
+        {props.showRating && <div className="mb-4">{renderStars(testimonial.rating, accent, muted)}</div>}
         {props.layout === 'quote' && (
-          <div className="text-6xl mb-4" style={{ color: props.accentColor, opacity: 0.2 }}>
+          <div className="text-6xl mb-4" style={{ color: accent, opacity: 0.2 }}>
             &ldquo;
           </div>
         )}
         <p className="text-lg mb-6 italic" style={fgStyle}>
           &ldquo;{testimonial.text}&rdquo;
         </p>
-        <div className="flex items-center gap-4">
-          {props.showAvatar && (
-            <img src={testimonial.avatar} alt={testimonial.name} className="w-12 h-12 rounded-full" />
-          )}
-          <div>
-            {props.showName && (
-              <p className="font-bold" style={fgStyle}>
-                {testimonial.name}
-              </p>
+        {(props.showAvatar || props.showName || props.showRole || props.showDate) && (
+          <div className="flex items-center gap-4">
+            {/* The name stands next to the photo, so the photo is decorative. */}
+            {props.showAvatar && testimonial.avatar && (
+              <img src={testimonial.avatar} alt="" className="w-12 h-12 rounded-full object-cover" />
             )}
-            {props.showRole && (
-              <p className="text-sm opacity-70" style={fgStyle}>
-                {testimonial.role}
-              </p>
-            )}
-            {props.showDate && (
-              <p className="text-xs opacity-50 mt-1" style={fgStyle}>
-                {testimonial.date}
-              </p>
-            )}
+            <div>
+              {props.showName && testimonial.name && (
+                <p className="font-bold" style={fgStyle}>
+                  {testimonial.name}
+                </p>
+              )}
+              {props.showRole && testimonial.role && (
+                <p className="text-sm opacity-70" style={fgStyle}>
+                  {testimonial.role}
+                </p>
+              )}
+              {props.showDate && testimonial.date && (
+                <p className="text-xs opacity-50 mt-1" style={fgStyle}>
+                  {testimonial.date}
+                </p>
+              )}
+            </div>
           </div>
-        </div>
+        )}
       </div>
     );
 
@@ -323,7 +344,7 @@ export const Testimonials: ComponentConfig<TestimonialsProps> = {
       >
         <div className="w-full">
           {props.showTitle && (
-            <div className={`${TEXT_ALIGN_CLASSES[props.contentAlign || 'center'] || 'text-center'} mb-12`}>
+            <div className={`${headerAlign} mb-12`}>
               <h2 className="text-4xl font-bold mb-2" style={fgStyle}>
                 {props.sectionTitle}
               </h2>
@@ -339,7 +360,7 @@ export const Testimonials: ComponentConfig<TestimonialsProps> = {
             <>
               {grid.styleElement}
               <div className={grid.className} style={grid.style}>
-                {visibleTestimonials.map(renderTestimonial)}
+                {testimonials.map(renderTestimonial)}
               </div>
             </>
           ) : (
@@ -362,8 +383,8 @@ export const Testimonials: ComponentConfig<TestimonialsProps> = {
               }}
               className="testimonials-swiper"
             >
-              {visibleTestimonials.map((testimonial) => (
-                <SwiperSlide key={testimonial.id}>{renderTestimonial(testimonial)}</SwiperSlide>
+              {testimonials.map((testimonial, index) => (
+                <SwiperSlide key={testimonial.id || testimonial.text}>{renderTestimonial(testimonial, index)}</SwiperSlide>
               ))}
             </Swiper>
           )}

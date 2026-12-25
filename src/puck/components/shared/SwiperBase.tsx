@@ -31,6 +31,7 @@ import 'swiper/css/effect-fade';
 import 'swiper/css/effect-cube';
 import 'swiper/css/effect-coverflow';
 import 'swiper/css/effect-flip';
+import { resolveColor } from '../../../theme/resolveColor';
 
 export type SwiperEffect = 'slide' | 'fade' | 'cube' | 'coverflow' | 'flip';
 export type SwiperPaginationType = 'bullets' | 'fraction' | 'progressbar';
@@ -80,11 +81,14 @@ const buildModules = (effect: SwiperEffect | undefined, autoplay: boolean | obje
 
 export const SwiperBase: React.FC<SwiperBaseProps> = ({
   breakpoints, spaceBetween, effect = 'slide', speed = 300, loop = false,
-  freeMode = false, centeredSlides = false, navigation = false, navigationColor = '#000000',
-  pagination = false, paginationType = 'bullets', paginationColor = '#3b82f6',
+  freeMode = false, centeredSlides = false, navigation = false, navigationColor = 'text.primary',
+  pagination = false, paginationType = 'bullets', paginationColor = 'brand.accent',
   autoplay = false, zoomMaxRatio, thumbsSwiper, className, children,
 }) => {
   const modules = buildModules(effect, autoplay, navigation, pagination, zoomMaxRatio, thumbsSwiper);
+  // The colors go into a style sheet, so a token path is resolved here, once, for every carousel.
+  const arrows = resolveColor(navigationColor) || navigationColor;
+  const dots = resolveColor(paginationColor) || paginationColor;
   return (
     <>
       <Swiper
@@ -111,9 +115,9 @@ export const SwiperBase: React.FC<SwiperBaseProps> = ({
       </Swiper>
       {(navigation || pagination) && (
         <style>{`
-          .swiper-button-next, .swiper-button-prev { color: ${navigationColor} !important; }
-          .swiper-pagination-bullet-active { background-color: ${paginationColor} !important; }
-          .swiper-pagination-fraction, .swiper-pagination-progressbar-fill { color: ${paginationColor}; background-color: ${paginationColor}; }
+          .swiper-button-next, .swiper-button-prev { color: ${arrows} !important; }
+          .swiper-pagination-bullet-active { background-color: ${dots} !important; }
+          .swiper-pagination-fraction, .swiper-pagination-progressbar-fill { color: ${dots}; background-color: ${dots}; }
         `}</style>
       )}
     </>

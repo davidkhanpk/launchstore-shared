@@ -39,7 +39,7 @@ export const ProductTitle = {
         level: 'h1',
         ...defaultTypographyProps,
         fontWeight: 'bold',
-        textColor: '#111827',
+        textColor: 'text.primary',
         textAlign: 'left',
         ...defaultLayoutProps,
         marginBottom: 'md',

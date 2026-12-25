@@ -28,7 +28,7 @@ export const ProductDescription = {
         ...defaultTypographyProps,
         fontSize: 'base',
         fontWeight: 'normal',
-        textColor: '#4b5563',
+        textColor: 'text.secondary',
         lineHeight: 'normal',
         ...defaultLayoutProps,
         marginTop: 'md',

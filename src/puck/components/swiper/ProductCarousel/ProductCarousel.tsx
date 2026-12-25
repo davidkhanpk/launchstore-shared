@@ -10,6 +10,7 @@ import {
   buildLayoutClasses,
   defaultLayoutProps,
 } from '../../../design-system';
+import { resolveColor } from '../../../../theme/resolveColor';
 
 const ASPECT: Record<ProductCarouselAspect, string> = { square: 'aspect-square', portrait: 'aspect-[3/4]', landscape: 'aspect-[4/3]' };
 const RADII: Record<ProductCarouselRadius, string> = { none: 'rounded-none', sm: 'rounded-sm', md: 'rounded-md', lg: 'rounded-lg', xl: 'rounded-xl' };
@@ -84,7 +85,7 @@ const carouselFields = {
   },
   speed: { type: 'number' as const, label: 'Transition Speed (ms)' },
   navigation: { type: 'radio' as const, label: 'Show Navigation Arrows', options: RADIO_YES_NO },
-  navigationColor: { type: 'text' as const, label: 'Navigation Color (hex)' },
+  navigationColor: { type: 'text' as const, label: 'Navigation Color (hex or theme token)' },
   pagination: { type: 'radio' as const, label: 'Show Pagination', options: RADIO_YES_NO },
   paginationType: {
     type: 'select' as const, label: 'Pagination Type',
@@ -94,7 +95,7 @@ const carouselFields = {
       { label: 'Progress Bar', value: 'progressbar' },
     ],
   },
-  paginationColor: { type: 'text' as const, label: 'Pagination Color (hex)' },
+  paginationColor: { type: 'text' as const, label: 'Pagination Color (hex or theme token)' },
   autoplay: { type: 'radio' as const, label: 'Autoplay', options: RADIO_YES_NO },
   autoplayDelay: { type: 'number' as const, label: 'Autoplay Delay (ms)' },
   pauseOnHover: { type: 'radio' as const, label: 'Pause on Hover', options: RADIO_YES_NO },
@@ -123,8 +124,8 @@ const cardFields = {
 // ── Color fields (component-specific) ───────────────────────────────────────
 
 const colorFields = {
-  backgroundColor: { type: 'text' as const, label: 'Background Color (hex)' },
-  cardBackground: { type: 'text' as const, label: 'Card Background (hex)' },
+  backgroundColor: { type: 'text' as const, label: 'Background Color (hex or theme token)' },
+  cardBackground: { type: 'text' as const, label: 'Card Background (hex or theme token)' },
   cardBorderRadius: {
     type: 'select' as const, label: 'Card Border Radius',
     options: [
@@ -151,16 +152,16 @@ export const ProductCarousel: ComponentConfig<ProductCarouselWithProducts> = {
   label: 'Product Carousel (Swiper)',
   fields: allFields as any,
   defaultProps: {
-    sectionTitle: 'Popular Products', showTitle: true,
+    sectionTitle: 'Featured products', showTitle: true,
     productSource: 'featured', productIds: '', collectionId: '', categoryId: '',
     maxProducts: 12, slidesPerView: 4, slidesPerViewTablet: 3, slidesPerViewMobile: 1,
     spaceBetween: 24, effect: 'slide', speed: 600,
-    navigation: true, navigationColor: '#000000',
-    pagination: true, paginationType: 'bullets', paginationColor: '#3b82f6',
+    navigation: true, navigationColor: 'text.primary',
+    pagination: true, paginationType: 'bullets', paginationColor: 'brand.accent',
     autoplay: false, autoplayDelay: 3000, pauseOnHover: true,
     loop: true, centeredSlides: false, freeMode: false,
     showProductImage: true, showProductTitle: true, showProductPrice: true, showAddToCart: true,
-    imageAspectRatio: 'square', backgroundColor: '#ffffff', cardBackground: '#ffffff',
+    imageAspectRatio: 'square', backgroundColor: 'ui.background', cardBackground: 'ui.background',
     cardBorderRadius: 'lg', cardShadow: true,
     ...defaultLayoutProps,
   } as ProductCarouselWithProducts,
@@ -173,7 +174,7 @@ export const ProductCarousel: ComponentConfig<ProductCarouselWithProducts> = {
 
     const layoutClassName = buildLayoutClasses({ marginTop, marginBottom, paddingX, paddingY });
     const sectionClassName = `product-carousel-section py-8 ${layoutClassName}`.trim();
-    const sectionStyle: React.CSSProperties = { backgroundColor: props.backgroundColor };
+    const sectionStyle: React.CSSProperties = { backgroundColor: resolveColor(props.backgroundColor) };
 
     if (!products || products.length === 0) {
       return (
@@ -210,7 +211,7 @@ export const ProductCarousel: ComponentConfig<ProductCarouselWithProducts> = {
               return (
                 <SwiperSlide key={p.id}>
                   <a href={`/products/${p.handle}`} className="block">
-                    <div className={`product-card p-4 ${radCls} ${props.cardShadow ? 'shadow-lg' : ''} hover:shadow-xl transition-shadow`} style={{ backgroundColor: props.cardBackground }}>
+                    <div className={`product-card p-4 ${radCls} ${props.cardShadow ? 'shadow-lg' : ''} hover:shadow-xl transition-shadow`} style={{ backgroundColor: resolveColor(props.cardBackground) }}>
                       {props.showProductImage && (
                         <div className={`${aspectCls} overflow-hidden ${radCls} mb-3 relative`}>
                           <img src={image} alt={p.title || 'Product'} className="w-full h-full object-cover hover:scale-110 transition-transform duration-300" />

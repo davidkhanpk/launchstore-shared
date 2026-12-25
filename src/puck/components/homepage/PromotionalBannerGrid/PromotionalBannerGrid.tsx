@@ -14,6 +14,7 @@
 import React from 'react';
 import type { ComponentConfig, Field } from '@puckeditor/core';
 import type { PromotionalBannerGridProps, PromotionalBannerItem } from './promotionalbannergrid.types';
+import { resolveColor } from '../../../../theme/resolveColor';
 
 const SPACING_CLASSES: Record<PromotionalBannerGridProps['spacing'], string> = {
   none: 'gap-0',
@@ -78,7 +79,7 @@ const BANNER_ARRAY_FIELDS = {
   ctaText: { type: 'text' as const, label: 'CTA Text' },
   ctaLink: { type: 'text' as const, label: 'CTA Link' },
   overlayOpacity: { type: 'number' as const, label: 'Overlay Opacity', min: 0, max: 100 },
-  textColor: { type: 'text' as const, label: 'Text Color' },
+  textColor: { type: 'text' as const, label: 'Text Color (hex or theme token)' },
   textPosition: { type: 'select' as const, label: 'Text Position', options: TEXT_POSITION_OPTIONS },
 } as any;
 
@@ -100,13 +101,13 @@ function renderBannersArray({ value, onChange }: { value: any; onChange: (v: any
       ...items,
       {
         id: String(Date.now()),
-        title: 'New Banner',
+        title: 'New banner',
         subtitle: '',
         imageUrl: '',
-        ctaText: 'Shop Now',
+        ctaText: 'Shop now',
         ctaLink: '/store',
         overlayOpacity: 40,
-        textColor: '#ffffff',
+        textColor: 'text.inverse',
         textPosition: 'bottom-left',
       },
     ]);
@@ -212,30 +213,8 @@ export const PromotionalBannerGrid: ComponentConfig<PromotionalBannerGridProps> 
     subtitle: '',
     layout: '2-column',
     spacing: 'md',
-    banners: [
-      {
-        id: '1',
-        title: 'New Collection',
-        subtitle: 'Shop the latest styles',
-        imageUrl: 'https://images.unsplash.com/photo-1483985988355-763728e1935b?w=600&h=400&fit=crop',
-        ctaText: 'Shop Now',
-        ctaLink: '/store',
-        overlayOpacity: 40,
-        textColor: '#ffffff',
-        textPosition: 'bottom-left',
-      },
-      {
-        id: '2',
-        title: 'Best Sellers',
-        subtitle: 'Top-rated products',
-        imageUrl: 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=600&h=400&fit=crop',
-        ctaText: 'Explore',
-        ctaLink: '/store',
-        overlayOpacity: 40,
-        textColor: '#ffffff',
-        textPosition: 'bottom-left',
-      },
-    ],
+    // No banners ship with the block: the merchant adds their own (D88).
+    banners: [],
     borderRadius: 'md',
     hoverEffect: 'zoom',
     minHeight: '300px',
@@ -251,6 +230,9 @@ export const PromotionalBannerGrid: ComponentConfig<PromotionalBannerGridProps> 
         )}
 
         <div className={`grid ${getGridClasses(layout)} ${SPACING_CLASSES[spacing] || 'gap-4'}`}>
+          {(banners || []).length === 0 && (
+            <p className="col-span-full py-16 text-center text-gray-500">No banners yet.</p>
+          )}
           {(banners || []).map((banner, index) => {
             const isLarge =
               (layout === '1-2-split' && index === 0) ||
@@ -265,7 +247,7 @@ export const PromotionalBannerGrid: ComponentConfig<PromotionalBannerGridProps> 
             const bannerId = banner.id || `banner-${index}`;
             const overlayOpacity =
               typeof banner.overlayOpacity === 'number' ? banner.overlayOpacity : 40;
-            const textColor = banner.textColor || '#ffffff';
+            const textColor = resolveColor(banner.textColor || 'text.inverse');
             const textPosition = banner.textPosition || 'bottom-left';
 
             return (

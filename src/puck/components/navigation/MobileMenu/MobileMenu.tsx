@@ -29,12 +29,13 @@ const X_SVG = ({ size = 24 }: { size?: number }) => (
 );
 
 const STAGE_OPACITY = 0.5;
+// Used when the consumer hands no theme. Token paths, so the drawer follows the theme.
 const FALLBACK = {
-  background: '#ffffff',
-  text: '#111827',
-  border: '#e5e7eb',
-  subText: '#6b7280',
-  accordionBackground: '#f9fafb',
+  background: 'ui.background',
+  text: 'text.primary',
+  border: 'ui.border',
+  subText: 'text.muted',
+  accordionBackground: 'ui.surface',
   titleFontSize: '16px',
   padding: '16px',
   itemPadding: '12px 16px',
@@ -86,7 +87,7 @@ export const MobileMenu: ComponentConfig<MobileMenuProps> = {
       <div className="fixed inset-0 z-50" role="dialog" aria-modal="true" aria-label="Mobile menu">
         <div
           className="fixed inset-0"
-          style={{ backgroundColor: '#000000', opacity: STAGE_OPACITY, transition: 'opacity 300ms' }}
+          style={{ backgroundColor: resolveColor('ui.overlay'), opacity: STAGE_OPACITY, transition: 'opacity 300ms' }}
           onClick={onClose}
           aria-hidden="true"
         />

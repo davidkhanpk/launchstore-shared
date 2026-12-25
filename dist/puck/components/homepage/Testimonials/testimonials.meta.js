@@ -13,7 +13,7 @@ export const testimonialsMeta = {
     /** Display name in the AI prompt */
     label: 'Testimonials',
     /** Short description — surfaced in Tier 3 catalog */
-    description: 'A grid or carousel of customer reviews with avatar, name, role, rating, and date. Currently uses hardcoded mock data — wire to a reviews collection when Medusa product reviews land.',
+    description: 'A grid or carousel of customer reviews. The reviews are written in the block (name, role, text, rating, optional avatar and date). A block with no reviews shows an empty state; it never shows reviews the merchant did not write.',
     /** Category for grouping in the AI prompt */
     category: 'homepage',
     /** User-intent keywords the AI can match against */
@@ -22,10 +22,10 @@ export const testimonialsMeta = {
     visualRole: 'mid-page',
     /** Does the component need data fetched at render time? */
     dataDeps: [],
-    /** KNOWN LIMITATION: real testimonial data isn't yet wired — see Testimonials.tsx. */
-    dataDepsNote: 'Hardcodes 4 mock testimonials and slices to maxTestimonials. Will be replaced with a Medusa reviews collection in a follow-up epic.',
+    /** The reviews are the block's own list; no fetch. Only use the block with reviews the merchant supplied. */
+    dataDepsNote: 'The reviews come from the `testimonials` list of the block, not from a reviews service. An empty list renders "No testimonials yet.".',
     /** Prop names that contain user-facing copy */
-    copyFields: ['sectionTitle', 'sectionSubtitle'],
+    copyFields: ['sectionTitle', 'sectionSubtitle', 'testimonials[].name', 'testimonials[].role', 'testimonials[].text', 'testimonials[].date'],
     /** Prop names that accept theme tokens */
     themeable: ['backgroundColor', 'textColor', 'cardBackground', 'accentColor'],
     /** Accessibility risk level for AI-generated variants */
@@ -39,6 +39,7 @@ export const testimonialsMeta = {
         sectionTitle: { type: 'string', description: 'Section heading' },
         sectionSubtitle: { type: 'string', description: 'Section subheading' },
         showTitle: { type: 'boolean', required: true },
+        testimonials: { type: 'array', description: 'The reviews to show: name, role, text, rating, avatar, date' },
         displayMode: { type: 'enum', options: ['grid', 'carousel'] },
         layout: { type: 'enum', options: ['card', 'quote', 'minimal'] },
         columns: { type: 'number', min: 1, max: 4, description: 'Grid columns on desktop' },

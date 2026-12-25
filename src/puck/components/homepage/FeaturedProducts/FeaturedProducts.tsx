@@ -5,25 +5,35 @@ import { Navigation, Pagination, Autoplay } from 'swiper/modules';
 import type { FeaturedProductsProps, SharedProduct } from './featuredproducts.types';
 import { resolveColor } from '../../../design-system';
 
-const CARD_STYLE: Record<FeaturedProductsProps['cardStyle'], string> = {
-  minimal: 'bg-transparent',
-  bordered: 'border border-gray-200 bg-white',
-  shadow: 'bg-white shadow-lg',
+// A card takes its colors from the theme, not from fixed grays (E12-T03, D81).
+const CARD_CLASS: Record<FeaturedProductsProps['cardStyle'], string> = {
+  minimal: '',
+  bordered: 'border',
+  shadow: 'shadow-lg',
+};
+const CARD_STYLE: Record<FeaturedProductsProps['cardStyle'], React.CSSProperties> = {
+  minimal: {},
+  bordered: { borderColor: resolveColor('ui.border'), backgroundColor: resolveColor('ui.background') },
+  shadow: { backgroundColor: resolveColor('ui.background') },
 };
 
 // Default product card renderer (used when consumer doesn't pass renderProduct).
 // Storefront passes its own `<ProductPreview>` via D-1 render-prop escape hatch.
 const defaultCard = (product: SharedProduct, props: FeaturedProductsProps) => {
   const imgSrc = product.thumbnail || `https://via.placeholder.com/400x400?text=${encodeURIComponent(product.title)}`;
+  const textColor = resolveColor(props.textColor);
   return (
-    <div className={`product-card ${CARD_STYLE[props.cardStyle]} p-4 rounded-lg overflow-hidden`}>
+    <div className={`product-card ${CARD_CLASS[props.cardStyle]} p-4 rounded-lg overflow-hidden`} style={CARD_STYLE[props.cardStyle]}>
       <img src={imgSrc} alt={product.title} className="w-full h-64 object-cover rounded-lg mb-4" />
-      <h3 className="text-lg font-semibold mb-2" style={{ color: props.textColor }}>{product.title}</h3>
+      <h3 className="text-lg font-semibold mb-2" style={{ color: textColor }}>{product.title}</h3>
       {props.showPrice && product.price != null && (
-        <p className="text-xl font-bold mb-3" style={{ color: props.textColor }}>${Number(product.price).toFixed(2)}</p>
+        <p className="text-xl font-bold mb-3" style={{ color: textColor }}>${Number(product.price).toFixed(2)}</p>
       )}
       {props.showAddToCart && (
-        <button className="w-full px-4 py-2 bg-black text-white rounded-lg hover:bg-gray-800 transition">
+        <button
+          className="w-full px-4 py-2 rounded-lg transition hover:opacity-90"
+          style={{ backgroundColor: resolveColor('button.primary.background'), color: resolveColor('button.primary.text') }}
+        >
           {props.buttonText}
         </button>
       )}
@@ -133,33 +143,34 @@ const allFields = {
 export const FeaturedProducts: ComponentConfig<FeaturedProductsProps> = {
   label: 'Featured Products',
   fields: allFields as any,
+  // A still grid that does not move under the pointer, with no quick add on a card (E12-T03).
   defaultProps: {
     sectionTitle: 'Featured Products',
-    sectionSubtitle: 'Check out our most popular items',
+    sectionSubtitle: '',
     showTitle: true,
-    displayMode: 'carousel',
+    displayMode: 'grid',
     productsPerRow: 4,
     productsPerRowTablet: 2,
     productsPerRowMobile: 1,
-    maxProducts: 12,
+    maxProducts: 8,
     slidesPerView: 4,
     slidesPerViewTablet: 3,
     slidesPerViewMobile: 1,
     spaceBetween: 24,
-    autoplay: true,
+    autoplay: false,
     autoplayDelay: 3000,
-    loop: true,
+    loop: false,
     navigation: true,
     pagination: true,
     paginationStyle: 'dots',
     productSource: 'featured',
     categoryId: '',
     productIds: '',
-    backgroundColor: '#ffffff',
-    textColor: '#000000',
-    cardStyle: 'shadow',
+    backgroundColor: 'ui.background',
+    textColor: 'text.primary',
+    cardStyle: 'bordered',
     showPrice: true,
-    showAddToCart: true,
+    showAddToCart: false,
     buttonText: 'Add to Cart',
     loading: false,
     error: '',
@@ -169,9 +180,10 @@ export const FeaturedProducts: ComponentConfig<FeaturedProductsProps> = {
     displayMode, productsPerRow, productsPerRowTablet, productsPerRowMobile,
     maxProducts, slidesPerView, slidesPerViewTablet, slidesPerViewMobile, spaceBetween,
     autoplay, autoplayDelay, loop, navigation, pagination, paginationStyle,
-    backgroundColor, textColor, cardStyle, showPrice, showAddToCart, buttonText,
+    backgroundColor, textColor: textColorValue, cardStyle, showPrice, showAddToCart, buttonText,
     products, loading, error, renderProduct,
   }: any) => {
+    const textColor = resolveColor(textColorValue);
     const isLoading = !!loading && (!products || products.length === 0);
     const errMsg = error || '';
     const empty = !isLoading && !errMsg && (!products || products.length === 0);

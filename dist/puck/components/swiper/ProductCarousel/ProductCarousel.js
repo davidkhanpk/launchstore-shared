@@ -2,6 +2,7 @@ import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
 import { SwiperSlide } from 'swiper/react';
 import { SwiperBase } from '../../shared/SwiperBase';
 import { sharedLayoutFields, buildLayoutClasses, defaultLayoutProps, } from '../../../design-system';
+import { resolveColor } from '../../../../theme/resolveColor';
 const ASPECT = { square: 'aspect-square', portrait: 'aspect-[3/4]', landscape: 'aspect-[4/3]' };
 const RADII = { none: 'rounded-none', sm: 'rounded-sm', md: 'rounded-md', lg: 'rounded-lg', xl: 'rounded-xl' };
 const getPrice = (p) => {
@@ -47,7 +48,7 @@ const carouselFields = {
     },
     speed: { type: 'number', label: 'Transition Speed (ms)' },
     navigation: { type: 'radio', label: 'Show Navigation Arrows', options: RADIO_YES_NO },
-    navigationColor: { type: 'text', label: 'Navigation Color (hex)' },
+    navigationColor: { type: 'text', label: 'Navigation Color (hex or theme token)' },
     pagination: { type: 'radio', label: 'Show Pagination', options: RADIO_YES_NO },
     paginationType: {
         type: 'select', label: 'Pagination Type',
@@ -57,7 +58,7 @@ const carouselFields = {
             { label: 'Progress Bar', value: 'progressbar' },
         ],
     },
-    paginationColor: { type: 'text', label: 'Pagination Color (hex)' },
+    paginationColor: { type: 'text', label: 'Pagination Color (hex or theme token)' },
     autoplay: { type: 'radio', label: 'Autoplay', options: RADIO_YES_NO },
     autoplayDelay: { type: 'number', label: 'Autoplay Delay (ms)' },
     pauseOnHover: { type: 'radio', label: 'Pause on Hover', options: RADIO_YES_NO },
@@ -82,8 +83,8 @@ const cardFields = {
 };
 // ── Color fields (component-specific) ───────────────────────────────────────
 const colorFields = {
-    backgroundColor: { type: 'text', label: 'Background Color (hex)' },
-    cardBackground: { type: 'text', label: 'Card Background (hex)' },
+    backgroundColor: { type: 'text', label: 'Background Color (hex or theme token)' },
+    cardBackground: { type: 'text', label: 'Card Background (hex or theme token)' },
     cardBorderRadius: {
         type: 'select', label: 'Card Border Radius',
         options: [
@@ -106,16 +107,16 @@ export const ProductCarousel = {
     label: 'Product Carousel (Swiper)',
     fields: allFields,
     defaultProps: {
-        sectionTitle: 'Popular Products', showTitle: true,
+        sectionTitle: 'Featured products', showTitle: true,
         productSource: 'featured', productIds: '', collectionId: '', categoryId: '',
         maxProducts: 12, slidesPerView: 4, slidesPerViewTablet: 3, slidesPerViewMobile: 1,
         spaceBetween: 24, effect: 'slide', speed: 600,
-        navigation: true, navigationColor: '#000000',
-        pagination: true, paginationType: 'bullets', paginationColor: '#3b82f6',
+        navigation: true, navigationColor: 'text.primary',
+        pagination: true, paginationType: 'bullets', paginationColor: 'brand.accent',
         autoplay: false, autoplayDelay: 3000, pauseOnHover: true,
         loop: true, centeredSlides: false, freeMode: false,
         showProductImage: true, showProductTitle: true, showProductPrice: true, showAddToCart: true,
-        imageAspectRatio: 'square', backgroundColor: '#ffffff', cardBackground: '#ffffff',
+        imageAspectRatio: 'square', backgroundColor: 'ui.background', cardBackground: 'ui.background',
         cardBorderRadius: 'lg', cardShadow: true,
         ...defaultLayoutProps,
     },
@@ -127,7 +128,7 @@ export const ProductCarousel = {
         const paddingY = rawProps.paddingY;
         const layoutClassName = buildLayoutClasses({ marginTop, marginBottom, paddingX, paddingY });
         const sectionClassName = `product-carousel-section py-8 ${layoutClassName}`.trim();
-        const sectionStyle = { backgroundColor: props.backgroundColor };
+        const sectionStyle = { backgroundColor: resolveColor(props.backgroundColor) };
         if (!products || products.length === 0) {
             return (_jsx("div", { className: sectionClassName, style: sectionStyle, children: _jsx("div", { className: "container mx-auto px-4 text-center text-gray-400", children: "No products to display" }) }));
         }
@@ -136,7 +137,7 @@ export const ProductCarousel = {
         return (_jsx("div", { className: sectionClassName, style: sectionStyle, children: _jsxs("div", { className: "container mx-auto px-4", children: [props.showTitle && _jsx("h2", { className: "text-3xl font-bold mb-6", children: props.sectionTitle }), _jsx(SwiperBase, { breakpoints: { mobile: props.slidesPerViewMobile, tablet: props.slidesPerViewTablet, desktop: props.slidesPerView }, spaceBetween: props.spaceBetween, effect: props.effect, speed: props.speed, loop: props.loop, freeMode: props.freeMode, centeredSlides: props.centeredSlides, navigation: props.navigation, navigationColor: props.navigationColor, pagination: props.pagination, paginationType: props.paginationType, paginationColor: props.paginationColor, autoplay: props.autoplay ? { delay: props.autoplayDelay, disableOnInteraction: false, pauseOnMouseEnter: props.pauseOnHover } : false, className: "product-carousel", children: products.map((p) => {
                             const priceInfo = getPrice(p);
                             const image = p.thumbnail || p.images?.[0]?.url || '/placeholder.png';
-                            return (_jsx(SwiperSlide, { children: _jsx("a", { href: `/products/${p.handle}`, className: "block", children: _jsxs("div", { className: `product-card p-4 ${radCls} ${props.cardShadow ? 'shadow-lg' : ''} hover:shadow-xl transition-shadow`, style: { backgroundColor: props.cardBackground }, children: [props.showProductImage && (_jsxs("div", { className: `${aspectCls} overflow-hidden ${radCls} mb-3 relative`, children: [_jsx("img", { src: image, alt: p.title || 'Product', className: "w-full h-full object-cover hover:scale-110 transition-transform duration-300" }), priceInfo.onSale && (_jsx("span", { className: "absolute top-2 right-2 bg-red-500 text-white text-xs px-2 py-1 rounded", children: "Sale" }))] })), props.showProductTitle && _jsx("h3", { className: "text-lg font-semibold mb-2 line-clamp-2", children: p.title }), props.showProductPrice && priceInfo.price != null && (_jsxs("div", { className: "flex items-center gap-2 mb-3", children: [_jsx("p", { className: "text-xl font-bold", children: formatPrice(priceInfo.price) }), priceInfo.onSale && priceInfo.compareAt != null && (_jsx("p", { className: "text-sm text-gray-500 line-through", children: formatPrice(priceInfo.compareAt) }))] })), props.showAddToCart && (_jsxs("button", { type: "button", className: "w-full px-4 py-2 bg-black text-white rounded-lg hover:bg-gray-800 transition inline-flex items-center justify-center gap-2", onClick: (e) => { e.preventDefault(); onAddToCart?.(p.id); }, children: [_jsx(CartSvg, {}), " Add to Cart"] }))] }) }) }, p.id));
+                            return (_jsx(SwiperSlide, { children: _jsx("a", { href: `/products/${p.handle}`, className: "block", children: _jsxs("div", { className: `product-card p-4 ${radCls} ${props.cardShadow ? 'shadow-lg' : ''} hover:shadow-xl transition-shadow`, style: { backgroundColor: resolveColor(props.cardBackground) }, children: [props.showProductImage && (_jsxs("div", { className: `${aspectCls} overflow-hidden ${radCls} mb-3 relative`, children: [_jsx("img", { src: image, alt: p.title || 'Product', className: "w-full h-full object-cover hover:scale-110 transition-transform duration-300" }), priceInfo.onSale && (_jsx("span", { className: "absolute top-2 right-2 bg-red-500 text-white text-xs px-2 py-1 rounded", children: "Sale" }))] })), props.showProductTitle && _jsx("h3", { className: "text-lg font-semibold mb-2 line-clamp-2", children: p.title }), props.showProductPrice && priceInfo.price != null && (_jsxs("div", { className: "flex items-center gap-2 mb-3", children: [_jsx("p", { className: "text-xl font-bold", children: formatPrice(priceInfo.price) }), priceInfo.onSale && priceInfo.compareAt != null && (_jsx("p", { className: "text-sm text-gray-500 line-through", children: formatPrice(priceInfo.compareAt) }))] })), props.showAddToCart && (_jsxs("button", { type: "button", className: "w-full px-4 py-2 bg-black text-white rounded-lg hover:bg-gray-800 transition inline-flex items-center justify-center gap-2", onClick: (e) => { e.preventDefault(); onAddToCart?.(p.id); }, children: [_jsx(CartSvg, {}), " Add to Cart"] }))] }) }) }, p.id));
                         }) })] }) }));
     },
 };

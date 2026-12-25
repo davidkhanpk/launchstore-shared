@@ -20,7 +20,7 @@ export const orderDateFields = {
 export const OrderDate = {
     label: 'Order Date',
     fields: orderDateFields,
-    defaultProps: { label: 'Placed on', fontSize: 'sm', color: '#6b7280', alignment: 'center' },
+    defaultProps: { label: 'Placed on', fontSize: 'sm', color: 'text.muted', alignment: 'center' },
     render: ({ label, fontSize, color, alignment, date }) => (_jsxs("p", { className: `${FONT[fontSize] || 'text-sm'} ${ALIGN[alignment] || 'text-center'} m-0`, style: { color: resolveColor(color) || color }, children: [label ? `${label} ` : '', formatDate(date)] })),
 };
 export default OrderDate;

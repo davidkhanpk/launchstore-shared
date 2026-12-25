@@ -74,7 +74,7 @@ export const CategoryProducts = {
     fields: categoryProductsFields,
     defaultProps: {
         sectionTitle: 'Shop by Category',
-        sectionSubtitle: 'Discover our curated collection',
+        sectionSubtitle: '',
         showTitle: true,
         categoryId: '',
         categoryName: '',
@@ -99,24 +99,29 @@ export const CategoryProducts = {
         showBadges: true,
         showViewAllButton: true,
         viewAllButtonText: 'View All Products',
-        backgroundColor: '#f9fafb',
-        textColor: '#111827',
+        backgroundColor: 'ui.surface',
+        textColor: 'text.primary',
         cardStyle: 'shadow',
         borderRadius: 'md',
-        buttonColor: '#000000',
-        buttonTextColor: '#ffffff',
+        buttonColor: 'brand.primary',
+        buttonTextColor: 'text.inverse',
         buttonRadius: 'medium',
         loading: false,
         error: '',
     },
     render: (rawProps) => {
         const p = rawProps;
-        const { sectionTitle, sectionSubtitle, showTitle, categoryId, categoryName, displayMode, productsPerRow, productsPerRowTablet, productsPerRowMobile, maxProducts, slidesPerView, slidesPerViewTablet, slidesPerViewMobile, spaceBetween, autoplay, autoplayDelay, loop, navigation, pagination, imageAspectRatio, showPrice, showAddToCart, showRating, showBadges, showViewAllButton, viewAllButtonText, backgroundColor, textColor, cardStyle, borderRadius, buttonColor, buttonTextColor, buttonRadius, products, loading, error, renderProduct, } = p;
+        const { sectionTitle, sectionSubtitle, showTitle, categoryId, categoryName, displayMode, productsPerRow, productsPerRowTablet, productsPerRowMobile, maxProducts, slidesPerView, slidesPerViewTablet, slidesPerViewMobile, spaceBetween, autoplay, autoplayDelay, loop, navigation, pagination, imageAspectRatio, showPrice, showAddToCart, showRating, showBadges, showViewAllButton, viewAllButtonText, backgroundColor: backgroundColorValue, textColor: textColorValue, cardStyle, borderRadius, buttonColor: buttonColorValue, buttonTextColor: buttonTextColorValue, buttonRadius, products, loading, error, renderProduct, } = p;
+        // Colors are hex codes or theme token paths (D81).
+        const backgroundColor = resolveColor(backgroundColorValue) || backgroundColorValue;
+        const textColor = resolveColor(textColorValue) || textColorValue;
+        const buttonColor = resolveColor(buttonColorValue) || buttonColorValue;
+        const buttonTextColor = resolveColor(buttonTextColorValue) || buttonTextColorValue;
         const isLoading = !!loading && (!products || products.length === 0);
         const errMsg = error || '';
         const empty = !isLoading && !errMsg && (!products || products.length === 0);
         const Header = showTitle ? (_jsxs("div", { className: "text-center mb-12", children: [_jsx("h2", { className: "text-4xl font-bold mb-2", style: { color: textColor }, children: sectionTitle || categoryName }), sectionSubtitle && _jsx("p", { className: "text-lg opacity-80", style: { color: textColor }, children: sectionSubtitle })] })) : null;
-        const sectionStyle = { backgroundColor: resolveColor(backgroundColor) || backgroundColor };
+        const sectionStyle = { backgroundColor };
         // Responsive grid: mobile columns inline (base), tablet/desktop via media
         // queries — same tiering as FeaturedProducts (512/1024).
         const grid = responsiveGrid({

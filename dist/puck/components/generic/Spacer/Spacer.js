@@ -40,7 +40,7 @@ export const Spacer = {
         height: 'md',
         showDivider: false,
         dividerStyle: 'solid',
-        dividerColor: '#e5e7eb',
+        dividerColor: 'ui.border',
         ...defaultLayoutProps,
     },
     render: (rawProps) => {

@@ -1,6 +1,7 @@
 import React from 'react';
 import type { ComponentConfig } from '@puckeditor/core';
 import type { Field } from '@puckeditor/core';
+import { resolveColor } from '../../../theme/resolveColor';
 
 const RADIO_YES_NO = [{ label: 'Yes', value: true }, { label: 'No', value: false }];
 
@@ -13,9 +14,9 @@ const wishlistItemsFields = {
   showAddToCart: { type: 'radio', label: 'Show Add to Cart Button', options: RADIO_YES_NO },
   addToCartLabel: { type: 'text', label: 'Add to Cart Label' },
   removeLabel: { type: 'text', label: 'Remove Label' },
-  backgroundColor: { type: 'text', label: 'Background Color' },
-  cardBackgroundColor: { type: 'text', label: 'Card Background Color' },
-  textColor: { type: 'text', label: 'Text Color' },
+  backgroundColor: { type: 'text', label: 'Background Color (hex or theme token)' },
+  cardBackgroundColor: { type: 'text', label: 'Card Background Color (hex or theme token)' },
+  textColor: { type: 'text', label: 'Text Color (hex or theme token)' },
   borderRadius: { type: 'text', label: 'Border Radius' },
   padding: { type: 'text', label: 'Padding' },
   shadow: { type: 'radio', label: 'Card Shadow', options: RADIO_YES_NO },
@@ -67,9 +68,14 @@ export interface WishlistItemsWithData extends WishlistItemsProps {
 export const WishlistItems: ComponentConfig<WishlistItemsWithData> = {
   label: 'Wishlist Items',
   fields: wishlistItemsFields as ComponentConfig<WishlistItemsWithData>['fields'],
-  defaultProps: { title: 'My Wishlist', showTitle: true, showEmptyMessage: true, emptyTitle: 'Your wishlist is empty', emptyMessage: 'Save items you love and come back to them anytime.', showAddToCart: true, addToCartLabel: 'Add to Cart', removeLabel: 'Remove', backgroundColor: '#ffffff', cardBackgroundColor: '#ffffff', textColor: '#111827', borderRadius: '8px', padding: '0px', shadow: false },
+  defaultProps: { title: 'My Wishlist', showTitle: true, showEmptyMessage: true, emptyTitle: 'Your wishlist is empty', emptyMessage: 'Save items you love and come back to them anytime.', showAddToCart: true, addToCartLabel: 'Add to Cart', removeLabel: 'Remove', backgroundColor: 'ui.background', cardBackgroundColor: 'ui.background', textColor: 'text.primary', borderRadius: '8px', padding: '0px', shadow: false },
   render: (raw: any) => {
-    const { title, showTitle, showEmptyMessage, emptyTitle, emptyMessage, showAddToCart, addToCartLabel, removeLabel, backgroundColor, cardBackgroundColor, textColor, borderRadius, padding, shadow } = raw as WishlistItemsWithData;
+    const { title, showTitle, showEmptyMessage, emptyTitle, emptyMessage, showAddToCart, addToCartLabel, removeLabel, borderRadius, padding, shadow,
+      backgroundColor: backgroundColorValue, cardBackgroundColor: cardBackgroundColorValue, textColor: textColorValue } = raw as WishlistItemsWithData;
+    // Colors are hex codes or theme token paths (D81).
+    const backgroundColor = resolveColor(backgroundColorValue);
+    const cardBackgroundColor = resolveColor(cardBackgroundColorValue);
+    const textColor = resolveColor(textColorValue);
     const items: WishlistItem[] = (raw as any).items ?? [];
     const onAddToCart = (variantId: string) => (raw as any).onAddToCart ? (raw as any).onAddToCart(variantId) : (() => {});
     const onRemove = (id: string) => (raw as any).onRemove ? (raw as any).onRemove(id) : (() => {});

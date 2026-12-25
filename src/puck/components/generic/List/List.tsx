@@ -57,7 +57,7 @@ export const List: ComponentConfig<ListProps> = {
     type: 'bullet',
     spacing: 'normal',
     ...defaultTypographyProps,
-    textColor: '#374151',
+    textColor: 'text.secondary',
     ...defaultLayoutProps,
   } as ListProps,
   render: (rawProps: any) => {

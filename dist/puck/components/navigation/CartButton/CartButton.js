@@ -51,8 +51,8 @@ export const CartButton = {
     defaultProps: {
         showLabel: false, label: 'Cart', showBadge: true,
         badgePosition: 'top-right', iconSize: 'md',
-        iconColor: '#000000', hoverColor: '#3b82f6',
-        badgeBackgroundColor: '#ef4444', badgeTextColor: '#ffffff',
+        iconColor: 'text.primary', hoverColor: 'brand.accent',
+        badgeBackgroundColor: 'status.error', badgeTextColor: 'text.inverse',
         style: 'minimal',
     },
     render: (rawProps) => {

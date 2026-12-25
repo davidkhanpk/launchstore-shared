@@ -1,5 +1,6 @@
 import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
 import { SectionShell, sharedBackgroundFields, sharedSectionLayoutFields, sharedTypographyFields, buildTypographyClasses, } from '../../../design-system';
+import { resolveColor } from '../../../../theme/resolveColor';
 // Text alignment is handled by the section-level `contentAlign` control —
 // drop the standalone textAlign field to avoid two competing controls.
 const { textAlign: _textAlign, ...heroTypographyFields } = sharedTypographyFields;
@@ -66,38 +67,39 @@ const allFields = {
 export const HeroSection = {
     label: 'Hero Section',
     fields: allFields,
+    // A new hero makes no claim and links to pages every store has (E12-T03, D88).
     defaultProps: {
-        title: 'Welcome to Our Store',
-        subtitle: 'Discover Amazing Products',
-        description: 'Shop the latest trends and exclusive deals on premium products.',
+        title: 'Welcome to our store',
+        subtitle: 'Browse our products',
+        description: '',
         showPrimaryButton: true,
-        primaryButtonText: 'Shop Now',
-        primaryButtonLink: '/products',
-        showSecondaryButton: true,
-        secondaryButtonText: 'Learn More',
-        secondaryButtonLink: '/about',
+        primaryButtonText: 'Shop all products',
+        primaryButtonLink: '/store',
+        showSecondaryButton: false,
+        secondaryButtonText: 'Contact us',
+        secondaryButtonLink: '/customer-service',
         showImage: true,
-        imageUrl: 'https://via.placeholder.com/1200x600?text=Hero+Image',
+        imageUrl: '',
         imagePosition: 'right',
-        imageAlt: 'Hero Image',
+        imageAlt: '',
         // Typography (fontSize/fontWeight drive the title, textTransform/
         // letterSpacing drive the subtitle eyebrow)
         fontSize: '5xl',
         fontWeight: 'bold',
         lineHeight: 'normal',
-        textTransform: 'uppercase',
-        letterSpacing: 'wide',
-        textColor: '#ffffff',
-        // Background (shared section control model)
+        textTransform: 'none',
+        letterSpacing: 'normal',
+        textColor: 'text.primary',
+        // Background (shared section control model): the page's own background until the merchant chooses one
         backgroundScheme: '',
         backgroundImage: '',
         backgroundSize: 'cover',
         backgroundPosition: 'center',
-        overlayColor: '#000000',
+        overlayColor: '',
         overlayOpacity: '40',
-        gradientFrom: '#667eea',
-        gradientTo: '#764ba2',
-        backgroundColor: '#000000',
+        gradientFrom: '',
+        gradientTo: '',
+        backgroundColor: 'ui.background',
         // Section layout (shared)
         density: 'spacious',
         contentWidth: 'wide',
@@ -106,7 +108,9 @@ export const HeroSection = {
         minHeight: 'lg',
     },
     render: (props) => {
-        const { imagePosition = 'right', contentAlign = 'left', verticalAlign = 'middle', textColor, } = props;
+        const { imagePosition = 'right', contentAlign = 'left', verticalAlign = 'middle', } = props;
+        // A background scheme decides the text color too (the section shell sets it); without one the block's own.
+        const textColor = props.backgroundScheme ? undefined : resolveColor(props.textColor);
         const isBackground = imagePosition === 'background';
         // Legacy hero data kept the background image in `imageUrl` when
         // imagePosition === 'background' — fall back to it when the shared
@@ -138,10 +142,13 @@ export const HeroSection = {
                                         ? 'mx-auto'
                                         : contentAlign === 'right'
                                             ? 'ml-auto'
-                                            : ''}`, style: { color: textColor, opacity: 0.9 }, children: props.description })), _jsxs("div", { className: `flex flex-wrap gap-4 ${BUTTON_JUSTIFY[contentAlign] || 'justify-start'}`, children: [props.showPrimaryButton && (_jsx("a", { href: props.primaryButtonLink, className: "px-8 py-3 bg-white text-black font-semibold rounded-lg hover:bg-gray-100 transition", children: props.primaryButtonText })), props.showSecondaryButton && (_jsx("a", { href: props.secondaryButtonLink, className: "px-8 py-3 border-2 font-semibold rounded-lg hover:bg-white/10 transition", style: {
+                                            : ''}`, style: { color: textColor, opacity: 0.9 }, children: props.description })), _jsxs("div", { className: `flex flex-wrap gap-4 ${BUTTON_JUSTIFY[contentAlign] || 'justify-start'}`, children: [props.showPrimaryButton && (_jsx("a", { href: props.primaryButtonLink, className: "px-8 py-3 font-semibold rounded-lg transition hover:opacity-90", style: {
+                                                backgroundColor: resolveColor('button.primary.background'),
+                                                color: resolveColor('button.primary.text'),
+                                            }, children: props.primaryButtonText })), props.showSecondaryButton && (_jsx("a", { href: props.secondaryButtonLink, className: "px-8 py-3 border-2 font-semibold rounded-lg transition hover:opacity-80", style: {
                                                 borderColor: textColor,
                                                 color: textColor,
-                                            }, children: props.secondaryButtonText }))] })] }), props.showImage && !isBackground && (_jsx("div", { className: "hero-split-half w-1/2 flex items-center justify-center", children: _jsx("img", { src: props.imageUrl, alt: props.imageAlt, className: "max-w-full h-auto rounded-lg shadow-2xl" }) }))] })] }));
+                                            }, children: props.secondaryButtonText }))] })] }), props.showImage && !isBackground && props.imageUrl && (_jsx("div", { className: "hero-split-half w-1/2 flex items-center justify-center", children: _jsx("img", { src: props.imageUrl, alt: props.imageAlt, className: "max-w-full h-auto rounded-lg shadow-2xl" }) }))] })] }));
     },
 };
 export default HeroSection;

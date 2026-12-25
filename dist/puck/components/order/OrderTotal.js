@@ -14,7 +14,7 @@ export const orderTotalFields = {
 export const OrderTotal = {
     label: 'Order Total',
     fields: orderTotalFields,
-    defaultProps: { label: 'Total', fontSize: 'xl', color: '#111827', alignment: 'center', fontWeight: 'bold' },
+    defaultProps: { label: 'Total', fontSize: 'xl', color: 'text.primary', alignment: 'center', fontWeight: 'bold' },
     render: ({ label, fontSize, color, alignment, fontWeight, total, formatPrice }) => {
         const fmt = formatPrice || defaultFormat;
         return (_jsxs("p", { className: `${FONT[fontSize] || 'text-xl'} ${ALIGN[alignment] || 'text-center'} ${WEIGHT[fontWeight] || 'font-bold'} m-0`, style: { color: resolveColor(color) || color }, children: [label ? `${label}: ` : '', fmt(Number(total) || 0)] }));

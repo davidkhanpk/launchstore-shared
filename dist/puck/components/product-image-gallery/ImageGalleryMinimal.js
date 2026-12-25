@@ -4,6 +4,7 @@ import { Navigation, Pagination, Keyboard } from 'swiper/modules';
 import 'swiper/css';
 import 'swiper/css/navigation';
 import 'swiper/css/pagination';
+import { resolveColor } from '../../../theme/resolveColor';
 const RADIO_YES_NO = [{ label: 'Yes', value: true }, { label: 'No', value: false }];
 const imageGalleryMinimalFields = {
     containerWidth: { type: 'select', label: 'Container Width', options: [{ label: 'Full Width (100%)', value: 'full' }, { label: 'Large (1200px)', value: 'large' }, { label: 'Medium (800px)', value: 'medium' }, { label: 'Small (600px)', value: 'small' }, { label: 'Custom', value: 'custom' }] },
@@ -17,7 +18,7 @@ const imageGalleryMinimalFields = {
     loop: { type: 'radio', label: 'Loop', options: RADIO_YES_NO },
     autoHeight: { type: 'radio', label: 'Auto Height', options: RADIO_YES_NO },
     spacing: { type: 'number', label: 'Spacing Between Slides (px)' },
-    backgroundColor: { type: 'text', label: 'Background Color' },
+    backgroundColor: { type: 'text', label: 'Background Color (hex or theme token)' },
 };
 const PREVIEW = [
     { url: 'https://placehold.co/800x800/f5f5f5/a3a3a3?text=Product+1', alt: 'Product Image 1' },
@@ -29,12 +30,12 @@ const aspectMap = { square: 'aspect-square', portrait: 'aspect-[3/4]', landscape
 export const ImageGalleryMinimal = {
     label: 'Minimal Gallery',
     fields: imageGalleryMinimalFields,
-    defaultProps: { containerWidth: 'large', aspectRatio: 'square', showNavigation: true, navigationStyle: 'minimal', showPagination: true, paginationStyle: 'dots', loop: true, autoHeight: false, spacing: 16, imageFit: 'cover', backgroundColor: '#ffffff' },
+    defaultProps: { containerWidth: 'large', aspectRatio: 'square', showNavigation: true, navigationStyle: 'minimal', showPagination: true, paginationStyle: 'dots', loop: true, autoHeight: false, spacing: 16, imageFit: 'cover', backgroundColor: 'ui.background' },
     render: (raw) => {
         const { containerWidth = 'large', customWidth, aspectRatio = 'square', showNavigation, navigationStyle, showPagination, paginationStyle, loop, autoHeight, spacing, imageFit, backgroundColor } = raw;
         const images = raw.images ?? PREVIEW;
         const width = containerWidth === 'custom' && customWidth ? `${customWidth}px` : widthMap[containerWidth];
-        return (_jsx("div", { style: { width, maxWidth: '100%', margin: '0 auto', backgroundColor }, children: _jsx(Swiper, { modules: showNavigation && showPagination ? [Navigation, Pagination, Keyboard] : showNavigation ? [Navigation, Keyboard] : showPagination ? [Pagination, Keyboard] : [Keyboard], navigation: showNavigation && navigationStyle !== 'hidden', pagination: showPagination ? { clickable: true, type: paginationStyle === 'fraction' ? 'fraction' : 'bullets' } : false, loop: loop, autoHeight: autoHeight, spaceBetween: spacing, children: images.map((img, i) => (_jsx(SwiperSlide, { children: _jsx("div", { className: `${aspectMap[aspectRatio]} w-full overflow-hidden`, children: _jsx("img", { src: img.url, alt: img.alt, className: `w-full h-full max-w-full ${imageFit === 'cover' ? 'object-cover' : 'object-contain'}` }) }) }, i))) }) }));
+        return (_jsx("div", { style: { width, maxWidth: '100%', margin: '0 auto', backgroundColor: resolveColor(backgroundColor) }, children: _jsx(Swiper, { modules: showNavigation && showPagination ? [Navigation, Pagination, Keyboard] : showNavigation ? [Navigation, Keyboard] : showPagination ? [Pagination, Keyboard] : [Keyboard], navigation: showNavigation && navigationStyle !== 'hidden', pagination: showPagination ? { clickable: true, type: paginationStyle === 'fraction' ? 'fraction' : 'bullets' } : false, loop: loop, autoHeight: autoHeight, spaceBetween: spacing, children: images.map((img, i) => (_jsx(SwiperSlide, { children: _jsx("div", { className: `${aspectMap[aspectRatio]} w-full overflow-hidden`, children: _jsx("img", { src: img.url, alt: img.alt, className: `w-full h-full max-w-full ${imageFit === 'cover' ? 'object-cover' : 'object-contain'}` }) }) }, i))) }) }));
     },
 };
 export default ImageGalleryMinimal;

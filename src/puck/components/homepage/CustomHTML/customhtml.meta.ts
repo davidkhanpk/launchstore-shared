@@ -15,8 +15,8 @@ export const customHtmlMeta = {
   label: 'Custom HTML',
   /** Short description — surfaced in Tier 3 catalog */
   description: 'A freeform HTML/CSS section. Use for one-off layouts the rest of the catalog does not cover. Best-effort HTML sanitization is built in.',
-  /** Category for grouping in the AI prompt */
-  category: 'homepage',
+  /** Category for grouping in the AI prompt. Content that belongs wherever content does (E12-T03, D80) */
+  category: 'generic',
   /** User-intent keywords the AI can match against */
   intent: ['custom', 'embed', 'one-off', 'experimental', 'layout'],
   /** Visual role on the page */

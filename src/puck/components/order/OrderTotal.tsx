@@ -30,7 +30,7 @@ export const orderTotalFields: ComponentConfig<OrderTotalProps>['fields'] = {
 export const OrderTotal: ComponentConfig<OrderTotalProps> = {
   label: 'Order Total',
   fields: orderTotalFields,
-  defaultProps: { label: 'Total', fontSize: 'xl', color: '#111827', alignment: 'center', fontWeight: 'bold' },
+  defaultProps: { label: 'Total', fontSize: 'xl', color: 'text.primary', alignment: 'center', fontWeight: 'bold' },
   render: ({ label, fontSize, color, alignment, fontWeight, total, formatPrice }) => {
     const fmt = formatPrice || defaultFormat;
     return (

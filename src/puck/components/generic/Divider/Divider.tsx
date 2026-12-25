@@ -45,7 +45,7 @@ export const Divider: ComponentConfig<DividerProps> = {
     id: 'divider-1',
     style: 'solid',
     thickness: '1',
-    textColor: '#e5e7eb',
+    textColor: 'ui.border',
     width: 'full',
     ...defaultLayoutProps,
     marginTop: 'md',

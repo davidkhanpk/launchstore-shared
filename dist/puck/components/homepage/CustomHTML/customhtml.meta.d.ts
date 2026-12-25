@@ -14,8 +14,8 @@ export declare const customHtmlMeta: {
     readonly label: "Custom HTML";
     /** Short description — surfaced in Tier 3 catalog */
     readonly description: "A freeform HTML/CSS section. Use for one-off layouts the rest of the catalog does not cover. Best-effort HTML sanitization is built in.";
-    /** Category for grouping in the AI prompt */
-    readonly category: "homepage";
+    /** Category for grouping in the AI prompt. Content that belongs wherever content does (E12-T03, D80) */
+    readonly category: "generic";
     /** User-intent keywords the AI can match against */
     readonly intent: readonly ["custom", "embed", "one-off", "experimental", "layout"];
     /** Visual role on the page */

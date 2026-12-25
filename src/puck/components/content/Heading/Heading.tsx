@@ -74,7 +74,7 @@ export const Heading: ComponentConfig<HeadingProps> = {
     animationDelay: 0,
     ...defaultTypographyProps,
     fontWeight: 'bold' as const,
-    textColor: '#1f2937',
+    textColor: 'text.primary',
     textAlign: 'left' as const,
     ...defaultLayoutProps,
     marginBottom: 'md',

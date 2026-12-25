@@ -84,7 +84,7 @@ export const RelatedProducts: ComponentConfig<RelatedProductsWithData> = {
     gridColumns: '4',
     containerPadding: 'md',
     ...defaultTypographyProps,
-    textColor: '#374151',
+    textColor: 'text.secondary',
     ...defaultLayoutProps,
     marginBottom: 'md',
   } as RelatedProductsWithData,

@@ -13,7 +13,7 @@ export const customerEmailFields = {
 export const CustomerEmail = {
     label: 'Customer Email',
     fields: customerEmailFields,
-    defaultProps: { label: 'A confirmation email has been sent to', showIcon: true, fontSize: 'sm', color: '#6b7280', alignment: 'center' },
+    defaultProps: { label: 'A confirmation email has been sent to', showIcon: true, fontSize: 'sm', color: 'text.muted', alignment: 'center' },
     render: ({ label, showIcon, fontSize, color, alignment, email }) => (_jsxs("p", { className: `flex items-center gap-2 ${ALIGN[alignment] || 'justify-center text-center'} ${FONT[fontSize] || 'text-sm'} m-0`, style: { color: resolveColor(color) || color }, children: [showIcon && _jsx(MailIcon, {}), _jsxs("span", { children: [label ? `${label} ` : '', _jsx("strong", { children: email || 'customer@example.com' })] })] })),
 };
 export default CustomerEmail;

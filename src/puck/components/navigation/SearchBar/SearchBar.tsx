@@ -81,8 +81,8 @@ export const SearchBar: ComponentConfig<SearchBarProps> = {
   defaultProps: {
     placeholder: 'Search products...', style: 'outlined', size: 'md',
     showIcon: true, iconPosition: 'left', fullWidth: false, maxWidth: '400px',
-    borderRadius: 'md', backgroundColor: '#ffffff', textColor: '#000000',
-    borderColor: '#e5e7eb', focusBorderColor: '#3b82f6',
+    borderRadius: 'md', backgroundColor: 'ui.background', textColor: 'text.primary',
+    borderColor: 'ui.border', focusBorderColor: 'brand.accent',
     showPopularSearches: false, popularSearches: [],
   } as SearchBarProps,
   render: (rawProps: any) => {

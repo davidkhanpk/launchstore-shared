@@ -49,7 +49,7 @@ export const AccountButton = {
     fields: allFields,
     defaultProps: {
         showLabel: false, label: 'Account', iconSize: 'md',
-        iconColor: '#000000', hoverColor: '#3b82f6', style: 'minimal',
+        iconColor: 'text.primary', hoverColor: 'brand.accent', style: 'minimal',
         linkTo: '/account', signedInLink: '/account',
         showWhenSignedOut: true, showWhenSignedIn: true,
     },

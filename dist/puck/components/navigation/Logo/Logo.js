@@ -49,7 +49,7 @@ export const Logo = {
         text: 'My Store',
         textPosition: 'right',
         textSize: 'xl',
-        textColor: '#000000',
+        textColor: 'text.primary',
         textWeight: 'bold',
     },
     render: (rawProps) => {

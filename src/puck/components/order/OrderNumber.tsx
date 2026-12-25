@@ -27,7 +27,7 @@ export const orderNumberFields: ComponentConfig<OrderNumberProps>['fields'] = {
 export const OrderNumber: ComponentConfig<OrderNumberProps> = {
   label: 'Order Number',
   fields: orderNumberFields,
-  defaultProps: { label: 'Order', fontSize: 'lg', color: '#111827', alignment: 'center', fontWeight: 'semibold' },
+  defaultProps: { label: 'Order', fontSize: 'lg', color: 'text.primary', alignment: 'center', fontWeight: 'semibold' },
   render: ({ label, fontSize, color, alignment, fontWeight, orderNumber }) => (
     <p
       className={`${FONT[fontSize] || 'text-lg'} ${ALIGN[alignment] || 'text-center'} ${WEIGHT[fontWeight] || 'font-semibold'} m-0`}

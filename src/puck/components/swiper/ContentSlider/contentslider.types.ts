@@ -10,6 +10,8 @@ export interface ContentSlide {
   buttonText: string;
   buttonLink: string;
   buttonColor: string;
+  /** Hex code or theme token path. A slide saved without it shows inverse text. */
+  buttonTextColor?: string;
   htmlContent: string;
 }
 

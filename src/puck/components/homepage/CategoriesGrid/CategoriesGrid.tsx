@@ -113,8 +113,8 @@ export const CategoriesGrid: ComponentConfig<CategoriesGridProps> = {
     showCategoryName: true,
     showProductCount: true,
     imageAspectRatio: 'square',
-    backgroundColor: '#f9fafb',
-    textColor: '#000000',
+    backgroundColor: 'ui.surface',
+    textColor: 'text.primary',
     cardStyle: 'shadow',
     borderRadius: 'lg',
     hoverEffect: 'scale',
@@ -127,10 +127,13 @@ export const CategoriesGrid: ComponentConfig<CategoriesGridProps> = {
     sectionTitle, sectionSubtitle, showTitle,
     columns, columnsTablet, columnsMobile, gap,
     showCategoryImage, showCategoryName, showProductCount, imageAspectRatio,
-    backgroundColor, textColor, cardStyle, borderRadius, hoverEffect,
+    backgroundColor, textColor: textColorValue, cardStyle, borderRadius, hoverEffect,
     categorySource, selectedCategoryIds,
     categories, loading, error,
   }) => {
+    const textColor = resolveColor(textColorValue);
+    // Over an image the name reads in the inverse color, whatever the plain text color is.
+    const overlayText = resolveColor('text.inverse');
     const isLoading = !!loading && (!categories || categories.length === 0);
     const errMsg = error || '';
     const empty = !isLoading && !errMsg && (!categories || categories.length === 0);
@@ -239,12 +242,12 @@ export const CategoriesGrid: ComponentConfig<CategoriesGridProps> = {
                   )}
                   <div className={`p-4 ${cardStyle === 'overlay' ? 'absolute bottom-0 left-0 right-0 text-white' : ''}`}>
                     {showCategoryName && (
-                      <h3 className="text-xl font-bold mb-1" style={{ color: cardStyle === 'overlay' ? '#ffffff' : textColor }}>
+                      <h3 className="text-xl font-bold mb-1" style={{ color: cardStyle === 'overlay' ? overlayText : textColor }}>
                         {category.name}
                       </h3>
                     )}
                     {showProductCount && (
-                      <p className="text-sm opacity-80" style={{ color: cardStyle === 'overlay' ? '#ffffff' : textColor }}>
+                      <p className="text-sm opacity-80" style={{ color: cardStyle === 'overlay' ? overlayText : textColor }}>
                         {category.productCount ?? 0} products
                       </p>
                     )}

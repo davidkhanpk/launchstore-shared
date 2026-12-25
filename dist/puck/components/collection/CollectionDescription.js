@@ -13,7 +13,7 @@ export const CollectionDescription = {
         fontSize: 'base',
         fontWeight: 'normal',
         textAlign: 'left',
-        textColor: '#6b7280',
+        textColor: 'text.muted',
         lineHeight: 'normal',
         letterSpacing: 'normal',
         textTransform: 'none',

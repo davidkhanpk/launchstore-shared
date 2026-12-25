@@ -4,6 +4,10 @@ export interface TrustBadgeItem {
     title: string;
     description: string;
     iconColor: string;
+    /** Where the statement leads, such as the page that tracks an order. Empty for no link (E12-T03). */
+    link?: string;
+    /** The words of the link. */
+    linkText?: string;
 }
 export interface TrustBadgesProps {
     id?: string;

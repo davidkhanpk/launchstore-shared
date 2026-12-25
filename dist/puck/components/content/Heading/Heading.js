@@ -56,7 +56,7 @@ export const Heading = {
         animationDelay: 0,
         ...defaultTypographyProps,
         fontWeight: 'bold',
-        textColor: '#1f2937',
+        textColor: 'text.primary',
         textAlign: 'left',
         ...defaultLayoutProps,
         marginBottom: 'md',

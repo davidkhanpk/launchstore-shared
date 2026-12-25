@@ -115,12 +115,13 @@ export const Newsletter = {
         lineHeight: 'normal',
         textTransform: 'uppercase',
         letterSpacing: 'wide',
-        textColor: '#ffffff',
-        // Component-specific form styling
-        inputBackground: '#ffffff',
-        inputBorder: '#e5e5e5',
-        buttonBackground: 'button.primary.background',
-        buttonTextColor: '#ffffff',
+        textColor: 'text.inverse',
+        // Component-specific form styling. The band takes the brand color, so the
+        // button takes the page's own colors to stand out on it (E12-T03, D81).
+        inputBackground: 'ui.background',
+        inputBorder: 'ui.border',
+        buttonBackground: 'ui.background',
+        buttonTextColor: 'text.primary',
         borderRadius: 'md',
         // Background (shared section control model)
         backgroundScheme: '',
@@ -131,7 +132,7 @@ export const Newsletter = {
         overlayOpacity: '0',
         gradientFrom: '',
         gradientTo: '',
-        backgroundColor: '#000000',
+        backgroundColor: 'brand.primary',
         // Section layout (shared)
         density: 'comfortable',
         contentWidth: 'wide',
@@ -162,14 +163,14 @@ export const Newsletter = {
             .newsletter-half { width: 100% !important; }
           }
         ` }), _jsxs("div", { className: `w-full ${props.layout === 'split' ? 'newsletter-split ' : ''}${LAYOUT_CLASSES[props.layout] || 'text-center max-w-2xl mx-auto'}`, children: [props.layout === 'split' && props.showImage && (_jsx("div", { className: "newsletter-half w-1/2", children: _jsx("img", { src: props.imageUrl, alt: "Newsletter", className: `w-full h-auto ${RADIUS_CLASSES[props.borderRadius] || 'rounded-lg'}` }) })), _jsxs("div", { className: `newsletter-half ${props.layout === 'split' ? 'w-1/2' : 'w-full'}`, children: [props.subtitle && (_jsx("p", { className: `text-sm font-semibold mb-2 ${subtitleTypography}`, style: fgStyle ? { ...fgStyle, opacity: 0.8 } : { opacity: 0.8 }, children: props.subtitle })), _jsx("h2", { className: `${titleTypography || 'text-4xl font-bold'} mb-4`, style: fgStyle, children: props.title }), props.description && (_jsx("p", { className: "text-lg mb-6", style: fgStyle ? { ...fgStyle, opacity: 0.9 } : { opacity: 0.9 }, children: props.description })), _jsxs("form", { className: "space-y-4", children: [props.collectName && (_jsx("input", { type: "text", placeholder: "Your name", required: props.nameRequired, className: `w-full px-4 py-3 ${RADIUS_CLASSES[props.borderRadius] || 'rounded-lg'} border-2`, style: {
-                                                backgroundColor: props.inputBackground,
-                                                borderColor: props.inputBorder,
+                                                backgroundColor: resolveColor(props.inputBackground),
+                                                borderColor: resolveColor(props.inputBorder),
                                             } })), _jsxs("div", { className: props.layout === 'inline' ? 'flex gap-2' : '', children: [_jsx("input", { type: "email", placeholder: props.placeholderText, required: true, className: `${props.layout === 'inline' ? 'flex-1 min-w-0' : 'w-full'} px-4 py-3 ${RADIUS_CLASSES[props.borderRadius] || 'rounded-lg'} border-2`, style: {
-                                                        backgroundColor: props.inputBackground,
-                                                        borderColor: props.inputBorder,
+                                                        backgroundColor: resolveColor(props.inputBackground),
+                                                        borderColor: resolveColor(props.inputBorder),
                                                     } }), _jsx("button", { type: "submit", className: `${props.layout === 'inline' ? '' : 'w-full'} px-8 py-3 font-semibold ${RADIUS_CLASSES[props.borderRadius] || 'rounded-lg'} hover:opacity-90 transition`, style: {
-                                                        backgroundColor: props.buttonBackground,
-                                                        color: props.buttonTextColor,
+                                                        backgroundColor: resolveColor(props.buttonBackground),
+                                                        color: resolveColor(props.buttonTextColor),
                                                     }, children: props.buttonText })] }), props.showPrivacyText && (_jsx("p", { className: "text-xs", style: fgStyle ? { ...fgStyle, opacity: 0.7 } : { opacity: 0.7 }, children: props.privacyText }))] })] })] })] }));
     },
 };

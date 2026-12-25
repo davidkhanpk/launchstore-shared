@@ -16,12 +16,13 @@ const allFields = {
 };
 const X_SVG = ({ size = 24 }) => (_jsxs("svg", { xmlns: "http://www.w3.org/2000/svg", width: size, height: size, fill: "none", stroke: "currentColor", strokeWidth: "2", viewBox: "0 0 24 24", children: [_jsx("line", { x1: "18", y1: "6", x2: "6", y2: "18" }), _jsx("line", { x1: "6", y1: "6", x2: "18", y2: "18" })] }));
 const STAGE_OPACITY = 0.5;
+// Used when the consumer hands no theme. Token paths, so the drawer follows the theme.
 const FALLBACK = {
-    background: '#ffffff',
-    text: '#111827',
-    border: '#e5e7eb',
-    subText: '#6b7280',
-    accordionBackground: '#f9fafb',
+    background: 'ui.background',
+    text: 'text.primary',
+    border: 'ui.border',
+    subText: 'text.muted',
+    accordionBackground: 'ui.surface',
     titleFontSize: '16px',
     padding: '16px',
     itemPadding: '12px 16px',
@@ -61,7 +62,7 @@ export const MobileMenu = {
         const slideOff = animationDirection === 'right' ? 'translateX(100%)' : 'translateX(-100%)';
         if (!isOpen)
             return _jsx(_Fragment, {});
-        return (_jsxs("div", { className: "fixed inset-0 z-50", role: "dialog", "aria-modal": "true", "aria-label": "Mobile menu", children: [_jsx("div", { className: "fixed inset-0", style: { backgroundColor: '#000000', opacity: STAGE_OPACITY, transition: 'opacity 300ms' }, onClick: onClose, "aria-hidden": "true" }), _jsx("div", { className: "fixed inset-0 overflow-hidden pointer-events-none", children: _jsx("div", { className: `absolute inset-y-0 ${animationDirection === 'right' ? 'right-0' : 'left-0'} flex max-w-full pointer-events-auto`, children: _jsxs("div", { style: {
+        return (_jsxs("div", { className: "fixed inset-0 z-50", role: "dialog", "aria-modal": "true", "aria-label": "Mobile menu", children: [_jsx("div", { className: "fixed inset-0", style: { backgroundColor: resolveColor('ui.overlay'), opacity: STAGE_OPACITY, transition: 'opacity 300ms' }, onClick: onClose, "aria-hidden": "true" }), _jsx("div", { className: "fixed inset-0 overflow-hidden pointer-events-none", children: _jsx("div", { className: `absolute inset-y-0 ${animationDirection === 'right' ? 'right-0' : 'left-0'} flex max-w-full pointer-events-auto`, children: _jsxs("div", { style: {
                                 width: '100vw',
                                 maxWidth: drawerMaxWidth || '400px',
                                 height: '100%',

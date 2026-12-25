@@ -8,6 +8,7 @@ import 'swiper/css/navigation';
 import 'swiper/css/thumbs';
 import 'swiper/css/free-mode';
 import 'swiper/css/zoom';
+import { resolveColor } from '../../../theme/resolveColor';
 
 const RADIO_YES_NO = [{ label: 'Yes', value: true }, { label: 'No', value: false }];
 
@@ -23,7 +24,7 @@ const imageGalleryFullscreenFields = {
   showImageCounter: { type: 'radio', label: 'Show Image Counter', options: RADIO_YES_NO },
   enableFullscreen: { type: 'radio', label: 'Enable Fullscreen', options: RADIO_YES_NO },
   imageFit: { type: 'select', label: 'Image Fit', options: [{ label: 'Cover', value: 'cover' }, { label: 'Contain', value: 'contain' }] },
-  backgroundColor: { type: 'text', label: 'Background Color' },
+  backgroundColor: { type: 'text', label: 'Background Color (hex or theme token)' },
 } as Record<string, Field>;
 
 const PREVIEW = [
@@ -59,7 +60,7 @@ export interface ImageGalleryFullscreenWithData extends ImageGalleryFullscreenPr
 export const ImageGalleryFullscreen: ComponentConfig<ImageGalleryFullscreenWithData> = {
   label: 'Fullscreen Gallery',
   fields: imageGalleryFullscreenFields as ComponentConfig<ImageGalleryFullscreenWithData>['fields'],
-  defaultProps: { containerWidth: 'large', thumbnailsPerView: 5, thumbnailPosition: 'bottom', thumbnailShape: 'rounded', navigationStyle: 'minimal', enableZoom: true, maxZoom: 3, showImageCounter: true, enableFullscreen: true, imageFit: 'cover', backgroundColor: '#ffffff' },
+  defaultProps: { containerWidth: 'large', thumbnailsPerView: 5, thumbnailPosition: 'bottom', thumbnailShape: 'rounded', navigationStyle: 'minimal', enableZoom: true, maxZoom: 3, showImageCounter: true, enableFullscreen: true, imageFit: 'cover', backgroundColor: 'ui.background' },
   render: (raw: any) => {
     const { containerWidth = 'large', customWidth, thumbnailsPerView = 5, thumbnailPosition = 'bottom', thumbnailShape = 'rounded', navigationStyle, enableZoom, maxZoom = 3, showImageCounter, enableFullscreen, imageFit, backgroundColor } = raw as ImageGalleryFullscreenWithData;
     const images: Array<{ url: string; alt: string }> = (raw as any).images ?? PREVIEW;
@@ -102,7 +103,7 @@ export const ImageGalleryFullscreen: ComponentConfig<ImageGalleryFullscreenWithD
     );
 
     return (
-      <div style={{ width, maxWidth: '100%', margin: '0 auto', backgroundColor }}>
+      <div style={{ width, maxWidth: '100%', margin: '0 auto', backgroundColor: resolveColor(backgroundColor) }}>
         <div className={`${effectivePosition === 'left' ? 'flex gap-4' : effectivePosition === 'right' ? 'flex flex-row-reverse gap-4' : ''}`}>
           {requestedVertical && effectivePosition !== 'bottom' && (
             <Swiper modules={[Thumbs, FreeMode]} onSwiper={setThumbsSwiper} direction="vertical" spaceBetween={8} slidesPerView={thumbnailsPerView} freeMode watchSlidesProgress className="thumbnail-swiper shrink-0 overflow-hidden" style={{ flexBasis: `${thumbnailsPerView * 70}px` }}>

@@ -15,7 +15,7 @@ export const CollectionTitle = {
         fontSize: '3xl',
         fontWeight: 'bold',
         textAlign: 'left',
-        textColor: '#111827',
+        textColor: 'text.primary',
         lineHeight: 'normal',
         letterSpacing: 'normal',
         textTransform: 'none',

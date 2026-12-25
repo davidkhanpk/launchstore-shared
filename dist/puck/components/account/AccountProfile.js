@@ -1,5 +1,6 @@
 import { jsx as _jsx, jsxs as _jsxs, Fragment as _Fragment } from "react/jsx-runtime";
 import { useState } from 'react';
+import { resolveColor } from '../../../theme/resolveColor';
 const RADIO_YES_NO = [{ label: 'Yes', value: true }, { label: 'No', value: false }];
 const accountProfileFields = {
     layout: { type: 'select', label: 'Layout', options: [{ label: 'Single Column', value: 'single-column' }, { label: 'Two Column', value: 'two-column' }, { label: 'Card Grid', value: 'card-grid' }] },
@@ -11,7 +12,7 @@ const accountProfileFields = {
     editButtonText: { type: 'text', label: 'Edit Button Text' },
     saveButtonText: { type: 'text', label: 'Save Button Text' },
     cancelButtonText: { type: 'text', label: 'Cancel Button Text' },
-    backgroundColor: { type: 'text', label: 'Background Color' },
+    backgroundColor: { type: 'text', label: 'Background Color (hex or theme token)' },
     textColor: { type: 'text', label: 'Text Color' },
 };
 const User = ({ size = 20 }) => (_jsxs("svg", { width: size, height: size, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: "2", children: [_jsx("path", { d: "M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" }), _jsx("circle", { cx: "12", cy: "7", r: "4" })] }));
@@ -27,9 +28,12 @@ const Save = ({ size = 20 }) => (_jsxs("svg", { width: size, height: size, viewB
 export const AccountProfile = {
     label: 'Account Profile',
     fields: accountProfileFields,
-    defaultProps: { layout: 'two-column', showAvatar: true, showPersonalInfo: true, showContactInfo: true, showPreferences: true, allowEditing: true, editButtonText: 'Edit Profile', saveButtonText: 'Save Changes', cancelButtonText: 'Cancel', backgroundColor: '#f9fafb', textColor: '#111827' },
+    defaultProps: { layout: 'two-column', showAvatar: true, showPersonalInfo: true, showContactInfo: true, showPreferences: true, allowEditing: true, editButtonText: 'Edit Profile', saveButtonText: 'Save Changes', cancelButtonText: 'Cancel', backgroundColor: 'ui.surface', textColor: 'text.primary' },
     render: (raw) => {
-        const { layout = 'two-column', showAvatar, showPersonalInfo, showContactInfo, showPreferences, allowEditing, editButtonText = 'Edit Profile', saveButtonText = 'Save Changes', cancelButtonText = 'Cancel', backgroundColor = '#f9fafb', textColor = '#111827' } = raw;
+        const { layout = 'two-column', showAvatar, showPersonalInfo, showContactInfo, showPreferences, allowEditing, editButtonText = 'Edit Profile', saveButtonText = 'Save Changes', cancelButtonText = 'Cancel', backgroundColor: backgroundColorValue = 'ui.surface', textColor: textColorValue = 'text.primary' } = raw;
+        // Colors are hex codes or theme token paths (D81).
+        const backgroundColor = resolveColor(backgroundColorValue);
+        const textColor = resolveColor(textColorValue);
         const profile = raw.profile;
         const avatarUrl = raw.avatarUrl;
         const onSave = raw.onSave ?? (() => { });

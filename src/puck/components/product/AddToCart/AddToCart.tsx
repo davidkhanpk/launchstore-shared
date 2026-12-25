@@ -156,7 +156,7 @@ export const AddToCart: ComponentConfig<AddToCartWithData> = {
       text, preorderText, viewOptionsText, variant = 'primary', size = 'md', fullWidth = false,
       showIcon = true, disabled = false,
       backgroundColor = '', textColor = '',
-      hoverBackgroundColor = '#1f2937', hoverTextColor = '#ffffff', borderColor = '#000000',
+      hoverBackgroundColor = '', hoverTextColor = '', borderColor = '',
       marginTop = 'mt-4', marginBottom = 'mb-4', marginLeft = 'ml-0', marginRight = 'mr-0',
       paddingX = 'px-6', paddingY = 'py-3', borderRadius = 'rounded-lg',
       selectedVariantId, quantity = 1, onAdd, isLoading = false,

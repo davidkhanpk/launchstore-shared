@@ -2,16 +2,23 @@ import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Navigation, Pagination, Autoplay } from 'swiper/modules';
 import { resolveColor } from '../../../design-system';
+// A card takes its colors from the theme, not from fixed grays (E12-T03, D81).
+const CARD_CLASS = {
+    minimal: '',
+    bordered: 'border',
+    shadow: 'shadow-lg',
+};
 const CARD_STYLE = {
-    minimal: 'bg-transparent',
-    bordered: 'border border-gray-200 bg-white',
-    shadow: 'bg-white shadow-lg',
+    minimal: {},
+    bordered: { borderColor: resolveColor('ui.border'), backgroundColor: resolveColor('ui.background') },
+    shadow: { backgroundColor: resolveColor('ui.background') },
 };
 // Default product card renderer (used when consumer doesn't pass renderProduct).
 // Storefront passes its own `<ProductPreview>` via D-1 render-prop escape hatch.
 const defaultCard = (product, props) => {
     const imgSrc = product.thumbnail || `https://via.placeholder.com/400x400?text=${encodeURIComponent(product.title)}`;
-    return (_jsxs("div", { className: `product-card ${CARD_STYLE[props.cardStyle]} p-4 rounded-lg overflow-hidden`, children: [_jsx("img", { src: imgSrc, alt: product.title, className: "w-full h-64 object-cover rounded-lg mb-4" }), _jsx("h3", { className: "text-lg font-semibold mb-2", style: { color: props.textColor }, children: product.title }), props.showPrice && product.price != null && (_jsxs("p", { className: "text-xl font-bold mb-3", style: { color: props.textColor }, children: ["$", Number(product.price).toFixed(2)] })), props.showAddToCart && (_jsx("button", { className: "w-full px-4 py-2 bg-black text-white rounded-lg hover:bg-gray-800 transition", children: props.buttonText }))] }));
+    const textColor = resolveColor(props.textColor);
+    return (_jsxs("div", { className: `product-card ${CARD_CLASS[props.cardStyle]} p-4 rounded-lg overflow-hidden`, style: CARD_STYLE[props.cardStyle], children: [_jsx("img", { src: imgSrc, alt: product.title, className: "w-full h-64 object-cover rounded-lg mb-4" }), _jsx("h3", { className: "text-lg font-semibold mb-2", style: { color: textColor }, children: product.title }), props.showPrice && product.price != null && (_jsxs("p", { className: "text-xl font-bold mb-3", style: { color: textColor }, children: ["$", Number(product.price).toFixed(2)] })), props.showAddToCart && (_jsx("button", { className: "w-full px-4 py-2 rounded-lg transition hover:opacity-90", style: { backgroundColor: resolveColor('button.primary.background'), color: resolveColor('button.primary.text') }, children: props.buttonText }))] }));
 };
 // ── Content fields (header + display toggles + product source) ──────────────
 const contentFields = {
@@ -106,38 +113,40 @@ const allFields = {
 export const FeaturedProducts = {
     label: 'Featured Products',
     fields: allFields,
+    // A still grid that does not move under the pointer, with no quick add on a card (E12-T03).
     defaultProps: {
         sectionTitle: 'Featured Products',
-        sectionSubtitle: 'Check out our most popular items',
+        sectionSubtitle: '',
         showTitle: true,
-        displayMode: 'carousel',
+        displayMode: 'grid',
         productsPerRow: 4,
         productsPerRowTablet: 2,
         productsPerRowMobile: 1,
-        maxProducts: 12,
+        maxProducts: 8,
         slidesPerView: 4,
         slidesPerViewTablet: 3,
         slidesPerViewMobile: 1,
         spaceBetween: 24,
-        autoplay: true,
+        autoplay: false,
         autoplayDelay: 3000,
-        loop: true,
+        loop: false,
         navigation: true,
         pagination: true,
         paginationStyle: 'dots',
         productSource: 'featured',
         categoryId: '',
         productIds: '',
-        backgroundColor: '#ffffff',
-        textColor: '#000000',
-        cardStyle: 'shadow',
+        backgroundColor: 'ui.background',
+        textColor: 'text.primary',
+        cardStyle: 'bordered',
         showPrice: true,
-        showAddToCart: true,
+        showAddToCart: false,
         buttonText: 'Add to Cart',
         loading: false,
         error: '',
     },
-    render: ({ sectionTitle, sectionSubtitle, showTitle, displayMode, productsPerRow, productsPerRowTablet, productsPerRowMobile, maxProducts, slidesPerView, slidesPerViewTablet, slidesPerViewMobile, spaceBetween, autoplay, autoplayDelay, loop, navigation, pagination, paginationStyle, backgroundColor, textColor, cardStyle, showPrice, showAddToCart, buttonText, products, loading, error, renderProduct, }) => {
+    render: ({ sectionTitle, sectionSubtitle, showTitle, displayMode, productsPerRow, productsPerRowTablet, productsPerRowMobile, maxProducts, slidesPerView, slidesPerViewTablet, slidesPerViewMobile, spaceBetween, autoplay, autoplayDelay, loop, navigation, pagination, paginationStyle, backgroundColor, textColor: textColorValue, cardStyle, showPrice, showAddToCart, buttonText, products, loading, error, renderProduct, }) => {
+        const textColor = resolveColor(textColorValue);
         const isLoading = !!loading && (!products || products.length === 0);
         const errMsg = error || '';
         const empty = !isLoading && !errMsg && (!products || products.length === 0);

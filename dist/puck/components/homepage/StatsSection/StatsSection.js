@@ -31,7 +31,7 @@ const STATS_ARRAY_FIELDS = {
     label: { type: 'text', label: 'Label' },
     description: { type: 'text', label: 'Description' },
     icon: { type: 'select', label: 'Icon', options: ICON_OPTIONS },
-    iconColor: { type: 'text', label: 'Icon Color' },
+    iconColor: { type: 'text', label: 'Icon Color (hex or theme token)' },
 };
 /**
  * Custom array field renderer for `stats`. Minimal list editor that covers
@@ -47,7 +47,7 @@ function renderStatsArray({ value, onChange }) {
     const remove = (index) => onChange(items.filter((_, i) => i !== index));
     const add = () => onChange([
         ...items,
-        { id: String(Date.now()), number: '100+', label: 'New Stat', description: '', icon: 'star', iconColor: '#3b82f6' },
+        { id: String(Date.now()), number: '', label: 'New statistic', description: '', icon: 'check', iconColor: 'brand.accent' },
     ]);
     return (_jsxs("div", { style: { marginBottom: '12px' }, children: [_jsx("label", { style: { display: 'block', fontSize: '13px', fontWeight: 500, marginBottom: '4px', color: '#374151' }, children: "Stats" }), items.map((item, index) => (_jsxs("div", { style: { border: '1px solid #e5e7eb', borderRadius: '6px', padding: '8px', marginBottom: '8px' }, children: [_jsxs("div", { style: { display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '6px' }, children: [_jsxs("span", { style: { fontSize: '12px', fontWeight: 600, color: '#6b7280' }, children: ["Stat ", index + 1] }), _jsx("button", { type: "button", onClick: () => remove(index), style: { background: 'none', border: 'none', color: '#dc2626', cursor: 'pointer', fontSize: '12px' }, children: "Remove" })] }), _jsx("input", { type: "text", placeholder: "Number", value: item.number || '', onChange: (e) => update(index, 'number', e.target.value), style: { width: '100%', padding: '6px 8px', border: '1px solid #d1d5db', borderRadius: '6px', marginBottom: '6px', fontSize: '13px' } }), _jsx("input", { type: "text", placeholder: "Label", value: item.label || '', onChange: (e) => update(index, 'label', e.target.value), style: { width: '100%', padding: '6px 8px', border: '1px solid #d1d5db', borderRadius: '6px', marginBottom: '6px', fontSize: '13px' } }), _jsx("input", { type: "text", placeholder: "Description", value: item.description || '', onChange: (e) => update(index, 'description', e.target.value), style: { width: '100%', padding: '6px 8px', border: '1px solid #d1d5db', borderRadius: '6px', marginBottom: '6px', fontSize: '13px' } }), _jsx("select", { value: item.icon || '', onChange: (e) => update(index, 'icon', e.target.value), style: { width: '100%', padding: '6px 8px', border: '1px solid #d1d5db', borderRadius: '6px', marginBottom: '6px', fontSize: '13px' }, children: ICON_OPTIONS.map((opt) => _jsx("option", { value: opt.value, children: opt.label }, opt.value)) }), _jsx("input", { type: "text", placeholder: "Icon Color", value: item.iconColor || '', onChange: (e) => update(index, 'iconColor', e.target.value), style: { width: '100%', padding: '6px 8px', border: '1px solid #d1d5db', borderRadius: '6px', fontSize: '13px' } })] }, item.id || index))), _jsx("button", { type: "button", onClick: add, style: { padding: '6px 12px', border: '1px dashed #9ca3af', borderRadius: '6px', background: '#f9fafb', cursor: 'pointer', fontSize: '13px', width: '100%' }, children: "+ Add Stat" })] }));
 }
@@ -95,18 +95,14 @@ export const StatsSection = {
     label: 'Stats Section',
     fields: allFields,
     defaultProps: {
-        title: 'Our Impact',
-        subtitle: 'Trusted by thousands',
+        // The statistics are the merchant's own: none ship with the block (D88).
+        title: 'Our impact',
+        subtitle: '',
         columns: '4',
-        stats: [
-            { id: '1', number: '10K+', label: 'Happy Customers', icon: 'people', iconColor: '#3b82f6' },
-            { id: '2', number: '500+', label: 'Products', icon: 'package', iconColor: '#3b82f6' },
-            { id: '3', number: '50+', label: 'Countries', icon: 'globe', iconColor: '#3b82f6' },
-            { id: '4', number: '99%', label: 'Satisfaction', icon: 'star', iconColor: '#3b82f6' },
-        ],
-        backgroundColor: '#ffffff',
-        textColor: '#000000',
-        numberColor: '#3b82f6',
+        stats: [],
+        backgroundColor: 'ui.background',
+        textColor: 'text.primary',
+        numberColor: 'brand.accent',
         showDividers: true,
         borderRadius: 'md',
         // Background (shared section control model)
@@ -141,13 +137,13 @@ export const StatsSection = {
         // explicit textColor prop only applies on plain/gradient backgrounds.
         const fg = backgroundScheme ? undefined : (resolveColor(textColor) || textColor);
         const fgStyle = fg ? { color: fg } : undefined;
-        return (_jsx("div", { ref: sectionRef, className: "w-full", children: _jsx(SectionShell, { backgroundScheme: backgroundScheme, backgroundImage: backgroundImage, backgroundSize: backgroundSize, backgroundPosition: backgroundPosition, overlayColor: overlayColor, overlayOpacity: overlayOpacity, gradientFrom: gradientFrom, gradientTo: gradientTo, backgroundColor: backgroundColor, density: density, contentWidth: contentWidth, contentAlign: contentAlign, verticalAlign: verticalAlign, minHeight: minHeight, className: "overflow-hidden", contentClassName: "px-4", children: _jsxs("div", { className: "w-full", children: [(title || subtitle) && (_jsxs("div", { className: `mb-12 ${TEXT_ALIGN_CLASSES[contentAlign || 'center'] || 'text-center'}`, children: [title && _jsx("h2", { className: "text-4xl font-bold mb-2", style: fgStyle, children: title }), subtitle && _jsx("p", { className: "text-lg opacity-75", style: fgStyle, children: subtitle })] })), _jsx("div", { className: `grid gap-6 md:gap-8 ${columns === '2' ? 'grid-cols-1 md:grid-cols-2' :
+        return (_jsx("div", { ref: sectionRef, className: "w-full", children: _jsx(SectionShell, { backgroundScheme: backgroundScheme, backgroundImage: backgroundImage, backgroundSize: backgroundSize, backgroundPosition: backgroundPosition, overlayColor: overlayColor, overlayOpacity: overlayOpacity, gradientFrom: gradientFrom, gradientTo: gradientTo, backgroundColor: backgroundColor, density: density, contentWidth: contentWidth, contentAlign: contentAlign, verticalAlign: verticalAlign, minHeight: minHeight, className: "overflow-hidden", contentClassName: "px-4", children: _jsxs("div", { className: "w-full", children: [(title || subtitle) && (_jsxs("div", { className: `mb-12 ${TEXT_ALIGN_CLASSES[contentAlign || 'center'] || 'text-center'}`, children: [title && _jsx("h2", { className: "text-4xl font-bold mb-2", style: fgStyle, children: title }), subtitle && _jsx("p", { className: "text-lg opacity-75", style: fgStyle, children: subtitle })] })), _jsxs("div", { className: `grid gap-6 md:gap-8 ${columns === '2' ? 'grid-cols-1 md:grid-cols-2' :
                                 columns === '3' ? 'grid-cols-1 md:grid-cols-3' :
-                                    'grid-cols-2 md:grid-cols-4'}`, children: (stats || []).map((stat, index) => {
-                                const isLast = index === (stats || []).length - 1;
-                                const borderClass = showDividers && !isLast ? 'md:border-r border-gray-200' : '';
-                                return (_jsxs("div", { className: `relative ${borderClass} ${RADIUS_CLASSES[borderRadius || 'md'] || 'rounded-md'} p-6`, children: [_jsx("div", { className: "text-4xl mb-2", style: { color: stat.iconColor }, children: _jsx(OutlineIcon, { name: stat.icon }) }), _jsx("div", { className: "text-5xl font-bold mb-2", style: { color: numberColor }, children: stat.number }), _jsx("div", { className: "text-base font-semibold mb-1", style: fgStyle, children: stat.label }), stat.description && (_jsx("div", { className: "text-sm opacity-75", style: fgStyle, children: stat.description }))] }, stat.id));
-                            }) })] }) }) }));
+                                    'grid-cols-2 md:grid-cols-4'}`, children: [(stats || []).length === 0 && (_jsx("p", { className: "col-span-full text-center opacity-75", style: fgStyle, children: "No statistics yet." })), (stats || []).map((stat, index) => {
+                                    const isLast = index === (stats || []).length - 1;
+                                    const borderClass = showDividers && !isLast ? 'md:border-r border-gray-200' : '';
+                                    return (_jsxs("div", { className: `relative ${borderClass} ${RADIUS_CLASSES[borderRadius || 'md'] || 'rounded-md'} p-6`, children: [_jsx("div", { className: "text-4xl mb-2", style: { color: resolveColor(stat.iconColor) || stat.iconColor }, children: _jsx(OutlineIcon, { name: stat.icon }) }), _jsx("div", { className: "text-5xl font-bold mb-2", style: { color: resolveColor(numberColor) || numberColor }, children: stat.number }), _jsx("div", { className: "text-base font-semibold mb-1", style: fgStyle, children: stat.label }), stat.description && (_jsx("div", { className: "text-sm opacity-75", style: fgStyle, children: stat.description }))] }, stat.id));
+                                })] })] }) }) }));
     },
 };
 export default StatsSection;

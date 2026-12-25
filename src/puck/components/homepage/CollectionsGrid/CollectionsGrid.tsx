@@ -113,8 +113,8 @@ export const CollectionsGrid: ComponentConfig<CollectionsGridProps> = {
     showProductCount: true,
     showDescription: false,
     imageAspectRatio: 'square',
-    backgroundColor: '#f9fafb',
-    textColor: '#000000',
+    backgroundColor: 'ui.surface',
+    textColor: 'text.primary',
     cardStyle: 'shadow',
     borderRadius: 'lg',
     hoverEffect: 'scale',
@@ -127,10 +127,13 @@ export const CollectionsGrid: ComponentConfig<CollectionsGridProps> = {
     sectionTitle, sectionSubtitle, showTitle,
     columns, columnsTablet, columnsMobile, gap,
     showCollectionImage, showCollectionTitle, showProductCount, showDescription, imageAspectRatio,
-    backgroundColor, textColor, cardStyle, borderRadius, hoverEffect,
+    backgroundColor, textColor: textColorValue, cardStyle, borderRadius, hoverEffect,
     collectionSource, selectedCollectionIds,
     collections, loading, error,
   }) => {
+    const textColor = resolveColor(textColorValue);
+    // Over an image the title reads in the inverse color, whatever the plain text color is.
+    const overlayText = resolveColor('text.inverse');
     const isLoading = !!loading && (!collections || collections.length === 0);
     const errMsg = error || '';
     const empty = !isLoading && !errMsg && (!collections || collections.length === 0);
@@ -228,17 +231,17 @@ export const CollectionsGrid: ComponentConfig<CollectionsGridProps> = {
                   )}
                   <div className={`p-4 ${cardStyle === 'overlay' ? 'absolute bottom-0 left-0 right-0 text-white' : ''}`}>
                     {showCollectionTitle && (
-                      <h3 className="text-xl font-bold mb-1" style={{ color: cardStyle === 'overlay' ? '#ffffff' : textColor }}>
+                      <h3 className="text-xl font-bold mb-1" style={{ color: cardStyle === 'overlay' ? overlayText : textColor }}>
                         {collection.title}
                       </h3>
                     )}
                     {showProductCount && (
-                      <p className="text-sm opacity-80" style={{ color: cardStyle === 'overlay' ? '#ffffff' : textColor }}>
+                      <p className="text-sm opacity-80" style={{ color: cardStyle === 'overlay' ? overlayText : textColor }}>
                         {collection.productCount ?? 0} products
                       </p>
                     )}
                     {showDescription && collection.description && (
-                      <p className="text-sm opacity-70 mt-1 line-clamp-2" style={{ color: cardStyle === 'overlay' ? '#ffffff' : textColor }}>
+                      <p className="text-sm opacity-70 mt-1 line-clamp-2" style={{ color: cardStyle === 'overlay' ? overlayText : textColor }}>
                         {collection.description}
                       </p>
                     )}

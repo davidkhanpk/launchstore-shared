@@ -9,6 +9,7 @@ import 'swiper/css/pagination';
 import 'swiper/css/zoom';
 import 'swiper/css/thumbs';
 import 'swiper/css/free-mode';
+import { resolveColor } from '../../../theme/resolveColor';
 
 const RADIO_YES_NO = [{ label: 'Yes', value: true }, { label: 'No', value: false }];
 
@@ -24,7 +25,7 @@ const imageGalleryZoomFields = {
   spacing: { type: 'number', label: 'Spacing (px)' },
   navigationStyle: { type: 'select', label: 'Arrow Style', options: [{ label: 'Minimal', value: 'minimal' }, { label: 'Pill', value: 'pill' }, { label: 'Hidden', value: 'hidden' }] },
   imageFit: { type: 'select', label: 'Image Fit', options: [{ label: 'Cover', value: 'cover' }, { label: 'Contain', value: 'contain' }] },
-  backgroundColor: { type: 'text', label: 'Background Color' },
+  backgroundColor: { type: 'text', label: 'Background Color (hex or theme token)' },
 } as Record<string, Field>;
 
 const PREVIEW = [
@@ -60,7 +61,7 @@ export interface ImageGalleryZoomWithData extends ImageGalleryZoomProps {
 export const ImageGalleryZoom: ComponentConfig<ImageGalleryZoomWithData> = {
   label: 'Zoom Gallery',
   fields: imageGalleryZoomFields as ComponentConfig<ImageGalleryZoomWithData>['fields'],
-  defaultProps: { containerWidth: 'large', maxZoom: 3, showThumbnails: true, thumbnailsPerView: 4, thumbnailShape: 'rounded', aspectRatio: 'square', enableDoubleClickZoom: true, spacing: 16, navigationStyle: 'minimal', imageFit: 'cover', backgroundColor: '#ffffff' },
+  defaultProps: { containerWidth: 'large', maxZoom: 3, showThumbnails: true, thumbnailsPerView: 4, thumbnailShape: 'rounded', aspectRatio: 'square', enableDoubleClickZoom: true, spacing: 16, navigationStyle: 'minimal', imageFit: 'cover', backgroundColor: 'ui.background' },
   render: (raw: any) => {
     const { containerWidth = 'large', customWidth, maxZoom = 3, showThumbnails, thumbnailsPerView = 4, thumbnailShape = 'rounded', aspectRatio = 'square', spacing, navigationStyle, imageFit, backgroundColor } = raw as ImageGalleryZoomWithData;
     const images: Array<{ url: string; alt: string }> = (raw as any).images ?? PREVIEW;
@@ -69,7 +70,7 @@ export const ImageGalleryZoom: ComponentConfig<ImageGalleryZoomWithData> = {
     const [activeIndex, setActiveIndex] = useState(0);
 
     return (
-      <div style={{ width, maxWidth: '100%', margin: '0 auto', backgroundColor }}>
+      <div style={{ width, maxWidth: '100%', margin: '0 auto', backgroundColor: resolveColor(backgroundColor) }}>
         <Swiper
           modules={[Navigation, Pagination, Zoom, Thumbs]}
           navigation={navigationStyle !== 'hidden'}

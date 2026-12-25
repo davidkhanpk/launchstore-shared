@@ -11,6 +11,7 @@ import 'swiper/css/effect-fade';
 import 'swiper/css/effect-cube';
 import 'swiper/css/effect-coverflow';
 import 'swiper/css/effect-flip';
+import { resolveColor } from '../../../theme/resolveColor';
 const ALL_EFFECTS = [EffectFade, EffectCube, EffectCoverflow, EffectFlip];
 const SIMPLE_EFFECTS = [EffectFade];
 const buildModules = (effect, autoplay, navigation, pagination, zoomMaxRatio, thumbsSwiper) => {
@@ -29,15 +30,18 @@ const buildModules = (effect, autoplay, navigation, pagination, zoomMaxRatio, th
         mods.push(Thumbs, FreeMode);
     return mods;
 };
-export const SwiperBase = ({ breakpoints, spaceBetween, effect = 'slide', speed = 300, loop = false, freeMode = false, centeredSlides = false, navigation = false, navigationColor = '#000000', pagination = false, paginationType = 'bullets', paginationColor = '#3b82f6', autoplay = false, zoomMaxRatio, thumbsSwiper, className, children, }) => {
+export const SwiperBase = ({ breakpoints, spaceBetween, effect = 'slide', speed = 300, loop = false, freeMode = false, centeredSlides = false, navigation = false, navigationColor = 'text.primary', pagination = false, paginationType = 'bullets', paginationColor = 'brand.accent', autoplay = false, zoomMaxRatio, thumbsSwiper, className, children, }) => {
     const modules = buildModules(effect, autoplay, navigation, pagination, zoomMaxRatio, thumbsSwiper);
+    // The colors go into a style sheet, so a token path is resolved here, once, for every carousel.
+    const arrows = resolveColor(navigationColor) || navigationColor;
+    const dots = resolveColor(paginationColor) || paginationColor;
     return (_jsxs(_Fragment, { children: [_jsx(Swiper, { modules: modules, slidesPerView: breakpoints.mobile, spaceBetween: spaceBetween, effect: effect, speed: speed, loop: loop, freeMode: freeMode, centeredSlides: centeredSlides, navigation: navigation, pagination: pagination ? { type: paginationType, clickable: true } : false, autoplay: typeof autoplay === 'object' ? autoplay : (autoplay ? { disableOnInteraction: false } : false), zoom: zoomMaxRatio ? { maxRatio: zoomMaxRatio } : false, thumbs: thumbsSwiper ? { swiper: thumbsSwiper && !thumbsSwiper.destroyed ? thumbsSwiper : null } : undefined, breakpoints: {
                     640: { slidesPerView: breakpoints.tablet },
                     1024: { slidesPerView: breakpoints.desktop },
                 }, className: className, children: children }), (navigation || pagination) && (_jsx("style", { children: `
-          .swiper-button-next, .swiper-button-prev { color: ${navigationColor} !important; }
-          .swiper-pagination-bullet-active { background-color: ${paginationColor} !important; }
-          .swiper-pagination-fraction, .swiper-pagination-progressbar-fill { color: ${paginationColor}; background-color: ${paginationColor}; }
+          .swiper-button-next, .swiper-button-prev { color: ${arrows} !important; }
+          .swiper-pagination-bullet-active { background-color: ${dots} !important; }
+          .swiper-pagination-fraction, .swiper-pagination-progressbar-fill { color: ${dots}; background-color: ${dots}; }
         ` }))] }));
 };
 export default SwiperBase;

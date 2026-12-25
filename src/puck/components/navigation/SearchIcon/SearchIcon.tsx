@@ -48,7 +48,7 @@ export const SearchIcon: ComponentConfig<SearchIconProps> = {
   label: 'Search Icon',
   fields: allFields as any,
   defaultProps: {
-    iconSize: 'md', iconColor: '#000000', hoverColor: '#3b82f6',
+    iconSize: 'md', iconColor: 'text.primary', hoverColor: 'brand.accent',
     style: 'minimal', openSearchOnClick: true,
   } as SearchIconProps,
   render: (rawProps: any) => {

@@ -20,47 +20,18 @@ const RADIUS_CLASSES = {
 const TEXT_ALIGN_CLASSES = {
     left: 'text-left', center: 'text-center', right: 'text-right',
 };
-const MOCK_TESTIMONIALS = [
-    {
-        id: 1,
-        name: 'Sarah Johnson',
-        role: 'Fashion Designer',
-        avatar: 'https://i.pravatar.cc/150?img=1',
-        rating: 5,
-        date: '2 days ago',
-        text: 'Absolutely love the quality and fast shipping! The products exceeded my expectations. Will definitely order again.',
-    },
-    {
-        id: 2,
-        name: 'Michael Chen',
-        role: 'Tech Entrepreneur',
-        avatar: 'https://i.pravatar.cc/150?img=2',
-        rating: 5,
-        date: '1 week ago',
-        text: "Best customer service I've ever experienced. They went above and beyond to make sure I was satisfied with my purchase.",
-    },
-    {
-        id: 3,
-        name: 'Emma Rodriguez',
-        role: 'Marketing Manager',
-        avatar: 'https://i.pravatar.cc/150?img=3',
-        rating: 4,
-        date: '2 weeks ago',
-        text: 'Great selection of products and very user-friendly website. The checkout process was smooth and hassle-free.',
-    },
-    {
-        id: 4,
-        name: 'James Wilson',
-        role: 'Software Developer',
-        avatar: 'https://i.pravatar.cc/150?img=4',
-        rating: 5,
-        date: '3 weeks ago',
-        text: "I'm impressed by the attention to detail and quality. The packaging was beautiful too!",
-    },
-];
-function renderStars(rating) {
-    return (_jsx("div", { className: "flex gap-1", children: Array.from({ length: 5 }).map((_, i) => (_jsx("span", { className: i < rating ? 'text-yellow-400' : 'text-gray-300', children: "\u2605" }, i))) }));
+function renderStars(rating, filled, empty) {
+    const count = Math.min(5, Math.max(0, Math.round(rating || 0)));
+    return (_jsx("div", { className: "flex gap-1", role: "img", "aria-label": `${count} out of 5 stars`, children: Array.from({ length: 5 }).map((_, i) => (_jsx("span", { style: { color: i < count ? filled : empty }, children: "\u2605" }, i))) }));
 }
+const testimonialItemFields = {
+    name: { type: 'text', label: 'Name' },
+    role: { type: 'text', label: 'Role or company' },
+    text: { type: 'textarea', label: 'Review' },
+    rating: { type: 'number', label: 'Rating (1 to 5)', min: 1, max: 5 },
+    avatar: { type: 'text', label: 'Avatar URL (optional)' },
+    date: { type: 'text', label: 'Date (optional)' },
+};
 // ── Content fields (section header + display toggles) ───────────────────────
 const contentFields = {
     sectionTitle: { type: 'text', label: 'Section Title' },
@@ -68,6 +39,13 @@ const contentFields = {
     showTitle: {
         type: 'radio', label: 'Show Section Title',
         options: [{ label: 'Yes', value: true }, { label: 'No', value: false }],
+    },
+    testimonials: {
+        type: 'array',
+        label: 'Testimonials',
+        arrayFields: testimonialItemFields,
+        defaultItemProps: { name: '', role: '', text: '', rating: 5, avatar: '', date: '' },
+        getItemSummary: (item) => item?.name || item?.text || 'Testimonial',
     },
     layout: {
         type: 'select', label: 'Testimonial Layout',
@@ -112,8 +90,8 @@ const layoutFields = {
     columnsTablet: { type: 'number', label: 'Columns — Tablet (Grid)', min: 1, max: 3 },
     columnsMobile: { type: 'number', label: 'Columns — Mobile (Grid)', min: 1, max: 2 },
     slidesPerView: { type: 'number', label: 'Slides Per View (Desktop)', min: 1, max: 3 },
-    slidesPerViewTablet: { type: 'number', label: 'Slides Per View (Tablet)', min: 1, max: 2 },
-    slidesPerViewMobile: { type: 'number', label: 'Slides Per View (Mobile)', min: 1, max: 1 },
+    slidesPerViewTablet: { type: 'number', label: 'Slides Per View — Tablet', min: 1, max: 2 },
+    slidesPerViewMobile: { type: 'number', label: 'Slides Per View — Mobile', min: 1, max: 1 },
     spaceBetween: { type: 'number', label: 'Space Between Slides (px)', min: 0, max: 100 },
     autoplay: {
         type: 'radio', label: 'Auto-play Carousel',
@@ -160,11 +138,15 @@ const allFields = {
 export const Testimonials = {
     label: 'Testimonials',
     fields: allFields,
+    // A new block has no reviews of its own to show, and what it shows is a
+    // still grid that does not move under the pointer (E12-T03). Its colors
+    // follow the theme (D81).
     defaultProps: {
-        sectionTitle: 'What Our Customers Say',
-        sectionSubtitle: 'Real reviews from real customers',
+        sectionTitle: 'What customers say',
+        sectionSubtitle: '',
         showTitle: true,
-        displayMode: 'carousel',
+        testimonials: [],
+        displayMode: 'grid',
         layout: 'card',
         columns: 3,
         columnsTablet: 2,
@@ -174,9 +156,9 @@ export const Testimonials = {
         slidesPerViewTablet: 1,
         slidesPerViewMobile: 1,
         spaceBetween: 32,
-        autoplay: true,
+        autoplay: false,
         autoplayDelay: 5000,
-        loop: true,
+        loop: false,
         navigation: true,
         pagination: true,
         effect: 'slide',
@@ -185,10 +167,10 @@ export const Testimonials = {
         showRole: true,
         showRating: true,
         showDate: false,
-        backgroundColor: '#f9fafb',
-        textColor: '#000000',
-        cardBackground: '#ffffff',
-        accentColor: '#3b82f6',
+        backgroundColor: 'ui.surface',
+        textColor: 'text.primary',
+        cardBackground: 'ui.background',
+        accentColor: 'brand.accent',
         borderRadius: 'lg',
         // Background (shared section control model)
         backgroundScheme: '',
@@ -207,14 +189,26 @@ export const Testimonials = {
         minHeight: '',
     },
     render: (props) => {
-        const visibleTestimonials = MOCK_TESTIMONIALS.slice(0, props.maxTestimonials);
         // When a scheme is active its text color flows from SectionShell; the
         // explicit textColor prop only applies on plain/gradient backgrounds.
         const fg = props.backgroundScheme
             ? undefined
             : (resolveColor(props.textColor) || props.textColor);
         const fgStyle = fg ? { color: fg } : undefined;
-        const renderTestimonial = (testimonial) => (_jsxs("div", { className: `testimonial-card p-6 ${RADIUS_CLASSES[props.borderRadius] || 'rounded-lg'} shadow-lg`, style: { backgroundColor: props.cardBackground }, children: [props.showRating && _jsx("div", { className: "mb-4", children: renderStars(testimonial.rating) }), props.layout === 'quote' && (_jsx("div", { className: "text-6xl mb-4", style: { color: props.accentColor, opacity: 0.2 }, children: "\u201C" })), _jsxs("p", { className: "text-lg mb-6 italic", style: fgStyle, children: ["\u201C", testimonial.text, "\u201D"] }), _jsxs("div", { className: "flex items-center gap-4", children: [props.showAvatar && (_jsx("img", { src: testimonial.avatar, alt: testimonial.name, className: "w-12 h-12 rounded-full" })), _jsxs("div", { children: [props.showName && (_jsx("p", { className: "font-bold", style: fgStyle, children: testimonial.name })), props.showRole && (_jsx("p", { className: "text-sm opacity-70", style: fgStyle, children: testimonial.role })), props.showDate && (_jsx("p", { className: "text-xs opacity-50 mt-1", style: fgStyle, children: testimonial.date }))] })] })] }, testimonial.id));
+        const cardStyle = {
+            backgroundColor: resolveColor(props.cardBackground) || props.cardBackground,
+        };
+        const accent = resolveColor(props.accentColor) || props.accentColor;
+        const muted = resolveColor('text.muted') ?? '';
+        // A review without text is one the merchant has not written yet; it is skipped.
+        const testimonials = (props.testimonials || [])
+            .filter((testimonial) => !!testimonial?.text?.trim())
+            .slice(0, props.maxTestimonials);
+        const headerAlign = TEXT_ALIGN_CLASSES[props.contentAlign || 'center'] || 'text-center';
+        if (testimonials.length === 0) {
+            return (_jsx(SectionShell, { ...props, className: "overflow-hidden", contentClassName: "px-4", children: _jsxs("div", { className: "w-full", children: [props.showTitle && (_jsxs("div", { className: `${headerAlign} mb-6`, children: [_jsx("h2", { className: "text-4xl font-bold mb-2", style: fgStyle, children: props.sectionTitle }), props.sectionSubtitle && (_jsx("p", { className: "text-lg opacity-80", style: fgStyle, children: props.sectionSubtitle }))] })), _jsx("p", { className: `${headerAlign} text-lg`, style: { color: muted }, children: "No testimonials yet." })] }) }));
+        }
+        const renderTestimonial = (testimonial, index) => (_jsxs("div", { className: `testimonial-card p-6 ${RADIUS_CLASSES[props.borderRadius] || 'rounded-lg'} shadow-lg`, style: cardStyle, children: [props.showRating && _jsx("div", { className: "mb-4", children: renderStars(testimonial.rating, accent, muted) }), props.layout === 'quote' && (_jsx("div", { className: "text-6xl mb-4", style: { color: accent, opacity: 0.2 }, children: "\u201C" })), _jsxs("p", { className: "text-lg mb-6 italic", style: fgStyle, children: ["\u201C", testimonial.text, "\u201D"] }), (props.showAvatar || props.showName || props.showRole || props.showDate) && (_jsxs("div", { className: "flex items-center gap-4", children: [props.showAvatar && testimonial.avatar && (_jsx("img", { src: testimonial.avatar, alt: "", className: "w-12 h-12 rounded-full object-cover" })), _jsxs("div", { children: [props.showName && testimonial.name && (_jsx("p", { className: "font-bold", style: fgStyle, children: testimonial.name })), props.showRole && testimonial.role && (_jsx("p", { className: "text-sm opacity-70", style: fgStyle, children: testimonial.role })), props.showDate && testimonial.date && (_jsx("p", { className: "text-xs opacity-50 mt-1", style: fgStyle, children: testimonial.date }))] })] }))] }, testimonial.id || index));
         // Responsive grid columns (grid display mode): mobile inline (base),
         // tablet/desktop via generated-class media queries.
         const grid = responsiveGrid({
@@ -224,12 +218,12 @@ export const Testimonials = {
             desktop: props.columns,
             gap: 32,
         });
-        return (_jsx(SectionShell, { ...props, className: "overflow-hidden", contentClassName: "px-4", children: _jsxs("div", { className: "w-full", children: [props.showTitle && (_jsxs("div", { className: `${TEXT_ALIGN_CLASSES[props.contentAlign || 'center'] || 'text-center'} mb-12`, children: [_jsx("h2", { className: "text-4xl font-bold mb-2", style: fgStyle, children: props.sectionTitle }), props.sectionSubtitle && (_jsx("p", { className: "text-lg opacity-80", style: fgStyle, children: props.sectionSubtitle }))] })), props.displayMode === 'grid' ? (_jsxs(_Fragment, { children: [grid.styleElement, _jsx("div", { className: grid.className, style: grid.style, children: visibleTestimonials.map(renderTestimonial) })] })) : (_jsx(Swiper, { modules: [Navigation, Pagination, Autoplay, EffectFade], slidesPerView: props.slidesPerViewMobile, spaceBetween: props.spaceBetween, navigation: props.navigation, pagination: props.pagination ? { clickable: true } : false, autoplay: props.autoplay
+        return (_jsx(SectionShell, { ...props, className: "overflow-hidden", contentClassName: "px-4", children: _jsxs("div", { className: "w-full", children: [props.showTitle && (_jsxs("div", { className: `${headerAlign} mb-12`, children: [_jsx("h2", { className: "text-4xl font-bold mb-2", style: fgStyle, children: props.sectionTitle }), props.sectionSubtitle && (_jsx("p", { className: "text-lg opacity-80", style: fgStyle, children: props.sectionSubtitle }))] })), props.displayMode === 'grid' ? (_jsxs(_Fragment, { children: [grid.styleElement, _jsx("div", { className: grid.className, style: grid.style, children: testimonials.map(renderTestimonial) })] })) : (_jsx(Swiper, { modules: [Navigation, Pagination, Autoplay, EffectFade], slidesPerView: props.slidesPerViewMobile, spaceBetween: props.spaceBetween, navigation: props.navigation, pagination: props.pagination ? { clickable: true } : false, autoplay: props.autoplay
                             ? { delay: props.autoplayDelay, disableOnInteraction: false }
                             : false, loop: props.loop, effect: props.effect, breakpoints: {
                             640: { slidesPerView: props.slidesPerViewTablet },
                             1024: { slidesPerView: props.slidesPerView },
-                        }, className: "testimonials-swiper", children: visibleTestimonials.map((testimonial) => (_jsx(SwiperSlide, { children: renderTestimonial(testimonial) }, testimonial.id))) }))] }) }));
+                        }, className: "testimonials-swiper", children: testimonials.map((testimonial, index) => (_jsx(SwiperSlide, { children: renderTestimonial(testimonial, index) }, testimonial.id || testimonial.text))) }))] }) }));
     },
 };
 export default Testimonials;

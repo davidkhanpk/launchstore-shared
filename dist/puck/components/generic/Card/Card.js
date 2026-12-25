@@ -47,7 +47,7 @@ export const Card = {
         shadow: 'md',
         border: true,
         rounded: 'lg',
-        backgroundColor: '#ffffff',
+        backgroundColor: 'ui.background',
         hoverEffect: true,
         ...defaultLayoutProps,
     },

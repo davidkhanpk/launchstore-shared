@@ -43,7 +43,7 @@ export const CategoryDescription = {
         ...defaultTypographyProps,
         fontSize: 'base',
         lineHeight: 'relaxed',
-        textColor: '#6b7280',
+        textColor: 'text.muted',
         textAlign: 'left',
         ...defaultLayoutProps,
         marginBottom: 'md',

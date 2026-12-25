@@ -13,20 +13,21 @@ import type { TrustBadgesProps, TrustBadgeItem } from './trustbadges.types';
 import { OutlineIcon } from '../../../design-system/OutlineIcon';
 
 // The names are those the badges stored while the icons were emoji (E05, open item 5).
+// The labels name the picture only: what a badge promises is the merchant's to write (E12-T03).
 const ICON_OPTIONS = [
-  { label: 'Truck (Free Shipping)', value: 'truck' },
-  { label: 'Lock (Secure)', value: 'lock' },
-  { label: 'Return (Easy Returns)', value: 'return' },
-  { label: 'Star (Quality)', value: 'star' },
-  { label: 'Card (Payment)', value: 'card' },
+  { label: 'Truck', value: 'truck' },
+  { label: 'Lock', value: 'lock' },
+  { label: 'Return', value: 'return' },
+  { label: 'Star', value: 'star' },
+  { label: 'Card', value: 'card' },
   { label: 'Package', value: 'package' },
-  { label: 'Check (Verified)', value: 'check' },
-  { label: 'Chat (Support)', value: 'chat' },
-  { label: 'Globe (Worldwide)', value: 'globe' },
-  { label: 'Lightning (Fast)', value: 'lightning' },
-  { label: 'Shield (Protected)', value: 'shield' },
-  { label: 'Refresh (Update)', value: 'refresh' },
-  { label: 'Support (24/7)', value: 'support' },
+  { label: 'Check', value: 'check' },
+  { label: 'Chat', value: 'chat' },
+  { label: 'Globe', value: 'globe' },
+  { label: 'Lightning', value: 'lightning' },
+  { label: 'Shield', value: 'shield' },
+  { label: 'Refresh', value: 'refresh' },
+  { label: 'Support', value: 'support' },
 ];
 
 // Static lookup for responsive column classes so Tailwind can see them
@@ -55,6 +56,8 @@ const BADGES_ARRAY_FIELDS = {
   title: { type: 'text' as const, label: 'Title' },
   description: { type: 'text' as const, label: 'Description' },
   iconColor: { type: 'text' as const, label: 'Icon Color' },
+  link: { type: 'text' as const, label: 'Link' },
+  linkText: { type: 'text' as const, label: 'Link Text' },
 } as any;
 
 /**
@@ -74,7 +77,7 @@ function renderBadgesArray({ value, onChange }: { value: any; onChange: (v: any)
   const add = () =>
     onChange([
       ...items,
-      { id: String(Date.now()), icon: 'star', title: 'New Badge', description: '', iconColor: '#3b82f6' },
+      { id: String(Date.now()), icon: 'star', title: 'New Badge', description: '', iconColor: 'brand.accent' },
     ]);
 
   return (
@@ -108,6 +111,16 @@ function renderBadgesArray({ value, onChange }: { value: any; onChange: (v: any)
           <input
             type="text" placeholder="Icon Color" value={item.iconColor || ''}
             onChange={(e) => update(index, 'iconColor', e.target.value)}
+            style={{ width: '100%', padding: '6px 8px', border: '1px solid #d1d5db', borderRadius: '6px', marginBottom: '6px', fontSize: '13px' }}
+          />
+          <input
+            type="text" placeholder="Link (a page of the store, such as /track-order)" value={item.link || ''}
+            onChange={(e) => update(index, 'link', e.target.value)}
+            style={{ width: '100%', padding: '6px 8px', border: '1px solid #d1d5db', borderRadius: '6px', marginBottom: '6px', fontSize: '13px' }}
+          />
+          <input
+            type="text" placeholder="Link Text" value={item.linkText || ''}
+            onChange={(e) => update(index, 'linkText', e.target.value)}
             style={{ width: '100%', padding: '6px 8px', border: '1px solid #d1d5db', borderRadius: '6px', fontSize: '13px' }}
           />
         </div>
@@ -177,19 +190,20 @@ const allFields = {
 export const TrustBadges: ComponentConfig<TrustBadgesProps> = {
   label: 'Trust Badges',
   fields: allFields as any,
+  // Three statements that hold for every store, with no promise about shipping or returns:
+  // those are the merchant's to make (E12-T03, D88).
   defaultProps: {
-    title: 'Why Shop With Us',
+    title: '',
     subtitle: '',
     layout: 'horizontal',
-    columns: '4',
+    columns: '3',
     badges: [
-      { id: '1', icon: 'truck', title: 'Free Shipping', description: 'On orders over $50', iconColor: '#3b82f6' },
-      { id: '2', icon: 'shield', title: 'Secure Checkout', description: '100% secure payment', iconColor: '#3b82f6' },
-      { id: '3', icon: 'refresh', title: 'Easy Returns', description: '30-day return policy', iconColor: '#3b82f6' },
-      { id: '4', icon: 'support', title: '24/7 Support', description: 'Here when you need us', iconColor: '#3b82f6' },
+      { id: '1', icon: 'lock', title: 'Secure checkout', description: 'Your order is placed over an encrypted connection.', iconColor: 'brand.accent' },
+      { id: '2', icon: 'package', title: 'Order tracking', description: 'Follow your order from your account or with your order number.', iconColor: 'brand.accent', link: '/track-order', linkText: 'Track an order' },
+      { id: '3', icon: 'chat', title: 'Customer support', description: 'Questions about a product or an order? Write to us.', iconColor: 'brand.accent', link: '/customer-service', linkText: 'Contact us' },
     ],
-    backgroundColor: '#ffffff',
-    textColor: '#1f2937',
+    backgroundColor: 'ui.background',
+    textColor: 'text.primary',
     showBorder: true,
     borderRadius: 'none',
 
@@ -238,7 +252,8 @@ export const TrustBadges: ComponentConfig<TrustBadgesProps> = {
         contentAlign={contentAlign}
         verticalAlign={verticalAlign}
         minHeight={minHeight}
-        className={showBorder ? 'border-t border-b border-gray-200' : ''}
+        className={showBorder ? 'border-t border-b' : ''}
+        style={showBorder ? { borderColor: resolveColor('ui.border') } : undefined}
         contentClassName="px-4 sm:px-6 lg:px-8"
       >
         <div className="w-full">
@@ -263,11 +278,11 @@ export const TrustBadges: ComponentConfig<TrustBadgesProps> = {
                 key={badge.id}
                 className={`flex ${
                   layout === 'stacked' ? 'flex-row items-center' : 'flex-col items-center'
-                } ${TEXT_ALIGN_CLASSES[contentAlign || 'center'] || 'text-center'} ${RADIUS_CLASSES[borderRadius || 'none'] || 'rounded-none'} p-4 transition-transform hover:scale-105`}
+                } ${TEXT_ALIGN_CLASSES[contentAlign || 'center'] || 'text-center'} ${RADIUS_CLASSES[borderRadius || 'none'] || 'rounded-none'} p-4`}
               >
                 <div
                   className={`text-4xl ${layout === 'stacked' ? 'mr-4' : 'mb-3'}`}
-                  style={{ color: badge.iconColor }}
+                  style={{ color: resolveColor(badge.iconColor) || fg }}
                 >
                   <OutlineIcon name={badge.icon} />
                 </div>
@@ -275,9 +290,16 @@ export const TrustBadges: ComponentConfig<TrustBadgesProps> = {
                   <h3 className="font-semibold text-base mb-1" style={fgStyle}>
                     {badge.title}
                   </h3>
-                  <p className="text-sm opacity-75" style={fgStyle}>
-                    {badge.description}
-                  </p>
+                  {badge.description && (
+                    <p className="text-sm opacity-75" style={fgStyle}>
+                      {badge.description}
+                    </p>
+                  )}
+                  {badge.link && (
+                    <a href={badge.link} className="text-sm underline" style={fgStyle}>
+                      {badge.linkText || badge.title}
+                    </a>
+                  )}
                 </div>
               </div>
             ))}

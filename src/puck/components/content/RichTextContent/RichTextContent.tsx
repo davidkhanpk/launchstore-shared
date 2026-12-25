@@ -55,7 +55,7 @@ export const RichTextContent: ComponentConfig<RichTextContentProps> = {
     maxWidth: 'max-w-3xl',
     ...defaultTypographyProps,
     lineHeight: 'relaxed',
-    textColor: '#374151',
+    textColor: 'text.secondary',
     ...defaultLayoutProps,
     paddingY: 'lg',
     ...defaultColorProps,

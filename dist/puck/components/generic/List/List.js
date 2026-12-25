@@ -41,7 +41,7 @@ export const List = {
         type: 'bullet',
         spacing: 'normal',
         ...defaultTypographyProps,
-        textColor: '#374151',
+        textColor: 'text.secondary',
         ...defaultLayoutProps,
     },
     render: (rawProps) => {

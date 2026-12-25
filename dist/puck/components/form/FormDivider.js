@@ -16,7 +16,7 @@ const BORDER_WIDTH_CLASS = {
 export const FormDivider = {
     label: 'Form Divider',
     fields: formDividerFields,
-    defaultProps: { marginTop: '2', marginBottom: '2', borderWidth: '', borderColor: '#e5e7eb' },
+    defaultProps: { marginTop: '2', marginBottom: '2', borderWidth: '', borderColor: 'ui.border' },
     render: ({ marginTop, marginBottom, borderWidth, borderColor }) => (_jsx("hr", { className: `mt-${marginTop} mb-${marginBottom} w-full ${BORDER_WIDTH_CLASS[borderWidth] ?? 'border-t'}`, style: { borderColor: resolveColor(borderColor) } })),
 };
 export default FormDivider;

@@ -105,8 +105,8 @@ export const CollectionsGrid = {
         showProductCount: true,
         showDescription: false,
         imageAspectRatio: 'square',
-        backgroundColor: '#f9fafb',
-        textColor: '#000000',
+        backgroundColor: 'ui.surface',
+        textColor: 'text.primary',
         cardStyle: 'shadow',
         borderRadius: 'lg',
         hoverEffect: 'scale',
@@ -115,7 +115,10 @@ export const CollectionsGrid = {
         loading: false,
         error: '',
     },
-    render: ({ sectionTitle, sectionSubtitle, showTitle, columns, columnsTablet, columnsMobile, gap, showCollectionImage, showCollectionTitle, showProductCount, showDescription, imageAspectRatio, backgroundColor, textColor, cardStyle, borderRadius, hoverEffect, collectionSource, selectedCollectionIds, collections, loading, error, }) => {
+    render: ({ sectionTitle, sectionSubtitle, showTitle, columns, columnsTablet, columnsMobile, gap, showCollectionImage, showCollectionTitle, showProductCount, showDescription, imageAspectRatio, backgroundColor, textColor: textColorValue, cardStyle, borderRadius, hoverEffect, collectionSource, selectedCollectionIds, collections, loading, error, }) => {
+        const textColor = resolveColor(textColorValue);
+        // Over an image the title reads in the inverse color, whatever the plain text color is.
+        const overlayText = resolveColor('text.inverse');
         const isLoading = !!loading && (!collections || collections.length === 0);
         const errMsg = error || '';
         const empty = !isLoading && !errMsg && (!collections || collections.length === 0);
@@ -150,7 +153,7 @@ export const CollectionsGrid = {
         return (_jsxs("div", { className: "collections-grid-section py-16", style: sectionStyle, children: [responsiveStyle, _jsxs("div", { className: "container mx-auto px-4", children: [Header, _jsx("div", { className: `grid ${gridId}`, style: gridStyle, children: visible.map((collection) => {
                                 const placeholder = `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400"><rect width="400" height="400" fill="#f3f4f6"/><text x="50%" y="50%" font-size="48" fill="#d1d5db" text-anchor="middle" dy=".35em" font-family="sans-serif">${(collection.title || '?')[0]}</text></svg>`)}`;
                                 const imageSrc = collection.image || placeholder;
-                                return (_jsxs("a", { href: `/collections/${collection.handle}`, className: `collection-card ${CARD_STYLE[cardStyle]} ${RADIUS[borderRadius]} ${HOVER[hoverEffect]} transition-all duration-300 overflow-hidden group cursor-pointer`, children: [showCollectionImage && (_jsxs("div", { className: `${ASPECT[imageAspectRatio]} overflow-hidden`, children: [_jsx("img", { src: imageSrc, alt: collection.title, className: "w-full h-full object-cover group-hover:scale-110 transition-transform duration-500", onError: (e) => { e.currentTarget.src = placeholder; } }), cardStyle === 'overlay' && _jsx("div", { className: "absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" })] })), _jsxs("div", { className: `p-4 ${cardStyle === 'overlay' ? 'absolute bottom-0 left-0 right-0 text-white' : ''}`, children: [showCollectionTitle && (_jsx("h3", { className: "text-xl font-bold mb-1", style: { color: cardStyle === 'overlay' ? '#ffffff' : textColor }, children: collection.title })), showProductCount && (_jsxs("p", { className: "text-sm opacity-80", style: { color: cardStyle === 'overlay' ? '#ffffff' : textColor }, children: [collection.productCount ?? 0, " products"] })), showDescription && collection.description && (_jsx("p", { className: "text-sm opacity-70 mt-1 line-clamp-2", style: { color: cardStyle === 'overlay' ? '#ffffff' : textColor }, children: collection.description }))] })] }, collection.id));
+                                return (_jsxs("a", { href: `/collections/${collection.handle}`, className: `collection-card ${CARD_STYLE[cardStyle]} ${RADIUS[borderRadius]} ${HOVER[hoverEffect]} transition-all duration-300 overflow-hidden group cursor-pointer`, children: [showCollectionImage && (_jsxs("div", { className: `${ASPECT[imageAspectRatio]} overflow-hidden`, children: [_jsx("img", { src: imageSrc, alt: collection.title, className: "w-full h-full object-cover group-hover:scale-110 transition-transform duration-500", onError: (e) => { e.currentTarget.src = placeholder; } }), cardStyle === 'overlay' && _jsx("div", { className: "absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" })] })), _jsxs("div", { className: `p-4 ${cardStyle === 'overlay' ? 'absolute bottom-0 left-0 right-0 text-white' : ''}`, children: [showCollectionTitle && (_jsx("h3", { className: "text-xl font-bold mb-1", style: { color: cardStyle === 'overlay' ? overlayText : textColor }, children: collection.title })), showProductCount && (_jsxs("p", { className: "text-sm opacity-80", style: { color: cardStyle === 'overlay' ? overlayText : textColor }, children: [collection.productCount ?? 0, " products"] })), showDescription && collection.description && (_jsx("p", { className: "text-sm opacity-70 mt-1 line-clamp-2", style: { color: cardStyle === 'overlay' ? overlayText : textColor }, children: collection.description }))] })] }, collection.id));
                             }) })] })] }));
     },
 };

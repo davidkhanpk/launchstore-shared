@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import type { ComponentConfig } from '@puckeditor/core';
 import type { Field } from '@puckeditor/core';
+import { resolveColor } from '../../../theme/resolveColor';
 
 const RADIO_YES_NO = [{ label: 'Yes', value: true }, { label: 'No', value: false }];
 
@@ -14,7 +15,7 @@ const accountProfileFields = {
   editButtonText: { type: 'text', label: 'Edit Button Text' },
   saveButtonText: { type: 'text', label: 'Save Button Text' },
   cancelButtonText: { type: 'text', label: 'Cancel Button Text' },
-  backgroundColor: { type: 'text', label: 'Background Color' },
+  backgroundColor: { type: 'text', label: 'Background Color (hex or theme token)' },
   textColor: { type: 'text', label: 'Text Color' },
 } as Record<string, Field>;
 
@@ -76,9 +77,12 @@ export interface AccountProfileWithData extends AccountProfileProps {
 export const AccountProfile: ComponentConfig<AccountProfileWithData> = {
   label: 'Account Profile',
   fields: accountProfileFields as ComponentConfig<AccountProfileWithData>['fields'],
-  defaultProps: { layout: 'two-column', showAvatar: true, showPersonalInfo: true, showContactInfo: true, showPreferences: true, allowEditing: true, editButtonText: 'Edit Profile', saveButtonText: 'Save Changes', cancelButtonText: 'Cancel', backgroundColor: '#f9fafb', textColor: '#111827' },
+  defaultProps: { layout: 'two-column', showAvatar: true, showPersonalInfo: true, showContactInfo: true, showPreferences: true, allowEditing: true, editButtonText: 'Edit Profile', saveButtonText: 'Save Changes', cancelButtonText: 'Cancel', backgroundColor: 'ui.surface', textColor: 'text.primary' },
   render: (raw: any) => {
-    const { layout = 'two-column', showAvatar, showPersonalInfo, showContactInfo, showPreferences, allowEditing, editButtonText = 'Edit Profile', saveButtonText = 'Save Changes', cancelButtonText = 'Cancel', backgroundColor = '#f9fafb', textColor = '#111827' } = raw as AccountProfileWithData;
+    const { layout = 'two-column', showAvatar, showPersonalInfo, showContactInfo, showPreferences, allowEditing, editButtonText = 'Edit Profile', saveButtonText = 'Save Changes', cancelButtonText = 'Cancel', backgroundColor: backgroundColorValue = 'ui.surface', textColor: textColorValue = 'text.primary' } = raw as AccountProfileWithData;
+    // Colors are hex codes or theme token paths (D81).
+    const backgroundColor = resolveColor(backgroundColorValue);
+    const textColor = resolveColor(textColorValue);
     const profile: AccountProfile | undefined = (raw as any).profile;
     const avatarUrl: string | undefined = (raw as any).avatarUrl;
     const onSave: (p: AccountProfile) => void | Promise<void> = (raw as any).onSave ?? (() => {});

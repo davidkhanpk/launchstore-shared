@@ -135,7 +135,7 @@ export const Image = {
         openInNewTab: false,
         shadow: 'md',
         showBorder: false,
-        borderColor: '#e5e5e5',
+        borderColor: 'ui.border',
         borderWidth: 2,
         hoverEffect: 'none',
         alignment: 'center',

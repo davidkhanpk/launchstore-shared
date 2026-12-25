@@ -63,7 +63,7 @@ export const Card: ComponentConfig<CardProps> = {
     shadow: 'md',
     border: true,
     rounded: 'lg',
-    backgroundColor: '#ffffff',
+    backgroundColor: 'ui.background',
     hoverEffect: true,
     ...defaultLayoutProps,
   } as CardProps,

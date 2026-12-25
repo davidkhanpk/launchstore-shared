@@ -23,7 +23,7 @@ export const Text = {
         maxWidth: '',
         ...defaultTypographyProps,
         lineHeight: 'relaxed',
-        textColor: '#374151',
+        textColor: 'text.secondary',
         ...defaultLayoutProps,
         marginBottom: 'md',
     },

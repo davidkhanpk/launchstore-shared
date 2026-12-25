@@ -14,6 +14,7 @@
 import React from 'react';
 import type { ComponentConfig } from '@puckeditor/core';
 import type { CustomHTMLProps } from './customhtml.types';
+import { resolveColor } from '../../../../theme/resolveColor';
 
 const MAX_WIDTH_CLASSES: Record<CustomHTMLProps['maxWidth'], string> = {
   sm: 'max-w-screen-sm',
@@ -102,7 +103,7 @@ export const CustomHTML: ComponentConfig<CustomHTMLProps> = {
 }
 
 .custom-btn {
-  background-color: #3b82f6;
+  background-color: var(--theme-brand-accent, #ff6b6b);
   color: white;
   padding: 12px 24px;
   border: none;
@@ -112,7 +113,7 @@ export const CustomHTML: ComponentConfig<CustomHTMLProps> = {
 }
 
 .custom-btn:hover {
-  background-color: #2563eb;
+  background-color: var(--theme-brand-primary, #000000);
 }`,
     useContainer: true,
     maxWidth: 'lg',
@@ -120,7 +121,7 @@ export const CustomHTML: ComponentConfig<CustomHTMLProps> = {
     paddingBottom: 64,
     paddingLeft: 16,
     paddingRight: 16,
-    backgroundColor: '#ffffff',
+    backgroundColor: 'ui.background',
     backgroundImage: '',
     sanitizeHTML: true,
   } as CustomHTMLProps,
@@ -130,7 +131,7 @@ export const CustomHTML: ComponentConfig<CustomHTMLProps> = {
       : 'w-full';
 
     const backgroundStyle = {
-      backgroundColor: props.backgroundColor,
+      backgroundColor: resolveColor(props.backgroundColor),
       backgroundImage: props.backgroundImage ? `url(${props.backgroundImage})` : undefined,
       backgroundSize: 'cover',
       backgroundPosition: 'center',

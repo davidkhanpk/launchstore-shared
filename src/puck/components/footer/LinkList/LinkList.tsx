@@ -50,13 +50,14 @@ export const LinkList: ComponentConfig<LinkListProps> = {
   label: 'Link List',
   fields: linkListFields,
   defaultProps: {
+    // Links to pages every store has (E12-T03, D88).
     links: [
-      { text: 'Link One', url: '#' },
-      { text: 'Link Two', url: '#' },
-      { text: 'Link Three', url: '#' },
+      { text: 'Store', url: '/store' },
+      { text: 'Track your order', url: '/track-order' },
+      { text: 'Customer service', url: '/customer-service' },
     ],
-    color: '#6b7280',
-    hoverColor: '#111827',
+    color: 'text.muted',
+    hoverColor: 'text.primary',
     fontSize: 'sm',
     spacing: 'md',
     alignment: 'left',

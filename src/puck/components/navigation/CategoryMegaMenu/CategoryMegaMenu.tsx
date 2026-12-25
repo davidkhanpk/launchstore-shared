@@ -17,11 +17,12 @@ interface ResolvedTokens {
   boxShadow: string;
 }
 
+// Used when the consumer hands no theme. Token paths, so the panel follows the theme.
 const FALLBACK: ResolvedTokens = {
-  background: '#ffffff',
-  sectionHeading: '#111827',
-  linkText: '#6b7280',
-  linkHover: '#3b82f6',
+  background: 'ui.background',
+  sectionHeading: 'text.primary',
+  linkText: 'text.muted',
+  linkHover: 'brand.accent',
   headingFontSize: '11px',
   headingFontWeight: 700,
   linkFontSize: '13px',
@@ -67,6 +68,8 @@ const FeaturedCell: React.FC<{
 }> = ({ imageUrl, category, tokens, onLinkClick }) => {
   const url = `/categories/${category.handle}`;
   if (!imageUrl) return null;
+  // Inverse text on the cell's own dark scrim, whatever the theme.
+  const text = resolveColor('text.inverse');
   return (
     <a
       href={url}
@@ -81,15 +84,15 @@ const FeaturedCell: React.FC<{
         overflow: 'hidden',
         position: 'relative',
         textDecoration: 'none',
-        background: `linear-gradient(135deg, ${tokens.sectionHeading}22, ${tokens.linkHover}22), url(${imageUrl}) center/cover`,
+        background: `linear-gradient(135deg, color-mix(in srgb, ${tokens.sectionHeading} 13%, transparent), color-mix(in srgb, ${tokens.linkHover} 13%, transparent)), url(${imageUrl}) center/cover`,
         minHeight: '100%',
       }}
     >
       <div style={{ padding: '16px', background: 'linear-gradient(to top, rgba(0,0,0,0.6), transparent)' }}>
-        <div style={{ color: '#ffffff', fontSize: '14px', fontWeight: 700, marginBottom: '4px' }}>
+        <div style={{ color: text, fontSize: '14px', fontWeight: 700, marginBottom: '4px' }}>
           Shop {category.name}
         </div>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '4px', color: '#ffffff', fontSize: '12px', fontWeight: 600 }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '4px', color: text, fontSize: '12px', fontWeight: 600 }}>
           View all <ArrowRight size={12} />
         </div>
       </div>
@@ -144,7 +147,7 @@ export const CategoryMegaMenu: React.FC<CategoryMegaMenuProps> = ({
     letterSpacing: '0.05em',
     marginBottom: '12px',
     paddingBottom: '8px',
-    borderBottom: `1px solid ${tokens.sectionHeading}22`,
+    borderBottom: `1px solid color-mix(in srgb, ${tokens.sectionHeading} 13%, transparent)`,
   };
   const linkBase: React.CSSProperties = {
     color: tokens.linkText,
@@ -195,7 +198,7 @@ export const CategoryMegaMenu: React.FC<CategoryMegaMenuProps> = ({
                   >
                     {subcategory.name}
                     {showDescriptions && subcategory.description && (
-                      <p style={{ fontSize: '11px', color: `${tokens.linkText}aa`, marginTop: '2px', lineHeight: '1.4', fontWeight: 400 }}>
+                      <p style={{ fontSize: '11px', color: `color-mix(in srgb, ${tokens.linkText} 67%, transparent)`, marginTop: '2px', lineHeight: '1.4', fontWeight: 400 }}>
                         {subcategory.description.length > 60
                           ? `${subcategory.description.slice(0, 60)}…`
                           : subcategory.description}

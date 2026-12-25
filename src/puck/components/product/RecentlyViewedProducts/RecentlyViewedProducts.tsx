@@ -55,7 +55,7 @@ export const RecentlyViewedProducts: ComponentConfig<RecentlyViewedProductsWithD
     maxProducts: 8,
     containerPadding: 'md',
     ...defaultTypographyProps,
-    textColor: '#374151',
+    textColor: 'text.secondary',
     ...defaultLayoutProps,
     marginBottom: 'md',
   } as RecentlyViewedProductsWithData,

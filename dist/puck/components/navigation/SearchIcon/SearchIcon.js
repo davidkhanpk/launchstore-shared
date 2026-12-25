@@ -30,7 +30,7 @@ export const SearchIcon = {
     label: 'Search Icon',
     fields: allFields,
     defaultProps: {
-        iconSize: 'md', iconColor: '#000000', hoverColor: '#3b82f6',
+        iconSize: 'md', iconColor: 'text.primary', hoverColor: 'brand.accent',
         style: 'minimal', openSearchOnClick: true,
     },
     render: (rawProps) => {

@@ -18,6 +18,6 @@
 export { resolveColor, resolveColors, isTokenPath } from './theme/resolveColor';
 export { buildThemeBridgeCSS, buildWebfontHref } from './theme/theme-bridge';
 // These two import neither React nor the components either.
-export { PAGE_TYPE_CATEGORIES, RULE_PAGE_TYPES, THEME_PAGE_TYPES, categoriesForPageType, isCategoryOnPageType, pageTypesOfCategory } from './puck/page-type-scoping';
+export { PAGE_TYPE_CATEGORIES, PRODUCT_CARD_BLOCKS, RULE_PAGE_TYPES, THEME_PAGE_TYPES, categoriesForPageType, isBlockOnPageType, isCategoryOnPageType, pageTypesOfBlock, pageTypesOfCategory } from './puck/page-type-scoping';
 export { BASE_TOKEN_GROUPS, DEFAULT_THEME_TOKENS, effectiveThemeTokens, themeTokensOf, themeTokensToCSSVars } from './theme/default-tokens';
 //# sourceMappingURL=rsc.js.map

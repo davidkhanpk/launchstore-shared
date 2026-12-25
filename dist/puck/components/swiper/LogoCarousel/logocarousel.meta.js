@@ -1,7 +1,7 @@
 export const logoCarouselMeta = {
     name: 'LogoCarousel',
     label: 'Logo Carousel (Swiper)',
-    description: 'Auto-scrolling logo strip. Logo URLs (one per line) parsed from textarea field. Optional grayscale with color-on-hover, free mode for smooth scroll. Falls back to 8 mock logos when input is empty. Uses SwiperBase for shared Swiper config.',
+    description: 'Auto-scrolling logo strip. Logo URLs (one per line) parsed from textarea field. Optional grayscale with color-on-hover, free mode for smooth scroll. Starts without logos. Uses SwiperBase for shared Swiper config.',
     category: 'swiper',
     intent: ['logo', 'brand', 'partner', 'clients'],
     visualRole: 'block',

@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import type { ComponentConfig } from '@puckeditor/core';
 import type { Field } from '@puckeditor/core';
+import { resolveColor } from '../../../theme/resolveColor';
 
 const RADIO_YES_NO = [{ label: 'Yes', value: true }, { label: 'No', value: false }];
 
@@ -9,9 +10,9 @@ const addressBookFields = {
   showAddButton: { type: 'radio', label: 'Show Add Button', options: RADIO_YES_NO },
   showTypeLabels: { type: 'radio', label: 'Show Type Labels', options: RADIO_YES_NO },
   maxAddresses: { type: 'number', label: 'Max Addresses' },
-  backgroundColor: { type: 'text', label: 'Background Color' },
-  cardBackgroundColor: { type: 'text', label: 'Card Background Color' },
-  textColor: { type: 'text', label: 'Text Color' },
+  backgroundColor: { type: 'text', label: 'Background Color (hex or theme token)' },
+  cardBackgroundColor: { type: 'text', label: 'Card Background Color (hex or theme token)' },
+  textColor: { type: 'text', label: 'Text Color (hex or theme token)' },
   addButtonText: { type: 'text', label: 'Add Button Text' },
   editButtonText: { type: 'text', label: 'Edit Button Text' },
   deleteButtonText: { type: 'text', label: 'Delete Button Text' },
@@ -70,9 +71,13 @@ export interface AddressBookWithData extends AddressBookProps {
 export const AddressBook: ComponentConfig<AddressBookWithData> = {
   label: 'Address Book',
   fields: addressBookFields as ComponentConfig<AddressBookWithData>['fields'],
-  defaultProps: { layout: 'grid', showAddButton: true, showTypeLabels: true, maxAddresses: 10, backgroundColor: '#f9fafb', cardBackgroundColor: '#ffffff', textColor: '#111827', addButtonText: 'Add New Address', editButtonText: 'Edit', deleteButtonText: 'Delete', setDefaultText: 'Set as Default', defaultBadgeText: 'Default', emptyStateText: 'No addresses saved' },
+  defaultProps: { layout: 'grid', showAddButton: true, showTypeLabels: true, maxAddresses: 10, backgroundColor: 'ui.surface', cardBackgroundColor: 'ui.background', textColor: 'text.primary', addButtonText: 'Add New Address', editButtonText: 'Edit', deleteButtonText: 'Delete', setDefaultText: 'Set as Default', defaultBadgeText: 'Default', emptyStateText: 'No addresses saved' },
   render: (raw: any) => {
-    const { layout = 'grid', showAddButton, showTypeLabels, backgroundColor = '#f9fafb', cardBackgroundColor = '#ffffff', textColor = '#111827', addButtonText = 'Add New Address', editButtonText = 'Edit', deleteButtonText = 'Delete', setDefaultText = 'Set as Default', defaultBadgeText = 'Default', emptyStateText = 'No addresses saved' } = raw as AddressBookWithData;
+    const { layout = 'grid', showAddButton, showTypeLabels, backgroundColor: backgroundColorValue = 'ui.surface', cardBackgroundColor: cardBackgroundColorValue = 'ui.background', textColor: textColorValue = 'text.primary', addButtonText = 'Add New Address', editButtonText = 'Edit', deleteButtonText = 'Delete', setDefaultText = 'Set as Default', defaultBadgeText = 'Default', emptyStateText = 'No addresses saved' } = raw as AddressBookWithData;
+    // Colors are hex codes or theme token paths (D81).
+    const backgroundColor = resolveColor(backgroundColorValue);
+    const cardBackgroundColor = resolveColor(cardBackgroundColorValue);
+    const textColor = resolveColor(textColorValue);
     const addresses: Address[] = (raw as any).addresses ?? [];
     const onAdd = (raw as any).onAdd ?? (() => {});
     const onEdit = (id: string) => (raw as any).onEdit ? (raw as any).onEdit(id) : (() => {});

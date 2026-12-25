@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import type { ComponentConfig } from '@puckeditor/core';
 import type { Field } from '@puckeditor/core';
+import { resolveColor } from '../../../theme/resolveColor';
 
 const RADIO_YES_NO = [{ label: 'Yes', value: true }, { label: 'No', value: false }];
 
@@ -12,8 +13,8 @@ const orderHistoryFields = {
   showImages: { type: 'radio', label: 'Show Item Images', options: RADIO_YES_NO },
   showItemCount: { type: 'radio', label: 'Show Item Count', options: RADIO_YES_NO },
   ordersPerPage: { type: 'number', label: 'Orders Per Page' },
-  backgroundColor: { type: 'text', label: 'Background Color' },
-  textColor: { type: 'text', label: 'Text Color' },
+  backgroundColor: { type: 'text', label: 'Background Color (hex or theme token)' },
+  textColor: { type: 'text', label: 'Text Color (hex or theme token)' },
   emptyStateText: { type: 'text', label: 'Empty State Text' },
   viewDetailsText: { type: 'text', label: 'View Details Text' },
 } as Record<string, Field>;
@@ -65,9 +66,12 @@ const defaultFormat = (p: number) => `$${(p / 100).toFixed(2)}`;
 export const OrderHistory: ComponentConfig<OrderHistoryWithData> = {
   label: 'Order History',
   fields: orderHistoryFields as ComponentConfig<OrderHistoryWithData>['fields'],
-  defaultProps: { layout: 'list', showSearch: true, showFilters: true, defaultStatus: 'all', showImages: true, showItemCount: true, ordersPerPage: 10, backgroundColor: '#f9fafb', textColor: '#111827', emptyStateText: 'No orders found', viewDetailsText: 'View Details' },
+  defaultProps: { layout: 'list', showSearch: true, showFilters: true, defaultStatus: 'all', showImages: true, showItemCount: true, ordersPerPage: 10, backgroundColor: 'ui.surface', textColor: 'text.primary', emptyStateText: 'No orders found', viewDetailsText: 'View Details' },
   render: (raw: any) => {
-    const { layout = 'list', showSearch, showFilters, defaultStatus = 'all', showImages, showItemCount, backgroundColor = '#f9fafb', textColor = '#111827', emptyStateText = 'No orders found', viewDetailsText = 'View Details' } = raw as OrderHistoryWithData;
+    const { layout = 'list', showSearch, showFilters, defaultStatus = 'all', showImages, showItemCount, backgroundColor: backgroundColorValue = 'ui.surface', textColor: textColorValue = 'text.primary', emptyStateText = 'No orders found', viewDetailsText = 'View Details' } = raw as OrderHistoryWithData;
+    // Colors are hex codes or theme token paths (D81).
+    const backgroundColor = resolveColor(backgroundColorValue);
+    const textColor = resolveColor(textColorValue);
     const orders: OrderRecord[] = (raw as any).orders ?? [];
     const onViewDetails = (id: string) => (raw as any).onViewDetails ? (raw as any).onViewDetails(id) : (() => {});
 

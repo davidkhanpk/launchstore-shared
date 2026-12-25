@@ -1,5 +1,6 @@
 import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
 import { useState } from 'react';
+import { resolveColor } from '../../../theme/resolveColor';
 const RADIO_YES_NO = [{ label: 'Yes', value: true }, { label: 'No', value: false }];
 const orderHistoryFields = {
     layout: { type: 'select', label: 'Layout', options: [{ label: 'List', value: 'list' }, { label: 'Grid', value: 'grid' }, { label: 'Timeline', value: 'timeline' }] },
@@ -9,8 +10,8 @@ const orderHistoryFields = {
     showImages: { type: 'radio', label: 'Show Item Images', options: RADIO_YES_NO },
     showItemCount: { type: 'radio', label: 'Show Item Count', options: RADIO_YES_NO },
     ordersPerPage: { type: 'number', label: 'Orders Per Page' },
-    backgroundColor: { type: 'text', label: 'Background Color' },
-    textColor: { type: 'text', label: 'Text Color' },
+    backgroundColor: { type: 'text', label: 'Background Color (hex or theme token)' },
+    textColor: { type: 'text', label: 'Text Color (hex or theme token)' },
     emptyStateText: { type: 'text', label: 'Empty State Text' },
     viewDetailsText: { type: 'text', label: 'View Details Text' },
 };
@@ -29,9 +30,12 @@ const defaultFormat = (p) => `$${(p / 100).toFixed(2)}`;
 export const OrderHistory = {
     label: 'Order History',
     fields: orderHistoryFields,
-    defaultProps: { layout: 'list', showSearch: true, showFilters: true, defaultStatus: 'all', showImages: true, showItemCount: true, ordersPerPage: 10, backgroundColor: '#f9fafb', textColor: '#111827', emptyStateText: 'No orders found', viewDetailsText: 'View Details' },
+    defaultProps: { layout: 'list', showSearch: true, showFilters: true, defaultStatus: 'all', showImages: true, showItemCount: true, ordersPerPage: 10, backgroundColor: 'ui.surface', textColor: 'text.primary', emptyStateText: 'No orders found', viewDetailsText: 'View Details' },
     render: (raw) => {
-        const { layout = 'list', showSearch, showFilters, defaultStatus = 'all', showImages, showItemCount, backgroundColor = '#f9fafb', textColor = '#111827', emptyStateText = 'No orders found', viewDetailsText = 'View Details' } = raw;
+        const { layout = 'list', showSearch, showFilters, defaultStatus = 'all', showImages, showItemCount, backgroundColor: backgroundColorValue = 'ui.surface', textColor: textColorValue = 'text.primary', emptyStateText = 'No orders found', viewDetailsText = 'View Details' } = raw;
+        // Colors are hex codes or theme token paths (D81).
+        const backgroundColor = resolveColor(backgroundColorValue);
+        const textColor = resolveColor(textColorValue);
         const orders = raw.orders ?? [];
         const onViewDetails = (id) => raw.onViewDetails ? raw.onViewDetails(id) : (() => { });
         const [q, setQ] = useState('');

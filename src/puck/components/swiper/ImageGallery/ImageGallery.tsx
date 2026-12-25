@@ -13,6 +13,7 @@ import {
   buildLayoutClasses,
   defaultLayoutProps,
 } from '../../../design-system';
+import { resolveColor } from '../../../../theme/resolveColor';
 
 const RADII: Record<ImageGalleryRadius, string> = { none: 'rounded-none', sm: 'rounded-sm', md: 'rounded-md', lg: 'rounded-lg', xl: 'rounded-xl' };
 const ASPECT: Record<ImageGalleryAspect, string> = { square: 'aspect-square', portrait: 'aspect-[3/4]', landscape: 'aspect-[4/3]', wide: 'aspect-[16/9]' };
@@ -79,7 +80,7 @@ const thumbnailFields = {
 
 const carouselFields = {
   showNavigation: { type: 'radio' as const, label: 'Show Navigation Arrows', options: RADIO_YES_NO },
-  navigationColor: { type: 'text' as const, label: 'Navigation Color (hex)' },
+  navigationColor: { type: 'text' as const, label: 'Navigation Color (hex or theme token)' },
   navigationSize: {
     type: 'select' as const, label: 'Navigation Size',
     options: [{ label: 'Small', value: 'sm' }, { label: 'Medium', value: 'md' }, { label: 'Large', value: 'lg' }],
@@ -89,7 +90,7 @@ const carouselFields = {
     type: 'select' as const, label: 'Pagination Type',
     options: [{ label: 'Bullets', value: 'bullets' }, { label: 'Fraction (1/5)', value: 'fraction' }],
   },
-  paginationColor: { type: 'text' as const, label: 'Pagination Color (hex)' },
+  paginationColor: { type: 'text' as const, label: 'Pagination Color (hex or theme token)' },
   enableZoom: { type: 'radio' as const, label: 'Enable Zoom (click/pinch)', options: RADIO_YES_NO },
   maxZoomScale: { type: 'number' as const, label: 'Max Zoom Scale' },
   loop: { type: 'radio' as const, label: 'Loop', options: RADIO_YES_NO },
@@ -107,8 +108,8 @@ const colorFields = {
     ],
   },
   showBorder: { type: 'radio' as const, label: 'Show Border', options: RADIO_YES_NO },
-  borderColor: { type: 'text' as const, label: 'Border Color (hex)' },
-  backgroundColor: { type: 'text' as const, label: 'Background Color (hex)' },
+  borderColor: { type: 'text' as const, label: 'Border Color (hex or theme token)' },
+  backgroundColor: { type: 'text' as const, label: 'Background Color (hex or theme token)' },
 };
 
 // ── All flat fields ─────────────────────────────────────────────────────────
@@ -130,11 +131,11 @@ export const ImageGallery: ComponentConfig<ImageGalleryWithImages> = {
     containerWidth: 'large', customWidth: 800,
     layout: 'thumbnails', mainImageAspectRatio: 'landscape',
     showThumbnails: true, thumbnailPosition: 'bottom', thumbnailsPerView: 5, thumbnailSpacing: 12,
-    showNavigation: true, navigationColor: '#000000', navigationSize: 'md',
-    showPagination: false, paginationType: 'bullets', paginationColor: '#3b82f6',
+    showNavigation: true, navigationColor: 'text.primary', navigationSize: 'md',
+    showPagination: false, paginationType: 'bullets', paginationColor: 'brand.accent',
     enableZoom: true, maxZoomScale: 3,
     loop: true, spaceBetween: 10,
-    borderRadius: 'md', showBorder: true, borderColor: '#e5e5e5', backgroundColor: '#f9fafb',
+    borderRadius: 'md', showBorder: true, borderColor: 'ui.border', backgroundColor: 'ui.background',
     ...defaultLayoutProps,
   } as ImageGalleryWithImages,
   render: (rawProps: any) => {
@@ -165,6 +166,8 @@ export const ImageGallery: ComponentConfig<ImageGalleryWithImages> = {
 
     const rad = RADII[(borderRadius as ImageGalleryRadius) || 'md'];
     const cwidth = (containerWidth as ImageGalleryContainerWidth) === 'custom' ? `${customWidth || 800}px` : WIDTH[containerWidth as ImageGalleryContainerWidth];
+    // The letterbox color may be a theme token path, so it is resolved before it reaches a style.
+    const bg = resolveColor(backgroundColor);
 
     const wrapperClassName = buildLayoutClasses({ marginTop, marginBottom, paddingX, paddingY });
 
@@ -203,7 +206,7 @@ export const ImageGallery: ComponentConfig<ImageGalleryWithImages> = {
 
     return (
       <div className={wrapperClassName}>
-        <div className="image-gallery p-4" style={{ backgroundColor, maxWidth: cwidth, margin: '0 auto' }}>
+        <div className="image-gallery p-4" style={{ backgroundColor: bg, maxWidth: cwidth, margin: '0 auto' }}>
           <div className={`gallery-container ${isVertical ? 'flex gap-4' : ''}`}>
             {showThumbnails && effectivePosition === 'left' && (
               <div className="w-24 shrink-0 overflow-hidden">{thumbSwiper}</div>
@@ -233,7 +236,7 @@ export const ImageGallery: ComponentConfig<ImageGalleryWithImages> = {
                         backgroundColor fills the letterbox. */}
                     <div
                       className={`${ASPECT[(mainImageAspectRatio as ImageGalleryAspect) || 'landscape']} w-full overflow-hidden`}
-                      style={{ backgroundColor }}
+                      style={{ backgroundColor: bg }}
                     >
                       <img
                         src={img.url}

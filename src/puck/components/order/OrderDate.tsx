@@ -33,7 +33,7 @@ export const orderDateFields: ComponentConfig<OrderDateProps>['fields'] = {
 export const OrderDate: ComponentConfig<OrderDateProps> = {
   label: 'Order Date',
   fields: orderDateFields,
-  defaultProps: { label: 'Placed on', fontSize: 'sm', color: '#6b7280', alignment: 'center' },
+  defaultProps: { label: 'Placed on', fontSize: 'sm', color: 'text.muted', alignment: 'center' },
   render: ({ label, fontSize, color, alignment, date }) => (
     <p
       className={`${FONT[fontSize] || 'text-sm'} ${ALIGN[alignment] || 'text-center'} m-0`}

@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import type { ComponentConfig } from '@puckeditor/core';
 import type { CountdownTimerProps } from './countdowntimer.types';
+import { resolveColor } from '../../../../theme/resolveColor';
 
 const SPACING_CLASSES: Record<CountdownTimerProps['spacing'], string> = {
   compact: 'py-6 px-4',
@@ -165,8 +166,8 @@ export const CountdownTimer: ComponentConfig<CountdownTimerProps> = {
   label: 'Countdown Timer',
   fields: allFields as any,
   defaultProps: {
-    title: 'Limited Time Offer',
-    subtitle: 'Sale ends soon',
+    title: 'Offer ends',
+    subtitle: '',
     endDate: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString(),
     timerStyle: 'boxes',
     showDays: true,
@@ -174,20 +175,26 @@ export const CountdownTimer: ComponentConfig<CountdownTimerProps> = {
     showMinutes: true,
     showSeconds: true,
     showCTA: true,
-    ctaText: 'Shop Now',
-    ctaLink: '/sale',
-    backgroundColor: '#000000',
-    textColor: '#ffffff',
-    timerColor: '#ffffff',
-    accentColor: '#3b82f6',
+    ctaText: 'Shop now',
+    ctaLink: '/store',
+    backgroundColor: 'brand.primary',
+    textColor: 'text.inverse',
+    timerColor: 'text.inverse',
+    accentColor: 'brand.accent',
     spacing: 'normal',
     mode: 'live',
   } as CountdownTimerProps,
   render: ({
     title, subtitle, endDate, timerStyle, showDays, showHours, showMinutes,
-    showSeconds, showCTA, ctaText, ctaLink, backgroundColor, textColor,
-    timerColor, accentColor, spacing, mode = 'live',
+    showSeconds, showCTA, ctaText, ctaLink, spacing, mode = 'live',
+    backgroundColor: backgroundColorValue, textColor: textColorValue,
+    timerColor: timerColorValue, accentColor: accentColorValue,
   }) => {
+    // Colors are hex codes or theme token paths (D81).
+    const backgroundColor = resolveColor(backgroundColorValue) ?? '';
+    const textColor = resolveColor(textColorValue) ?? '';
+    const timerColor = resolveColor(timerColorValue) ?? '';
+    const accentColor = resolveColor(accentColorValue) ?? '';
     const [timeLeft, setTimeLeft] = useState<TimeLeft>(ZERO);
 
     // Only the 'live' mode runs setInterval. 'preview' shows 00:00:00:00

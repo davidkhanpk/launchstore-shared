@@ -32,7 +32,7 @@ export interface FormDividerProps {
 export const FormDivider: ComponentConfig<FormDividerProps> = {
   label: 'Form Divider',
   fields: formDividerFields as ComponentConfig<FormDividerProps>['fields'],
-  defaultProps: { marginTop: '2', marginBottom: '2', borderWidth: '', borderColor: '#e5e7eb' },
+  defaultProps: { marginTop: '2', marginBottom: '2', borderWidth: '', borderColor: 'ui.border' },
   render: ({ marginTop, marginBottom, borderWidth, borderColor }: FormDividerProps) => (
     <hr
       className={`mt-${marginTop} mb-${marginBottom} w-full ${BORDER_WIDTH_CLASS[borderWidth] ?? 'border-t'}`}

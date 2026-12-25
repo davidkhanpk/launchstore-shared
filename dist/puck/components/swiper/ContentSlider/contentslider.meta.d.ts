@@ -1,13 +1,13 @@
 export declare const contentSliderMeta: {
     readonly name: "ContentSlider";
     readonly label: "Content Slider (Swiper)";
-    readonly description: "Full-bleed content slider for hero banners, promos, and announcements. Each slide has title/description/button/background. Optional custom HTML per slide. Falls back to 3 mock slides. Uses SwiperBase for shared config.";
+    readonly description: "Full-bleed content slider for hero banners, promos, and announcements. Each slide has title/description/button/background. Optional custom HTML per slide. Starts without slides. Uses SwiperBase for shared config.";
     readonly category: "swiper";
     readonly intent: readonly ["hero", "banner", "slider", "carousel", "announcement"];
     readonly visualRole: "block";
     readonly dataDeps: readonly [];
     readonly copyFields: readonly ["slides.title", "slides.description", "slides.buttonText", "slides.buttonLink", "slides.htmlContent"];
-    readonly themeable: readonly ["slides.backgroundColor", "slides.textColor", "slides.buttonColor", "overlayColor"];
+    readonly themeable: readonly ["slides.backgroundColor", "slides.textColor", "slides.buttonColor", "slides.buttonTextColor", "overlayColor"];
     readonly a11yRisk: "medium";
     readonly a11yNotes: "Swiper has its own a11y for nav buttons. The custom HTML per slide uses dangerouslySetInnerHTML — the data is editor-controlled, not user-controlled, so trust is OK. Pause-on-hover (autoplay) helps screen-reader users.";
     readonly mobileBehavior: "responsive";

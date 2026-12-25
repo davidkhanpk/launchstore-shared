@@ -13,7 +13,7 @@ export declare const testimonialsMeta: {
     /** Display name in the AI prompt */
     readonly label: "Testimonials";
     /** Short description — surfaced in Tier 3 catalog */
-    readonly description: "A grid or carousel of customer reviews with avatar, name, role, rating, and date. Currently uses hardcoded mock data — wire to a reviews collection when Medusa product reviews land.";
+    readonly description: "A grid or carousel of customer reviews. The reviews are written in the block (name, role, text, rating, optional avatar and date). A block with no reviews shows an empty state; it never shows reviews the merchant did not write.";
     /** Category for grouping in the AI prompt */
     readonly category: "homepage";
     /** User-intent keywords the AI can match against */
@@ -22,10 +22,10 @@ export declare const testimonialsMeta: {
     readonly visualRole: "mid-page";
     /** Does the component need data fetched at render time? */
     readonly dataDeps: readonly [];
-    /** KNOWN LIMITATION: real testimonial data isn't yet wired — see Testimonials.tsx. */
-    readonly dataDepsNote: "Hardcodes 4 mock testimonials and slices to maxTestimonials. Will be replaced with a Medusa reviews collection in a follow-up epic.";
+    /** The reviews are the block's own list; no fetch. Only use the block with reviews the merchant supplied. */
+    readonly dataDepsNote: "The reviews come from the `testimonials` list of the block, not from a reviews service. An empty list renders \"No testimonials yet.\".";
     /** Prop names that contain user-facing copy */
-    readonly copyFields: readonly ["sectionTitle", "sectionSubtitle"];
+    readonly copyFields: readonly ["sectionTitle", "sectionSubtitle", "testimonials[].name", "testimonials[].role", "testimonials[].text", "testimonials[].date"];
     /** Prop names that accept theme tokens */
     readonly themeable: readonly ["backgroundColor", "textColor", "cardBackground", "accentColor"];
     /** Accessibility risk level for AI-generated variants */
@@ -47,6 +47,10 @@ export declare const testimonialsMeta: {
         readonly showTitle: {
             readonly type: "boolean";
             readonly required: true;
+        };
+        readonly testimonials: {
+            readonly type: "array";
+            readonly description: "The reviews to show: name, role, text, rating, avatar, date";
         };
         readonly displayMode: {
             readonly type: "enum";

@@ -20,6 +20,7 @@ import {
   sharedTypographyFields,
   buildTypographyClasses,
 } from '../../../design-system';
+import { resolveColor } from '../../../../theme/resolveColor';
 
 // Text alignment is handled by the section-level `contentAlign` control —
 // drop the standalone textAlign field to avoid two competing controls.
@@ -100,40 +101,41 @@ const allFields = {
 export const HeroSection: ComponentConfig<HeroSectionProps> = {
   label: 'Hero Section',
   fields: allFields as any,
+  // A new hero makes no claim and links to pages every store has (E12-T03, D88).
   defaultProps: {
-    title: 'Welcome to Our Store',
-    subtitle: 'Discover Amazing Products',
-    description: 'Shop the latest trends and exclusive deals on premium products.',
+    title: 'Welcome to our store',
+    subtitle: 'Browse our products',
+    description: '',
     showPrimaryButton: true,
-    primaryButtonText: 'Shop Now',
-    primaryButtonLink: '/products',
-    showSecondaryButton: true,
-    secondaryButtonText: 'Learn More',
-    secondaryButtonLink: '/about',
+    primaryButtonText: 'Shop all products',
+    primaryButtonLink: '/store',
+    showSecondaryButton: false,
+    secondaryButtonText: 'Contact us',
+    secondaryButtonLink: '/customer-service',
     showImage: true,
-    imageUrl: 'https://via.placeholder.com/1200x600?text=Hero+Image',
+    imageUrl: '',
     imagePosition: 'right',
-    imageAlt: 'Hero Image',
+    imageAlt: '',
 
     // Typography (fontSize/fontWeight drive the title, textTransform/
     // letterSpacing drive the subtitle eyebrow)
     fontSize: '5xl',
     fontWeight: 'bold',
     lineHeight: 'normal',
-    textTransform: 'uppercase',
-    letterSpacing: 'wide',
-    textColor: '#ffffff',
+    textTransform: 'none',
+    letterSpacing: 'normal',
+    textColor: 'text.primary',
 
-    // Background (shared section control model)
+    // Background (shared section control model): the page's own background until the merchant chooses one
     backgroundScheme: '',
     backgroundImage: '',
     backgroundSize: 'cover',
     backgroundPosition: 'center',
-    overlayColor: '#000000',
+    overlayColor: '',
     overlayOpacity: '40',
-    gradientFrom: '#667eea',
-    gradientTo: '#764ba2',
-    backgroundColor: '#000000',
+    gradientFrom: '',
+    gradientTo: '',
+    backgroundColor: 'ui.background',
 
     // Section layout (shared)
     density: 'spacious',
@@ -147,8 +149,9 @@ export const HeroSection: ComponentConfig<HeroSectionProps> = {
       imagePosition = 'right',
       contentAlign = 'left',
       verticalAlign = 'middle',
-      textColor,
     } = props;
+    // A background scheme decides the text color too (the section shell sets it); without one the block's own.
+    const textColor = props.backgroundScheme ? undefined : resolveColor(props.textColor);
 
     const isBackground = imagePosition === 'background';
 
@@ -234,7 +237,11 @@ export const HeroSection: ComponentConfig<HeroSectionProps> = {
               {props.showPrimaryButton && (
                 <a
                   href={props.primaryButtonLink}
-                  className="px-8 py-3 bg-white text-black font-semibold rounded-lg hover:bg-gray-100 transition"
+                  className="px-8 py-3 font-semibold rounded-lg transition hover:opacity-90"
+                  style={{
+                    backgroundColor: resolveColor('button.primary.background'),
+                    color: resolveColor('button.primary.text'),
+                  }}
                 >
                   {props.primaryButtonText}
                 </a>
@@ -243,7 +250,7 @@ export const HeroSection: ComponentConfig<HeroSectionProps> = {
               {props.showSecondaryButton && (
                 <a
                   href={props.secondaryButtonLink}
-                  className="px-8 py-3 border-2 font-semibold rounded-lg hover:bg-white/10 transition"
+                  className="px-8 py-3 border-2 font-semibold rounded-lg transition hover:opacity-80"
                   style={{
                     borderColor: textColor,
                     color: textColor,
@@ -255,7 +262,8 @@ export const HeroSection: ComponentConfig<HeroSectionProps> = {
             </div>
           </div>
 
-          {props.showImage && !isBackground && (
+          {/* No image until the merchant gives one: an empty address would show a broken image. */}
+          {props.showImage && !isBackground && props.imageUrl && (
             <div className="hero-split-half w-1/2 flex items-center justify-center">
               <img
                 src={props.imageUrl}

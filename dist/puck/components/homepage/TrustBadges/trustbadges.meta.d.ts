@@ -1,15 +1,15 @@
 export declare const trustBadgesMeta: {
     readonly name: "TrustBadges";
     readonly label: "Trust Badges";
-    readonly description: "A row or grid of trust-signal badges with emoji icons, titles, and short descriptions (e.g. \"Free Shipping\", \"Secure Checkout\", \"24/7 Support\"). 13 icons available covering common e-commerce trust signals.";
+    readonly description: "A row or grid of short statements a store can keep, each with an outline icon, a title, a line of text and an optional link (for example \"Secure checkout\", \"Order tracking\", \"Customer support\"). 13 icons available. Promise nothing the store has not set, such as free shipping or a return period.";
     readonly category: "homepage";
-    readonly intent: readonly ["trust", "reassurance", "shipping", "support", "security"];
+    readonly intent: readonly ["trust", "reassurance", "support", "security"];
     readonly visualRole: "mid-page";
     readonly dataDeps: readonly [];
-    readonly copyFields: readonly ["title", "subtitle", "badges[].title", "badges[].description"];
+    readonly copyFields: readonly ["title", "subtitle", "badges[].title", "badges[].description", "badges[].linkText"];
     readonly themeable: readonly ["backgroundColor", "textColor", "badges[].iconColor"];
     readonly a11yRisk: "low";
-    readonly a11yNotes: "Emoji icons are visual only — titles carry the meaning for screen readers. Decorative emoji should ideally be aria-hidden, but current implementation reads both.";
+    readonly a11yNotes: "The icons are outline drawings next to the title, which carries the meaning. A link repeats as text, so it reads without the icon.";
     readonly mobileBehavior: "responsive";
     readonly searchTags: readonly ["trust", "badges", "icons", "shipping", "security", "support", "reassurance"];
     readonly props: {

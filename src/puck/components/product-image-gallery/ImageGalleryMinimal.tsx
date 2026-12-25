@@ -6,6 +6,7 @@ import { Navigation, Pagination, Keyboard } from 'swiper/modules';
 import 'swiper/css';
 import 'swiper/css/navigation';
 import 'swiper/css/pagination';
+import { resolveColor } from '../../../theme/resolveColor';
 
 const RADIO_YES_NO = [{ label: 'Yes', value: true }, { label: 'No', value: false }];
 
@@ -21,7 +22,7 @@ const imageGalleryMinimalFields = {
   loop: { type: 'radio', label: 'Loop', options: RADIO_YES_NO },
   autoHeight: { type: 'radio', label: 'Auto Height', options: RADIO_YES_NO },
   spacing: { type: 'number', label: 'Spacing Between Slides (px)' },
-  backgroundColor: { type: 'text', label: 'Background Color' },
+  backgroundColor: { type: 'text', label: 'Background Color (hex or theme token)' },
 } as Record<string, Field>;
 
 const PREVIEW = [
@@ -55,14 +56,14 @@ export interface ImageGalleryMinimalWithData extends ImageGalleryMinimalProps {
 export const ImageGalleryMinimal: ComponentConfig<ImageGalleryMinimalWithData> = {
   label: 'Minimal Gallery',
   fields: imageGalleryMinimalFields as ComponentConfig<ImageGalleryMinimalWithData>['fields'],
-  defaultProps: { containerWidth: 'large', aspectRatio: 'square', showNavigation: true, navigationStyle: 'minimal', showPagination: true, paginationStyle: 'dots', loop: true, autoHeight: false, spacing: 16, imageFit: 'cover', backgroundColor: '#ffffff' },
+  defaultProps: { containerWidth: 'large', aspectRatio: 'square', showNavigation: true, navigationStyle: 'minimal', showPagination: true, paginationStyle: 'dots', loop: true, autoHeight: false, spacing: 16, imageFit: 'cover', backgroundColor: 'ui.background' },
   render: (raw: any) => {
     const { containerWidth = 'large', customWidth, aspectRatio = 'square', showNavigation, navigationStyle, showPagination, paginationStyle, loop, autoHeight, spacing, imageFit, backgroundColor } = raw as ImageGalleryMinimalWithData;
     const images: Array<{ url: string; alt: string }> = (raw as any).images ?? PREVIEW;
     const width = containerWidth === 'custom' && customWidth ? `${customWidth}px` : widthMap[containerWidth];
 
     return (
-      <div style={{ width, maxWidth: '100%', margin: '0 auto', backgroundColor }}>
+      <div style={{ width, maxWidth: '100%', margin: '0 auto', backgroundColor: resolveColor(backgroundColor) }}>
         <Swiper
           modules={showNavigation && showPagination ? [Navigation, Pagination, Keyboard] : showNavigation ? [Navigation, Keyboard] : showPagination ? [Pagination, Keyboard] : [Keyboard]}
           navigation={showNavigation && navigationStyle !== 'hidden'}

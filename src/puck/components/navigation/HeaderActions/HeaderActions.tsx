@@ -63,7 +63,7 @@ export const HeaderActions: ComponentConfig<HeaderActionsProps> = {
     iconSize: 'md',
     gap: 'md',
     alignment: 'right',
-    color: '#111827',
+    color: 'text.primary',
     cartCount: 0,
   },
   render: ({ showSearch, showAccount, showWishlist, showCart, iconSize, gap, alignment, color, cartCount }) => {

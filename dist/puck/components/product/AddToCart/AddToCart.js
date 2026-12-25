@@ -112,7 +112,7 @@ export const AddToCart = {
         paddingX: 'px-6', paddingY: 'py-3', borderRadius: 'rounded-lg',
     },
     render: (rawProps) => {
-        const { text, preorderText, viewOptionsText, variant = 'primary', size = 'md', fullWidth = false, showIcon = true, disabled = false, backgroundColor = '', textColor = '', hoverBackgroundColor = '#1f2937', hoverTextColor = '#ffffff', borderColor = '#000000', marginTop = 'mt-4', marginBottom = 'mb-4', marginLeft = 'ml-0', marginRight = 'mr-0', paddingX = 'px-6', paddingY = 'py-3', borderRadius = 'rounded-lg', selectedVariantId, quantity = 1, onAdd, isLoading = false, inStock = true, isPreorder = false, preorderAvailableDate, theme, viewOptionsHref, } = rawProps;
+        const { text, preorderText, viewOptionsText, variant = 'primary', size = 'md', fullWidth = false, showIcon = true, disabled = false, backgroundColor = '', textColor = '', hoverBackgroundColor = '', hoverTextColor = '', borderColor = '', marginTop = 'mt-4', marginBottom = 'mb-4', marginLeft = 'ml-0', marginRight = 'mr-0', paddingX = 'px-6', paddingY = 'py-3', borderRadius = 'rounded-lg', selectedVariantId, quantity = 1, onAdd, isLoading = false, inStock = true, isPreorder = false, preorderAvailableDate, theme, viewOptionsHref, } = rawProps;
         const [justAdded, setJustAdded] = useState(false);
         const [isHovered, setIsHovered] = useState(false);
         const hasVariant = !!selectedVariantId;

@@ -40,7 +40,7 @@ export interface CompiledRegistry {
 }
 export const registry: CompiledRegistry = {
   "version": "1.0.0",
-  "generatedAt": "2026-12-24T16:21:22.507Z",
+  "generatedAt": "2026-12-25T14:59:41.145Z",
   "total": 135,
   "entries": [
     {
@@ -302,8 +302,8 @@ export const registry: CompiledRegistry = {
         "editButtonText": "Edit Profile",
         "saveButtonText": "Save Changes",
         "cancelButtonText": "Cancel",
-        "backgroundColor": "#f9fafb",
-        "textColor": "#111827"
+        "backgroundColor": "ui.surface",
+        "textColor": "text.primary"
       },
       "isContainer": false,
       "zones": [],
@@ -626,9 +626,9 @@ export const registry: CompiledRegistry = {
         "showAddButton": true,
         "showTypeLabels": true,
         "maxAddresses": 10,
-        "backgroundColor": "#f9fafb",
-        "cardBackgroundColor": "#ffffff",
-        "textColor": "#111827",
+        "backgroundColor": "ui.surface",
+        "cardBackgroundColor": "ui.background",
+        "textColor": "text.primary",
         "addButtonText": "Add New Address",
         "editButtonText": "Edit",
         "deleteButtonText": "Delete",
@@ -800,8 +800,8 @@ export const registry: CompiledRegistry = {
         "showImages": true,
         "showItemCount": true,
         "ordersPerPage": 10,
-        "backgroundColor": "#f9fafb",
-        "textColor": "#111827",
+        "backgroundColor": "ui.surface",
+        "textColor": "text.primary",
         "emptyStateText": "No orders found",
         "viewDetailsText": "View Details"
       },
@@ -972,9 +972,9 @@ export const registry: CompiledRegistry = {
         "showAddToCart": true,
         "addToCartLabel": "Add to Cart",
         "removeLabel": "Remove",
-        "backgroundColor": "#ffffff",
-        "cardBackgroundColor": "#ffffff",
-        "textColor": "#111827",
+        "backgroundColor": "ui.background",
+        "cardBackgroundColor": "ui.background",
+        "textColor": "text.primary",
         "borderRadius": "8px",
         "padding": "0px",
         "shadow": false
@@ -2051,13 +2051,13 @@ export const registry: CompiledRegistry = {
         "separator": "/",
         "showHome": true,
         "homeText": "Home",
-        "activeColor": "#000000",
-        "hoverColor": "#333333",
+        "activeColor": "text.primary",
+        "hoverColor": "text.primary",
         "className": "",
         "fontSize": "sm",
         "fontWeight": "normal",
         "textAlign": "left",
-        "textColor": "#666666",
+        "textColor": "text.muted",
         "lineHeight": "normal",
         "marginTop": "0",
         "marginBottom": "md",
@@ -2478,7 +2478,7 @@ export const registry: CompiledRegistry = {
         "fontSize": "base",
         "fontWeight": "normal",
         "textAlign": "left",
-        "textColor": "#6b7280",
+        "textColor": "text.muted",
         "lineHeight": "relaxed",
         "marginTop": "0",
         "marginBottom": "md",
@@ -2876,13 +2876,13 @@ export const registry: CompiledRegistry = {
         "showTitle": true,
         "showDescription": true,
         "style": "standard",
-        "backgroundColor": "#111827",
-        "textColor": "#ffffff",
+        "backgroundColor": "brand.primary",
+        "textColor": "text.inverse",
         "backgroundScheme": "",
         "backgroundImage": "",
         "backgroundSize": "cover",
         "backgroundPosition": "center",
-        "overlayColor": "#000000",
+        "overlayColor": "ui.overlay",
         "overlayOpacity": "40",
         "gradientFrom": "",
         "gradientTo": "",
@@ -3281,13 +3281,13 @@ export const registry: CompiledRegistry = {
         "showProductCount": true,
         "showUpdatedDate": false,
         "layout": "horizontal",
-        "iconColor": "#999999",
+        "iconColor": "text.muted",
         "spacing": "1rem",
         "className": "",
         "fontSize": "sm",
         "fontWeight": "normal",
         "textAlign": "left",
-        "textColor": "#666666",
+        "textColor": "text.muted",
         "lineHeight": "normal",
         "marginTop": "0",
         "marginBottom": "4",
@@ -3704,7 +3704,7 @@ export const registry: CompiledRegistry = {
         "fontSize": "2xl",
         "fontWeight": "bold",
         "textAlign": "left",
-        "textColor": "#000000",
+        "textColor": "text.primary",
         "lineHeight": "normal",
         "marginTop": "0",
         "marginBottom": "sm",
@@ -4965,7 +4965,7 @@ export const registry: CompiledRegistry = {
         "fontSize": "base",
         "fontWeight": "normal",
         "textAlign": "left",
-        "textColor": "#6b7280",
+        "textColor": "text.muted",
         "lineHeight": "normal",
         "letterSpacing": "normal",
         "textTransform": "none",
@@ -5390,13 +5390,13 @@ export const registry: CompiledRegistry = {
         "showTitle": true,
         "showDescription": true,
         "style": "standard",
-        "backgroundColor": "#111827",
-        "textColor": "#ffffff",
+        "backgroundColor": "brand.primary",
+        "textColor": "text.inverse",
         "backgroundScheme": "",
         "backgroundImage": "",
         "backgroundSize": "cover",
         "backgroundPosition": "center",
-        "overlayColor": "#000000",
+        "overlayColor": "ui.overlay",
         "overlayOpacity": "30",
         "gradientFrom": "",
         "gradientTo": "",
@@ -5740,7 +5740,7 @@ export const registry: CompiledRegistry = {
         "fontSize": "3xl",
         "fontWeight": "bold",
         "textAlign": "left",
-        "textColor": "#111827",
+        "textColor": "text.primary",
         "lineHeight": "normal",
         "letterSpacing": "normal",
         "textTransform": "none",
@@ -6568,7 +6568,7 @@ export const registry: CompiledRegistry = {
         "fontSize": "base",
         "fontWeight": "bold",
         "textAlign": "left",
-        "textColor": "#1f2937",
+        "textColor": "text.primary",
         "lineHeight": "normal",
         "marginTop": "0",
         "marginBottom": "md",
@@ -7119,14 +7119,14 @@ export const registry: CompiledRegistry = {
         "openInNewTab": false,
         "shadow": "md",
         "showBorder": false,
-        "borderColor": "#e5e5e5",
+        "borderColor": "ui.border",
         "borderWidth": 2,
         "hoverEffect": "none",
         "alignment": "center",
         "fontSize": "base",
         "fontWeight": "normal",
         "textAlign": "left",
-        "textColor": "#111827",
+        "textColor": "text.primary",
         "lineHeight": "normal",
         "marginTop": "0",
         "marginBottom": "md",
@@ -7828,7 +7828,7 @@ export const registry: CompiledRegistry = {
         "fontSize": "base",
         "fontWeight": "normal",
         "textAlign": "left",
-        "textColor": "#374151",
+        "textColor": "text.secondary",
         "lineHeight": "relaxed",
         "marginTop": "0",
         "marginBottom": "4",
@@ -8095,7 +8095,7 @@ export const registry: CompiledRegistry = {
         "fontSize": "base",
         "fontWeight": "normal",
         "textAlign": "left",
-        "textColor": "#374151",
+        "textColor": "text.secondary",
         "lineHeight": "relaxed",
         "marginTop": "0",
         "marginBottom": "md",
@@ -8576,7 +8576,7 @@ export const registry: CompiledRegistry = {
         "fontSize": "base",
         "fontWeight": "normal",
         "textAlign": "left",
-        "textColor": "#111827",
+        "textColor": "text.primary",
         "lineHeight": "normal",
         "marginTop": "0",
         "marginBottom": "4",
@@ -8975,8 +8975,8 @@ export const registry: CompiledRegistry = {
         "hours": "Mon-Fri: 9:00 AM - 6:00 PM\nSat-Sun: 10:00 AM - 4:00 PM",
         "showIcons": true,
         "layout": "stacked",
-        "textColor": "#6b7280",
-        "iconColor": "#9ca3af",
+        "textColor": "text.muted",
+        "iconColor": "text.muted",
         "fontSize": "sm",
         "gap": "md",
         "marginTop": "0",
@@ -9339,10 +9339,10 @@ export const registry: CompiledRegistry = {
         "fontSize": "sm",
         "fontWeight": "normal",
         "textAlign": "center",
-        "textColor": "#6b7280",
+        "textColor": "text.muted",
         "lineHeight": "normal",
         "showDivider": true,
-        "dividerColor": "#e5e7eb",
+        "dividerColor": "ui.border",
         "marginTop": "0",
         "marginBottom": "4",
         "paddingX": "0",
@@ -9477,20 +9477,20 @@ export const registry: CompiledRegistry = {
       "defaultProps": {
         "links": [
           {
-            "text": "Link One",
-            "url": "#"
+            "text": "Store",
+            "url": "/store"
           },
           {
-            "text": "Link Two",
-            "url": "#"
+            "text": "Track your order",
+            "url": "/track-order"
           },
           {
-            "text": "Link Three",
-            "url": "#"
+            "text": "Customer service",
+            "url": "/customer-service"
           }
         ],
-        "color": "#6b7280",
-        "hoverColor": "#111827",
+        "color": "text.muted",
+        "hoverColor": "text.primary",
         "fontSize": "sm",
         "spacing": "md",
         "alignment": "left"
@@ -9785,10 +9785,10 @@ export const registry: CompiledRegistry = {
         ],
         "size": "md",
         "style": "circle",
-        "textColor": "#ffffff",
-        "hoverColor": "#3b82f6",
-        "backgroundColor": "#374151",
-        "hoverBackgroundColor": "#1f2937",
+        "textColor": "text.inverse",
+        "hoverColor": "brand.accent",
+        "backgroundColor": "brand.secondary",
+        "hoverBackgroundColor": "text.primary",
         "gap": "md",
         "alignment": "center",
         "marginTop": "0",
@@ -10214,12 +10214,7 @@ export const registry: CompiledRegistry = {
       "isContainer": false,
       "zones": [],
       "metaPath": "src\\puck\\components\\form\\formchoicefield.meta.ts",
-      "pageTypes": [
-        "HOMEPAGE",
-        "PRIVACY_POLICY_PAGE",
-        "TERMS_PAGE",
-        "CUSTOMER_SERVICE_PAGE"
-      ]
+      "pageTypes": []
     },
     {
       "name": "FormContainer",
@@ -10528,12 +10523,7 @@ export const registry: CompiledRegistry = {
         "fields"
       ],
       "metaPath": "src\\puck\\components\\form\\formcontainer.meta.ts",
-      "pageTypes": [
-        "HOMEPAGE",
-        "PRIVACY_POLICY_PAGE",
-        "TERMS_PAGE",
-        "CUSTOMER_SERVICE_PAGE"
-      ]
+      "pageTypes": []
     },
     {
       "name": "FormDivider",
@@ -10650,17 +10640,12 @@ export const registry: CompiledRegistry = {
         "marginTop": "2",
         "marginBottom": "2",
         "borderWidth": "",
-        "borderColor": "#e5e7eb"
+        "borderColor": "ui.border"
       },
       "isContainer": false,
       "zones": [],
       "metaPath": "src\\puck\\components\\form\\formdivider.meta.ts",
-      "pageTypes": [
-        "HOMEPAGE",
-        "PRIVACY_POLICY_PAGE",
-        "TERMS_PAGE",
-        "CUSTOMER_SERVICE_PAGE"
-      ]
+      "pageTypes": []
     },
     {
       "name": "FormEmbed",
@@ -10841,6 +10826,7 @@ export const registry: CompiledRegistry = {
       "metaPath": "src\\puck\\components\\form\\formembed.meta.ts",
       "pageTypes": [
         "HOMEPAGE",
+        "FOOTER",
         "PRIVACY_POLICY_PAGE",
         "TERMS_PAGE",
         "CUSTOMER_SERVICE_PAGE"
@@ -11271,12 +11257,7 @@ export const registry: CompiledRegistry = {
       "isContainer": false,
       "zones": [],
       "metaPath": "src\\puck\\components\\form\\formfield.meta.ts",
-      "pageTypes": [
-        "HOMEPAGE",
-        "PRIVACY_POLICY_PAGE",
-        "TERMS_PAGE",
-        "CUSTOMER_SERVICE_PAGE"
-      ]
+      "pageTypes": []
     },
     {
       "name": "FormHeading",
@@ -11466,12 +11447,7 @@ export const registry: CompiledRegistry = {
       "isContainer": false,
       "zones": [],
       "metaPath": "src\\puck\\components\\form\\formheading.meta.ts",
-      "pageTypes": [
-        "HOMEPAGE",
-        "PRIVACY_POLICY_PAGE",
-        "TERMS_PAGE",
-        "CUSTOMER_SERVICE_PAGE"
-      ]
+      "pageTypes": []
     },
     {
       "name": "FormSelectField",
@@ -11881,12 +11857,7 @@ export const registry: CompiledRegistry = {
       "isContainer": false,
       "zones": [],
       "metaPath": "src\\puck\\components\\form\\formselectfield.meta.ts",
-      "pageTypes": [
-        "HOMEPAGE",
-        "PRIVACY_POLICY_PAGE",
-        "TERMS_PAGE",
-        "CUSTOMER_SERVICE_PAGE"
-      ]
+      "pageTypes": []
     },
     {
       "name": "FormSubmitButton",
@@ -12194,12 +12165,7 @@ export const registry: CompiledRegistry = {
       "isContainer": false,
       "zones": [],
       "metaPath": "src\\puck\\components\\form\\formsubmitbutton.meta.ts",
-      "pageTypes": [
-        "HOMEPAGE",
-        "PRIVACY_POLICY_PAGE",
-        "TERMS_PAGE",
-        "CUSTOMER_SERVICE_PAGE"
-      ]
+      "pageTypes": []
     },
     {
       "name": "Accordion",
@@ -12921,8 +12887,8 @@ export const registry: CompiledRegistry = {
         "name": "John Doe",
         "size": "md",
         "shape": "circle",
-        "backgroundColor": "#6366f1",
-        "textColor": "#ffffff",
+        "backgroundColor": "brand.primary",
+        "textColor": "text.inverse",
         "showName": false,
         "namePosition": "right",
         "marginTop": "0",
@@ -13463,7 +13429,7 @@ export const registry: CompiledRegistry = {
         "shadow": "md",
         "border": true,
         "rounded": "lg",
-        "backgroundColor": "#ffffff",
+        "backgroundColor": "ui.background",
         "hoverEffect": true,
         "marginTop": "0",
         "marginBottom": "4",
@@ -13475,6 +13441,183 @@ export const registry: CompiledRegistry = {
         "content"
       ],
       "metaPath": "src\\puck\\components\\generic\\Card\\card.meta.ts",
+      "pageTypes": [
+        "HOMEPAGE",
+        "PRODUCT_PAGE",
+        "COLLECTION_PAGE",
+        "CATEGORY_PAGE",
+        "STORE_PAGE",
+        "CART_PAGE",
+        "CHECKOUT_PAGE",
+        "ORDER_CONFIRMATION_PAGE",
+        "HEADER",
+        "FOOTER",
+        "PRODUCT_CARD",
+        "ACCOUNT_PAGE",
+        "PRIVACY_POLICY_PAGE",
+        "TERMS_PAGE",
+        "CUSTOMER_SERVICE_PAGE"
+      ]
+    },
+    {
+      "name": "CustomHTML",
+      "aliases": [],
+      "label": "Custom HTML",
+      "description": "A freeform HTML/CSS section. Use for one-off layouts the rest of the catalog does not cover. Best-effort HTML sanitization is built in.",
+      "category": "generic",
+      "intent": [
+        "custom",
+        "embed",
+        "one-off",
+        "experimental",
+        "layout"
+      ],
+      "visualRole": "freeform",
+      "dataDeps": [],
+      "copyFields": [
+        "htmlContent",
+        "cssContent"
+      ],
+      "themeable": [
+        "backgroundColor"
+      ],
+      "a11yRisk": "medium",
+      "mobileBehavior": "responsive",
+      "searchTags": [
+        "custom",
+        "html",
+        "css",
+        "embed",
+        "one-off",
+        "escape-hatch",
+        "fallback"
+      ],
+      "propSchema": {
+        "htmlContent": {
+          "type": "string",
+          "description": "Free-form HTML content. Sanitized by default."
+        },
+        "cssContent": {
+          "type": "string",
+          "description": "Custom CSS injected via <style> tag."
+        },
+        "useContainer": {
+          "type": "boolean",
+          "required": true
+        },
+        "maxWidth": {
+          "type": "enum",
+          "options": [
+            "sm",
+            "md",
+            "lg",
+            "xl",
+            "2xl",
+            "full"
+          ]
+        },
+        "paddingTop": {
+          "type": "number",
+          "min": 0,
+          "max": 200
+        },
+        "paddingBottom": {
+          "type": "number",
+          "min": 0,
+          "max": 200
+        },
+        "paddingLeft": {
+          "type": "number",
+          "min": 0,
+          "max": 200
+        },
+        "paddingRight": {
+          "type": "number",
+          "min": 0,
+          "max": 200
+        },
+        "backgroundColor": {
+          "type": "string"
+        },
+        "backgroundImage": {
+          "type": "string"
+        },
+        "sanitizeHTML": {
+          "type": "boolean",
+          "required": true
+        }
+      },
+      "jsonSchema": {
+        "htmlContent": {
+          "type": "string",
+          "description": "Free-form HTML content. Sanitized by default."
+        },
+        "cssContent": {
+          "type": "string",
+          "description": "Custom CSS injected via <style> tag."
+        },
+        "useContainer": {
+          "type": "boolean",
+          "required": true
+        },
+        "maxWidth": {
+          "type": "enum",
+          "options": [
+            "sm",
+            "md",
+            "lg",
+            "xl",
+            "2xl",
+            "full"
+          ]
+        },
+        "paddingTop": {
+          "type": "number",
+          "min": 0,
+          "max": 200
+        },
+        "paddingBottom": {
+          "type": "number",
+          "min": 0,
+          "max": 200
+        },
+        "paddingLeft": {
+          "type": "number",
+          "min": 0,
+          "max": 200
+        },
+        "paddingRight": {
+          "type": "number",
+          "min": 0,
+          "max": 200
+        },
+        "backgroundColor": {
+          "type": "string"
+        },
+        "backgroundImage": {
+          "type": "string"
+        },
+        "sanitizeHTML": {
+          "type": "boolean",
+          "required": true
+        }
+      },
+      "defaultProps": {
+        "htmlContent": "<div class=\"custom-section\">\n  <h2>Custom HTML Section</h2>\n  <p>Add your custom HTML content here. You can include any HTML tags, inline styles, and even JavaScript.</p>\n  <button class=\"custom-btn\">Click Me</button>\n</div>",
+        "cssContent": ".custom-section {\n  text-align: center;\n}\n\n.custom-btn {\n  background-color: var(--theme-brand-accent, #ff6b6b);\n  color: white;\n  padding: 12px 24px;\n  border: none;\n  border-radius: 8px;\n  cursor: pointer;\n  font-weight: 600;\n}\n\n.custom-btn:hover {\n  background-color: var(--theme-brand-primary, #000000);\n}",
+        "useContainer": true,
+        "maxWidth": "lg",
+        "paddingTop": 64,
+        "paddingBottom": 64,
+        "paddingLeft": 16,
+        "paddingRight": 16,
+        "backgroundColor": "ui.background",
+        "backgroundImage": "",
+        "sanitizeHTML": true
+      },
+      "isContainer": false,
+      "zones": [],
+      "metaPath": "src\\puck\\components\\homepage\\CustomHTML\\customhtml.meta.ts",
       "pageTypes": [
         "HOMEPAGE",
         "PRODUCT_PAGE",
@@ -13704,7 +13847,7 @@ export const registry: CompiledRegistry = {
         "id": "divider-1",
         "style": "solid",
         "thickness": "1",
-        "textColor": "#e5e7eb",
+        "textColor": "ui.border",
         "width": "full",
         "marginTop": "md",
         "marginBottom": "md",
@@ -14690,7 +14833,7 @@ export const registry: CompiledRegistry = {
         "fontSize": "base",
         "fontWeight": "normal",
         "textAlign": "left",
-        "textColor": "#374151",
+        "textColor": "text.secondary",
         "lineHeight": "normal",
         "marginTop": "0",
         "marginBottom": "4",
@@ -14928,7 +15071,7 @@ export const registry: CompiledRegistry = {
         "height": "md",
         "showDivider": false,
         "dividerStyle": "solid",
-        "dividerColor": "#e5e7eb",
+        "dividerColor": "ui.border",
         "marginTop": "0",
         "marginBottom": "4",
         "paddingX": "0",
@@ -15472,8 +15615,8 @@ export const registry: CompiledRegistry = {
         "showCategoryName": true,
         "showProductCount": true,
         "imageAspectRatio": "square",
-        "backgroundColor": "#f9fafb",
-        "textColor": "#000000",
+        "backgroundColor": "ui.surface",
+        "textColor": "text.primary",
         "cardStyle": "shadow",
         "borderRadius": "lg",
         "hoverEffect": "scale",
@@ -15486,14 +15629,7 @@ export const registry: CompiledRegistry = {
       "zones": [],
       "metaPath": "src\\puck\\components\\homepage\\CategoriesGrid\\categoriesgrid.meta.ts",
       "pageTypes": [
-        "HOMEPAGE",
-        "PRODUCT_PAGE",
-        "COLLECTION_PAGE",
-        "CATEGORY_PAGE",
-        "CART_PAGE",
-        "ORDER_CONFIRMATION_PAGE",
-        "FOOTER",
-        "CUSTOMER_SERVICE_PAGE"
+        "HOMEPAGE"
       ]
     },
     {
@@ -15876,7 +16012,7 @@ export const registry: CompiledRegistry = {
       },
       "defaultProps": {
         "sectionTitle": "Shop by Category",
-        "sectionSubtitle": "Discover our curated collection",
+        "sectionSubtitle": "",
         "showTitle": true,
         "categoryId": "",
         "categoryName": "",
@@ -15901,12 +16037,12 @@ export const registry: CompiledRegistry = {
         "showBadges": true,
         "showViewAllButton": true,
         "viewAllButtonText": "View All Products",
-        "backgroundColor": "#f9fafb",
-        "textColor": "#111827",
+        "backgroundColor": "ui.surface",
+        "textColor": "text.primary",
         "cardStyle": "shadow",
         "borderRadius": "md",
-        "buttonColor": "#000000",
-        "buttonTextColor": "#ffffff",
+        "buttonColor": "brand.primary",
+        "buttonTextColor": "text.inverse",
         "buttonRadius": "medium",
         "loading": false,
         "error": ""
@@ -15915,14 +16051,7 @@ export const registry: CompiledRegistry = {
       "zones": [],
       "metaPath": "src\\puck\\components\\homepage\\CategoryProducts\\categoryproducts.meta.ts",
       "pageTypes": [
-        "HOMEPAGE",
-        "PRODUCT_PAGE",
-        "COLLECTION_PAGE",
-        "CATEGORY_PAGE",
-        "CART_PAGE",
-        "ORDER_CONFIRMATION_PAGE",
-        "FOOTER",
-        "CUSTOMER_SERVICE_PAGE"
+        "HOMEPAGE"
       ]
     },
     {
@@ -16201,8 +16330,8 @@ export const registry: CompiledRegistry = {
         "showProductCount": true,
         "showDescription": false,
         "imageAspectRatio": "square",
-        "backgroundColor": "#f9fafb",
-        "textColor": "#000000",
+        "backgroundColor": "ui.surface",
+        "textColor": "text.primary",
         "cardStyle": "shadow",
         "borderRadius": "lg",
         "hoverEffect": "scale",
@@ -16215,14 +16344,7 @@ export const registry: CompiledRegistry = {
       "zones": [],
       "metaPath": "src\\puck\\components\\homepage\\CollectionsGrid\\collectionsgrid.meta.ts",
       "pageTypes": [
-        "HOMEPAGE",
-        "PRODUCT_PAGE",
-        "COLLECTION_PAGE",
-        "CATEGORY_PAGE",
-        "CART_PAGE",
-        "ORDER_CONFIRMATION_PAGE",
-        "FOOTER",
-        "CUSTOMER_SERVICE_PAGE"
+        "HOMEPAGE"
       ]
     },
     {
@@ -16410,20 +16532,20 @@ export const registry: CompiledRegistry = {
         }
       },
       "defaultProps": {
-        "title": "Limited Time Offer",
-        "subtitle": "Sale ends soon",
+        "title": "Offer ends",
+        "subtitle": "",
         "timerStyle": "boxes",
         "showDays": true,
         "showHours": true,
         "showMinutes": true,
         "showSeconds": true,
         "showCTA": true,
-        "ctaText": "Shop Now",
-        "ctaLink": "/sale",
-        "backgroundColor": "#000000",
-        "textColor": "#ffffff",
-        "timerColor": "#ffffff",
-        "accentColor": "#3b82f6",
+        "ctaText": "Shop now",
+        "ctaLink": "/store",
+        "backgroundColor": "brand.primary",
+        "textColor": "text.inverse",
+        "timerColor": "text.inverse",
+        "accentColor": "brand.accent",
         "spacing": "normal",
         "mode": "live"
       },
@@ -16431,184 +16553,7 @@ export const registry: CompiledRegistry = {
       "zones": [],
       "metaPath": "src\\puck\\components\\homepage\\CountdownTimer\\countdowntimer.meta.ts",
       "pageTypes": [
-        "HOMEPAGE",
-        "PRODUCT_PAGE",
-        "COLLECTION_PAGE",
-        "CATEGORY_PAGE",
-        "CART_PAGE",
-        "ORDER_CONFIRMATION_PAGE",
-        "FOOTER",
-        "CUSTOMER_SERVICE_PAGE"
-      ]
-    },
-    {
-      "name": "CustomHTML",
-      "aliases": [],
-      "label": "Custom HTML",
-      "description": "A freeform HTML/CSS section. Use for one-off layouts the rest of the catalog does not cover. Best-effort HTML sanitization is built in.",
-      "category": "homepage",
-      "intent": [
-        "custom",
-        "embed",
-        "one-off",
-        "experimental",
-        "layout"
-      ],
-      "visualRole": "freeform",
-      "dataDeps": [],
-      "copyFields": [
-        "htmlContent",
-        "cssContent"
-      ],
-      "themeable": [
-        "backgroundColor"
-      ],
-      "a11yRisk": "medium",
-      "mobileBehavior": "responsive",
-      "searchTags": [
-        "custom",
-        "html",
-        "css",
-        "embed",
-        "one-off",
-        "escape-hatch",
-        "fallback"
-      ],
-      "propSchema": {
-        "htmlContent": {
-          "type": "string",
-          "description": "Free-form HTML content. Sanitized by default."
-        },
-        "cssContent": {
-          "type": "string",
-          "description": "Custom CSS injected via <style> tag."
-        },
-        "useContainer": {
-          "type": "boolean",
-          "required": true
-        },
-        "maxWidth": {
-          "type": "enum",
-          "options": [
-            "sm",
-            "md",
-            "lg",
-            "xl",
-            "2xl",
-            "full"
-          ]
-        },
-        "paddingTop": {
-          "type": "number",
-          "min": 0,
-          "max": 200
-        },
-        "paddingBottom": {
-          "type": "number",
-          "min": 0,
-          "max": 200
-        },
-        "paddingLeft": {
-          "type": "number",
-          "min": 0,
-          "max": 200
-        },
-        "paddingRight": {
-          "type": "number",
-          "min": 0,
-          "max": 200
-        },
-        "backgroundColor": {
-          "type": "string"
-        },
-        "backgroundImage": {
-          "type": "string"
-        },
-        "sanitizeHTML": {
-          "type": "boolean",
-          "required": true
-        }
-      },
-      "jsonSchema": {
-        "htmlContent": {
-          "type": "string",
-          "description": "Free-form HTML content. Sanitized by default."
-        },
-        "cssContent": {
-          "type": "string",
-          "description": "Custom CSS injected via <style> tag."
-        },
-        "useContainer": {
-          "type": "boolean",
-          "required": true
-        },
-        "maxWidth": {
-          "type": "enum",
-          "options": [
-            "sm",
-            "md",
-            "lg",
-            "xl",
-            "2xl",
-            "full"
-          ]
-        },
-        "paddingTop": {
-          "type": "number",
-          "min": 0,
-          "max": 200
-        },
-        "paddingBottom": {
-          "type": "number",
-          "min": 0,
-          "max": 200
-        },
-        "paddingLeft": {
-          "type": "number",
-          "min": 0,
-          "max": 200
-        },
-        "paddingRight": {
-          "type": "number",
-          "min": 0,
-          "max": 200
-        },
-        "backgroundColor": {
-          "type": "string"
-        },
-        "backgroundImage": {
-          "type": "string"
-        },
-        "sanitizeHTML": {
-          "type": "boolean",
-          "required": true
-        }
-      },
-      "defaultProps": {
-        "htmlContent": "<div class=\"custom-section\">\n  <h2>Custom HTML Section</h2>\n  <p>Add your custom HTML content here. You can include any HTML tags, inline styles, and even JavaScript.</p>\n  <button class=\"custom-btn\">Click Me</button>\n</div>",
-        "cssContent": ".custom-section {\n  text-align: center;\n}\n\n.custom-btn {\n  background-color: #3b82f6;\n  color: white;\n  padding: 12px 24px;\n  border: none;\n  border-radius: 8px;\n  cursor: pointer;\n  font-weight: 600;\n}\n\n.custom-btn:hover {\n  background-color: #2563eb;\n}",
-        "useContainer": true,
-        "maxWidth": "lg",
-        "paddingTop": 64,
-        "paddingBottom": 64,
-        "paddingLeft": 16,
-        "paddingRight": 16,
-        "backgroundColor": "#ffffff",
-        "backgroundImage": "",
-        "sanitizeHTML": true
-      },
-      "isContainer": false,
-      "zones": [],
-      "metaPath": "src\\puck\\components\\homepage\\CustomHTML\\customhtml.meta.ts",
-      "pageTypes": [
-        "HOMEPAGE",
-        "PRODUCT_PAGE",
-        "COLLECTION_PAGE",
-        "CATEGORY_PAGE",
-        "CART_PAGE",
-        "ORDER_CONFIRMATION_PAGE",
-        "FOOTER",
-        "CUSTOMER_SERVICE_PAGE"
+        "HOMEPAGE"
       ]
     },
     {
@@ -16991,31 +16936,31 @@ export const registry: CompiledRegistry = {
       },
       "defaultProps": {
         "sectionTitle": "Featured Products",
-        "sectionSubtitle": "Check out our most popular items",
+        "sectionSubtitle": "",
         "showTitle": true,
-        "displayMode": "carousel",
+        "displayMode": "grid",
         "productsPerRow": 4,
         "productsPerRowTablet": 2,
         "productsPerRowMobile": 1,
-        "maxProducts": 12,
+        "maxProducts": 8,
         "slidesPerView": 4,
         "slidesPerViewTablet": 3,
         "slidesPerViewMobile": 1,
         "spaceBetween": 24,
-        "autoplay": true,
+        "autoplay": false,
         "autoplayDelay": 3000,
-        "loop": true,
+        "loop": false,
         "navigation": true,
         "pagination": true,
         "paginationStyle": "dots",
         "productSource": "featured",
         "categoryId": "",
         "productIds": "",
-        "backgroundColor": "#ffffff",
-        "textColor": "#000000",
-        "cardStyle": "shadow",
+        "backgroundColor": "ui.background",
+        "textColor": "text.primary",
+        "cardStyle": "bordered",
         "showPrice": true,
-        "showAddToCart": true,
+        "showAddToCart": false,
         "buttonText": "Add to Cart",
         "loading": false,
         "error": ""
@@ -17024,14 +16969,7 @@ export const registry: CompiledRegistry = {
       "zones": [],
       "metaPath": "src\\puck\\components\\homepage\\FeaturedProducts\\featuredproducts.meta.ts",
       "pageTypes": [
-        "HOMEPAGE",
-        "PRODUCT_PAGE",
-        "COLLECTION_PAGE",
-        "CATEGORY_PAGE",
-        "CART_PAGE",
-        "ORDER_CONFIRMATION_PAGE",
-        "FOOTER",
-        "CUSTOMER_SERVICE_PAGE"
+        "HOMEPAGE"
       ]
     },
     {
@@ -17518,34 +17456,34 @@ export const registry: CompiledRegistry = {
         }
       },
       "defaultProps": {
-        "title": "Welcome to Our Store",
-        "subtitle": "Discover Amazing Products",
-        "description": "Shop the latest trends and exclusive deals on premium products.",
+        "title": "Welcome to our store",
+        "subtitle": "Browse our products",
+        "description": "",
         "showPrimaryButton": true,
-        "primaryButtonText": "Shop Now",
-        "primaryButtonLink": "/products",
-        "showSecondaryButton": true,
-        "secondaryButtonText": "Learn More",
-        "secondaryButtonLink": "/about",
+        "primaryButtonText": "Shop all products",
+        "primaryButtonLink": "/store",
+        "showSecondaryButton": false,
+        "secondaryButtonText": "Contact us",
+        "secondaryButtonLink": "/customer-service",
         "showImage": true,
-        "imageUrl": "https://via.placeholder.com/1200x600?text=Hero+Image",
+        "imageUrl": "",
         "imagePosition": "right",
-        "imageAlt": "Hero Image",
+        "imageAlt": "",
         "fontSize": "5xl",
         "fontWeight": "bold",
         "lineHeight": "normal",
-        "textTransform": "uppercase",
-        "letterSpacing": "wide",
-        "textColor": "#ffffff",
+        "textTransform": "none",
+        "letterSpacing": "normal",
+        "textColor": "text.primary",
         "backgroundScheme": "",
         "backgroundImage": "",
         "backgroundSize": "cover",
         "backgroundPosition": "center",
-        "overlayColor": "#000000",
+        "overlayColor": "",
         "overlayOpacity": "40",
-        "gradientFrom": "#667eea",
-        "gradientTo": "#764ba2",
-        "backgroundColor": "#000000",
+        "gradientFrom": "",
+        "gradientTo": "",
+        "backgroundColor": "ui.background",
         "density": "spacious",
         "contentWidth": "wide",
         "contentAlign": "left",
@@ -17556,14 +17494,7 @@ export const registry: CompiledRegistry = {
       "zones": [],
       "metaPath": "src\\puck\\components\\homepage\\Hero\\hero.meta.ts",
       "pageTypes": [
-        "HOMEPAGE",
-        "PRODUCT_PAGE",
-        "COLLECTION_PAGE",
-        "CATEGORY_PAGE",
-        "CART_PAGE",
-        "ORDER_CONFIRMATION_PAGE",
-        "FOOTER",
-        "CUSTOMER_SERVICE_PAGE"
+        "HOMEPAGE"
       ]
     },
     {
@@ -18001,11 +17932,11 @@ export const registry: CompiledRegistry = {
         "lineHeight": "normal",
         "textTransform": "uppercase",
         "letterSpacing": "wide",
-        "textColor": "#ffffff",
-        "inputBackground": "#ffffff",
-        "inputBorder": "#e5e5e5",
-        "buttonBackground": "button.primary.background",
-        "buttonTextColor": "#ffffff",
+        "textColor": "text.inverse",
+        "inputBackground": "ui.background",
+        "inputBorder": "ui.border",
+        "buttonBackground": "ui.background",
+        "buttonTextColor": "text.primary",
         "borderRadius": "md",
         "backgroundScheme": "",
         "backgroundImage": "",
@@ -18015,7 +17946,7 @@ export const registry: CompiledRegistry = {
         "overlayOpacity": "0",
         "gradientFrom": "",
         "gradientTo": "",
-        "backgroundColor": "#000000",
+        "backgroundColor": "brand.primary",
         "density": "comfortable",
         "contentWidth": "wide",
         "contentAlign": "center",
@@ -18026,14 +17957,7 @@ export const registry: CompiledRegistry = {
       "zones": [],
       "metaPath": "src\\puck\\components\\homepage\\Newsletter\\newsletter.meta.ts",
       "pageTypes": [
-        "HOMEPAGE",
-        "PRODUCT_PAGE",
-        "COLLECTION_PAGE",
-        "CATEGORY_PAGE",
-        "CART_PAGE",
-        "ORDER_CONFIRMATION_PAGE",
-        "FOOTER",
-        "CUSTOMER_SERVICE_PAGE"
+        "HOMEPAGE"
       ]
     },
     {
@@ -18178,30 +18102,7 @@ export const registry: CompiledRegistry = {
         "subtitle": "",
         "layout": "2-column",
         "spacing": "md",
-        "banners": [
-          {
-            "id": "1",
-            "title": "New Collection",
-            "subtitle": "Shop the latest styles",
-            "imageUrl": "https://images.unsplash.com/photo-1483985988355-763728e1935b?w=600&h=400&fit=crop",
-            "ctaText": "Shop Now",
-            "ctaLink": "/store",
-            "overlayOpacity": 40,
-            "textColor": "#ffffff",
-            "textPosition": "bottom-left"
-          },
-          {
-            "id": "2",
-            "title": "Best Sellers",
-            "subtitle": "Top-rated products",
-            "imageUrl": "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=600&h=400&fit=crop",
-            "ctaText": "Explore",
-            "ctaLink": "/store",
-            "overlayOpacity": 40,
-            "textColor": "#ffffff",
-            "textPosition": "bottom-left"
-          }
-        ],
+        "banners": [],
         "borderRadius": "md",
         "hoverEffect": "zoom",
         "minHeight": "300px"
@@ -18210,14 +18111,7 @@ export const registry: CompiledRegistry = {
       "zones": [],
       "metaPath": "src\\puck\\components\\homepage\\PromotionalBannerGrid\\promotionalbannergrid.meta.ts",
       "pageTypes": [
-        "HOMEPAGE",
-        "PRODUCT_PAGE",
-        "COLLECTION_PAGE",
-        "CATEGORY_PAGE",
-        "CART_PAGE",
-        "ORDER_CONFIRMATION_PAGE",
-        "FOOTER",
-        "CUSTOMER_SERVICE_PAGE"
+        "HOMEPAGE"
       ]
     },
     {
@@ -18573,14 +18467,14 @@ export const registry: CompiledRegistry = {
         }
       },
       "defaultProps": {
-        "title": "Special Offer",
-        "description": "Get 20% off your first order",
-        "buttonText": "Shop Now",
-        "buttonHref": "#",
-        "backgroundColor": "#111827",
-        "textColor": "#ffffff",
-        "buttonColor": "#ffffff",
-        "buttonTextColor": "#111827",
+        "title": "Promotion",
+        "description": "",
+        "buttonText": "Shop now",
+        "buttonHref": "/store",
+        "backgroundColor": "brand.primary",
+        "textColor": "text.inverse",
+        "buttonColor": "ui.background",
+        "buttonTextColor": "text.primary",
         "borderRadius": "lg",
         "backgroundScheme": "",
         "backgroundImage": "",
@@ -18600,14 +18494,7 @@ export const registry: CompiledRegistry = {
       "zones": [],
       "metaPath": "src\\puck\\components\\homepage\\PromotionCard\\promotioncard.meta.ts",
       "pageTypes": [
-        "HOMEPAGE",
-        "PRODUCT_PAGE",
-        "COLLECTION_PAGE",
-        "CATEGORY_PAGE",
-        "CART_PAGE",
-        "ORDER_CONFIRMATION_PAGE",
-        "FOOTER",
-        "CUSTOMER_SERVICE_PAGE"
+        "HOMEPAGE"
       ]
     },
     {
@@ -19025,42 +18912,13 @@ export const registry: CompiledRegistry = {
         }
       },
       "defaultProps": {
-        "title": "Our Impact",
-        "subtitle": "Trusted by thousands",
+        "title": "Our impact",
+        "subtitle": "",
         "columns": "4",
-        "stats": [
-          {
-            "id": "1",
-            "number": "10K+",
-            "label": "Happy Customers",
-            "icon": "people",
-            "iconColor": "#3b82f6"
-          },
-          {
-            "id": "2",
-            "number": "500+",
-            "label": "Products",
-            "icon": "package",
-            "iconColor": "#3b82f6"
-          },
-          {
-            "id": "3",
-            "number": "50+",
-            "label": "Countries",
-            "icon": "globe",
-            "iconColor": "#3b82f6"
-          },
-          {
-            "id": "4",
-            "number": "99%",
-            "label": "Satisfaction",
-            "icon": "star",
-            "iconColor": "#3b82f6"
-          }
-        ],
-        "backgroundColor": "#ffffff",
-        "textColor": "#000000",
-        "numberColor": "#3b82f6",
+        "stats": [],
+        "backgroundColor": "ui.background",
+        "textColor": "text.primary",
+        "numberColor": "brand.accent",
         "showDividers": true,
         "borderRadius": "md",
         "backgroundScheme": "",
@@ -19081,21 +18939,14 @@ export const registry: CompiledRegistry = {
       "zones": [],
       "metaPath": "src\\puck\\components\\homepage\\StatsSection\\statssection.meta.ts",
       "pageTypes": [
-        "HOMEPAGE",
-        "PRODUCT_PAGE",
-        "COLLECTION_PAGE",
-        "CATEGORY_PAGE",
-        "CART_PAGE",
-        "ORDER_CONFIRMATION_PAGE",
-        "FOOTER",
-        "CUSTOMER_SERVICE_PAGE"
+        "HOMEPAGE"
       ]
     },
     {
       "name": "Testimonials",
       "aliases": [],
       "label": "Testimonials",
-      "description": "A grid or carousel of customer reviews with avatar, name, role, rating, and date. Currently uses hardcoded mock data — wire to a reviews collection when Medusa product reviews land.",
+      "description": "A grid or carousel of customer reviews. The reviews are written in the block (name, role, text, rating, optional avatar and date). A block with no reviews shows an empty state; it never shows reviews the merchant did not write.",
       "category": "homepage",
       "intent": [
         "social-proof",
@@ -19109,7 +18960,11 @@ export const registry: CompiledRegistry = {
       "dataDeps": [],
       "copyFields": [
         "sectionTitle",
-        "sectionSubtitle"
+        "sectionSubtitle",
+        "testimonials[].name",
+        "testimonials[].role",
+        "testimonials[].text",
+        "testimonials[].date"
       ],
       "themeable": [
         "backgroundColor",
@@ -19141,6 +18996,10 @@ export const registry: CompiledRegistry = {
         "showTitle": {
           "type": "boolean",
           "required": true
+        },
+        "testimonials": {
+          "type": "array",
+          "description": "The reviews to show: name, role, text, rating, avatar, date"
         },
         "displayMode": {
           "type": "enum",
@@ -19415,6 +19274,10 @@ export const registry: CompiledRegistry = {
           "type": "boolean",
           "required": true
         },
+        "testimonials": {
+          "type": "array",
+          "description": "The reviews to show: name, role, text, rating, avatar, date"
+        },
         "displayMode": {
           "type": "enum",
           "options": [
@@ -19676,10 +19539,11 @@ export const registry: CompiledRegistry = {
         }
       },
       "defaultProps": {
-        "sectionTitle": "What Our Customers Say",
-        "sectionSubtitle": "Real reviews from real customers",
+        "sectionTitle": "What customers say",
+        "sectionSubtitle": "",
         "showTitle": true,
-        "displayMode": "carousel",
+        "testimonials": [],
+        "displayMode": "grid",
         "layout": "card",
         "columns": 3,
         "columnsTablet": 2,
@@ -19689,9 +19553,9 @@ export const registry: CompiledRegistry = {
         "slidesPerViewTablet": 1,
         "slidesPerViewMobile": 1,
         "spaceBetween": 32,
-        "autoplay": true,
+        "autoplay": false,
         "autoplayDelay": 5000,
-        "loop": true,
+        "loop": false,
         "navigation": true,
         "pagination": true,
         "effect": "slide",
@@ -19700,10 +19564,10 @@ export const registry: CompiledRegistry = {
         "showRole": true,
         "showRating": true,
         "showDate": false,
-        "backgroundColor": "#f9fafb",
-        "textColor": "#000000",
-        "cardBackground": "#ffffff",
-        "accentColor": "#3b82f6",
+        "backgroundColor": "ui.surface",
+        "textColor": "text.primary",
+        "cardBackground": "ui.background",
+        "accentColor": "brand.accent",
         "borderRadius": "lg",
         "backgroundScheme": "",
         "backgroundImage": "",
@@ -19723,26 +19587,18 @@ export const registry: CompiledRegistry = {
       "zones": [],
       "metaPath": "src\\puck\\components\\homepage\\Testimonials\\testimonials.meta.ts",
       "pageTypes": [
-        "HOMEPAGE",
-        "PRODUCT_PAGE",
-        "COLLECTION_PAGE",
-        "CATEGORY_PAGE",
-        "CART_PAGE",
-        "ORDER_CONFIRMATION_PAGE",
-        "FOOTER",
-        "CUSTOMER_SERVICE_PAGE"
+        "HOMEPAGE"
       ]
     },
     {
       "name": "TrustBadges",
       "aliases": [],
       "label": "Trust Badges",
-      "description": "A row or grid of trust-signal badges with emoji icons, titles, and short descriptions (e.g. \"Free Shipping\", \"Secure Checkout\", \"24/7 Support\"). 13 icons available covering common e-commerce trust signals.",
+      "description": "A row or grid of short statements a store can keep, each with an outline icon, a title, a line of text and an optional link (for example \"Secure checkout\", \"Order tracking\", \"Customer support\"). 13 icons available. Promise nothing the store has not set, such as free shipping or a return period.",
       "category": "homepage",
       "intent": [
         "trust",
         "reassurance",
-        "shipping",
         "support",
         "security"
       ],
@@ -19752,7 +19608,8 @@ export const registry: CompiledRegistry = {
         "title",
         "subtitle",
         "badges[].title",
-        "badges[].description"
+        "badges[].description",
+        "badges[].linkText"
       ],
       "themeable": [
         "backgroundColor",
@@ -20159,42 +20016,39 @@ export const registry: CompiledRegistry = {
         }
       },
       "defaultProps": {
-        "title": "Why Shop With Us",
+        "title": "",
         "subtitle": "",
         "layout": "horizontal",
-        "columns": "4",
+        "columns": "3",
         "badges": [
           {
             "id": "1",
-            "icon": "truck",
-            "title": "Free Shipping",
-            "description": "On orders over $50",
-            "iconColor": "#3b82f6"
+            "icon": "lock",
+            "title": "Secure checkout",
+            "description": "Your order is placed over an encrypted connection.",
+            "iconColor": "brand.accent"
           },
           {
             "id": "2",
-            "icon": "shield",
-            "title": "Secure Checkout",
-            "description": "100% secure payment",
-            "iconColor": "#3b82f6"
+            "icon": "package",
+            "title": "Order tracking",
+            "description": "Follow your order from your account or with your order number.",
+            "iconColor": "brand.accent",
+            "link": "/track-order",
+            "linkText": "Track an order"
           },
           {
             "id": "3",
-            "icon": "refresh",
-            "title": "Easy Returns",
-            "description": "30-day return policy",
-            "iconColor": "#3b82f6"
-          },
-          {
-            "id": "4",
-            "icon": "support",
-            "title": "24/7 Support",
-            "description": "Here when you need us",
-            "iconColor": "#3b82f6"
+            "icon": "chat",
+            "title": "Customer support",
+            "description": "Questions about a product or an order? Write to us.",
+            "iconColor": "brand.accent",
+            "link": "/customer-service",
+            "linkText": "Contact us"
           }
         ],
-        "backgroundColor": "#ffffff",
-        "textColor": "#1f2937",
+        "backgroundColor": "ui.background",
+        "textColor": "text.primary",
         "showBorder": true,
         "borderRadius": "none",
         "backgroundScheme": "",
@@ -20215,14 +20069,7 @@ export const registry: CompiledRegistry = {
       "zones": [],
       "metaPath": "src\\puck\\components\\homepage\\TrustBadges\\trustbadges.meta.ts",
       "pageTypes": [
-        "HOMEPAGE",
-        "PRODUCT_PAGE",
-        "COLLECTION_PAGE",
-        "CATEGORY_PAGE",
-        "CART_PAGE",
-        "ORDER_CONFIRMATION_PAGE",
-        "FOOTER",
-        "CUSTOMER_SERVICE_PAGE"
+        "HOMEPAGE"
       ]
     },
     {
@@ -22381,8 +22228,8 @@ export const registry: CompiledRegistry = {
         "showLabel": false,
         "label": "Account",
         "iconSize": "md",
-        "iconColor": "#000000",
-        "hoverColor": "#3b82f6",
+        "iconColor": "text.primary",
+        "hoverColor": "brand.accent",
         "style": "minimal",
         "linkTo": "/account",
         "signedInLink": "/account",
@@ -22538,11 +22385,11 @@ export const registry: CompiledRegistry = {
         }
       },
       "defaultProps": {
-        "text": "Free shipping on orders over $50",
+        "text": "Welcome to our store",
         "linkText": "",
         "linkUrl": "",
-        "backgroundColor": "#000000",
-        "textColor": "#ffffff",
+        "backgroundColor": "brand.primary",
+        "textColor": "text.inverse",
         "alignment": "center",
         "fontSize": "sm",
         "paddingY": "md"
@@ -22714,10 +22561,10 @@ export const registry: CompiledRegistry = {
         "showBadge": true,
         "badgePosition": "top-right",
         "iconSize": "md",
-        "iconColor": "#000000",
-        "hoverColor": "#3b82f6",
-        "badgeBackgroundColor": "#ef4444",
-        "badgeTextColor": "#ffffff",
+        "iconColor": "text.primary",
+        "hoverColor": "brand.accent",
+        "badgeBackgroundColor": "status.error",
+        "badgeTextColor": "text.inverse",
         "style": "minimal"
       },
       "isContainer": false,
@@ -22965,7 +22812,7 @@ export const registry: CompiledRegistry = {
         "iconSize": "md",
         "gap": "md",
         "alignment": "right",
-        "color": "#111827",
+        "color": "text.primary",
         "cartCount": 0
       },
       "isContainer": false,
@@ -23141,7 +22988,7 @@ export const registry: CompiledRegistry = {
         "text": "My Store",
         "textPosition": "right",
         "textSize": "xl",
-        "textColor": "#000000",
+        "textColor": "text.primary",
         "textWeight": "bold"
       },
       "isContainer": false,
@@ -23481,8 +23328,8 @@ export const registry: CompiledRegistry = {
         "layout": "horizontal",
         "alignment": "center",
         "hoverEffect": "underline",
-        "textColor": "#111827",
-        "hoverColor": "#3b82f6",
+        "textColor": "text.primary",
+        "hoverColor": "brand.accent",
         "fontSize": "base",
         "fontWeight": "medium",
         "showDropdownArrows": true,
@@ -23491,8 +23338,8 @@ export const registry: CompiledRegistry = {
         "subMenuPosition": "right",
         "maxDepth": "3",
         "menuData": [],
-        "dropdownBackground": "#ffffff",
-        "dropdownBorder": "#e5e7eb",
+        "dropdownBackground": "ui.background",
+        "dropdownBorder": "ui.border",
         "dropdownShadow": "lg",
         "dropdownRadius": "md",
         "mobileBreakpoint": 768,
@@ -23895,10 +23742,10 @@ export const registry: CompiledRegistry = {
         "fullWidth": false,
         "maxWidth": "400px",
         "borderRadius": "md",
-        "backgroundColor": "#ffffff",
-        "textColor": "#000000",
-        "borderColor": "#e5e7eb",
-        "focusBorderColor": "#3b82f6",
+        "backgroundColor": "ui.background",
+        "textColor": "text.primary",
+        "borderColor": "ui.border",
+        "focusBorderColor": "brand.accent",
         "showPopularSearches": false,
         "popularSearches": []
       },
@@ -24007,8 +23854,8 @@ export const registry: CompiledRegistry = {
       },
       "defaultProps": {
         "iconSize": "md",
-        "iconColor": "#000000",
-        "hoverColor": "#3b82f6",
+        "iconColor": "text.primary",
+        "hoverColor": "brand.accent",
         "style": "minimal",
         "openSearchOnClick": true
       },
@@ -24126,7 +23973,7 @@ export const registry: CompiledRegistry = {
         "label": "A confirmation email has been sent to",
         "showIcon": true,
         "fontSize": "sm",
-        "color": "#6b7280",
+        "color": "text.muted",
         "alignment": "center"
       },
       "isContainer": false,
@@ -24607,7 +24454,7 @@ export const registry: CompiledRegistry = {
       "defaultProps": {
         "label": "Placed on",
         "fontSize": "sm",
-        "color": "#6b7280",
+        "color": "text.muted",
         "alignment": "center"
       },
       "isContainer": false,
@@ -24854,7 +24701,7 @@ export const registry: CompiledRegistry = {
       "defaultProps": {
         "label": "Order",
         "fontSize": "lg",
-        "color": "#111827",
+        "color": "text.primary",
         "alignment": "center",
         "fontWeight": "semibold"
       },
@@ -25082,7 +24929,7 @@ export const registry: CompiledRegistry = {
       "defaultProps": {
         "label": "Total",
         "fontSize": "xl",
-        "color": "#111827",
+        "color": "text.primary",
         "alignment": "center",
         "fontWeight": "bold"
       },
@@ -25242,7 +25089,7 @@ export const registry: CompiledRegistry = {
       },
       "defaultProps": {
         "size": "xl",
-        "color": "#10b981",
+        "color": "status.success",
         "animate": false,
         "style": "standard"
       },
@@ -25605,9 +25452,6 @@ export const registry: CompiledRegistry = {
       "metaPath": "src\\puck\\components\\product\\AddToCart\\addtocart.meta.ts",
       "pageTypes": [
         "PRODUCT_PAGE",
-        "COLLECTION_PAGE",
-        "CART_PAGE",
-        "ORDER_CONFIRMATION_PAGE",
         "PRODUCT_CARD"
       ]
     },
@@ -25695,11 +25539,7 @@ export const registry: CompiledRegistry = {
       "zones": [],
       "metaPath": "src\\puck\\components\\product\\BundledProductDetail\\bundledproductdetail.meta.ts",
       "pageTypes": [
-        "PRODUCT_PAGE",
-        "COLLECTION_PAGE",
-        "CART_PAGE",
-        "ORDER_CONFIRMATION_PAGE",
-        "PRODUCT_CARD"
+        "PRODUCT_PAGE"
       ]
     },
     {
@@ -25805,12 +25645,6 @@ export const registry: CompiledRegistry = {
             "title": "Material & Care",
             "contentType": "material",
             "customContent": ""
-          },
-          {
-            "id": "shipping",
-            "title": "Shipping & Returns",
-            "contentType": "shipping",
-            "customContent": "<p>Free shipping on orders over $50. Returns accepted within 30 days.</p>"
           }
         ],
         "allowMultiple": false,
@@ -25821,11 +25655,7 @@ export const registry: CompiledRegistry = {
       "zones": [],
       "metaPath": "src\\puck\\components\\product\\ProductAccordion\\productaccordion.meta.ts",
       "pageTypes": [
-        "PRODUCT_PAGE",
-        "COLLECTION_PAGE",
-        "CART_PAGE",
-        "ORDER_CONFIRMATION_PAGE",
-        "PRODUCT_CARD"
+        "PRODUCT_PAGE"
       ]
     },
     {
@@ -25920,11 +25750,7 @@ export const registry: CompiledRegistry = {
       "zones": [],
       "metaPath": "src\\puck\\components\\product\\ProductBreadcrumbs\\productbreadcrumbs.meta.ts",
       "pageTypes": [
-        "PRODUCT_PAGE",
-        "COLLECTION_PAGE",
-        "CART_PAGE",
-        "ORDER_CONFIRMATION_PAGE",
-        "PRODUCT_CARD"
+        "PRODUCT_PAGE"
       ]
     },
     {
@@ -26485,11 +26311,7 @@ export const registry: CompiledRegistry = {
       "zones": [],
       "metaPath": "src\\puck\\components\\product\\ProductCard\\productcard.meta.ts",
       "pageTypes": [
-        "PRODUCT_PAGE",
-        "COLLECTION_PAGE",
-        "CART_PAGE",
-        "ORDER_CONFIRMATION_PAGE",
-        "PRODUCT_CARD"
+        "PRODUCT_PAGE"
       ]
     },
     {
@@ -26674,7 +26496,7 @@ export const registry: CompiledRegistry = {
         "fontSize": "base",
         "fontWeight": "normal",
         "textAlign": "left",
-        "textColor": "#4b5563",
+        "textColor": "text.secondary",
         "lineHeight": "normal",
         "marginTop": "md",
         "marginBottom": "md",
@@ -26685,11 +26507,7 @@ export const registry: CompiledRegistry = {
       "zones": [],
       "metaPath": "src\\puck\\components\\product\\ProductDescription\\productdescription.meta.ts",
       "pageTypes": [
-        "PRODUCT_PAGE",
-        "COLLECTION_PAGE",
-        "CART_PAGE",
-        "ORDER_CONFIRMATION_PAGE",
-        "PRODUCT_CARD"
+        "PRODUCT_PAGE"
       ]
     },
     {
@@ -26813,11 +26631,7 @@ export const registry: CompiledRegistry = {
       "zones": [],
       "metaPath": "src\\puck\\components\\product\\ProductMetadata\\productmetadata.meta.ts",
       "pageTypes": [
-        "PRODUCT_PAGE",
-        "COLLECTION_PAGE",
-        "CART_PAGE",
-        "ORDER_CONFIRMATION_PAGE",
-        "PRODUCT_CARD"
+        "PRODUCT_PAGE"
       ]
     },
     {
@@ -27108,7 +26922,7 @@ export const registry: CompiledRegistry = {
         "showSavingsBadge": true,
         "layout": "horizontal",
         "fontWeight": "semibold",
-        "textColor": "#111827",
+        "textColor": "text.primary",
         "marginTop": "0",
         "marginBottom": "4",
         "paddingX": "0",
@@ -27119,9 +26933,6 @@ export const registry: CompiledRegistry = {
       "metaPath": "src\\puck\\components\\product\\ProductPrice\\productprice.meta.ts",
       "pageTypes": [
         "PRODUCT_PAGE",
-        "COLLECTION_PAGE",
-        "CART_PAGE",
-        "ORDER_CONFIRMATION_PAGE",
         "PRODUCT_CARD"
       ]
     },
@@ -27192,9 +27003,6 @@ export const registry: CompiledRegistry = {
       "metaPath": "src\\puck\\components\\product\\ProductRating\\productrating.meta.ts",
       "pageTypes": [
         "PRODUCT_PAGE",
-        "COLLECTION_PAGE",
-        "CART_PAGE",
-        "ORDER_CONFIRMATION_PAGE",
         "PRODUCT_CARD"
       ]
     },
@@ -27301,11 +27109,7 @@ export const registry: CompiledRegistry = {
       "zones": [],
       "metaPath": "src\\puck\\components\\product\\ProductReviews\\productreviews.meta.ts",
       "pageTypes": [
-        "PRODUCT_PAGE",
-        "COLLECTION_PAGE",
-        "CART_PAGE",
-        "ORDER_CONFIRMATION_PAGE",
-        "PRODUCT_CARD"
+        "PRODUCT_PAGE"
       ]
     },
     {
@@ -27609,7 +27413,7 @@ export const registry: CompiledRegistry = {
         "fontSize": "base",
         "fontWeight": "bold",
         "textAlign": "left",
-        "textColor": "#111827",
+        "textColor": "text.primary",
         "lineHeight": "normal",
         "marginTop": "0",
         "marginBottom": "md",
@@ -27621,9 +27425,6 @@ export const registry: CompiledRegistry = {
       "metaPath": "src\\puck\\components\\product\\ProductTitle\\producttitle.meta.ts",
       "pageTypes": [
         "PRODUCT_PAGE",
-        "COLLECTION_PAGE",
-        "CART_PAGE",
-        "ORDER_CONFIRMATION_PAGE",
         "PRODUCT_CARD"
       ]
     },
@@ -27774,9 +27575,6 @@ export const registry: CompiledRegistry = {
       "metaPath": "src\\puck\\components\\product\\ProductVariantSelector\\productvariantselector.meta.ts",
       "pageTypes": [
         "PRODUCT_PAGE",
-        "COLLECTION_PAGE",
-        "CART_PAGE",
-        "ORDER_CONFIRMATION_PAGE",
         "PRODUCT_CARD"
       ]
     },
@@ -27879,11 +27677,7 @@ export const registry: CompiledRegistry = {
       "zones": [],
       "metaPath": "src\\puck\\components\\product\\quantitypricingtable.meta.ts",
       "pageTypes": [
-        "PRODUCT_PAGE",
-        "COLLECTION_PAGE",
-        "CART_PAGE",
-        "ORDER_CONFIRMATION_PAGE",
-        "PRODUCT_CARD"
+        "PRODUCT_PAGE"
       ]
     },
     {
@@ -28064,11 +27858,7 @@ export const registry: CompiledRegistry = {
       "zones": [],
       "metaPath": "src\\puck\\components\\product\\QuantitySelector\\quantityselector.meta.ts",
       "pageTypes": [
-        "PRODUCT_PAGE",
-        "COLLECTION_PAGE",
-        "CART_PAGE",
-        "ORDER_CONFIRMATION_PAGE",
-        "PRODUCT_CARD"
+        "PRODUCT_PAGE"
       ]
     },
     {
@@ -28442,7 +28232,7 @@ export const registry: CompiledRegistry = {
         "fontSize": "base",
         "fontWeight": "normal",
         "textAlign": "left",
-        "textColor": "#374151",
+        "textColor": "text.secondary",
         "lineHeight": "normal",
         "marginTop": "0",
         "marginBottom": "md",
@@ -28453,11 +28243,7 @@ export const registry: CompiledRegistry = {
       "zones": [],
       "metaPath": "src\\puck\\components\\product\\RecentlyViewedProducts\\recentlyviewedproducts.meta.ts",
       "pageTypes": [
-        "PRODUCT_PAGE",
-        "COLLECTION_PAGE",
-        "CART_PAGE",
-        "ORDER_CONFIRMATION_PAGE",
-        "PRODUCT_CARD"
+        "PRODUCT_PAGE"
       ]
     },
     {
@@ -28917,7 +28703,7 @@ export const registry: CompiledRegistry = {
         "fontSize": "base",
         "fontWeight": "normal",
         "textAlign": "left",
-        "textColor": "#374151",
+        "textColor": "text.secondary",
         "lineHeight": "normal",
         "marginTop": "0",
         "marginBottom": "md",
@@ -28929,10 +28715,8 @@ export const registry: CompiledRegistry = {
       "metaPath": "src\\puck\\components\\product\\RelatedProducts\\relatedproducts.meta.ts",
       "pageTypes": [
         "PRODUCT_PAGE",
-        "COLLECTION_PAGE",
         "CART_PAGE",
-        "ORDER_CONFIRMATION_PAGE",
-        "PRODUCT_CARD"
+        "ORDER_CONFIRMATION_PAGE"
       ]
     },
     {
@@ -29047,9 +28831,6 @@ export const registry: CompiledRegistry = {
       "metaPath": "src\\puck\\components\\product\\StockIndicator\\stockindicator.meta.ts",
       "pageTypes": [
         "PRODUCT_PAGE",
-        "COLLECTION_PAGE",
-        "CART_PAGE",
-        "ORDER_CONFIRMATION_PAGE",
         "PRODUCT_CARD"
       ]
     },
@@ -29178,9 +28959,6 @@ export const registry: CompiledRegistry = {
       "metaPath": "src\\puck\\components\\product\\WishlistButton\\wishlistbutton.meta.ts",
       "pageTypes": [
         "PRODUCT_PAGE",
-        "COLLECTION_PAGE",
-        "CART_PAGE",
-        "ORDER_CONFIRMATION_PAGE",
         "PRODUCT_CARD"
       ]
     },
@@ -29374,7 +29152,7 @@ export const registry: CompiledRegistry = {
         "showImageCounter": true,
         "enableFullscreen": true,
         "imageFit": "cover",
-        "backgroundColor": "#ffffff"
+        "backgroundColor": "ui.background"
       },
       "isContainer": false,
       "zones": [],
@@ -29576,7 +29354,7 @@ export const registry: CompiledRegistry = {
         "autoHeight": false,
         "spacing": 16,
         "imageFit": "cover",
-        "backgroundColor": "#ffffff"
+        "backgroundColor": "ui.background"
       },
       "isContainer": false,
       "zones": [],
@@ -29774,7 +29552,7 @@ export const registry: CompiledRegistry = {
         "spacing": 16,
         "navigationStyle": "minimal",
         "imageFit": "cover",
-        "backgroundColor": "#ffffff"
+        "backgroundColor": "ui.background"
       },
       "isContainer": false,
       "zones": [],
@@ -29886,6 +29664,7 @@ export const registry: CompiledRegistry = {
       "metaPath": "src\\puck\\components\\storefront\\filterbar.meta.ts",
       "pageTypes": [
         "COLLECTION_PAGE",
+        "CATEGORY_PAGE",
         "STORE_PAGE"
       ]
     },
@@ -30031,6 +29810,7 @@ export const registry: CompiledRegistry = {
       "metaPath": "src\\puck\\components\\storefront\\paginationbar.meta.ts",
       "pageTypes": [
         "COLLECTION_PAGE",
+        "CATEGORY_PAGE",
         "STORE_PAGE"
       ]
     },
@@ -30038,7 +29818,7 @@ export const registry: CompiledRegistry = {
       "name": "ContentSlider",
       "aliases": [],
       "label": "Content Slider (Swiper)",
-      "description": "Full-bleed content slider for hero banners, promos, and announcements. Each slide has title/description/button/background. Optional custom HTML per slide. Falls back to 3 mock slides. Uses SwiperBase for shared config.",
+      "description": "Full-bleed content slider for hero banners, promos, and announcements. Each slide has title/description/button/background. Optional custom HTML per slide. Starts without slides. Uses SwiperBase for shared config.",
       "category": "swiper",
       "intent": [
         "hero",
@@ -30060,6 +29840,7 @@ export const registry: CompiledRegistry = {
         "slides.backgroundColor",
         "slides.textColor",
         "slides.buttonColor",
+        "slides.buttonTextColor",
         "overlayColor"
       ],
       "a11yRisk": "medium",
@@ -30399,58 +30180,24 @@ export const registry: CompiledRegistry = {
         }
       },
       "defaultProps": {
-        "slides": [
-          {
-            "title": "Welcome to Our Store",
-            "description": "Discover amazing products and unbeatable deals",
-            "backgroundImage": "https://images.unsplash.com/photo-1441986300917-64674bd600d8",
-            "backgroundColor": "#1e293b",
-            "textColor": "#ffffff",
-            "buttonText": "Shop Now",
-            "buttonLink": "/shop",
-            "buttonColor": "#3b82f6",
-            "htmlContent": ""
-          },
-          {
-            "title": "New Collection",
-            "description": "Fresh styles for the season",
-            "backgroundImage": "https://images.unsplash.com/photo-1483985988355-763728e1935b",
-            "backgroundColor": "#0f172a",
-            "textColor": "#ffffff",
-            "buttonText": "Explore",
-            "buttonLink": "/collection",
-            "buttonColor": "#8b5cf6",
-            "htmlContent": ""
-          },
-          {
-            "title": "Special Offer",
-            "description": "Up to 50% off selected items",
-            "backgroundImage": "https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da",
-            "backgroundColor": "#7c2d12",
-            "textColor": "#ffffff",
-            "buttonText": "Get Deal",
-            "buttonLink": "/sale",
-            "buttonColor": "#ef4444",
-            "htmlContent": ""
-          }
-        ],
+        "slides": [],
         "slideHeight": "lg",
         "contentWidth": "contained",
         "contentPosition": "center",
         "effect": "fade",
         "showNavigation": true,
-        "navigationColor": "#ffffff",
+        "navigationColor": "text.inverse",
         "navigationPosition": "center",
         "showPagination": true,
         "paginationType": "bullets",
-        "paginationColor": "#ffffff",
+        "paginationColor": "text.inverse",
         "enableAutoplay": true,
         "autoplayDelay": 5000,
         "pauseOnHover": true,
         "loop": true,
         "speed": 600,
         "enableOverlay": true,
-        "overlayColor": "#000000",
+        "overlayColor": "ui.overlay",
         "overlayOpacity": 40,
         "marginTop": "0",
         "marginBottom": "4",
@@ -30874,19 +30621,19 @@ export const registry: CompiledRegistry = {
         "thumbnailsPerView": 5,
         "thumbnailSpacing": 12,
         "showNavigation": true,
-        "navigationColor": "#000000",
+        "navigationColor": "text.primary",
         "navigationSize": "md",
         "showPagination": false,
         "paginationType": "bullets",
-        "paginationColor": "#3b82f6",
+        "paginationColor": "brand.accent",
         "enableZoom": true,
         "maxZoomScale": 3,
         "loop": true,
         "spaceBetween": 10,
         "borderRadius": "md",
         "showBorder": true,
-        "borderColor": "#e5e5e5",
-        "backgroundColor": "#f9fafb",
+        "borderColor": "ui.border",
+        "backgroundColor": "ui.background",
         "marginTop": "0",
         "marginBottom": "4",
         "paddingX": "0",
@@ -30908,7 +30655,7 @@ export const registry: CompiledRegistry = {
       "name": "LogoCarousel",
       "aliases": [],
       "label": "Logo Carousel (Swiper)",
-      "description": "Auto-scrolling logo strip. Logo URLs (one per line) parsed from textarea field. Optional grayscale with color-on-hover, free mode for smooth scroll. Falls back to 8 mock logos when input is empty. Uses SwiperBase for shared Swiper config.",
+      "description": "Auto-scrolling logo strip. Logo URLs (one per line) parsed from textarea field. Optional grayscale with color-on-hover, free mode for smooth scroll. Starts without logos. Uses SwiperBase for shared Swiper config.",
       "category": "swiper",
       "intent": [
         "logo",
@@ -31160,6 +30907,7 @@ export const registry: CompiledRegistry = {
         }
       },
       "defaultProps": {
+        "logoUrls": "",
         "logosPerView": 6,
         "logosPerViewTablet": 4,
         "logosPerViewMobile": 2,
@@ -31171,10 +30919,10 @@ export const registry: CompiledRegistry = {
         "grayscale": true,
         "grayscaleHover": true,
         "logoMaxHeight": 60,
-        "backgroundColor": "#ffffff",
+        "backgroundColor": "ui.background",
         "logoBackgroundColor": "transparent",
         "showBorder": false,
-        "borderColor": "#e5e5e5",
+        "borderColor": "ui.border",
         "borderRadius": "none",
         "marginTop": "0",
         "marginBottom": "4",
@@ -31666,7 +31414,7 @@ export const registry: CompiledRegistry = {
         }
       },
       "defaultProps": {
-        "sectionTitle": "Popular Products",
+        "sectionTitle": "Featured products",
         "showTitle": true,
         "productSource": "featured",
         "productIds": "",
@@ -31680,10 +31428,10 @@ export const registry: CompiledRegistry = {
         "effect": "slide",
         "speed": 600,
         "navigation": true,
-        "navigationColor": "#000000",
+        "navigationColor": "text.primary",
         "pagination": true,
         "paginationType": "bullets",
-        "paginationColor": "#3b82f6",
+        "paginationColor": "brand.accent",
         "autoplay": false,
         "autoplayDelay": 3000,
         "pauseOnHover": true,
@@ -31695,8 +31443,8 @@ export const registry: CompiledRegistry = {
         "showProductPrice": true,
         "showAddToCart": true,
         "imageAspectRatio": "square",
-        "backgroundColor": "#ffffff",
-        "cardBackground": "#ffffff",
+        "backgroundColor": "ui.background",
+        "cardBackground": "ui.background",
         "cardBorderRadius": "lg",
         "cardShadow": true,
         "marginTop": "0",
@@ -31720,7 +31468,7 @@ export const registry: CompiledRegistry = {
       "name": "TestimonialCarousel",
       "aliases": [],
       "label": "Testimonial Carousel (Swiper)",
-      "description": "Customer-testimonial carousel with card/quote/minimal layout variants, optional avatars and star ratings. Falls back to 5 mock testimonials when items prop is omitted (Puck canvas preview). 5 lucide StarIcon replaced with inline SVG. Uses SwiperBase for shared Swiper config.",
+      "description": "Customer-testimonial carousel with card/quote/minimal layout variants, optional avatars and star ratings. The testimonials are written in the block, and none ship with it. 5 lucide StarIcon replaced with inline SVG. Uses SwiperBase for shared Swiper config.",
       "category": "swiper",
       "intent": [
         "testimonial",
@@ -31732,7 +31480,11 @@ export const registry: CompiledRegistry = {
       "dataDeps": [
         "items (optional)"
       ],
-      "copyFields": [],
+      "copyFields": [
+        "items.name",
+        "items.role",
+        "items.text"
+      ],
       "themeable": [
         "backgroundColor",
         "cardBackground",
@@ -31884,6 +31636,11 @@ export const registry: CompiledRegistry = {
         "paddingX": {
           "type": "number",
           "required": true
+        },
+        "items": {
+          "type": "array",
+          "required": true,
+          "description": "Testimonials."
         },
         "marginTop": {
           "type": "enum",
@@ -32049,6 +31806,11 @@ export const registry: CompiledRegistry = {
           "type": "number",
           "required": true
         },
+        "items": {
+          "type": "array",
+          "required": true,
+          "description": "Testimonials."
+        },
         "marginTop": {
           "type": "enum",
           "required": true,
@@ -32077,16 +31839,17 @@ export const registry: CompiledRegistry = {
         }
       },
       "defaultProps": {
+        "items": [],
         "layout": "card",
         "cardsPerView": 3,
         "cardsPerViewTablet": 2,
         "cardsPerViewMobile": 1,
         "effect": "slide",
         "showNavigation": true,
-        "navigationColor": "#1f2937",
+        "navigationColor": "text.primary",
         "showPagination": true,
         "paginationType": "bullets",
-        "paginationColor": "#3b82f6",
+        "paginationColor": "brand.accent",
         "enableAutoplay": true,
         "autoplayDelay": 5000,
         "pauseOnHover": true,
@@ -32096,10 +31859,10 @@ export const registry: CompiledRegistry = {
         "showAvatar": true,
         "showRating": true,
         "showRole": true,
-        "backgroundColor": "#f9fafb",
-        "cardBackground": "#ffffff",
-        "textColor": "#1f2937",
-        "accentColor": "#f59e0b",
+        "backgroundColor": "ui.surface",
+        "cardBackground": "ui.background",
+        "textColor": "text.primary",
+        "accentColor": "brand.accent",
         "borderRadius": "lg",
         "cardShadow": "md",
         "marginTop": "0",
@@ -32381,8 +32144,8 @@ export const registry: CompiledRegistry = {
           "editButtonText": "Edit Profile",
           "saveButtonText": "Save Changes",
           "cancelButtonText": "Cancel",
-          "backgroundColor": "#f9fafb",
-          "textColor": "#111827"
+          "backgroundColor": "ui.surface",
+          "textColor": "text.primary"
         },
         "isContainer": false,
         "zones": [],
@@ -32705,9 +32468,9 @@ export const registry: CompiledRegistry = {
           "showAddButton": true,
           "showTypeLabels": true,
           "maxAddresses": 10,
-          "backgroundColor": "#f9fafb",
-          "cardBackgroundColor": "#ffffff",
-          "textColor": "#111827",
+          "backgroundColor": "ui.surface",
+          "cardBackgroundColor": "ui.background",
+          "textColor": "text.primary",
           "addButtonText": "Add New Address",
           "editButtonText": "Edit",
           "deleteButtonText": "Delete",
@@ -32879,8 +32642,8 @@ export const registry: CompiledRegistry = {
           "showImages": true,
           "showItemCount": true,
           "ordersPerPage": 10,
-          "backgroundColor": "#f9fafb",
-          "textColor": "#111827",
+          "backgroundColor": "ui.surface",
+          "textColor": "text.primary",
           "emptyStateText": "No orders found",
           "viewDetailsText": "View Details"
         },
@@ -33051,9 +32814,9 @@ export const registry: CompiledRegistry = {
           "showAddToCart": true,
           "addToCartLabel": "Add to Cart",
           "removeLabel": "Remove",
-          "backgroundColor": "#ffffff",
-          "cardBackgroundColor": "#ffffff",
-          "textColor": "#111827",
+          "backgroundColor": "ui.background",
+          "cardBackgroundColor": "ui.background",
+          "textColor": "text.primary",
           "borderRadius": "8px",
           "padding": "0px",
           "shadow": false
@@ -34134,13 +33897,13 @@ export const registry: CompiledRegistry = {
           "separator": "/",
           "showHome": true,
           "homeText": "Home",
-          "activeColor": "#000000",
-          "hoverColor": "#333333",
+          "activeColor": "text.primary",
+          "hoverColor": "text.primary",
           "className": "",
           "fontSize": "sm",
           "fontWeight": "normal",
           "textAlign": "left",
-          "textColor": "#666666",
+          "textColor": "text.muted",
           "lineHeight": "normal",
           "marginTop": "0",
           "marginBottom": "md",
@@ -34561,7 +34324,7 @@ export const registry: CompiledRegistry = {
           "fontSize": "base",
           "fontWeight": "normal",
           "textAlign": "left",
-          "textColor": "#6b7280",
+          "textColor": "text.muted",
           "lineHeight": "relaxed",
           "marginTop": "0",
           "marginBottom": "md",
@@ -34959,13 +34722,13 @@ export const registry: CompiledRegistry = {
           "showTitle": true,
           "showDescription": true,
           "style": "standard",
-          "backgroundColor": "#111827",
-          "textColor": "#ffffff",
+          "backgroundColor": "brand.primary",
+          "textColor": "text.inverse",
           "backgroundScheme": "",
           "backgroundImage": "",
           "backgroundSize": "cover",
           "backgroundPosition": "center",
-          "overlayColor": "#000000",
+          "overlayColor": "ui.overlay",
           "overlayOpacity": "40",
           "gradientFrom": "",
           "gradientTo": "",
@@ -35364,13 +35127,13 @@ export const registry: CompiledRegistry = {
           "showProductCount": true,
           "showUpdatedDate": false,
           "layout": "horizontal",
-          "iconColor": "#999999",
+          "iconColor": "text.muted",
           "spacing": "1rem",
           "className": "",
           "fontSize": "sm",
           "fontWeight": "normal",
           "textAlign": "left",
-          "textColor": "#666666",
+          "textColor": "text.muted",
           "lineHeight": "normal",
           "marginTop": "0",
           "marginBottom": "4",
@@ -35787,7 +35550,7 @@ export const registry: CompiledRegistry = {
           "fontSize": "2xl",
           "fontWeight": "bold",
           "textAlign": "left",
-          "textColor": "#000000",
+          "textColor": "text.primary",
           "lineHeight": "normal",
           "marginTop": "0",
           "marginBottom": "sm",
@@ -37052,7 +36815,7 @@ export const registry: CompiledRegistry = {
           "fontSize": "base",
           "fontWeight": "normal",
           "textAlign": "left",
-          "textColor": "#6b7280",
+          "textColor": "text.muted",
           "lineHeight": "normal",
           "letterSpacing": "normal",
           "textTransform": "none",
@@ -37477,13 +37240,13 @@ export const registry: CompiledRegistry = {
           "showTitle": true,
           "showDescription": true,
           "style": "standard",
-          "backgroundColor": "#111827",
-          "textColor": "#ffffff",
+          "backgroundColor": "brand.primary",
+          "textColor": "text.inverse",
           "backgroundScheme": "",
           "backgroundImage": "",
           "backgroundSize": "cover",
           "backgroundPosition": "center",
-          "overlayColor": "#000000",
+          "overlayColor": "ui.overlay",
           "overlayOpacity": "30",
           "gradientFrom": "",
           "gradientTo": "",
@@ -37827,7 +37590,7 @@ export const registry: CompiledRegistry = {
           "fontSize": "3xl",
           "fontWeight": "bold",
           "textAlign": "left",
-          "textColor": "#111827",
+          "textColor": "text.primary",
           "lineHeight": "normal",
           "letterSpacing": "normal",
           "textTransform": "none",
@@ -38657,7 +38420,7 @@ export const registry: CompiledRegistry = {
           "fontSize": "base",
           "fontWeight": "bold",
           "textAlign": "left",
-          "textColor": "#1f2937",
+          "textColor": "text.primary",
           "lineHeight": "normal",
           "marginTop": "0",
           "marginBottom": "md",
@@ -39208,14 +38971,14 @@ export const registry: CompiledRegistry = {
           "openInNewTab": false,
           "shadow": "md",
           "showBorder": false,
-          "borderColor": "#e5e5e5",
+          "borderColor": "ui.border",
           "borderWidth": 2,
           "hoverEffect": "none",
           "alignment": "center",
           "fontSize": "base",
           "fontWeight": "normal",
           "textAlign": "left",
-          "textColor": "#111827",
+          "textColor": "text.primary",
           "lineHeight": "normal",
           "marginTop": "0",
           "marginBottom": "md",
@@ -39917,7 +39680,7 @@ export const registry: CompiledRegistry = {
           "fontSize": "base",
           "fontWeight": "normal",
           "textAlign": "left",
-          "textColor": "#374151",
+          "textColor": "text.secondary",
           "lineHeight": "relaxed",
           "marginTop": "0",
           "marginBottom": "4",
@@ -40184,7 +39947,7 @@ export const registry: CompiledRegistry = {
           "fontSize": "base",
           "fontWeight": "normal",
           "textAlign": "left",
-          "textColor": "#374151",
+          "textColor": "text.secondary",
           "lineHeight": "relaxed",
           "marginTop": "0",
           "marginBottom": "md",
@@ -40665,7 +40428,7 @@ export const registry: CompiledRegistry = {
           "fontSize": "base",
           "fontWeight": "normal",
           "textAlign": "left",
-          "textColor": "#111827",
+          "textColor": "text.primary",
           "lineHeight": "normal",
           "marginTop": "0",
           "marginBottom": "4",
@@ -41068,8 +40831,8 @@ export const registry: CompiledRegistry = {
           "hours": "Mon-Fri: 9:00 AM - 6:00 PM\nSat-Sun: 10:00 AM - 4:00 PM",
           "showIcons": true,
           "layout": "stacked",
-          "textColor": "#6b7280",
-          "iconColor": "#9ca3af",
+          "textColor": "text.muted",
+          "iconColor": "text.muted",
           "fontSize": "sm",
           "gap": "md",
           "marginTop": "0",
@@ -41432,10 +41195,10 @@ export const registry: CompiledRegistry = {
           "fontSize": "sm",
           "fontWeight": "normal",
           "textAlign": "center",
-          "textColor": "#6b7280",
+          "textColor": "text.muted",
           "lineHeight": "normal",
           "showDivider": true,
-          "dividerColor": "#e5e7eb",
+          "dividerColor": "ui.border",
           "marginTop": "0",
           "marginBottom": "4",
           "paddingX": "0",
@@ -41570,20 +41333,20 @@ export const registry: CompiledRegistry = {
         "defaultProps": {
           "links": [
             {
-              "text": "Link One",
-              "url": "#"
+              "text": "Store",
+              "url": "/store"
             },
             {
-              "text": "Link Two",
-              "url": "#"
+              "text": "Track your order",
+              "url": "/track-order"
             },
             {
-              "text": "Link Three",
-              "url": "#"
+              "text": "Customer service",
+              "url": "/customer-service"
             }
           ],
-          "color": "#6b7280",
-          "hoverColor": "#111827",
+          "color": "text.muted",
+          "hoverColor": "text.primary",
           "fontSize": "sm",
           "spacing": "md",
           "alignment": "left"
@@ -41878,10 +41641,10 @@ export const registry: CompiledRegistry = {
           ],
           "size": "md",
           "style": "circle",
-          "textColor": "#ffffff",
-          "hoverColor": "#3b82f6",
-          "backgroundColor": "#374151",
-          "hoverBackgroundColor": "#1f2937",
+          "textColor": "text.inverse",
+          "hoverColor": "brand.accent",
+          "backgroundColor": "brand.secondary",
+          "hoverBackgroundColor": "text.primary",
           "gap": "md",
           "alignment": "center",
           "marginTop": "0",
@@ -42309,12 +42072,7 @@ export const registry: CompiledRegistry = {
         "isContainer": false,
         "zones": [],
         "metaPath": "src\\puck\\components\\form\\formchoicefield.meta.ts",
-        "pageTypes": [
-          "HOMEPAGE",
-          "PRIVACY_POLICY_PAGE",
-          "TERMS_PAGE",
-          "CUSTOMER_SERVICE_PAGE"
-        ]
+        "pageTypes": []
       },
       {
         "name": "FormContainer",
@@ -42623,12 +42381,7 @@ export const registry: CompiledRegistry = {
           "fields"
         ],
         "metaPath": "src\\puck\\components\\form\\formcontainer.meta.ts",
-        "pageTypes": [
-          "HOMEPAGE",
-          "PRIVACY_POLICY_PAGE",
-          "TERMS_PAGE",
-          "CUSTOMER_SERVICE_PAGE"
-        ]
+        "pageTypes": []
       },
       {
         "name": "FormDivider",
@@ -42745,17 +42498,12 @@ export const registry: CompiledRegistry = {
           "marginTop": "2",
           "marginBottom": "2",
           "borderWidth": "",
-          "borderColor": "#e5e7eb"
+          "borderColor": "ui.border"
         },
         "isContainer": false,
         "zones": [],
         "metaPath": "src\\puck\\components\\form\\formdivider.meta.ts",
-        "pageTypes": [
-          "HOMEPAGE",
-          "PRIVACY_POLICY_PAGE",
-          "TERMS_PAGE",
-          "CUSTOMER_SERVICE_PAGE"
-        ]
+        "pageTypes": []
       },
       {
         "name": "FormEmbed",
@@ -42936,6 +42684,7 @@ export const registry: CompiledRegistry = {
         "metaPath": "src\\puck\\components\\form\\formembed.meta.ts",
         "pageTypes": [
           "HOMEPAGE",
+          "FOOTER",
           "PRIVACY_POLICY_PAGE",
           "TERMS_PAGE",
           "CUSTOMER_SERVICE_PAGE"
@@ -43366,12 +43115,7 @@ export const registry: CompiledRegistry = {
         "isContainer": false,
         "zones": [],
         "metaPath": "src\\puck\\components\\form\\formfield.meta.ts",
-        "pageTypes": [
-          "HOMEPAGE",
-          "PRIVACY_POLICY_PAGE",
-          "TERMS_PAGE",
-          "CUSTOMER_SERVICE_PAGE"
-        ]
+        "pageTypes": []
       },
       {
         "name": "FormHeading",
@@ -43561,12 +43305,7 @@ export const registry: CompiledRegistry = {
         "isContainer": false,
         "zones": [],
         "metaPath": "src\\puck\\components\\form\\formheading.meta.ts",
-        "pageTypes": [
-          "HOMEPAGE",
-          "PRIVACY_POLICY_PAGE",
-          "TERMS_PAGE",
-          "CUSTOMER_SERVICE_PAGE"
-        ]
+        "pageTypes": []
       },
       {
         "name": "FormSelectField",
@@ -43976,12 +43715,7 @@ export const registry: CompiledRegistry = {
         "isContainer": false,
         "zones": [],
         "metaPath": "src\\puck\\components\\form\\formselectfield.meta.ts",
-        "pageTypes": [
-          "HOMEPAGE",
-          "PRIVACY_POLICY_PAGE",
-          "TERMS_PAGE",
-          "CUSTOMER_SERVICE_PAGE"
-        ]
+        "pageTypes": []
       },
       {
         "name": "FormSubmitButton",
@@ -44289,12 +44023,7 @@ export const registry: CompiledRegistry = {
         "isContainer": false,
         "zones": [],
         "metaPath": "src\\puck\\components\\form\\formsubmitbutton.meta.ts",
-        "pageTypes": [
-          "HOMEPAGE",
-          "PRIVACY_POLICY_PAGE",
-          "TERMS_PAGE",
-          "CUSTOMER_SERVICE_PAGE"
-        ]
+        "pageTypes": []
       }
     ],
     "generic": [
@@ -45018,8 +44747,8 @@ export const registry: CompiledRegistry = {
           "name": "John Doe",
           "size": "md",
           "shape": "circle",
-          "backgroundColor": "#6366f1",
-          "textColor": "#ffffff",
+          "backgroundColor": "brand.primary",
+          "textColor": "text.inverse",
           "showName": false,
           "namePosition": "right",
           "marginTop": "0",
@@ -45560,7 +45289,7 @@ export const registry: CompiledRegistry = {
           "shadow": "md",
           "border": true,
           "rounded": "lg",
-          "backgroundColor": "#ffffff",
+          "backgroundColor": "ui.background",
           "hoverEffect": true,
           "marginTop": "0",
           "marginBottom": "4",
@@ -45572,6 +45301,183 @@ export const registry: CompiledRegistry = {
           "content"
         ],
         "metaPath": "src\\puck\\components\\generic\\Card\\card.meta.ts",
+        "pageTypes": [
+          "HOMEPAGE",
+          "PRODUCT_PAGE",
+          "COLLECTION_PAGE",
+          "CATEGORY_PAGE",
+          "STORE_PAGE",
+          "CART_PAGE",
+          "CHECKOUT_PAGE",
+          "ORDER_CONFIRMATION_PAGE",
+          "HEADER",
+          "FOOTER",
+          "PRODUCT_CARD",
+          "ACCOUNT_PAGE",
+          "PRIVACY_POLICY_PAGE",
+          "TERMS_PAGE",
+          "CUSTOMER_SERVICE_PAGE"
+        ]
+      },
+      {
+        "name": "CustomHTML",
+        "aliases": [],
+        "label": "Custom HTML",
+        "description": "A freeform HTML/CSS section. Use for one-off layouts the rest of the catalog does not cover. Best-effort HTML sanitization is built in.",
+        "category": "generic",
+        "intent": [
+          "custom",
+          "embed",
+          "one-off",
+          "experimental",
+          "layout"
+        ],
+        "visualRole": "freeform",
+        "dataDeps": [],
+        "copyFields": [
+          "htmlContent",
+          "cssContent"
+        ],
+        "themeable": [
+          "backgroundColor"
+        ],
+        "a11yRisk": "medium",
+        "mobileBehavior": "responsive",
+        "searchTags": [
+          "custom",
+          "html",
+          "css",
+          "embed",
+          "one-off",
+          "escape-hatch",
+          "fallback"
+        ],
+        "propSchema": {
+          "htmlContent": {
+            "type": "string",
+            "description": "Free-form HTML content. Sanitized by default."
+          },
+          "cssContent": {
+            "type": "string",
+            "description": "Custom CSS injected via <style> tag."
+          },
+          "useContainer": {
+            "type": "boolean",
+            "required": true
+          },
+          "maxWidth": {
+            "type": "enum",
+            "options": [
+              "sm",
+              "md",
+              "lg",
+              "xl",
+              "2xl",
+              "full"
+            ]
+          },
+          "paddingTop": {
+            "type": "number",
+            "min": 0,
+            "max": 200
+          },
+          "paddingBottom": {
+            "type": "number",
+            "min": 0,
+            "max": 200
+          },
+          "paddingLeft": {
+            "type": "number",
+            "min": 0,
+            "max": 200
+          },
+          "paddingRight": {
+            "type": "number",
+            "min": 0,
+            "max": 200
+          },
+          "backgroundColor": {
+            "type": "string"
+          },
+          "backgroundImage": {
+            "type": "string"
+          },
+          "sanitizeHTML": {
+            "type": "boolean",
+            "required": true
+          }
+        },
+        "jsonSchema": {
+          "htmlContent": {
+            "type": "string",
+            "description": "Free-form HTML content. Sanitized by default."
+          },
+          "cssContent": {
+            "type": "string",
+            "description": "Custom CSS injected via <style> tag."
+          },
+          "useContainer": {
+            "type": "boolean",
+            "required": true
+          },
+          "maxWidth": {
+            "type": "enum",
+            "options": [
+              "sm",
+              "md",
+              "lg",
+              "xl",
+              "2xl",
+              "full"
+            ]
+          },
+          "paddingTop": {
+            "type": "number",
+            "min": 0,
+            "max": 200
+          },
+          "paddingBottom": {
+            "type": "number",
+            "min": 0,
+            "max": 200
+          },
+          "paddingLeft": {
+            "type": "number",
+            "min": 0,
+            "max": 200
+          },
+          "paddingRight": {
+            "type": "number",
+            "min": 0,
+            "max": 200
+          },
+          "backgroundColor": {
+            "type": "string"
+          },
+          "backgroundImage": {
+            "type": "string"
+          },
+          "sanitizeHTML": {
+            "type": "boolean",
+            "required": true
+          }
+        },
+        "defaultProps": {
+          "htmlContent": "<div class=\"custom-section\">\n  <h2>Custom HTML Section</h2>\n  <p>Add your custom HTML content here. You can include any HTML tags, inline styles, and even JavaScript.</p>\n  <button class=\"custom-btn\">Click Me</button>\n</div>",
+          "cssContent": ".custom-section {\n  text-align: center;\n}\n\n.custom-btn {\n  background-color: var(--theme-brand-accent, #ff6b6b);\n  color: white;\n  padding: 12px 24px;\n  border: none;\n  border-radius: 8px;\n  cursor: pointer;\n  font-weight: 600;\n}\n\n.custom-btn:hover {\n  background-color: var(--theme-brand-primary, #000000);\n}",
+          "useContainer": true,
+          "maxWidth": "lg",
+          "paddingTop": 64,
+          "paddingBottom": 64,
+          "paddingLeft": 16,
+          "paddingRight": 16,
+          "backgroundColor": "ui.background",
+          "backgroundImage": "",
+          "sanitizeHTML": true
+        },
+        "isContainer": false,
+        "zones": [],
+        "metaPath": "src\\puck\\components\\homepage\\CustomHTML\\customhtml.meta.ts",
         "pageTypes": [
           "HOMEPAGE",
           "PRODUCT_PAGE",
@@ -45801,7 +45707,7 @@ export const registry: CompiledRegistry = {
           "id": "divider-1",
           "style": "solid",
           "thickness": "1",
-          "textColor": "#e5e7eb",
+          "textColor": "ui.border",
           "width": "full",
           "marginTop": "md",
           "marginBottom": "md",
@@ -46787,7 +46693,7 @@ export const registry: CompiledRegistry = {
           "fontSize": "base",
           "fontWeight": "normal",
           "textAlign": "left",
-          "textColor": "#374151",
+          "textColor": "text.secondary",
           "lineHeight": "normal",
           "marginTop": "0",
           "marginBottom": "4",
@@ -47025,7 +46931,7 @@ export const registry: CompiledRegistry = {
           "height": "md",
           "showDivider": false,
           "dividerStyle": "solid",
-          "dividerColor": "#e5e7eb",
+          "dividerColor": "ui.border",
           "marginTop": "0",
           "marginBottom": "4",
           "paddingX": "0",
@@ -47571,8 +47477,8 @@ export const registry: CompiledRegistry = {
           "showCategoryName": true,
           "showProductCount": true,
           "imageAspectRatio": "square",
-          "backgroundColor": "#f9fafb",
-          "textColor": "#000000",
+          "backgroundColor": "ui.surface",
+          "textColor": "text.primary",
           "cardStyle": "shadow",
           "borderRadius": "lg",
           "hoverEffect": "scale",
@@ -47585,14 +47491,7 @@ export const registry: CompiledRegistry = {
         "zones": [],
         "metaPath": "src\\puck\\components\\homepage\\CategoriesGrid\\categoriesgrid.meta.ts",
         "pageTypes": [
-          "HOMEPAGE",
-          "PRODUCT_PAGE",
-          "COLLECTION_PAGE",
-          "CATEGORY_PAGE",
-          "CART_PAGE",
-          "ORDER_CONFIRMATION_PAGE",
-          "FOOTER",
-          "CUSTOMER_SERVICE_PAGE"
+          "HOMEPAGE"
         ]
       },
       {
@@ -47975,7 +47874,7 @@ export const registry: CompiledRegistry = {
         },
         "defaultProps": {
           "sectionTitle": "Shop by Category",
-          "sectionSubtitle": "Discover our curated collection",
+          "sectionSubtitle": "",
           "showTitle": true,
           "categoryId": "",
           "categoryName": "",
@@ -48000,12 +47899,12 @@ export const registry: CompiledRegistry = {
           "showBadges": true,
           "showViewAllButton": true,
           "viewAllButtonText": "View All Products",
-          "backgroundColor": "#f9fafb",
-          "textColor": "#111827",
+          "backgroundColor": "ui.surface",
+          "textColor": "text.primary",
           "cardStyle": "shadow",
           "borderRadius": "md",
-          "buttonColor": "#000000",
-          "buttonTextColor": "#ffffff",
+          "buttonColor": "brand.primary",
+          "buttonTextColor": "text.inverse",
           "buttonRadius": "medium",
           "loading": false,
           "error": ""
@@ -48014,14 +47913,7 @@ export const registry: CompiledRegistry = {
         "zones": [],
         "metaPath": "src\\puck\\components\\homepage\\CategoryProducts\\categoryproducts.meta.ts",
         "pageTypes": [
-          "HOMEPAGE",
-          "PRODUCT_PAGE",
-          "COLLECTION_PAGE",
-          "CATEGORY_PAGE",
-          "CART_PAGE",
-          "ORDER_CONFIRMATION_PAGE",
-          "FOOTER",
-          "CUSTOMER_SERVICE_PAGE"
+          "HOMEPAGE"
         ]
       },
       {
@@ -48300,8 +48192,8 @@ export const registry: CompiledRegistry = {
           "showProductCount": true,
           "showDescription": false,
           "imageAspectRatio": "square",
-          "backgroundColor": "#f9fafb",
-          "textColor": "#000000",
+          "backgroundColor": "ui.surface",
+          "textColor": "text.primary",
           "cardStyle": "shadow",
           "borderRadius": "lg",
           "hoverEffect": "scale",
@@ -48314,14 +48206,7 @@ export const registry: CompiledRegistry = {
         "zones": [],
         "metaPath": "src\\puck\\components\\homepage\\CollectionsGrid\\collectionsgrid.meta.ts",
         "pageTypes": [
-          "HOMEPAGE",
-          "PRODUCT_PAGE",
-          "COLLECTION_PAGE",
-          "CATEGORY_PAGE",
-          "CART_PAGE",
-          "ORDER_CONFIRMATION_PAGE",
-          "FOOTER",
-          "CUSTOMER_SERVICE_PAGE"
+          "HOMEPAGE"
         ]
       },
       {
@@ -48509,20 +48394,20 @@ export const registry: CompiledRegistry = {
           }
         },
         "defaultProps": {
-          "title": "Limited Time Offer",
-          "subtitle": "Sale ends soon",
+          "title": "Offer ends",
+          "subtitle": "",
           "timerStyle": "boxes",
           "showDays": true,
           "showHours": true,
           "showMinutes": true,
           "showSeconds": true,
           "showCTA": true,
-          "ctaText": "Shop Now",
-          "ctaLink": "/sale",
-          "backgroundColor": "#000000",
-          "textColor": "#ffffff",
-          "timerColor": "#ffffff",
-          "accentColor": "#3b82f6",
+          "ctaText": "Shop now",
+          "ctaLink": "/store",
+          "backgroundColor": "brand.primary",
+          "textColor": "text.inverse",
+          "timerColor": "text.inverse",
+          "accentColor": "brand.accent",
           "spacing": "normal",
           "mode": "live"
         },
@@ -48530,184 +48415,7 @@ export const registry: CompiledRegistry = {
         "zones": [],
         "metaPath": "src\\puck\\components\\homepage\\CountdownTimer\\countdowntimer.meta.ts",
         "pageTypes": [
-          "HOMEPAGE",
-          "PRODUCT_PAGE",
-          "COLLECTION_PAGE",
-          "CATEGORY_PAGE",
-          "CART_PAGE",
-          "ORDER_CONFIRMATION_PAGE",
-          "FOOTER",
-          "CUSTOMER_SERVICE_PAGE"
-        ]
-      },
-      {
-        "name": "CustomHTML",
-        "aliases": [],
-        "label": "Custom HTML",
-        "description": "A freeform HTML/CSS section. Use for one-off layouts the rest of the catalog does not cover. Best-effort HTML sanitization is built in.",
-        "category": "homepage",
-        "intent": [
-          "custom",
-          "embed",
-          "one-off",
-          "experimental",
-          "layout"
-        ],
-        "visualRole": "freeform",
-        "dataDeps": [],
-        "copyFields": [
-          "htmlContent",
-          "cssContent"
-        ],
-        "themeable": [
-          "backgroundColor"
-        ],
-        "a11yRisk": "medium",
-        "mobileBehavior": "responsive",
-        "searchTags": [
-          "custom",
-          "html",
-          "css",
-          "embed",
-          "one-off",
-          "escape-hatch",
-          "fallback"
-        ],
-        "propSchema": {
-          "htmlContent": {
-            "type": "string",
-            "description": "Free-form HTML content. Sanitized by default."
-          },
-          "cssContent": {
-            "type": "string",
-            "description": "Custom CSS injected via <style> tag."
-          },
-          "useContainer": {
-            "type": "boolean",
-            "required": true
-          },
-          "maxWidth": {
-            "type": "enum",
-            "options": [
-              "sm",
-              "md",
-              "lg",
-              "xl",
-              "2xl",
-              "full"
-            ]
-          },
-          "paddingTop": {
-            "type": "number",
-            "min": 0,
-            "max": 200
-          },
-          "paddingBottom": {
-            "type": "number",
-            "min": 0,
-            "max": 200
-          },
-          "paddingLeft": {
-            "type": "number",
-            "min": 0,
-            "max": 200
-          },
-          "paddingRight": {
-            "type": "number",
-            "min": 0,
-            "max": 200
-          },
-          "backgroundColor": {
-            "type": "string"
-          },
-          "backgroundImage": {
-            "type": "string"
-          },
-          "sanitizeHTML": {
-            "type": "boolean",
-            "required": true
-          }
-        },
-        "jsonSchema": {
-          "htmlContent": {
-            "type": "string",
-            "description": "Free-form HTML content. Sanitized by default."
-          },
-          "cssContent": {
-            "type": "string",
-            "description": "Custom CSS injected via <style> tag."
-          },
-          "useContainer": {
-            "type": "boolean",
-            "required": true
-          },
-          "maxWidth": {
-            "type": "enum",
-            "options": [
-              "sm",
-              "md",
-              "lg",
-              "xl",
-              "2xl",
-              "full"
-            ]
-          },
-          "paddingTop": {
-            "type": "number",
-            "min": 0,
-            "max": 200
-          },
-          "paddingBottom": {
-            "type": "number",
-            "min": 0,
-            "max": 200
-          },
-          "paddingLeft": {
-            "type": "number",
-            "min": 0,
-            "max": 200
-          },
-          "paddingRight": {
-            "type": "number",
-            "min": 0,
-            "max": 200
-          },
-          "backgroundColor": {
-            "type": "string"
-          },
-          "backgroundImage": {
-            "type": "string"
-          },
-          "sanitizeHTML": {
-            "type": "boolean",
-            "required": true
-          }
-        },
-        "defaultProps": {
-          "htmlContent": "<div class=\"custom-section\">\n  <h2>Custom HTML Section</h2>\n  <p>Add your custom HTML content here. You can include any HTML tags, inline styles, and even JavaScript.</p>\n  <button class=\"custom-btn\">Click Me</button>\n</div>",
-          "cssContent": ".custom-section {\n  text-align: center;\n}\n\n.custom-btn {\n  background-color: #3b82f6;\n  color: white;\n  padding: 12px 24px;\n  border: none;\n  border-radius: 8px;\n  cursor: pointer;\n  font-weight: 600;\n}\n\n.custom-btn:hover {\n  background-color: #2563eb;\n}",
-          "useContainer": true,
-          "maxWidth": "lg",
-          "paddingTop": 64,
-          "paddingBottom": 64,
-          "paddingLeft": 16,
-          "paddingRight": 16,
-          "backgroundColor": "#ffffff",
-          "backgroundImage": "",
-          "sanitizeHTML": true
-        },
-        "isContainer": false,
-        "zones": [],
-        "metaPath": "src\\puck\\components\\homepage\\CustomHTML\\customhtml.meta.ts",
-        "pageTypes": [
-          "HOMEPAGE",
-          "PRODUCT_PAGE",
-          "COLLECTION_PAGE",
-          "CATEGORY_PAGE",
-          "CART_PAGE",
-          "ORDER_CONFIRMATION_PAGE",
-          "FOOTER",
-          "CUSTOMER_SERVICE_PAGE"
+          "HOMEPAGE"
         ]
       },
       {
@@ -49090,31 +48798,31 @@ export const registry: CompiledRegistry = {
         },
         "defaultProps": {
           "sectionTitle": "Featured Products",
-          "sectionSubtitle": "Check out our most popular items",
+          "sectionSubtitle": "",
           "showTitle": true,
-          "displayMode": "carousel",
+          "displayMode": "grid",
           "productsPerRow": 4,
           "productsPerRowTablet": 2,
           "productsPerRowMobile": 1,
-          "maxProducts": 12,
+          "maxProducts": 8,
           "slidesPerView": 4,
           "slidesPerViewTablet": 3,
           "slidesPerViewMobile": 1,
           "spaceBetween": 24,
-          "autoplay": true,
+          "autoplay": false,
           "autoplayDelay": 3000,
-          "loop": true,
+          "loop": false,
           "navigation": true,
           "pagination": true,
           "paginationStyle": "dots",
           "productSource": "featured",
           "categoryId": "",
           "productIds": "",
-          "backgroundColor": "#ffffff",
-          "textColor": "#000000",
-          "cardStyle": "shadow",
+          "backgroundColor": "ui.background",
+          "textColor": "text.primary",
+          "cardStyle": "bordered",
           "showPrice": true,
-          "showAddToCart": true,
+          "showAddToCart": false,
           "buttonText": "Add to Cart",
           "loading": false,
           "error": ""
@@ -49123,14 +48831,7 @@ export const registry: CompiledRegistry = {
         "zones": [],
         "metaPath": "src\\puck\\components\\homepage\\FeaturedProducts\\featuredproducts.meta.ts",
         "pageTypes": [
-          "HOMEPAGE",
-          "PRODUCT_PAGE",
-          "COLLECTION_PAGE",
-          "CATEGORY_PAGE",
-          "CART_PAGE",
-          "ORDER_CONFIRMATION_PAGE",
-          "FOOTER",
-          "CUSTOMER_SERVICE_PAGE"
+          "HOMEPAGE"
         ]
       },
       {
@@ -49617,34 +49318,34 @@ export const registry: CompiledRegistry = {
           }
         },
         "defaultProps": {
-          "title": "Welcome to Our Store",
-          "subtitle": "Discover Amazing Products",
-          "description": "Shop the latest trends and exclusive deals on premium products.",
+          "title": "Welcome to our store",
+          "subtitle": "Browse our products",
+          "description": "",
           "showPrimaryButton": true,
-          "primaryButtonText": "Shop Now",
-          "primaryButtonLink": "/products",
-          "showSecondaryButton": true,
-          "secondaryButtonText": "Learn More",
-          "secondaryButtonLink": "/about",
+          "primaryButtonText": "Shop all products",
+          "primaryButtonLink": "/store",
+          "showSecondaryButton": false,
+          "secondaryButtonText": "Contact us",
+          "secondaryButtonLink": "/customer-service",
           "showImage": true,
-          "imageUrl": "https://via.placeholder.com/1200x600?text=Hero+Image",
+          "imageUrl": "",
           "imagePosition": "right",
-          "imageAlt": "Hero Image",
+          "imageAlt": "",
           "fontSize": "5xl",
           "fontWeight": "bold",
           "lineHeight": "normal",
-          "textTransform": "uppercase",
-          "letterSpacing": "wide",
-          "textColor": "#ffffff",
+          "textTransform": "none",
+          "letterSpacing": "normal",
+          "textColor": "text.primary",
           "backgroundScheme": "",
           "backgroundImage": "",
           "backgroundSize": "cover",
           "backgroundPosition": "center",
-          "overlayColor": "#000000",
+          "overlayColor": "",
           "overlayOpacity": "40",
-          "gradientFrom": "#667eea",
-          "gradientTo": "#764ba2",
-          "backgroundColor": "#000000",
+          "gradientFrom": "",
+          "gradientTo": "",
+          "backgroundColor": "ui.background",
           "density": "spacious",
           "contentWidth": "wide",
           "contentAlign": "left",
@@ -49655,14 +49356,7 @@ export const registry: CompiledRegistry = {
         "zones": [],
         "metaPath": "src\\puck\\components\\homepage\\Hero\\hero.meta.ts",
         "pageTypes": [
-          "HOMEPAGE",
-          "PRODUCT_PAGE",
-          "COLLECTION_PAGE",
-          "CATEGORY_PAGE",
-          "CART_PAGE",
-          "ORDER_CONFIRMATION_PAGE",
-          "FOOTER",
-          "CUSTOMER_SERVICE_PAGE"
+          "HOMEPAGE"
         ]
       },
       {
@@ -50100,11 +49794,11 @@ export const registry: CompiledRegistry = {
           "lineHeight": "normal",
           "textTransform": "uppercase",
           "letterSpacing": "wide",
-          "textColor": "#ffffff",
-          "inputBackground": "#ffffff",
-          "inputBorder": "#e5e5e5",
-          "buttonBackground": "button.primary.background",
-          "buttonTextColor": "#ffffff",
+          "textColor": "text.inverse",
+          "inputBackground": "ui.background",
+          "inputBorder": "ui.border",
+          "buttonBackground": "ui.background",
+          "buttonTextColor": "text.primary",
           "borderRadius": "md",
           "backgroundScheme": "",
           "backgroundImage": "",
@@ -50114,7 +49808,7 @@ export const registry: CompiledRegistry = {
           "overlayOpacity": "0",
           "gradientFrom": "",
           "gradientTo": "",
-          "backgroundColor": "#000000",
+          "backgroundColor": "brand.primary",
           "density": "comfortable",
           "contentWidth": "wide",
           "contentAlign": "center",
@@ -50125,14 +49819,7 @@ export const registry: CompiledRegistry = {
         "zones": [],
         "metaPath": "src\\puck\\components\\homepage\\Newsletter\\newsletter.meta.ts",
         "pageTypes": [
-          "HOMEPAGE",
-          "PRODUCT_PAGE",
-          "COLLECTION_PAGE",
-          "CATEGORY_PAGE",
-          "CART_PAGE",
-          "ORDER_CONFIRMATION_PAGE",
-          "FOOTER",
-          "CUSTOMER_SERVICE_PAGE"
+          "HOMEPAGE"
         ]
       },
       {
@@ -50277,30 +49964,7 @@ export const registry: CompiledRegistry = {
           "subtitle": "",
           "layout": "2-column",
           "spacing": "md",
-          "banners": [
-            {
-              "id": "1",
-              "title": "New Collection",
-              "subtitle": "Shop the latest styles",
-              "imageUrl": "https://images.unsplash.com/photo-1483985988355-763728e1935b?w=600&h=400&fit=crop",
-              "ctaText": "Shop Now",
-              "ctaLink": "/store",
-              "overlayOpacity": 40,
-              "textColor": "#ffffff",
-              "textPosition": "bottom-left"
-            },
-            {
-              "id": "2",
-              "title": "Best Sellers",
-              "subtitle": "Top-rated products",
-              "imageUrl": "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=600&h=400&fit=crop",
-              "ctaText": "Explore",
-              "ctaLink": "/store",
-              "overlayOpacity": 40,
-              "textColor": "#ffffff",
-              "textPosition": "bottom-left"
-            }
-          ],
+          "banners": [],
           "borderRadius": "md",
           "hoverEffect": "zoom",
           "minHeight": "300px"
@@ -50309,14 +49973,7 @@ export const registry: CompiledRegistry = {
         "zones": [],
         "metaPath": "src\\puck\\components\\homepage\\PromotionalBannerGrid\\promotionalbannergrid.meta.ts",
         "pageTypes": [
-          "HOMEPAGE",
-          "PRODUCT_PAGE",
-          "COLLECTION_PAGE",
-          "CATEGORY_PAGE",
-          "CART_PAGE",
-          "ORDER_CONFIRMATION_PAGE",
-          "FOOTER",
-          "CUSTOMER_SERVICE_PAGE"
+          "HOMEPAGE"
         ]
       },
       {
@@ -50672,14 +50329,14 @@ export const registry: CompiledRegistry = {
           }
         },
         "defaultProps": {
-          "title": "Special Offer",
-          "description": "Get 20% off your first order",
-          "buttonText": "Shop Now",
-          "buttonHref": "#",
-          "backgroundColor": "#111827",
-          "textColor": "#ffffff",
-          "buttonColor": "#ffffff",
-          "buttonTextColor": "#111827",
+          "title": "Promotion",
+          "description": "",
+          "buttonText": "Shop now",
+          "buttonHref": "/store",
+          "backgroundColor": "brand.primary",
+          "textColor": "text.inverse",
+          "buttonColor": "ui.background",
+          "buttonTextColor": "text.primary",
           "borderRadius": "lg",
           "backgroundScheme": "",
           "backgroundImage": "",
@@ -50699,14 +50356,7 @@ export const registry: CompiledRegistry = {
         "zones": [],
         "metaPath": "src\\puck\\components\\homepage\\PromotionCard\\promotioncard.meta.ts",
         "pageTypes": [
-          "HOMEPAGE",
-          "PRODUCT_PAGE",
-          "COLLECTION_PAGE",
-          "CATEGORY_PAGE",
-          "CART_PAGE",
-          "ORDER_CONFIRMATION_PAGE",
-          "FOOTER",
-          "CUSTOMER_SERVICE_PAGE"
+          "HOMEPAGE"
         ]
       },
       {
@@ -51124,42 +50774,13 @@ export const registry: CompiledRegistry = {
           }
         },
         "defaultProps": {
-          "title": "Our Impact",
-          "subtitle": "Trusted by thousands",
+          "title": "Our impact",
+          "subtitle": "",
           "columns": "4",
-          "stats": [
-            {
-              "id": "1",
-              "number": "10K+",
-              "label": "Happy Customers",
-              "icon": "people",
-              "iconColor": "#3b82f6"
-            },
-            {
-              "id": "2",
-              "number": "500+",
-              "label": "Products",
-              "icon": "package",
-              "iconColor": "#3b82f6"
-            },
-            {
-              "id": "3",
-              "number": "50+",
-              "label": "Countries",
-              "icon": "globe",
-              "iconColor": "#3b82f6"
-            },
-            {
-              "id": "4",
-              "number": "99%",
-              "label": "Satisfaction",
-              "icon": "star",
-              "iconColor": "#3b82f6"
-            }
-          ],
-          "backgroundColor": "#ffffff",
-          "textColor": "#000000",
-          "numberColor": "#3b82f6",
+          "stats": [],
+          "backgroundColor": "ui.background",
+          "textColor": "text.primary",
+          "numberColor": "brand.accent",
           "showDividers": true,
           "borderRadius": "md",
           "backgroundScheme": "",
@@ -51180,21 +50801,14 @@ export const registry: CompiledRegistry = {
         "zones": [],
         "metaPath": "src\\puck\\components\\homepage\\StatsSection\\statssection.meta.ts",
         "pageTypes": [
-          "HOMEPAGE",
-          "PRODUCT_PAGE",
-          "COLLECTION_PAGE",
-          "CATEGORY_PAGE",
-          "CART_PAGE",
-          "ORDER_CONFIRMATION_PAGE",
-          "FOOTER",
-          "CUSTOMER_SERVICE_PAGE"
+          "HOMEPAGE"
         ]
       },
       {
         "name": "Testimonials",
         "aliases": [],
         "label": "Testimonials",
-        "description": "A grid or carousel of customer reviews with avatar, name, role, rating, and date. Currently uses hardcoded mock data — wire to a reviews collection when Medusa product reviews land.",
+        "description": "A grid or carousel of customer reviews. The reviews are written in the block (name, role, text, rating, optional avatar and date). A block with no reviews shows an empty state; it never shows reviews the merchant did not write.",
         "category": "homepage",
         "intent": [
           "social-proof",
@@ -51208,7 +50822,11 @@ export const registry: CompiledRegistry = {
         "dataDeps": [],
         "copyFields": [
           "sectionTitle",
-          "sectionSubtitle"
+          "sectionSubtitle",
+          "testimonials[].name",
+          "testimonials[].role",
+          "testimonials[].text",
+          "testimonials[].date"
         ],
         "themeable": [
           "backgroundColor",
@@ -51240,6 +50858,10 @@ export const registry: CompiledRegistry = {
           "showTitle": {
             "type": "boolean",
             "required": true
+          },
+          "testimonials": {
+            "type": "array",
+            "description": "The reviews to show: name, role, text, rating, avatar, date"
           },
           "displayMode": {
             "type": "enum",
@@ -51514,6 +51136,10 @@ export const registry: CompiledRegistry = {
             "type": "boolean",
             "required": true
           },
+          "testimonials": {
+            "type": "array",
+            "description": "The reviews to show: name, role, text, rating, avatar, date"
+          },
           "displayMode": {
             "type": "enum",
             "options": [
@@ -51775,10 +51401,11 @@ export const registry: CompiledRegistry = {
           }
         },
         "defaultProps": {
-          "sectionTitle": "What Our Customers Say",
-          "sectionSubtitle": "Real reviews from real customers",
+          "sectionTitle": "What customers say",
+          "sectionSubtitle": "",
           "showTitle": true,
-          "displayMode": "carousel",
+          "testimonials": [],
+          "displayMode": "grid",
           "layout": "card",
           "columns": 3,
           "columnsTablet": 2,
@@ -51788,9 +51415,9 @@ export const registry: CompiledRegistry = {
           "slidesPerViewTablet": 1,
           "slidesPerViewMobile": 1,
           "spaceBetween": 32,
-          "autoplay": true,
+          "autoplay": false,
           "autoplayDelay": 5000,
-          "loop": true,
+          "loop": false,
           "navigation": true,
           "pagination": true,
           "effect": "slide",
@@ -51799,10 +51426,10 @@ export const registry: CompiledRegistry = {
           "showRole": true,
           "showRating": true,
           "showDate": false,
-          "backgroundColor": "#f9fafb",
-          "textColor": "#000000",
-          "cardBackground": "#ffffff",
-          "accentColor": "#3b82f6",
+          "backgroundColor": "ui.surface",
+          "textColor": "text.primary",
+          "cardBackground": "ui.background",
+          "accentColor": "brand.accent",
           "borderRadius": "lg",
           "backgroundScheme": "",
           "backgroundImage": "",
@@ -51822,26 +51449,18 @@ export const registry: CompiledRegistry = {
         "zones": [],
         "metaPath": "src\\puck\\components\\homepage\\Testimonials\\testimonials.meta.ts",
         "pageTypes": [
-          "HOMEPAGE",
-          "PRODUCT_PAGE",
-          "COLLECTION_PAGE",
-          "CATEGORY_PAGE",
-          "CART_PAGE",
-          "ORDER_CONFIRMATION_PAGE",
-          "FOOTER",
-          "CUSTOMER_SERVICE_PAGE"
+          "HOMEPAGE"
         ]
       },
       {
         "name": "TrustBadges",
         "aliases": [],
         "label": "Trust Badges",
-        "description": "A row or grid of trust-signal badges with emoji icons, titles, and short descriptions (e.g. \"Free Shipping\", \"Secure Checkout\", \"24/7 Support\"). 13 icons available covering common e-commerce trust signals.",
+        "description": "A row or grid of short statements a store can keep, each with an outline icon, a title, a line of text and an optional link (for example \"Secure checkout\", \"Order tracking\", \"Customer support\"). 13 icons available. Promise nothing the store has not set, such as free shipping or a return period.",
         "category": "homepage",
         "intent": [
           "trust",
           "reassurance",
-          "shipping",
           "support",
           "security"
         ],
@@ -51851,7 +51470,8 @@ export const registry: CompiledRegistry = {
           "title",
           "subtitle",
           "badges[].title",
-          "badges[].description"
+          "badges[].description",
+          "badges[].linkText"
         ],
         "themeable": [
           "backgroundColor",
@@ -52258,42 +51878,39 @@ export const registry: CompiledRegistry = {
           }
         },
         "defaultProps": {
-          "title": "Why Shop With Us",
+          "title": "",
           "subtitle": "",
           "layout": "horizontal",
-          "columns": "4",
+          "columns": "3",
           "badges": [
             {
               "id": "1",
-              "icon": "truck",
-              "title": "Free Shipping",
-              "description": "On orders over $50",
-              "iconColor": "#3b82f6"
+              "icon": "lock",
+              "title": "Secure checkout",
+              "description": "Your order is placed over an encrypted connection.",
+              "iconColor": "brand.accent"
             },
             {
               "id": "2",
-              "icon": "shield",
-              "title": "Secure Checkout",
-              "description": "100% secure payment",
-              "iconColor": "#3b82f6"
+              "icon": "package",
+              "title": "Order tracking",
+              "description": "Follow your order from your account or with your order number.",
+              "iconColor": "brand.accent",
+              "link": "/track-order",
+              "linkText": "Track an order"
             },
             {
               "id": "3",
-              "icon": "refresh",
-              "title": "Easy Returns",
-              "description": "30-day return policy",
-              "iconColor": "#3b82f6"
-            },
-            {
-              "id": "4",
-              "icon": "support",
-              "title": "24/7 Support",
-              "description": "Here when you need us",
-              "iconColor": "#3b82f6"
+              "icon": "chat",
+              "title": "Customer support",
+              "description": "Questions about a product or an order? Write to us.",
+              "iconColor": "brand.accent",
+              "link": "/customer-service",
+              "linkText": "Contact us"
             }
           ],
-          "backgroundColor": "#ffffff",
-          "textColor": "#1f2937",
+          "backgroundColor": "ui.background",
+          "textColor": "text.primary",
           "showBorder": true,
           "borderRadius": "none",
           "backgroundScheme": "",
@@ -52314,14 +51931,7 @@ export const registry: CompiledRegistry = {
         "zones": [],
         "metaPath": "src\\puck\\components\\homepage\\TrustBadges\\trustbadges.meta.ts",
         "pageTypes": [
-          "HOMEPAGE",
-          "PRODUCT_PAGE",
-          "COLLECTION_PAGE",
-          "CATEGORY_PAGE",
-          "CART_PAGE",
-          "ORDER_CONFIRMATION_PAGE",
-          "FOOTER",
-          "CUSTOMER_SERVICE_PAGE"
+          "HOMEPAGE"
         ]
       }
     ],
@@ -54484,8 +54094,8 @@ export const registry: CompiledRegistry = {
           "showLabel": false,
           "label": "Account",
           "iconSize": "md",
-          "iconColor": "#000000",
-          "hoverColor": "#3b82f6",
+          "iconColor": "text.primary",
+          "hoverColor": "brand.accent",
           "style": "minimal",
           "linkTo": "/account",
           "signedInLink": "/account",
@@ -54641,11 +54251,11 @@ export const registry: CompiledRegistry = {
           }
         },
         "defaultProps": {
-          "text": "Free shipping on orders over $50",
+          "text": "Welcome to our store",
           "linkText": "",
           "linkUrl": "",
-          "backgroundColor": "#000000",
-          "textColor": "#ffffff",
+          "backgroundColor": "brand.primary",
+          "textColor": "text.inverse",
           "alignment": "center",
           "fontSize": "sm",
           "paddingY": "md"
@@ -54817,10 +54427,10 @@ export const registry: CompiledRegistry = {
           "showBadge": true,
           "badgePosition": "top-right",
           "iconSize": "md",
-          "iconColor": "#000000",
-          "hoverColor": "#3b82f6",
-          "badgeBackgroundColor": "#ef4444",
-          "badgeTextColor": "#ffffff",
+          "iconColor": "text.primary",
+          "hoverColor": "brand.accent",
+          "badgeBackgroundColor": "status.error",
+          "badgeTextColor": "text.inverse",
           "style": "minimal"
         },
         "isContainer": false,
@@ -55068,7 +54678,7 @@ export const registry: CompiledRegistry = {
           "iconSize": "md",
           "gap": "md",
           "alignment": "right",
-          "color": "#111827",
+          "color": "text.primary",
           "cartCount": 0
         },
         "isContainer": false,
@@ -55244,7 +54854,7 @@ export const registry: CompiledRegistry = {
           "text": "My Store",
           "textPosition": "right",
           "textSize": "xl",
-          "textColor": "#000000",
+          "textColor": "text.primary",
           "textWeight": "bold"
         },
         "isContainer": false,
@@ -55584,8 +55194,8 @@ export const registry: CompiledRegistry = {
           "layout": "horizontal",
           "alignment": "center",
           "hoverEffect": "underline",
-          "textColor": "#111827",
-          "hoverColor": "#3b82f6",
+          "textColor": "text.primary",
+          "hoverColor": "brand.accent",
           "fontSize": "base",
           "fontWeight": "medium",
           "showDropdownArrows": true,
@@ -55594,8 +55204,8 @@ export const registry: CompiledRegistry = {
           "subMenuPosition": "right",
           "maxDepth": "3",
           "menuData": [],
-          "dropdownBackground": "#ffffff",
-          "dropdownBorder": "#e5e7eb",
+          "dropdownBackground": "ui.background",
+          "dropdownBorder": "ui.border",
           "dropdownShadow": "lg",
           "dropdownRadius": "md",
           "mobileBreakpoint": 768,
@@ -55998,10 +55608,10 @@ export const registry: CompiledRegistry = {
           "fullWidth": false,
           "maxWidth": "400px",
           "borderRadius": "md",
-          "backgroundColor": "#ffffff",
-          "textColor": "#000000",
-          "borderColor": "#e5e7eb",
-          "focusBorderColor": "#3b82f6",
+          "backgroundColor": "ui.background",
+          "textColor": "text.primary",
+          "borderColor": "ui.border",
+          "focusBorderColor": "brand.accent",
           "showPopularSearches": false,
           "popularSearches": []
         },
@@ -56110,8 +55720,8 @@ export const registry: CompiledRegistry = {
         },
         "defaultProps": {
           "iconSize": "md",
-          "iconColor": "#000000",
-          "hoverColor": "#3b82f6",
+          "iconColor": "text.primary",
+          "hoverColor": "brand.accent",
           "style": "minimal",
           "openSearchOnClick": true
         },
@@ -56231,7 +55841,7 @@ export const registry: CompiledRegistry = {
           "label": "A confirmation email has been sent to",
           "showIcon": true,
           "fontSize": "sm",
-          "color": "#6b7280",
+          "color": "text.muted",
           "alignment": "center"
         },
         "isContainer": false,
@@ -56712,7 +56322,7 @@ export const registry: CompiledRegistry = {
         "defaultProps": {
           "label": "Placed on",
           "fontSize": "sm",
-          "color": "#6b7280",
+          "color": "text.muted",
           "alignment": "center"
         },
         "isContainer": false,
@@ -56959,7 +56569,7 @@ export const registry: CompiledRegistry = {
         "defaultProps": {
           "label": "Order",
           "fontSize": "lg",
-          "color": "#111827",
+          "color": "text.primary",
           "alignment": "center",
           "fontWeight": "semibold"
         },
@@ -57187,7 +56797,7 @@ export const registry: CompiledRegistry = {
         "defaultProps": {
           "label": "Total",
           "fontSize": "xl",
-          "color": "#111827",
+          "color": "text.primary",
           "alignment": "center",
           "fontWeight": "bold"
         },
@@ -57347,7 +56957,7 @@ export const registry: CompiledRegistry = {
         },
         "defaultProps": {
           "size": "xl",
-          "color": "#10b981",
+          "color": "status.success",
           "animate": false,
           "style": "standard"
         },
@@ -57712,9 +57322,6 @@ export const registry: CompiledRegistry = {
         "metaPath": "src\\puck\\components\\product\\AddToCart\\addtocart.meta.ts",
         "pageTypes": [
           "PRODUCT_PAGE",
-          "COLLECTION_PAGE",
-          "CART_PAGE",
-          "ORDER_CONFIRMATION_PAGE",
           "PRODUCT_CARD"
         ]
       },
@@ -57802,11 +57409,7 @@ export const registry: CompiledRegistry = {
         "zones": [],
         "metaPath": "src\\puck\\components\\product\\BundledProductDetail\\bundledproductdetail.meta.ts",
         "pageTypes": [
-          "PRODUCT_PAGE",
-          "COLLECTION_PAGE",
-          "CART_PAGE",
-          "ORDER_CONFIRMATION_PAGE",
-          "PRODUCT_CARD"
+          "PRODUCT_PAGE"
         ]
       },
       {
@@ -57912,12 +57515,6 @@ export const registry: CompiledRegistry = {
               "title": "Material & Care",
               "contentType": "material",
               "customContent": ""
-            },
-            {
-              "id": "shipping",
-              "title": "Shipping & Returns",
-              "contentType": "shipping",
-              "customContent": "<p>Free shipping on orders over $50. Returns accepted within 30 days.</p>"
             }
           ],
           "allowMultiple": false,
@@ -57928,11 +57525,7 @@ export const registry: CompiledRegistry = {
         "zones": [],
         "metaPath": "src\\puck\\components\\product\\ProductAccordion\\productaccordion.meta.ts",
         "pageTypes": [
-          "PRODUCT_PAGE",
-          "COLLECTION_PAGE",
-          "CART_PAGE",
-          "ORDER_CONFIRMATION_PAGE",
-          "PRODUCT_CARD"
+          "PRODUCT_PAGE"
         ]
       },
       {
@@ -58027,11 +57620,7 @@ export const registry: CompiledRegistry = {
         "zones": [],
         "metaPath": "src\\puck\\components\\product\\ProductBreadcrumbs\\productbreadcrumbs.meta.ts",
         "pageTypes": [
-          "PRODUCT_PAGE",
-          "COLLECTION_PAGE",
-          "CART_PAGE",
-          "ORDER_CONFIRMATION_PAGE",
-          "PRODUCT_CARD"
+          "PRODUCT_PAGE"
         ]
       },
       {
@@ -58592,11 +58181,7 @@ export const registry: CompiledRegistry = {
         "zones": [],
         "metaPath": "src\\puck\\components\\product\\ProductCard\\productcard.meta.ts",
         "pageTypes": [
-          "PRODUCT_PAGE",
-          "COLLECTION_PAGE",
-          "CART_PAGE",
-          "ORDER_CONFIRMATION_PAGE",
-          "PRODUCT_CARD"
+          "PRODUCT_PAGE"
         ]
       },
       {
@@ -58781,7 +58366,7 @@ export const registry: CompiledRegistry = {
           "fontSize": "base",
           "fontWeight": "normal",
           "textAlign": "left",
-          "textColor": "#4b5563",
+          "textColor": "text.secondary",
           "lineHeight": "normal",
           "marginTop": "md",
           "marginBottom": "md",
@@ -58792,11 +58377,7 @@ export const registry: CompiledRegistry = {
         "zones": [],
         "metaPath": "src\\puck\\components\\product\\ProductDescription\\productdescription.meta.ts",
         "pageTypes": [
-          "PRODUCT_PAGE",
-          "COLLECTION_PAGE",
-          "CART_PAGE",
-          "ORDER_CONFIRMATION_PAGE",
-          "PRODUCT_CARD"
+          "PRODUCT_PAGE"
         ]
       },
       {
@@ -58920,11 +58501,7 @@ export const registry: CompiledRegistry = {
         "zones": [],
         "metaPath": "src\\puck\\components\\product\\ProductMetadata\\productmetadata.meta.ts",
         "pageTypes": [
-          "PRODUCT_PAGE",
-          "COLLECTION_PAGE",
-          "CART_PAGE",
-          "ORDER_CONFIRMATION_PAGE",
-          "PRODUCT_CARD"
+          "PRODUCT_PAGE"
         ]
       },
       {
@@ -59215,7 +58792,7 @@ export const registry: CompiledRegistry = {
           "showSavingsBadge": true,
           "layout": "horizontal",
           "fontWeight": "semibold",
-          "textColor": "#111827",
+          "textColor": "text.primary",
           "marginTop": "0",
           "marginBottom": "4",
           "paddingX": "0",
@@ -59226,9 +58803,6 @@ export const registry: CompiledRegistry = {
         "metaPath": "src\\puck\\components\\product\\ProductPrice\\productprice.meta.ts",
         "pageTypes": [
           "PRODUCT_PAGE",
-          "COLLECTION_PAGE",
-          "CART_PAGE",
-          "ORDER_CONFIRMATION_PAGE",
           "PRODUCT_CARD"
         ]
       },
@@ -59299,9 +58873,6 @@ export const registry: CompiledRegistry = {
         "metaPath": "src\\puck\\components\\product\\ProductRating\\productrating.meta.ts",
         "pageTypes": [
           "PRODUCT_PAGE",
-          "COLLECTION_PAGE",
-          "CART_PAGE",
-          "ORDER_CONFIRMATION_PAGE",
           "PRODUCT_CARD"
         ]
       },
@@ -59408,11 +58979,7 @@ export const registry: CompiledRegistry = {
         "zones": [],
         "metaPath": "src\\puck\\components\\product\\ProductReviews\\productreviews.meta.ts",
         "pageTypes": [
-          "PRODUCT_PAGE",
-          "COLLECTION_PAGE",
-          "CART_PAGE",
-          "ORDER_CONFIRMATION_PAGE",
-          "PRODUCT_CARD"
+          "PRODUCT_PAGE"
         ]
       },
       {
@@ -59716,7 +59283,7 @@ export const registry: CompiledRegistry = {
           "fontSize": "base",
           "fontWeight": "bold",
           "textAlign": "left",
-          "textColor": "#111827",
+          "textColor": "text.primary",
           "lineHeight": "normal",
           "marginTop": "0",
           "marginBottom": "md",
@@ -59728,9 +59295,6 @@ export const registry: CompiledRegistry = {
         "metaPath": "src\\puck\\components\\product\\ProductTitle\\producttitle.meta.ts",
         "pageTypes": [
           "PRODUCT_PAGE",
-          "COLLECTION_PAGE",
-          "CART_PAGE",
-          "ORDER_CONFIRMATION_PAGE",
           "PRODUCT_CARD"
         ]
       },
@@ -59881,9 +59445,6 @@ export const registry: CompiledRegistry = {
         "metaPath": "src\\puck\\components\\product\\ProductVariantSelector\\productvariantselector.meta.ts",
         "pageTypes": [
           "PRODUCT_PAGE",
-          "COLLECTION_PAGE",
-          "CART_PAGE",
-          "ORDER_CONFIRMATION_PAGE",
           "PRODUCT_CARD"
         ]
       },
@@ -59986,11 +59547,7 @@ export const registry: CompiledRegistry = {
         "zones": [],
         "metaPath": "src\\puck\\components\\product\\quantitypricingtable.meta.ts",
         "pageTypes": [
-          "PRODUCT_PAGE",
-          "COLLECTION_PAGE",
-          "CART_PAGE",
-          "ORDER_CONFIRMATION_PAGE",
-          "PRODUCT_CARD"
+          "PRODUCT_PAGE"
         ]
       },
       {
@@ -60171,11 +59728,7 @@ export const registry: CompiledRegistry = {
         "zones": [],
         "metaPath": "src\\puck\\components\\product\\QuantitySelector\\quantityselector.meta.ts",
         "pageTypes": [
-          "PRODUCT_PAGE",
-          "COLLECTION_PAGE",
-          "CART_PAGE",
-          "ORDER_CONFIRMATION_PAGE",
-          "PRODUCT_CARD"
+          "PRODUCT_PAGE"
         ]
       },
       {
@@ -60549,7 +60102,7 @@ export const registry: CompiledRegistry = {
           "fontSize": "base",
           "fontWeight": "normal",
           "textAlign": "left",
-          "textColor": "#374151",
+          "textColor": "text.secondary",
           "lineHeight": "normal",
           "marginTop": "0",
           "marginBottom": "md",
@@ -60560,11 +60113,7 @@ export const registry: CompiledRegistry = {
         "zones": [],
         "metaPath": "src\\puck\\components\\product\\RecentlyViewedProducts\\recentlyviewedproducts.meta.ts",
         "pageTypes": [
-          "PRODUCT_PAGE",
-          "COLLECTION_PAGE",
-          "CART_PAGE",
-          "ORDER_CONFIRMATION_PAGE",
-          "PRODUCT_CARD"
+          "PRODUCT_PAGE"
         ]
       },
       {
@@ -61024,7 +60573,7 @@ export const registry: CompiledRegistry = {
           "fontSize": "base",
           "fontWeight": "normal",
           "textAlign": "left",
-          "textColor": "#374151",
+          "textColor": "text.secondary",
           "lineHeight": "normal",
           "marginTop": "0",
           "marginBottom": "md",
@@ -61036,10 +60585,8 @@ export const registry: CompiledRegistry = {
         "metaPath": "src\\puck\\components\\product\\RelatedProducts\\relatedproducts.meta.ts",
         "pageTypes": [
           "PRODUCT_PAGE",
-          "COLLECTION_PAGE",
           "CART_PAGE",
-          "ORDER_CONFIRMATION_PAGE",
-          "PRODUCT_CARD"
+          "ORDER_CONFIRMATION_PAGE"
         ]
       },
       {
@@ -61154,9 +60701,6 @@ export const registry: CompiledRegistry = {
         "metaPath": "src\\puck\\components\\product\\StockIndicator\\stockindicator.meta.ts",
         "pageTypes": [
           "PRODUCT_PAGE",
-          "COLLECTION_PAGE",
-          "CART_PAGE",
-          "ORDER_CONFIRMATION_PAGE",
           "PRODUCT_CARD"
         ]
       },
@@ -61285,9 +60829,6 @@ export const registry: CompiledRegistry = {
         "metaPath": "src\\puck\\components\\product\\WishlistButton\\wishlistbutton.meta.ts",
         "pageTypes": [
           "PRODUCT_PAGE",
-          "COLLECTION_PAGE",
-          "CART_PAGE",
-          "ORDER_CONFIRMATION_PAGE",
           "PRODUCT_CARD"
         ]
       }
@@ -61483,7 +61024,7 @@ export const registry: CompiledRegistry = {
           "showImageCounter": true,
           "enableFullscreen": true,
           "imageFit": "cover",
-          "backgroundColor": "#ffffff"
+          "backgroundColor": "ui.background"
         },
         "isContainer": false,
         "zones": [],
@@ -61685,7 +61226,7 @@ export const registry: CompiledRegistry = {
           "autoHeight": false,
           "spacing": 16,
           "imageFit": "cover",
-          "backgroundColor": "#ffffff"
+          "backgroundColor": "ui.background"
         },
         "isContainer": false,
         "zones": [],
@@ -61883,7 +61424,7 @@ export const registry: CompiledRegistry = {
           "spacing": 16,
           "navigationStyle": "minimal",
           "imageFit": "cover",
-          "backgroundColor": "#ffffff"
+          "backgroundColor": "ui.background"
         },
         "isContainer": false,
         "zones": [],
@@ -61997,6 +61538,7 @@ export const registry: CompiledRegistry = {
         "metaPath": "src\\puck\\components\\storefront\\filterbar.meta.ts",
         "pageTypes": [
           "COLLECTION_PAGE",
+          "CATEGORY_PAGE",
           "STORE_PAGE"
         ]
       },
@@ -62142,6 +61684,7 @@ export const registry: CompiledRegistry = {
         "metaPath": "src\\puck\\components\\storefront\\paginationbar.meta.ts",
         "pageTypes": [
           "COLLECTION_PAGE",
+          "CATEGORY_PAGE",
           "STORE_PAGE"
         ]
       }
@@ -62151,7 +61694,7 @@ export const registry: CompiledRegistry = {
         "name": "ContentSlider",
         "aliases": [],
         "label": "Content Slider (Swiper)",
-        "description": "Full-bleed content slider for hero banners, promos, and announcements. Each slide has title/description/button/background. Optional custom HTML per slide. Falls back to 3 mock slides. Uses SwiperBase for shared config.",
+        "description": "Full-bleed content slider for hero banners, promos, and announcements. Each slide has title/description/button/background. Optional custom HTML per slide. Starts without slides. Uses SwiperBase for shared config.",
         "category": "swiper",
         "intent": [
           "hero",
@@ -62173,6 +61716,7 @@ export const registry: CompiledRegistry = {
           "slides.backgroundColor",
           "slides.textColor",
           "slides.buttonColor",
+          "slides.buttonTextColor",
           "overlayColor"
         ],
         "a11yRisk": "medium",
@@ -62512,58 +62056,24 @@ export const registry: CompiledRegistry = {
           }
         },
         "defaultProps": {
-          "slides": [
-            {
-              "title": "Welcome to Our Store",
-              "description": "Discover amazing products and unbeatable deals",
-              "backgroundImage": "https://images.unsplash.com/photo-1441986300917-64674bd600d8",
-              "backgroundColor": "#1e293b",
-              "textColor": "#ffffff",
-              "buttonText": "Shop Now",
-              "buttonLink": "/shop",
-              "buttonColor": "#3b82f6",
-              "htmlContent": ""
-            },
-            {
-              "title": "New Collection",
-              "description": "Fresh styles for the season",
-              "backgroundImage": "https://images.unsplash.com/photo-1483985988355-763728e1935b",
-              "backgroundColor": "#0f172a",
-              "textColor": "#ffffff",
-              "buttonText": "Explore",
-              "buttonLink": "/collection",
-              "buttonColor": "#8b5cf6",
-              "htmlContent": ""
-            },
-            {
-              "title": "Special Offer",
-              "description": "Up to 50% off selected items",
-              "backgroundImage": "https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da",
-              "backgroundColor": "#7c2d12",
-              "textColor": "#ffffff",
-              "buttonText": "Get Deal",
-              "buttonLink": "/sale",
-              "buttonColor": "#ef4444",
-              "htmlContent": ""
-            }
-          ],
+          "slides": [],
           "slideHeight": "lg",
           "contentWidth": "contained",
           "contentPosition": "center",
           "effect": "fade",
           "showNavigation": true,
-          "navigationColor": "#ffffff",
+          "navigationColor": "text.inverse",
           "navigationPosition": "center",
           "showPagination": true,
           "paginationType": "bullets",
-          "paginationColor": "#ffffff",
+          "paginationColor": "text.inverse",
           "enableAutoplay": true,
           "autoplayDelay": 5000,
           "pauseOnHover": true,
           "loop": true,
           "speed": 600,
           "enableOverlay": true,
-          "overlayColor": "#000000",
+          "overlayColor": "ui.overlay",
           "overlayOpacity": 40,
           "marginTop": "0",
           "marginBottom": "4",
@@ -62987,19 +62497,19 @@ export const registry: CompiledRegistry = {
           "thumbnailsPerView": 5,
           "thumbnailSpacing": 12,
           "showNavigation": true,
-          "navigationColor": "#000000",
+          "navigationColor": "text.primary",
           "navigationSize": "md",
           "showPagination": false,
           "paginationType": "bullets",
-          "paginationColor": "#3b82f6",
+          "paginationColor": "brand.accent",
           "enableZoom": true,
           "maxZoomScale": 3,
           "loop": true,
           "spaceBetween": 10,
           "borderRadius": "md",
           "showBorder": true,
-          "borderColor": "#e5e5e5",
-          "backgroundColor": "#f9fafb",
+          "borderColor": "ui.border",
+          "backgroundColor": "ui.background",
           "marginTop": "0",
           "marginBottom": "4",
           "paddingX": "0",
@@ -63021,7 +62531,7 @@ export const registry: CompiledRegistry = {
         "name": "LogoCarousel",
         "aliases": [],
         "label": "Logo Carousel (Swiper)",
-        "description": "Auto-scrolling logo strip. Logo URLs (one per line) parsed from textarea field. Optional grayscale with color-on-hover, free mode for smooth scroll. Falls back to 8 mock logos when input is empty. Uses SwiperBase for shared Swiper config.",
+        "description": "Auto-scrolling logo strip. Logo URLs (one per line) parsed from textarea field. Optional grayscale with color-on-hover, free mode for smooth scroll. Starts without logos. Uses SwiperBase for shared Swiper config.",
         "category": "swiper",
         "intent": [
           "logo",
@@ -63273,6 +62783,7 @@ export const registry: CompiledRegistry = {
           }
         },
         "defaultProps": {
+          "logoUrls": "",
           "logosPerView": 6,
           "logosPerViewTablet": 4,
           "logosPerViewMobile": 2,
@@ -63284,10 +62795,10 @@ export const registry: CompiledRegistry = {
           "grayscale": true,
           "grayscaleHover": true,
           "logoMaxHeight": 60,
-          "backgroundColor": "#ffffff",
+          "backgroundColor": "ui.background",
           "logoBackgroundColor": "transparent",
           "showBorder": false,
-          "borderColor": "#e5e5e5",
+          "borderColor": "ui.border",
           "borderRadius": "none",
           "marginTop": "0",
           "marginBottom": "4",
@@ -63779,7 +63290,7 @@ export const registry: CompiledRegistry = {
           }
         },
         "defaultProps": {
-          "sectionTitle": "Popular Products",
+          "sectionTitle": "Featured products",
           "showTitle": true,
           "productSource": "featured",
           "productIds": "",
@@ -63793,10 +63304,10 @@ export const registry: CompiledRegistry = {
           "effect": "slide",
           "speed": 600,
           "navigation": true,
-          "navigationColor": "#000000",
+          "navigationColor": "text.primary",
           "pagination": true,
           "paginationType": "bullets",
-          "paginationColor": "#3b82f6",
+          "paginationColor": "brand.accent",
           "autoplay": false,
           "autoplayDelay": 3000,
           "pauseOnHover": true,
@@ -63808,8 +63319,8 @@ export const registry: CompiledRegistry = {
           "showProductPrice": true,
           "showAddToCart": true,
           "imageAspectRatio": "square",
-          "backgroundColor": "#ffffff",
-          "cardBackground": "#ffffff",
+          "backgroundColor": "ui.background",
+          "cardBackground": "ui.background",
           "cardBorderRadius": "lg",
           "cardShadow": true,
           "marginTop": "0",
@@ -63833,7 +63344,7 @@ export const registry: CompiledRegistry = {
         "name": "TestimonialCarousel",
         "aliases": [],
         "label": "Testimonial Carousel (Swiper)",
-        "description": "Customer-testimonial carousel with card/quote/minimal layout variants, optional avatars and star ratings. Falls back to 5 mock testimonials when items prop is omitted (Puck canvas preview). 5 lucide StarIcon replaced with inline SVG. Uses SwiperBase for shared Swiper config.",
+        "description": "Customer-testimonial carousel with card/quote/minimal layout variants, optional avatars and star ratings. The testimonials are written in the block, and none ship with it. 5 lucide StarIcon replaced with inline SVG. Uses SwiperBase for shared Swiper config.",
         "category": "swiper",
         "intent": [
           "testimonial",
@@ -63845,7 +63356,11 @@ export const registry: CompiledRegistry = {
         "dataDeps": [
           "items (optional)"
         ],
-        "copyFields": [],
+        "copyFields": [
+          "items.name",
+          "items.role",
+          "items.text"
+        ],
         "themeable": [
           "backgroundColor",
           "cardBackground",
@@ -63997,6 +63512,11 @@ export const registry: CompiledRegistry = {
           "paddingX": {
             "type": "number",
             "required": true
+          },
+          "items": {
+            "type": "array",
+            "required": true,
+            "description": "Testimonials."
           },
           "marginTop": {
             "type": "enum",
@@ -64162,6 +63682,11 @@ export const registry: CompiledRegistry = {
             "type": "number",
             "required": true
           },
+          "items": {
+            "type": "array",
+            "required": true,
+            "description": "Testimonials."
+          },
           "marginTop": {
             "type": "enum",
             "required": true,
@@ -64190,16 +63715,17 @@ export const registry: CompiledRegistry = {
           }
         },
         "defaultProps": {
+          "items": [],
           "layout": "card",
           "cardsPerView": 3,
           "cardsPerViewTablet": 2,
           "cardsPerViewMobile": 1,
           "effect": "slide",
           "showNavigation": true,
-          "navigationColor": "#1f2937",
+          "navigationColor": "text.primary",
           "showPagination": true,
           "paginationType": "bullets",
-          "paginationColor": "#3b82f6",
+          "paginationColor": "brand.accent",
           "enableAutoplay": true,
           "autoplayDelay": 5000,
           "pauseOnHover": true,
@@ -64209,10 +63735,10 @@ export const registry: CompiledRegistry = {
           "showAvatar": true,
           "showRating": true,
           "showRole": true,
-          "backgroundColor": "#f9fafb",
-          "cardBackground": "#ffffff",
-          "textColor": "#1f2937",
-          "accentColor": "#f59e0b",
+          "backgroundColor": "ui.surface",
+          "cardBackground": "ui.background",
+          "textColor": "text.primary",
+          "accentColor": "brand.accent",
           "borderRadius": "lg",
           "cardShadow": "md",
           "marginTop": "0",
@@ -64495,8 +64021,8 @@ export const registry: CompiledRegistry = {
           "editButtonText": "Edit Profile",
           "saveButtonText": "Save Changes",
           "cancelButtonText": "Cancel",
-          "backgroundColor": "#f9fafb",
-          "textColor": "#111827"
+          "backgroundColor": "ui.surface",
+          "textColor": "text.primary"
         },
         "isContainer": false,
         "zones": [],
@@ -64819,9 +64345,9 @@ export const registry: CompiledRegistry = {
           "showAddButton": true,
           "showTypeLabels": true,
           "maxAddresses": 10,
-          "backgroundColor": "#f9fafb",
-          "cardBackgroundColor": "#ffffff",
-          "textColor": "#111827",
+          "backgroundColor": "ui.surface",
+          "cardBackgroundColor": "ui.background",
+          "textColor": "text.primary",
           "addButtonText": "Add New Address",
           "editButtonText": "Edit",
           "deleteButtonText": "Delete",
@@ -64993,8 +64519,8 @@ export const registry: CompiledRegistry = {
           "showImages": true,
           "showItemCount": true,
           "ordersPerPage": 10,
-          "backgroundColor": "#f9fafb",
-          "textColor": "#111827",
+          "backgroundColor": "ui.surface",
+          "textColor": "text.primary",
           "emptyStateText": "No orders found",
           "viewDetailsText": "View Details"
         },
@@ -65165,9 +64691,9 @@ export const registry: CompiledRegistry = {
           "showAddToCart": true,
           "addToCartLabel": "Add to Cart",
           "removeLabel": "Remove",
-          "backgroundColor": "#ffffff",
-          "cardBackgroundColor": "#ffffff",
-          "textColor": "#111827",
+          "backgroundColor": "ui.background",
+          "cardBackgroundColor": "ui.background",
+          "textColor": "text.primary",
           "borderRadius": "8px",
           "padding": "0px",
           "shadow": false
@@ -65513,8 +65039,8 @@ export const registry: CompiledRegistry = {
           "name": "John Doe",
           "size": "md",
           "shape": "circle",
-          "backgroundColor": "#6366f1",
-          "textColor": "#ffffff",
+          "backgroundColor": "brand.primary",
+          "textColor": "text.inverse",
           "showName": false,
           "namePosition": "right",
           "marginTop": "0",
@@ -65684,8 +65210,8 @@ export const registry: CompiledRegistry = {
           "showLabel": false,
           "label": "Account",
           "iconSize": "md",
-          "iconColor": "#000000",
-          "hoverColor": "#3b82f6",
+          "iconColor": "text.primary",
+          "hoverColor": "brand.accent",
           "style": "minimal",
           "linkTo": "/account",
           "signedInLink": "/account",
@@ -66118,8 +65644,8 @@ export const registry: CompiledRegistry = {
           "editButtonText": "Edit Profile",
           "saveButtonText": "Save Changes",
           "cancelButtonText": "Cancel",
-          "backgroundColor": "#f9fafb",
-          "textColor": "#111827"
+          "backgroundColor": "ui.surface",
+          "textColor": "text.primary"
         },
         "isContainer": false,
         "zones": [],
@@ -66374,8 +65900,8 @@ export const registry: CompiledRegistry = {
           "name": "John Doe",
           "size": "md",
           "shape": "circle",
-          "backgroundColor": "#6366f1",
-          "textColor": "#ffffff",
+          "backgroundColor": "brand.primary",
+          "textColor": "text.inverse",
           "showName": false,
           "namePosition": "right",
           "marginTop": "0",
@@ -66545,8 +66071,8 @@ export const registry: CompiledRegistry = {
           "showLabel": false,
           "label": "Account",
           "iconSize": "md",
-          "iconColor": "#000000",
-          "hoverColor": "#3b82f6",
+          "iconColor": "text.primary",
+          "hoverColor": "brand.accent",
           "style": "minimal",
           "linkTo": "/account",
           "signedInLink": "/account",
@@ -66707,8 +66233,8 @@ export const registry: CompiledRegistry = {
           "editButtonText": "Edit Profile",
           "saveButtonText": "Save Changes",
           "cancelButtonText": "Cancel",
-          "backgroundColor": "#f9fafb",
-          "textColor": "#111827"
+          "backgroundColor": "ui.surface",
+          "textColor": "text.primary"
         },
         "isContainer": false,
         "zones": [],
@@ -67193,20 +66719,20 @@ export const registry: CompiledRegistry = {
         "defaultProps": {
           "links": [
             {
-              "text": "Link One",
-              "url": "#"
+              "text": "Store",
+              "url": "/store"
             },
             {
-              "text": "Link Two",
-              "url": "#"
+              "text": "Track your order",
+              "url": "/track-order"
             },
             {
-              "text": "Link Three",
-              "url": "#"
+              "text": "Customer service",
+              "url": "/customer-service"
             }
           ],
-          "color": "#6b7280",
-          "hoverColor": "#111827",
+          "color": "text.muted",
+          "hoverColor": "text.primary",
           "fontSize": "sm",
           "spacing": "md",
           "alignment": "left"
@@ -67494,8 +67020,8 @@ export const registry: CompiledRegistry = {
           "showProductCount": true,
           "showDescription": false,
           "imageAspectRatio": "square",
-          "backgroundColor": "#f9fafb",
-          "textColor": "#000000",
+          "backgroundColor": "ui.surface",
+          "textColor": "text.primary",
           "cardStyle": "shadow",
           "borderRadius": "lg",
           "hoverEffect": "scale",
@@ -67508,14 +67034,7 @@ export const registry: CompiledRegistry = {
         "zones": [],
         "metaPath": "src\\puck\\components\\homepage\\CollectionsGrid\\collectionsgrid.meta.ts",
         "pageTypes": [
-          "HOMEPAGE",
-          "PRODUCT_PAGE",
-          "COLLECTION_PAGE",
-          "CATEGORY_PAGE",
-          "CART_PAGE",
-          "ORDER_CONFIRMATION_PAGE",
-          "FOOTER",
-          "CUSTOMER_SERVICE_PAGE"
+          "HOMEPAGE"
         ]
       },
       {
@@ -67678,7 +67197,7 @@ export const registry: CompiledRegistry = {
           "iconSize": "md",
           "gap": "md",
           "alignment": "right",
-          "color": "#111827",
+          "color": "text.primary",
           "cartCount": 0
         },
         "isContainer": false,
@@ -67934,9 +67453,9 @@ export const registry: CompiledRegistry = {
           "showAddButton": true,
           "showTypeLabels": true,
           "maxAddresses": 10,
-          "backgroundColor": "#f9fafb",
-          "cardBackgroundColor": "#ffffff",
-          "textColor": "#111827",
+          "backgroundColor": "ui.surface",
+          "cardBackgroundColor": "ui.background",
+          "textColor": "text.primary",
           "addButtonText": "Add New Address",
           "editButtonText": "Edit",
           "deleteButtonText": "Delete",
@@ -68359,8 +67878,8 @@ export const registry: CompiledRegistry = {
           "hours": "Mon-Fri: 9:00 AM - 6:00 PM\nSat-Sun: 10:00 AM - 4:00 PM",
           "showIcons": true,
           "layout": "stacked",
-          "textColor": "#6b7280",
-          "iconColor": "#9ca3af",
+          "textColor": "text.muted",
+          "iconColor": "text.muted",
           "fontSize": "sm",
           "gap": "md",
           "marginTop": "0",
@@ -68536,9 +68055,9 @@ export const registry: CompiledRegistry = {
           "showAddButton": true,
           "showTypeLabels": true,
           "maxAddresses": 10,
-          "backgroundColor": "#f9fafb",
-          "cardBackgroundColor": "#ffffff",
-          "textColor": "#111827",
+          "backgroundColor": "ui.surface",
+          "cardBackgroundColor": "ui.background",
+          "textColor": "text.primary",
           "addButtonText": "Add New Address",
           "editButtonText": "Edit",
           "deleteButtonText": "Delete",
@@ -68867,498 +68386,6 @@ export const registry: CompiledRegistry = {
         "pageTypes": [
           "CHECKOUT_PAGE"
         ]
-      },
-      {
-        "name": "TrustBadges",
-        "aliases": [],
-        "label": "Trust Badges",
-        "description": "A row or grid of trust-signal badges with emoji icons, titles, and short descriptions (e.g. \"Free Shipping\", \"Secure Checkout\", \"24/7 Support\"). 13 icons available covering common e-commerce trust signals.",
-        "category": "homepage",
-        "intent": [
-          "trust",
-          "reassurance",
-          "shipping",
-          "support",
-          "security"
-        ],
-        "visualRole": "mid-page",
-        "dataDeps": [],
-        "copyFields": [
-          "title",
-          "subtitle",
-          "badges[].title",
-          "badges[].description"
-        ],
-        "themeable": [
-          "backgroundColor",
-          "textColor",
-          "badges[].iconColor"
-        ],
-        "a11yRisk": "low",
-        "mobileBehavior": "responsive",
-        "searchTags": [
-          "trust",
-          "badges",
-          "icons",
-          "shipping",
-          "security",
-          "support",
-          "reassurance"
-        ],
-        "propSchema": {
-          "title": {
-            "type": "string"
-          },
-          "subtitle": {
-            "type": "string"
-          },
-          "layout": {
-            "type": "enum",
-            "options": [
-              "horizontal",
-              "grid",
-              "stacked"
-            ]
-          },
-          "columns": {
-            "type": "enum",
-            "options": [
-              "2",
-              "3",
-              "4",
-              "5"
-            ]
-          },
-          "alignment": {
-            "type": "enum",
-            "options": [
-              "left",
-              "center",
-              "right"
-            ]
-          },
-          "badges": {
-            "type": "array"
-          },
-          "backgroundColor": {
-            "type": "string"
-          },
-          "textColor": {
-            "type": "string"
-          },
-          "spacing": {
-            "type": "enum",
-            "options": [
-              "compact",
-              "normal",
-              "spacious"
-            ]
-          },
-          "showBorder": {
-            "type": "boolean",
-            "required": true
-          },
-          "borderRadius": {
-            "type": "enum",
-            "options": [
-              "none",
-              "sm",
-              "md",
-              "lg"
-            ]
-          },
-          "backgroundScheme": {
-            "type": "enum",
-            "required": true,
-            "description": "Color scheme.",
-            "options": [
-              "",
-              "light",
-              "dark",
-              "accent",
-              "subtle"
-            ]
-          },
-          "backgroundImage": {
-            "type": "string",
-            "required": true,
-            "description": "Background image URL (token-free)."
-          },
-          "backgroundSize": {
-            "type": "enum",
-            "required": true,
-            "description": "Background size.",
-            "options": [
-              "cover",
-              "contain",
-              "auto"
-            ]
-          },
-          "backgroundPosition": {
-            "type": "enum",
-            "required": true,
-            "description": "Background position.",
-            "options": [
-              "center",
-              "top",
-              "bottom",
-              "left",
-              "right",
-              "top left",
-              "top right",
-              "bottom left",
-              "bottom right"
-            ]
-          },
-          "overlayColor": {
-            "type": "color",
-            "required": true,
-            "description": "Overlay color (hex or theme token)."
-          },
-          "overlayOpacity": {
-            "type": "enum",
-            "required": true,
-            "description": "Overlay opacity.",
-            "options": [
-              "0",
-              "10",
-              "20",
-              "30",
-              "40",
-              "50",
-              "60",
-              "70",
-              "80",
-              "90",
-              "100"
-            ]
-          },
-          "gradientFrom": {
-            "type": "color",
-            "required": true,
-            "description": "Gradient from (hex or theme token)."
-          },
-          "gradientTo": {
-            "type": "color",
-            "required": true,
-            "description": "Gradient to (hex or theme token)."
-          },
-          "density": {
-            "type": "enum",
-            "required": true,
-            "description": "Density.",
-            "options": [
-              "none",
-              "compact",
-              "comfortable",
-              "spacious"
-            ]
-          },
-          "contentWidth": {
-            "type": "enum",
-            "required": true,
-            "description": "Content width.",
-            "options": [
-              "narrow",
-              "standard",
-              "wide",
-              "full"
-            ]
-          },
-          "contentAlign": {
-            "type": "enum",
-            "required": true,
-            "description": "Content align.",
-            "options": [
-              "left",
-              "center",
-              "right"
-            ]
-          },
-          "verticalAlign": {
-            "type": "enum",
-            "required": true,
-            "description": "Vertical align.",
-            "options": [
-              "top",
-              "middle",
-              "bottom"
-            ]
-          },
-          "minHeight": {
-            "type": "enum",
-            "required": true,
-            "description": "Min height.",
-            "options": [
-              "",
-              "sm",
-              "md",
-              "lg",
-              "xl",
-              "screen"
-            ]
-          }
-        },
-        "jsonSchema": {
-          "title": {
-            "type": "string"
-          },
-          "subtitle": {
-            "type": "string"
-          },
-          "layout": {
-            "type": "enum",
-            "options": [
-              "horizontal",
-              "grid",
-              "stacked"
-            ]
-          },
-          "columns": {
-            "type": "enum",
-            "options": [
-              "2",
-              "3",
-              "4",
-              "5"
-            ]
-          },
-          "alignment": {
-            "type": "enum",
-            "options": [
-              "left",
-              "center",
-              "right"
-            ]
-          },
-          "badges": {
-            "type": "array"
-          },
-          "backgroundColor": {
-            "type": "string"
-          },
-          "textColor": {
-            "type": "string"
-          },
-          "spacing": {
-            "type": "enum",
-            "options": [
-              "compact",
-              "normal",
-              "spacious"
-            ]
-          },
-          "showBorder": {
-            "type": "boolean",
-            "required": true
-          },
-          "borderRadius": {
-            "type": "enum",
-            "options": [
-              "none",
-              "sm",
-              "md",
-              "lg"
-            ]
-          },
-          "backgroundScheme": {
-            "type": "enum",
-            "required": true,
-            "description": "Color scheme.",
-            "options": [
-              "",
-              "light",
-              "dark",
-              "accent",
-              "subtle"
-            ]
-          },
-          "backgroundImage": {
-            "type": "string",
-            "required": true,
-            "description": "Background image URL (token-free)."
-          },
-          "backgroundSize": {
-            "type": "enum",
-            "required": true,
-            "description": "Background size.",
-            "options": [
-              "cover",
-              "contain",
-              "auto"
-            ]
-          },
-          "backgroundPosition": {
-            "type": "enum",
-            "required": true,
-            "description": "Background position.",
-            "options": [
-              "center",
-              "top",
-              "bottom",
-              "left",
-              "right",
-              "top left",
-              "top right",
-              "bottom left",
-              "bottom right"
-            ]
-          },
-          "overlayColor": {
-            "type": "color",
-            "required": true,
-            "description": "Overlay color (hex or theme token)."
-          },
-          "overlayOpacity": {
-            "type": "enum",
-            "required": true,
-            "description": "Overlay opacity.",
-            "options": [
-              "0",
-              "10",
-              "20",
-              "30",
-              "40",
-              "50",
-              "60",
-              "70",
-              "80",
-              "90",
-              "100"
-            ]
-          },
-          "gradientFrom": {
-            "type": "color",
-            "required": true,
-            "description": "Gradient from (hex or theme token)."
-          },
-          "gradientTo": {
-            "type": "color",
-            "required": true,
-            "description": "Gradient to (hex or theme token)."
-          },
-          "density": {
-            "type": "enum",
-            "required": true,
-            "description": "Density.",
-            "options": [
-              "none",
-              "compact",
-              "comfortable",
-              "spacious"
-            ]
-          },
-          "contentWidth": {
-            "type": "enum",
-            "required": true,
-            "description": "Content width.",
-            "options": [
-              "narrow",
-              "standard",
-              "wide",
-              "full"
-            ]
-          },
-          "contentAlign": {
-            "type": "enum",
-            "required": true,
-            "description": "Content align.",
-            "options": [
-              "left",
-              "center",
-              "right"
-            ]
-          },
-          "verticalAlign": {
-            "type": "enum",
-            "required": true,
-            "description": "Vertical align.",
-            "options": [
-              "top",
-              "middle",
-              "bottom"
-            ]
-          },
-          "minHeight": {
-            "type": "enum",
-            "required": true,
-            "description": "Min height.",
-            "options": [
-              "",
-              "sm",
-              "md",
-              "lg",
-              "xl",
-              "screen"
-            ]
-          }
-        },
-        "defaultProps": {
-          "title": "Why Shop With Us",
-          "subtitle": "",
-          "layout": "horizontal",
-          "columns": "4",
-          "badges": [
-            {
-              "id": "1",
-              "icon": "truck",
-              "title": "Free Shipping",
-              "description": "On orders over $50",
-              "iconColor": "#3b82f6"
-            },
-            {
-              "id": "2",
-              "icon": "shield",
-              "title": "Secure Checkout",
-              "description": "100% secure payment",
-              "iconColor": "#3b82f6"
-            },
-            {
-              "id": "3",
-              "icon": "refresh",
-              "title": "Easy Returns",
-              "description": "30-day return policy",
-              "iconColor": "#3b82f6"
-            },
-            {
-              "id": "4",
-              "icon": "support",
-              "title": "24/7 Support",
-              "description": "Here when you need us",
-              "iconColor": "#3b82f6"
-            }
-          ],
-          "backgroundColor": "#ffffff",
-          "textColor": "#1f2937",
-          "showBorder": true,
-          "borderRadius": "none",
-          "backgroundScheme": "",
-          "backgroundImage": "",
-          "backgroundSize": "cover",
-          "backgroundPosition": "center",
-          "overlayColor": "",
-          "overlayOpacity": "0",
-          "gradientFrom": "",
-          "gradientTo": "",
-          "density": "comfortable",
-          "contentWidth": "wide",
-          "contentAlign": "center",
-          "verticalAlign": "top",
-          "minHeight": ""
-        },
-        "isContainer": false,
-        "zones": [],
-        "metaPath": "src\\puck\\components\\homepage\\TrustBadges\\trustbadges.meta.ts",
-        "pageTypes": [
-          "HOMEPAGE",
-          "PRODUCT_PAGE",
-          "COLLECTION_PAGE",
-          "CATEGORY_PAGE",
-          "CART_PAGE",
-          "ORDER_CONFIRMATION_PAGE",
-          "FOOTER",
-          "CUSTOMER_SERVICE_PAGE"
-        ]
       }
     ],
     "billing": [
@@ -69521,9 +68548,9 @@ export const registry: CompiledRegistry = {
           "showAddButton": true,
           "showTypeLabels": true,
           "maxAddresses": 10,
-          "backgroundColor": "#f9fafb",
-          "cardBackgroundColor": "#ffffff",
-          "textColor": "#111827",
+          "backgroundColor": "ui.surface",
+          "cardBackgroundColor": "ui.background",
+          "textColor": "text.primary",
           "addButtonText": "Add New Address",
           "editButtonText": "Edit",
           "deleteButtonText": "Delete",
@@ -69697,8 +68724,8 @@ export const registry: CompiledRegistry = {
           "showImages": true,
           "showItemCount": true,
           "ordersPerPage": 10,
-          "backgroundColor": "#f9fafb",
-          "textColor": "#111827",
+          "backgroundColor": "ui.surface",
+          "textColor": "text.primary",
           "emptyStateText": "No orders found",
           "viewDetailsText": "View Details"
         },
@@ -69868,8 +68895,8 @@ export const registry: CompiledRegistry = {
           "showImages": true,
           "showItemCount": true,
           "ordersPerPage": 10,
-          "backgroundColor": "#f9fafb",
-          "textColor": "#111827",
+          "backgroundColor": "ui.surface",
+          "textColor": "text.primary",
           "emptyStateText": "No orders found",
           "viewDetailsText": "View Details"
         },
@@ -70042,9 +69069,9 @@ export const registry: CompiledRegistry = {
           "showAddToCart": true,
           "addToCartLabel": "Add to Cart",
           "removeLabel": "Remove",
-          "backgroundColor": "#ffffff",
-          "cardBackgroundColor": "#ffffff",
-          "textColor": "#111827",
+          "backgroundColor": "ui.background",
+          "cardBackgroundColor": "ui.background",
+          "textColor": "text.primary",
           "borderRadius": "8px",
           "padding": "0px",
           "shadow": false
@@ -70181,9 +69208,6 @@ export const registry: CompiledRegistry = {
         "metaPath": "src\\puck\\components\\product\\WishlistButton\\wishlistbutton.meta.ts",
         "pageTypes": [
           "PRODUCT_PAGE",
-          "COLLECTION_PAGE",
-          "CART_PAGE",
-          "ORDER_CONFIRMATION_PAGE",
           "PRODUCT_CARD"
         ]
       }
@@ -70349,9 +69373,9 @@ export const registry: CompiledRegistry = {
           "showAddToCart": true,
           "addToCartLabel": "Add to Cart",
           "removeLabel": "Remove",
-          "backgroundColor": "#ffffff",
-          "cardBackgroundColor": "#ffffff",
-          "textColor": "#111827",
+          "backgroundColor": "ui.background",
+          "cardBackgroundColor": "ui.background",
+          "textColor": "text.primary",
           "borderRadius": "8px",
           "padding": "0px",
           "shadow": false
@@ -71082,10 +70106,10 @@ export const registry: CompiledRegistry = {
           "showBadge": true,
           "badgePosition": "top-right",
           "iconSize": "md",
-          "iconColor": "#000000",
-          "hoverColor": "#3b82f6",
-          "badgeBackgroundColor": "#ef4444",
-          "badgeTextColor": "#ffffff",
+          "iconColor": "text.primary",
+          "hoverColor": "brand.accent",
+          "badgeBackgroundColor": "status.error",
+          "badgeTextColor": "text.inverse",
           "style": "minimal"
         },
         "isContainer": false,
@@ -71256,7 +70280,7 @@ export const registry: CompiledRegistry = {
           "iconSize": "md",
           "gap": "md",
           "alignment": "right",
-          "color": "#111827",
+          "color": "text.primary",
           "cartCount": 0
         },
         "isContainer": false,
@@ -71524,9 +70548,6 @@ export const registry: CompiledRegistry = {
         "metaPath": "src\\puck\\components\\product\\AddToCart\\addtocart.meta.ts",
         "pageTypes": [
           "PRODUCT_PAGE",
-          "COLLECTION_PAGE",
-          "CART_PAGE",
-          "ORDER_CONFIRMATION_PAGE",
           "PRODUCT_CARD"
         ]
       }
@@ -72779,7 +71800,7 @@ export const registry: CompiledRegistry = {
           "fontSize": "base",
           "fontWeight": "normal",
           "textAlign": "left",
-          "textColor": "#6b7280",
+          "textColor": "text.muted",
           "lineHeight": "relaxed",
           "marginTop": "0",
           "marginBottom": "md",
@@ -73141,7 +72162,7 @@ export const registry: CompiledRegistry = {
           "fontSize": "base",
           "fontWeight": "normal",
           "textAlign": "left",
-          "textColor": "#6b7280",
+          "textColor": "text.muted",
           "lineHeight": "normal",
           "letterSpacing": "normal",
           "textTransform": "none",
@@ -74705,9 +73726,6 @@ export const registry: CompiledRegistry = {
         "metaPath": "src\\puck\\components\\product\\AddToCart\\addtocart.meta.ts",
         "pageTypes": [
           "PRODUCT_PAGE",
-          "COLLECTION_PAGE",
-          "CART_PAGE",
-          "ORDER_CONFIRMATION_PAGE",
           "PRODUCT_CARD"
         ]
       }
@@ -75354,12 +74372,7 @@ export const registry: CompiledRegistry = {
         "isContainer": false,
         "zones": [],
         "metaPath": "src\\puck\\components\\form\\formchoicefield.meta.ts",
-        "pageTypes": [
-          "HOMEPAGE",
-          "PRIVACY_POLICY_PAGE",
-          "TERMS_PAGE",
-          "CUSTOMER_SERVICE_PAGE"
-        ]
+        "pageTypes": []
       },
       {
         "name": "FormContainer",
@@ -75668,12 +74681,7 @@ export const registry: CompiledRegistry = {
           "fields"
         ],
         "metaPath": "src\\puck\\components\\form\\formcontainer.meta.ts",
-        "pageTypes": [
-          "HOMEPAGE",
-          "PRIVACY_POLICY_PAGE",
-          "TERMS_PAGE",
-          "CUSTOMER_SERVICE_PAGE"
-        ]
+        "pageTypes": []
       },
       {
         "name": "FormDivider",
@@ -75790,17 +74798,12 @@ export const registry: CompiledRegistry = {
           "marginTop": "2",
           "marginBottom": "2",
           "borderWidth": "",
-          "borderColor": "#e5e7eb"
+          "borderColor": "ui.border"
         },
         "isContainer": false,
         "zones": [],
         "metaPath": "src\\puck\\components\\form\\formdivider.meta.ts",
-        "pageTypes": [
-          "HOMEPAGE",
-          "PRIVACY_POLICY_PAGE",
-          "TERMS_PAGE",
-          "CUSTOMER_SERVICE_PAGE"
-        ]
+        "pageTypes": []
       },
       {
         "name": "FormEmbed",
@@ -75981,6 +74984,7 @@ export const registry: CompiledRegistry = {
         "metaPath": "src\\puck\\components\\form\\formembed.meta.ts",
         "pageTypes": [
           "HOMEPAGE",
+          "FOOTER",
           "PRIVACY_POLICY_PAGE",
           "TERMS_PAGE",
           "CUSTOMER_SERVICE_PAGE"
@@ -76411,12 +75415,7 @@ export const registry: CompiledRegistry = {
         "isContainer": false,
         "zones": [],
         "metaPath": "src\\puck\\components\\form\\formfield.meta.ts",
-        "pageTypes": [
-          "HOMEPAGE",
-          "PRIVACY_POLICY_PAGE",
-          "TERMS_PAGE",
-          "CUSTOMER_SERVICE_PAGE"
-        ]
+        "pageTypes": []
       },
       {
         "name": "FormHeading",
@@ -76606,12 +75605,7 @@ export const registry: CompiledRegistry = {
         "isContainer": false,
         "zones": [],
         "metaPath": "src\\puck\\components\\form\\formheading.meta.ts",
-        "pageTypes": [
-          "HOMEPAGE",
-          "PRIVACY_POLICY_PAGE",
-          "TERMS_PAGE",
-          "CUSTOMER_SERVICE_PAGE"
-        ]
+        "pageTypes": []
       },
       {
         "name": "FormSelectField",
@@ -77021,12 +76015,7 @@ export const registry: CompiledRegistry = {
         "isContainer": false,
         "zones": [],
         "metaPath": "src\\puck\\components\\form\\formselectfield.meta.ts",
-        "pageTypes": [
-          "HOMEPAGE",
-          "PRIVACY_POLICY_PAGE",
-          "TERMS_PAGE",
-          "CUSTOMER_SERVICE_PAGE"
-        ]
+        "pageTypes": []
       },
       {
         "name": "FormSubmitButton",
@@ -77334,12 +76323,7 @@ export const registry: CompiledRegistry = {
         "isContainer": false,
         "zones": [],
         "metaPath": "src\\puck\\components\\form\\formsubmitbutton.meta.ts",
-        "pageTypes": [
-          "HOMEPAGE",
-          "PRIVACY_POLICY_PAGE",
-          "TERMS_PAGE",
-          "CUSTOMER_SERVICE_PAGE"
-        ]
+        "pageTypes": []
       }
     ],
     "payment": [
@@ -78844,30 +77828,7 @@ export const registry: CompiledRegistry = {
           "subtitle": "",
           "layout": "2-column",
           "spacing": "md",
-          "banners": [
-            {
-              "id": "1",
-              "title": "New Collection",
-              "subtitle": "Shop the latest styles",
-              "imageUrl": "https://images.unsplash.com/photo-1483985988355-763728e1935b?w=600&h=400&fit=crop",
-              "ctaText": "Shop Now",
-              "ctaLink": "/store",
-              "overlayOpacity": 40,
-              "textColor": "#ffffff",
-              "textPosition": "bottom-left"
-            },
-            {
-              "id": "2",
-              "title": "Best Sellers",
-              "subtitle": "Top-rated products",
-              "imageUrl": "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=600&h=400&fit=crop",
-              "ctaText": "Explore",
-              "ctaLink": "/store",
-              "overlayOpacity": 40,
-              "textColor": "#ffffff",
-              "textPosition": "bottom-left"
-            }
-          ],
+          "banners": [],
           "borderRadius": "md",
           "hoverEffect": "zoom",
           "minHeight": "300px"
@@ -78876,14 +77837,7 @@ export const registry: CompiledRegistry = {
         "zones": [],
         "metaPath": "src\\puck\\components\\homepage\\PromotionalBannerGrid\\promotionalbannergrid.meta.ts",
         "pageTypes": [
-          "HOMEPAGE",
-          "PRODUCT_PAGE",
-          "COLLECTION_PAGE",
-          "CATEGORY_PAGE",
-          "CART_PAGE",
-          "ORDER_CONFIRMATION_PAGE",
-          "FOOTER",
-          "CUSTOMER_SERVICE_PAGE"
+          "HOMEPAGE"
         ]
       },
       {
@@ -79143,9 +78097,6 @@ export const registry: CompiledRegistry = {
         "metaPath": "src\\puck\\components\\product\\AddToCart\\addtocart.meta.ts",
         "pageTypes": [
           "PRODUCT_PAGE",
-          "COLLECTION_PAGE",
-          "CART_PAGE",
-          "ORDER_CONFIRMATION_PAGE",
           "PRODUCT_CARD"
         ]
       }
@@ -80356,7 +79307,7 @@ export const registry: CompiledRegistry = {
         "name": "TestimonialCarousel",
         "aliases": [],
         "label": "Testimonial Carousel (Swiper)",
-        "description": "Customer-testimonial carousel with card/quote/minimal layout variants, optional avatars and star ratings. Falls back to 5 mock testimonials when items prop is omitted (Puck canvas preview). 5 lucide StarIcon replaced with inline SVG. Uses SwiperBase for shared Swiper config.",
+        "description": "Customer-testimonial carousel with card/quote/minimal layout variants, optional avatars and star ratings. The testimonials are written in the block, and none ship with it. 5 lucide StarIcon replaced with inline SVG. Uses SwiperBase for shared Swiper config.",
         "category": "swiper",
         "intent": [
           "testimonial",
@@ -80368,7 +79319,11 @@ export const registry: CompiledRegistry = {
         "dataDeps": [
           "items (optional)"
         ],
-        "copyFields": [],
+        "copyFields": [
+          "items.name",
+          "items.role",
+          "items.text"
+        ],
         "themeable": [
           "backgroundColor",
           "cardBackground",
@@ -80520,6 +79475,11 @@ export const registry: CompiledRegistry = {
           "paddingX": {
             "type": "number",
             "required": true
+          },
+          "items": {
+            "type": "array",
+            "required": true,
+            "description": "Testimonials."
           },
           "marginTop": {
             "type": "enum",
@@ -80685,6 +79645,11 @@ export const registry: CompiledRegistry = {
             "type": "number",
             "required": true
           },
+          "items": {
+            "type": "array",
+            "required": true,
+            "description": "Testimonials."
+          },
           "marginTop": {
             "type": "enum",
             "required": true,
@@ -80713,16 +79678,17 @@ export const registry: CompiledRegistry = {
           }
         },
         "defaultProps": {
+          "items": [],
           "layout": "card",
           "cardsPerView": 3,
           "cardsPerViewTablet": 2,
           "cardsPerViewMobile": 1,
           "effect": "slide",
           "showNavigation": true,
-          "navigationColor": "#1f2937",
+          "navigationColor": "text.primary",
           "showPagination": true,
           "paginationType": "bullets",
-          "paginationColor": "#3b82f6",
+          "paginationColor": "brand.accent",
           "enableAutoplay": true,
           "autoplayDelay": 5000,
           "pauseOnHover": true,
@@ -80732,10 +79698,10 @@ export const registry: CompiledRegistry = {
           "showAvatar": true,
           "showRating": true,
           "showRole": true,
-          "backgroundColor": "#f9fafb",
-          "cardBackground": "#ffffff",
-          "textColor": "#1f2937",
-          "accentColor": "#f59e0b",
+          "backgroundColor": "ui.surface",
+          "cardBackground": "ui.background",
+          "textColor": "text.primary",
+          "accentColor": "brand.accent",
           "borderRadius": "lg",
           "cardShadow": "md",
           "marginTop": "0",
@@ -80986,8 +79952,8 @@ export const registry: CompiledRegistry = {
           "showLabel": false,
           "label": "Account",
           "iconSize": "md",
-          "iconColor": "#000000",
-          "hoverColor": "#3b82f6",
+          "iconColor": "text.primary",
+          "hoverColor": "brand.accent",
           "style": "minimal",
           "linkTo": "/account",
           "signedInLink": "/account",
@@ -81448,13 +80414,13 @@ export const registry: CompiledRegistry = {
           "separator": "/",
           "showHome": true,
           "homeText": "Home",
-          "activeColor": "#000000",
-          "hoverColor": "#333333",
+          "activeColor": "text.primary",
+          "hoverColor": "text.primary",
           "className": "",
           "fontSize": "sm",
           "fontWeight": "normal",
           "textAlign": "left",
-          "textColor": "#666666",
+          "textColor": "text.muted",
           "lineHeight": "normal",
           "marginTop": "0",
           "marginBottom": "md",
@@ -81949,13 +80915,13 @@ export const registry: CompiledRegistry = {
           "separator": "/",
           "showHome": true,
           "homeText": "Home",
-          "activeColor": "#000000",
-          "hoverColor": "#333333",
+          "activeColor": "text.primary",
+          "hoverColor": "text.primary",
           "className": "",
           "fontSize": "sm",
           "fontWeight": "normal",
           "textAlign": "left",
-          "textColor": "#666666",
+          "textColor": "text.muted",
           "lineHeight": "normal",
           "marginTop": "0",
           "marginBottom": "md",
@@ -82556,7 +81522,7 @@ export const registry: CompiledRegistry = {
           "text": "My Store",
           "textPosition": "right",
           "textSize": "xl",
-          "textColor": "#000000",
+          "textColor": "text.primary",
           "textWeight": "bold"
         },
         "isContainer": false,
@@ -82896,8 +81862,8 @@ export const registry: CompiledRegistry = {
           "layout": "horizontal",
           "alignment": "center",
           "hoverEffect": "underline",
-          "textColor": "#111827",
-          "hoverColor": "#3b82f6",
+          "textColor": "text.primary",
+          "hoverColor": "brand.accent",
           "fontSize": "base",
           "fontWeight": "medium",
           "showDropdownArrows": true,
@@ -82906,8 +81872,8 @@ export const registry: CompiledRegistry = {
           "subMenuPosition": "right",
           "maxDepth": "3",
           "menuData": [],
-          "dropdownBackground": "#ffffff",
-          "dropdownBorder": "#e5e7eb",
+          "dropdownBackground": "ui.background",
+          "dropdownBorder": "ui.border",
           "dropdownShadow": "lg",
           "dropdownRadius": "md",
           "mobileBreakpoint": 768,
@@ -83013,11 +81979,7 @@ export const registry: CompiledRegistry = {
         "zones": [],
         "metaPath": "src\\puck\\components\\product\\ProductBreadcrumbs\\productbreadcrumbs.meta.ts",
         "pageTypes": [
-          "PRODUCT_PAGE",
-          "COLLECTION_PAGE",
-          "CART_PAGE",
-          "ORDER_CONFIRMATION_PAGE",
-          "PRODUCT_CARD"
+          "PRODUCT_PAGE"
         ]
       }
     ],
@@ -83376,13 +82338,13 @@ export const registry: CompiledRegistry = {
           "separator": "/",
           "showHome": true,
           "homeText": "Home",
-          "activeColor": "#000000",
-          "hoverColor": "#333333",
+          "activeColor": "text.primary",
+          "hoverColor": "text.primary",
           "className": "",
           "fontSize": "sm",
           "fontWeight": "normal",
           "textAlign": "left",
-          "textColor": "#666666",
+          "textColor": "text.muted",
           "lineHeight": "normal",
           "marginTop": "0",
           "marginBottom": "md",
@@ -83877,13 +82839,13 @@ export const registry: CompiledRegistry = {
           "separator": "/",
           "showHome": true,
           "homeText": "Home",
-          "activeColor": "#000000",
-          "hoverColor": "#333333",
+          "activeColor": "text.primary",
+          "hoverColor": "text.primary",
           "className": "",
           "fontSize": "sm",
           "fontWeight": "normal",
           "textAlign": "left",
-          "textColor": "#666666",
+          "textColor": "text.muted",
           "lineHeight": "normal",
           "marginTop": "0",
           "marginBottom": "md",
@@ -83991,11 +82953,7 @@ export const registry: CompiledRegistry = {
         "zones": [],
         "metaPath": "src\\puck\\components\\product\\ProductBreadcrumbs\\productbreadcrumbs.meta.ts",
         "pageTypes": [
-          "PRODUCT_PAGE",
-          "COLLECTION_PAGE",
-          "CART_PAGE",
-          "ORDER_CONFIRMATION_PAGE",
-          "PRODUCT_CARD"
+          "PRODUCT_PAGE"
         ]
       }
     ],
@@ -84354,13 +83312,13 @@ export const registry: CompiledRegistry = {
           "separator": "/",
           "showHome": true,
           "homeText": "Home",
-          "activeColor": "#000000",
-          "hoverColor": "#333333",
+          "activeColor": "text.primary",
+          "hoverColor": "text.primary",
           "className": "",
           "fontSize": "sm",
           "fontWeight": "normal",
           "textAlign": "left",
-          "textColor": "#666666",
+          "textColor": "text.muted",
           "lineHeight": "normal",
           "marginTop": "0",
           "marginBottom": "md",
@@ -84783,7 +83741,7 @@ export const registry: CompiledRegistry = {
           "fontSize": "base",
           "fontWeight": "normal",
           "textAlign": "left",
-          "textColor": "#6b7280",
+          "textColor": "text.muted",
           "lineHeight": "relaxed",
           "marginTop": "0",
           "marginBottom": "md",
@@ -85019,7 +83977,7 @@ export const registry: CompiledRegistry = {
           "fontSize": "base",
           "fontWeight": "normal",
           "textAlign": "left",
-          "textColor": "#6b7280",
+          "textColor": "text.muted",
           "lineHeight": "normal",
           "letterSpacing": "normal",
           "textTransform": "none",
@@ -85217,7 +84175,7 @@ export const registry: CompiledRegistry = {
           "fontSize": "base",
           "fontWeight": "normal",
           "textAlign": "left",
-          "textColor": "#4b5563",
+          "textColor": "text.secondary",
           "lineHeight": "normal",
           "marginTop": "md",
           "marginBottom": "md",
@@ -85228,11 +84186,7 @@ export const registry: CompiledRegistry = {
         "zones": [],
         "metaPath": "src\\puck\\components\\product\\ProductDescription\\productdescription.meta.ts",
         "pageTypes": [
-          "PRODUCT_PAGE",
-          "COLLECTION_PAGE",
-          "CART_PAGE",
-          "ORDER_CONFIRMATION_PAGE",
-          "PRODUCT_CARD"
+          "PRODUCT_PAGE"
         ]
       }
     ],
@@ -85642,7 +84596,7 @@ export const registry: CompiledRegistry = {
           "fontSize": "base",
           "fontWeight": "normal",
           "textAlign": "left",
-          "textColor": "#6b7280",
+          "textColor": "text.muted",
           "lineHeight": "relaxed",
           "marginTop": "0",
           "marginBottom": "md",
@@ -86065,7 +85019,7 @@ export const registry: CompiledRegistry = {
           "fontSize": "base",
           "fontWeight": "normal",
           "textAlign": "left",
-          "textColor": "#6b7280",
+          "textColor": "text.muted",
           "lineHeight": "relaxed",
           "marginTop": "0",
           "marginBottom": "md",
@@ -86488,7 +85442,7 @@ export const registry: CompiledRegistry = {
           "fontSize": "base",
           "fontWeight": "normal",
           "textAlign": "left",
-          "textColor": "#6b7280",
+          "textColor": "text.muted",
           "lineHeight": "relaxed",
           "marginTop": "0",
           "marginBottom": "md",
@@ -86975,8 +85929,8 @@ export const registry: CompiledRegistry = {
           "showCategoryName": true,
           "showProductCount": true,
           "imageAspectRatio": "square",
-          "backgroundColor": "#f9fafb",
-          "textColor": "#000000",
+          "backgroundColor": "ui.surface",
+          "textColor": "text.primary",
           "cardStyle": "shadow",
           "borderRadius": "lg",
           "hoverEffect": "scale",
@@ -86989,14 +85943,7 @@ export const registry: CompiledRegistry = {
         "zones": [],
         "metaPath": "src\\puck\\components\\homepage\\CategoriesGrid\\categoriesgrid.meta.ts",
         "pageTypes": [
-          "HOMEPAGE",
-          "PRODUCT_PAGE",
-          "COLLECTION_PAGE",
-          "CATEGORY_PAGE",
-          "CART_PAGE",
-          "ORDER_CONFIRMATION_PAGE",
-          "FOOTER",
-          "CUSTOMER_SERVICE_PAGE"
+          "HOMEPAGE"
         ]
       },
       {
@@ -87275,8 +86222,8 @@ export const registry: CompiledRegistry = {
           "showProductCount": true,
           "showDescription": false,
           "imageAspectRatio": "square",
-          "backgroundColor": "#f9fafb",
-          "textColor": "#000000",
+          "backgroundColor": "ui.surface",
+          "textColor": "text.primary",
           "cardStyle": "shadow",
           "borderRadius": "lg",
           "hoverEffect": "scale",
@@ -87289,14 +86236,7 @@ export const registry: CompiledRegistry = {
         "zones": [],
         "metaPath": "src\\puck\\components\\homepage\\CollectionsGrid\\collectionsgrid.meta.ts",
         "pageTypes": [
-          "HOMEPAGE",
-          "PRODUCT_PAGE",
-          "COLLECTION_PAGE",
-          "CATEGORY_PAGE",
-          "CART_PAGE",
-          "ORDER_CONFIRMATION_PAGE",
-          "FOOTER",
-          "CUSTOMER_SERVICE_PAGE"
+          "HOMEPAGE"
         ]
       },
       {
@@ -87401,6 +86341,7 @@ export const registry: CompiledRegistry = {
         "metaPath": "src\\puck\\components\\storefront\\filterbar.meta.ts",
         "pageTypes": [
           "COLLECTION_PAGE",
+          "CATEGORY_PAGE",
           "STORE_PAGE"
         ]
       },
@@ -87546,6 +86487,7 @@ export const registry: CompiledRegistry = {
         "metaPath": "src\\puck\\components\\storefront\\paginationbar.meta.ts",
         "pageTypes": [
           "COLLECTION_PAGE",
+          "CATEGORY_PAGE",
           "STORE_PAGE"
         ]
       }
@@ -88043,13 +86985,13 @@ export const registry: CompiledRegistry = {
           "showTitle": true,
           "showDescription": true,
           "style": "standard",
-          "backgroundColor": "#111827",
-          "textColor": "#ffffff",
+          "backgroundColor": "brand.primary",
+          "textColor": "text.inverse",
           "backgroundScheme": "",
           "backgroundImage": "",
           "backgroundSize": "cover",
           "backgroundPosition": "center",
-          "overlayColor": "#000000",
+          "overlayColor": "ui.overlay",
           "overlayOpacity": "40",
           "gradientFrom": "",
           "gradientTo": "",
@@ -88342,13 +87284,13 @@ export const registry: CompiledRegistry = {
           "showTitle": true,
           "showDescription": true,
           "style": "standard",
-          "backgroundColor": "#111827",
-          "textColor": "#ffffff",
+          "backgroundColor": "brand.primary",
+          "textColor": "text.inverse",
           "backgroundScheme": "",
           "backgroundImage": "",
           "backgroundSize": "cover",
           "backgroundPosition": "center",
-          "overlayColor": "#000000",
+          "overlayColor": "ui.overlay",
           "overlayOpacity": "30",
           "gradientFrom": "",
           "gradientTo": "",
@@ -88851,34 +87793,34 @@ export const registry: CompiledRegistry = {
           }
         },
         "defaultProps": {
-          "title": "Welcome to Our Store",
-          "subtitle": "Discover Amazing Products",
-          "description": "Shop the latest trends and exclusive deals on premium products.",
+          "title": "Welcome to our store",
+          "subtitle": "Browse our products",
+          "description": "",
           "showPrimaryButton": true,
-          "primaryButtonText": "Shop Now",
-          "primaryButtonLink": "/products",
-          "showSecondaryButton": true,
-          "secondaryButtonText": "Learn More",
-          "secondaryButtonLink": "/about",
+          "primaryButtonText": "Shop all products",
+          "primaryButtonLink": "/store",
+          "showSecondaryButton": false,
+          "secondaryButtonText": "Contact us",
+          "secondaryButtonLink": "/customer-service",
           "showImage": true,
-          "imageUrl": "https://via.placeholder.com/1200x600?text=Hero+Image",
+          "imageUrl": "",
           "imagePosition": "right",
-          "imageAlt": "Hero Image",
+          "imageAlt": "",
           "fontSize": "5xl",
           "fontWeight": "bold",
           "lineHeight": "normal",
-          "textTransform": "uppercase",
-          "letterSpacing": "wide",
-          "textColor": "#ffffff",
+          "textTransform": "none",
+          "letterSpacing": "normal",
+          "textColor": "text.primary",
           "backgroundScheme": "",
           "backgroundImage": "",
           "backgroundSize": "cover",
           "backgroundPosition": "center",
-          "overlayColor": "#000000",
+          "overlayColor": "",
           "overlayOpacity": "40",
-          "gradientFrom": "#667eea",
-          "gradientTo": "#764ba2",
-          "backgroundColor": "#000000",
+          "gradientFrom": "",
+          "gradientTo": "",
+          "backgroundColor": "ui.background",
           "density": "spacious",
           "contentWidth": "wide",
           "contentAlign": "left",
@@ -88889,14 +87831,7 @@ export const registry: CompiledRegistry = {
         "zones": [],
         "metaPath": "src\\puck\\components\\homepage\\Hero\\hero.meta.ts",
         "pageTypes": [
-          "HOMEPAGE",
-          "PRODUCT_PAGE",
-          "COLLECTION_PAGE",
-          "CATEGORY_PAGE",
-          "CART_PAGE",
-          "ORDER_CONFIRMATION_PAGE",
-          "FOOTER",
-          "CUSTOMER_SERVICE_PAGE"
+          "HOMEPAGE"
         ]
       },
       {
@@ -89252,14 +88187,14 @@ export const registry: CompiledRegistry = {
           }
         },
         "defaultProps": {
-          "title": "Special Offer",
-          "description": "Get 20% off your first order",
-          "buttonText": "Shop Now",
-          "buttonHref": "#",
-          "backgroundColor": "#111827",
-          "textColor": "#ffffff",
-          "buttonColor": "#ffffff",
-          "buttonTextColor": "#111827",
+          "title": "Promotion",
+          "description": "",
+          "buttonText": "Shop now",
+          "buttonHref": "/store",
+          "backgroundColor": "brand.primary",
+          "textColor": "text.inverse",
+          "buttonColor": "ui.background",
+          "buttonTextColor": "text.primary",
           "borderRadius": "lg",
           "backgroundScheme": "",
           "backgroundImage": "",
@@ -89279,14 +88214,7 @@ export const registry: CompiledRegistry = {
         "zones": [],
         "metaPath": "src\\puck\\components\\homepage\\PromotionCard\\promotioncard.meta.ts",
         "pageTypes": [
-          "HOMEPAGE",
-          "PRODUCT_PAGE",
-          "COLLECTION_PAGE",
-          "CATEGORY_PAGE",
-          "CART_PAGE",
-          "ORDER_CONFIRMATION_PAGE",
-          "FOOTER",
-          "CUSTOMER_SERVICE_PAGE"
+          "HOMEPAGE"
         ]
       },
       {
@@ -89430,11 +88358,11 @@ export const registry: CompiledRegistry = {
           }
         },
         "defaultProps": {
-          "text": "Free shipping on orders over $50",
+          "text": "Welcome to our store",
           "linkText": "",
           "linkUrl": "",
-          "backgroundColor": "#000000",
-          "textColor": "#ffffff",
+          "backgroundColor": "brand.primary",
+          "textColor": "text.inverse",
           "alignment": "center",
           "fontSize": "sm",
           "paddingY": "md"
@@ -89725,13 +88653,13 @@ export const registry: CompiledRegistry = {
           "showTitle": true,
           "showDescription": true,
           "style": "standard",
-          "backgroundColor": "#111827",
-          "textColor": "#ffffff",
+          "backgroundColor": "brand.primary",
+          "textColor": "text.inverse",
           "backgroundScheme": "",
           "backgroundImage": "",
           "backgroundSize": "cover",
           "backgroundPosition": "center",
-          "overlayColor": "#000000",
+          "overlayColor": "ui.overlay",
           "overlayOpacity": "40",
           "gradientFrom": "",
           "gradientTo": "",
@@ -90024,13 +88952,13 @@ export const registry: CompiledRegistry = {
           "showTitle": true,
           "showDescription": true,
           "style": "standard",
-          "backgroundColor": "#111827",
-          "textColor": "#ffffff",
+          "backgroundColor": "brand.primary",
+          "textColor": "text.inverse",
           "backgroundScheme": "",
           "backgroundImage": "",
           "backgroundSize": "cover",
           "backgroundPosition": "center",
-          "overlayColor": "#000000",
+          "overlayColor": "ui.overlay",
           "overlayOpacity": "30",
           "gradientFrom": "",
           "gradientTo": "",
@@ -90533,34 +89461,34 @@ export const registry: CompiledRegistry = {
           }
         },
         "defaultProps": {
-          "title": "Welcome to Our Store",
-          "subtitle": "Discover Amazing Products",
-          "description": "Shop the latest trends and exclusive deals on premium products.",
+          "title": "Welcome to our store",
+          "subtitle": "Browse our products",
+          "description": "",
           "showPrimaryButton": true,
-          "primaryButtonText": "Shop Now",
-          "primaryButtonLink": "/products",
-          "showSecondaryButton": true,
-          "secondaryButtonText": "Learn More",
-          "secondaryButtonLink": "/about",
+          "primaryButtonText": "Shop all products",
+          "primaryButtonLink": "/store",
+          "showSecondaryButton": false,
+          "secondaryButtonText": "Contact us",
+          "secondaryButtonLink": "/customer-service",
           "showImage": true,
-          "imageUrl": "https://via.placeholder.com/1200x600?text=Hero+Image",
+          "imageUrl": "",
           "imagePosition": "right",
-          "imageAlt": "Hero Image",
+          "imageAlt": "",
           "fontSize": "5xl",
           "fontWeight": "bold",
           "lineHeight": "normal",
-          "textTransform": "uppercase",
-          "letterSpacing": "wide",
-          "textColor": "#ffffff",
+          "textTransform": "none",
+          "letterSpacing": "normal",
+          "textColor": "text.primary",
           "backgroundScheme": "",
           "backgroundImage": "",
           "backgroundSize": "cover",
           "backgroundPosition": "center",
-          "overlayColor": "#000000",
+          "overlayColor": "",
           "overlayOpacity": "40",
-          "gradientFrom": "#667eea",
-          "gradientTo": "#764ba2",
-          "backgroundColor": "#000000",
+          "gradientFrom": "",
+          "gradientTo": "",
+          "backgroundColor": "ui.background",
           "density": "spacious",
           "contentWidth": "wide",
           "contentAlign": "left",
@@ -90571,14 +89499,7 @@ export const registry: CompiledRegistry = {
         "zones": [],
         "metaPath": "src\\puck\\components\\homepage\\Hero\\hero.meta.ts",
         "pageTypes": [
-          "HOMEPAGE",
-          "PRODUCT_PAGE",
-          "COLLECTION_PAGE",
-          "CATEGORY_PAGE",
-          "CART_PAGE",
-          "ORDER_CONFIRMATION_PAGE",
-          "FOOTER",
-          "CUSTOMER_SERVICE_PAGE"
+          "HOMEPAGE"
         ]
       }
     ],
@@ -90965,13 +89886,13 @@ export const registry: CompiledRegistry = {
           "showProductCount": true,
           "showUpdatedDate": false,
           "layout": "horizontal",
-          "iconColor": "#999999",
+          "iconColor": "text.muted",
           "spacing": "1rem",
           "className": "",
           "fontSize": "sm",
           "fontWeight": "normal",
           "textAlign": "left",
-          "textColor": "#666666",
+          "textColor": "text.muted",
           "lineHeight": "normal",
           "marginTop": "0",
           "marginBottom": "4",
@@ -91213,11 +90134,7 @@ export const registry: CompiledRegistry = {
         "zones": [],
         "metaPath": "src\\puck\\components\\product\\ProductMetadata\\productmetadata.meta.ts",
         "pageTypes": [
-          "PRODUCT_PAGE",
-          "COLLECTION_PAGE",
-          "CART_PAGE",
-          "ORDER_CONFIRMATION_PAGE",
-          "PRODUCT_CARD"
+          "PRODUCT_PAGE"
         ]
       }
     ],
@@ -91604,13 +90521,13 @@ export const registry: CompiledRegistry = {
           "showProductCount": true,
           "showUpdatedDate": false,
           "layout": "horizontal",
-          "iconColor": "#999999",
+          "iconColor": "text.muted",
           "spacing": "1rem",
           "className": "",
           "fontSize": "sm",
           "fontWeight": "normal",
           "textAlign": "left",
-          "textColor": "#666666",
+          "textColor": "text.muted",
           "lineHeight": "normal",
           "marginTop": "0",
           "marginBottom": "4",
@@ -92243,13 +91160,13 @@ export const registry: CompiledRegistry = {
           "showProductCount": true,
           "showUpdatedDate": false,
           "layout": "horizontal",
-          "iconColor": "#999999",
+          "iconColor": "text.muted",
           "spacing": "1rem",
           "className": "",
           "fontSize": "sm",
           "fontWeight": "normal",
           "textAlign": "left",
-          "textColor": "#666666",
+          "textColor": "text.muted",
           "lineHeight": "normal",
           "marginTop": "0",
           "marginBottom": "4",
@@ -92649,13 +91566,13 @@ export const registry: CompiledRegistry = {
           "showProductCount": true,
           "showUpdatedDate": false,
           "layout": "horizontal",
-          "iconColor": "#999999",
+          "iconColor": "text.muted",
           "spacing": "1rem",
           "className": "",
           "fontSize": "sm",
           "fontWeight": "normal",
           "textAlign": "left",
-          "textColor": "#666666",
+          "textColor": "text.muted",
           "lineHeight": "normal",
           "marginTop": "0",
           "marginBottom": "4",
@@ -93055,13 +91972,13 @@ export const registry: CompiledRegistry = {
           "showProductCount": true,
           "showUpdatedDate": false,
           "layout": "horizontal",
-          "iconColor": "#999999",
+          "iconColor": "text.muted",
           "spacing": "1rem",
           "className": "",
           "fontSize": "sm",
           "fontWeight": "normal",
           "textAlign": "left",
-          "textColor": "#666666",
+          "textColor": "text.muted",
           "lineHeight": "normal",
           "marginTop": "0",
           "marginBottom": "4",
@@ -93480,7 +92397,7 @@ export const registry: CompiledRegistry = {
           "fontSize": "2xl",
           "fontWeight": "bold",
           "textAlign": "left",
-          "textColor": "#000000",
+          "textColor": "text.primary",
           "lineHeight": "normal",
           "marginTop": "0",
           "marginBottom": "sm",
@@ -93716,7 +92633,7 @@ export const registry: CompiledRegistry = {
           "fontSize": "3xl",
           "fontWeight": "bold",
           "textAlign": "left",
-          "textColor": "#111827",
+          "textColor": "text.primary",
           "lineHeight": "normal",
           "letterSpacing": "normal",
           "textTransform": "none",
@@ -94055,7 +92972,7 @@ export const registry: CompiledRegistry = {
           "fontSize": "base",
           "fontWeight": "bold",
           "textAlign": "left",
-          "textColor": "#1f2937",
+          "textColor": "text.primary",
           "lineHeight": "normal",
           "marginTop": "0",
           "marginBottom": "md",
@@ -94384,7 +93301,7 @@ export const registry: CompiledRegistry = {
           "fontSize": "base",
           "fontWeight": "bold",
           "textAlign": "left",
-          "textColor": "#111827",
+          "textColor": "text.primary",
           "lineHeight": "normal",
           "marginTop": "0",
           "marginBottom": "md",
@@ -94396,9 +93313,6 @@ export const registry: CompiledRegistry = {
         "metaPath": "src\\puck\\components\\product\\ProductTitle\\producttitle.meta.ts",
         "pageTypes": [
           "PRODUCT_PAGE",
-          "COLLECTION_PAGE",
-          "CART_PAGE",
-          "ORDER_CONFIRMATION_PAGE",
           "PRODUCT_CARD"
         ]
       }
@@ -94805,7 +93719,7 @@ export const registry: CompiledRegistry = {
           "fontSize": "2xl",
           "fontWeight": "bold",
           "textAlign": "left",
-          "textColor": "#000000",
+          "textColor": "text.primary",
           "lineHeight": "normal",
           "marginTop": "0",
           "marginBottom": "sm",
@@ -95224,7 +94138,7 @@ export const registry: CompiledRegistry = {
           "fontSize": "2xl",
           "fontWeight": "bold",
           "textAlign": "left",
-          "textColor": "#000000",
+          "textColor": "text.primary",
           "lineHeight": "normal",
           "marginTop": "0",
           "marginBottom": "sm",
@@ -95643,7 +94557,7 @@ export const registry: CompiledRegistry = {
           "fontSize": "2xl",
           "fontWeight": "bold",
           "textAlign": "left",
-          "textColor": "#000000",
+          "textColor": "text.primary",
           "lineHeight": "normal",
           "marginTop": "0",
           "marginBottom": "sm",
@@ -96115,7 +95029,7 @@ export const registry: CompiledRegistry = {
           "fontSize": "base",
           "fontWeight": "bold",
           "textAlign": "left",
-          "textColor": "#1f2937",
+          "textColor": "text.primary",
           "lineHeight": "normal",
           "marginTop": "0",
           "marginBottom": "md",
@@ -96308,7 +95222,7 @@ export const registry: CompiledRegistry = {
           "text": "My Store",
           "textPosition": "right",
           "textSize": "xl",
-          "textColor": "#000000",
+          "textColor": "text.primary",
           "textWeight": "bold"
         },
         "isContainer": false,
@@ -96648,8 +95562,8 @@ export const registry: CompiledRegistry = {
           "layout": "horizontal",
           "alignment": "center",
           "hoverEffect": "underline",
-          "textColor": "#111827",
-          "hoverColor": "#3b82f6",
+          "textColor": "text.primary",
+          "hoverColor": "brand.accent",
           "fontSize": "base",
           "fontWeight": "medium",
           "showDropdownArrows": true,
@@ -96658,8 +95572,8 @@ export const registry: CompiledRegistry = {
           "subMenuPosition": "right",
           "maxDepth": "3",
           "menuData": [],
-          "dropdownBackground": "#ffffff",
-          "dropdownBorder": "#e5e7eb",
+          "dropdownBackground": "ui.background",
+          "dropdownBorder": "ui.border",
           "dropdownShadow": "lg",
           "dropdownRadius": "md",
           "mobileBreakpoint": 768,
@@ -97076,7 +95990,7 @@ export const registry: CompiledRegistry = {
           "fontSize": "2xl",
           "fontWeight": "bold",
           "textAlign": "left",
-          "textColor": "#000000",
+          "textColor": "text.primary",
           "lineHeight": "normal",
           "marginTop": "0",
           "marginBottom": "sm",
@@ -97380,11 +96294,7 @@ export const registry: CompiledRegistry = {
         "zones": [],
         "metaPath": "src\\puck\\components\\product\\quantitypricingtable.meta.ts",
         "pageTypes": [
-          "PRODUCT_PAGE",
-          "COLLECTION_PAGE",
-          "CART_PAGE",
-          "ORDER_CONFIRMATION_PAGE",
-          "PRODUCT_CARD"
+          "PRODUCT_PAGE"
         ]
       }
     ],
@@ -98309,7 +97219,7 @@ export const registry: CompiledRegistry = {
           "shadow": "md",
           "border": true,
           "rounded": "lg",
-          "backgroundColor": "#ffffff",
+          "backgroundColor": "ui.background",
           "hoverEffect": true,
           "marginTop": "0",
           "marginBottom": "4",
@@ -98897,11 +97807,7 @@ export const registry: CompiledRegistry = {
         "zones": [],
         "metaPath": "src\\puck\\components\\product\\ProductCard\\productcard.meta.ts",
         "pageTypes": [
-          "PRODUCT_PAGE",
-          "COLLECTION_PAGE",
-          "CART_PAGE",
-          "ORDER_CONFIRMATION_PAGE",
-          "PRODUCT_CARD"
+          "PRODUCT_PAGE"
         ]
       }
     ],
@@ -99213,7 +98119,7 @@ export const registry: CompiledRegistry = {
           "fontSize": "base",
           "fontWeight": "normal",
           "textAlign": "left",
-          "textColor": "#6b7280",
+          "textColor": "text.muted",
           "lineHeight": "normal",
           "letterSpacing": "normal",
           "textTransform": "none",
@@ -99687,7 +98593,7 @@ export const registry: CompiledRegistry = {
           "fontSize": "3xl",
           "fontWeight": "bold",
           "textAlign": "left",
-          "textColor": "#111827",
+          "textColor": "text.primary",
           "lineHeight": "normal",
           "letterSpacing": "normal",
           "textTransform": "none",
@@ -99845,30 +98751,7 @@ export const registry: CompiledRegistry = {
           "subtitle": "",
           "layout": "2-column",
           "spacing": "md",
-          "banners": [
-            {
-              "id": "1",
-              "title": "New Collection",
-              "subtitle": "Shop the latest styles",
-              "imageUrl": "https://images.unsplash.com/photo-1483985988355-763728e1935b?w=600&h=400&fit=crop",
-              "ctaText": "Shop Now",
-              "ctaLink": "/store",
-              "overlayOpacity": 40,
-              "textColor": "#ffffff",
-              "textPosition": "bottom-left"
-            },
-            {
-              "id": "2",
-              "title": "Best Sellers",
-              "subtitle": "Top-rated products",
-              "imageUrl": "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=600&h=400&fit=crop",
-              "ctaText": "Explore",
-              "ctaLink": "/store",
-              "overlayOpacity": 40,
-              "textColor": "#ffffff",
-              "textPosition": "bottom-left"
-            }
-          ],
+          "banners": [],
           "borderRadius": "md",
           "hoverEffect": "zoom",
           "minHeight": "300px"
@@ -99877,14 +98760,7 @@ export const registry: CompiledRegistry = {
         "zones": [],
         "metaPath": "src\\puck\\components\\homepage\\PromotionalBannerGrid\\promotionalbannergrid.meta.ts",
         "pageTypes": [
-          "HOMEPAGE",
-          "PRODUCT_PAGE",
-          "COLLECTION_PAGE",
-          "CATEGORY_PAGE",
-          "CART_PAGE",
-          "ORDER_CONFIRMATION_PAGE",
-          "FOOTER",
-          "CUSTOMER_SERVICE_PAGE"
+          "HOMEPAGE"
         ]
       }
     ],
@@ -100545,14 +99421,14 @@ export const registry: CompiledRegistry = {
           "openInNewTab": false,
           "shadow": "md",
           "showBorder": false,
-          "borderColor": "#e5e5e5",
+          "borderColor": "ui.border",
           "borderWidth": 2,
           "hoverEffect": "none",
           "alignment": "center",
           "fontSize": "base",
           "fontWeight": "normal",
           "textAlign": "left",
-          "textColor": "#111827",
+          "textColor": "text.primary",
           "lineHeight": "normal",
           "marginTop": "0",
           "marginBottom": "md",
@@ -100819,7 +99695,7 @@ export const registry: CompiledRegistry = {
         "name": "ContentSlider",
         "aliases": [],
         "label": "Content Slider (Swiper)",
-        "description": "Full-bleed content slider for hero banners, promos, and announcements. Each slide has title/description/button/background. Optional custom HTML per slide. Falls back to 3 mock slides. Uses SwiperBase for shared config.",
+        "description": "Full-bleed content slider for hero banners, promos, and announcements. Each slide has title/description/button/background. Optional custom HTML per slide. Starts without slides. Uses SwiperBase for shared config.",
         "category": "swiper",
         "intent": [
           "hero",
@@ -100841,6 +99717,7 @@ export const registry: CompiledRegistry = {
           "slides.backgroundColor",
           "slides.textColor",
           "slides.buttonColor",
+          "slides.buttonTextColor",
           "overlayColor"
         ],
         "a11yRisk": "medium",
@@ -101180,58 +100057,24 @@ export const registry: CompiledRegistry = {
           }
         },
         "defaultProps": {
-          "slides": [
-            {
-              "title": "Welcome to Our Store",
-              "description": "Discover amazing products and unbeatable deals",
-              "backgroundImage": "https://images.unsplash.com/photo-1441986300917-64674bd600d8",
-              "backgroundColor": "#1e293b",
-              "textColor": "#ffffff",
-              "buttonText": "Shop Now",
-              "buttonLink": "/shop",
-              "buttonColor": "#3b82f6",
-              "htmlContent": ""
-            },
-            {
-              "title": "New Collection",
-              "description": "Fresh styles for the season",
-              "backgroundImage": "https://images.unsplash.com/photo-1483985988355-763728e1935b",
-              "backgroundColor": "#0f172a",
-              "textColor": "#ffffff",
-              "buttonText": "Explore",
-              "buttonLink": "/collection",
-              "buttonColor": "#8b5cf6",
-              "htmlContent": ""
-            },
-            {
-              "title": "Special Offer",
-              "description": "Up to 50% off selected items",
-              "backgroundImage": "https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da",
-              "backgroundColor": "#7c2d12",
-              "textColor": "#ffffff",
-              "buttonText": "Get Deal",
-              "buttonLink": "/sale",
-              "buttonColor": "#ef4444",
-              "htmlContent": ""
-            }
-          ],
+          "slides": [],
           "slideHeight": "lg",
           "contentWidth": "contained",
           "contentPosition": "center",
           "effect": "fade",
           "showNavigation": true,
-          "navigationColor": "#ffffff",
+          "navigationColor": "text.inverse",
           "navigationPosition": "center",
           "showPagination": true,
           "paginationType": "bullets",
-          "paginationColor": "#ffffff",
+          "paginationColor": "text.inverse",
           "enableAutoplay": true,
           "autoplayDelay": 5000,
           "pauseOnHover": true,
           "loop": true,
           "speed": 600,
           "enableOverlay": true,
-          "overlayColor": "#000000",
+          "overlayColor": "ui.overlay",
           "overlayOpacity": 40,
           "marginTop": "0",
           "marginBottom": "4",
@@ -101579,7 +100422,7 @@ export const registry: CompiledRegistry = {
           "fontSize": "3xl",
           "fontWeight": "bold",
           "textAlign": "left",
-          "textColor": "#111827",
+          "textColor": "text.primary",
           "lineHeight": "normal",
           "letterSpacing": "normal",
           "textTransform": "none",
@@ -101918,7 +100761,7 @@ export const registry: CompiledRegistry = {
           "fontSize": "base",
           "fontWeight": "bold",
           "textAlign": "left",
-          "textColor": "#1f2937",
+          "textColor": "text.primary",
           "lineHeight": "normal",
           "marginTop": "0",
           "marginBottom": "md",
@@ -102134,12 +100977,7 @@ export const registry: CompiledRegistry = {
         "isContainer": false,
         "zones": [],
         "metaPath": "src\\puck\\components\\form\\formheading.meta.ts",
-        "pageTypes": [
-          "HOMEPAGE",
-          "PRIVACY_POLICY_PAGE",
-          "TERMS_PAGE",
-          "CUSTOMER_SERVICE_PAGE"
-        ]
+        "pageTypes": []
       },
       {
         "name": "ProductTitle",
@@ -102442,7 +101280,7 @@ export const registry: CompiledRegistry = {
           "fontSize": "base",
           "fontWeight": "bold",
           "textAlign": "left",
-          "textColor": "#111827",
+          "textColor": "text.primary",
           "lineHeight": "normal",
           "marginTop": "0",
           "marginBottom": "md",
@@ -102454,9 +101292,6 @@ export const registry: CompiledRegistry = {
         "metaPath": "src\\puck\\components\\product\\ProductTitle\\producttitle.meta.ts",
         "pageTypes": [
           "PRODUCT_PAGE",
-          "COLLECTION_PAGE",
-          "CART_PAGE",
-          "ORDER_CONFIRMATION_PAGE",
           "PRODUCT_CARD"
         ]
       }
@@ -103034,7 +101869,7 @@ export const registry: CompiledRegistry = {
         },
         "defaultProps": {
           "sectionTitle": "Shop by Category",
-          "sectionSubtitle": "Discover our curated collection",
+          "sectionSubtitle": "",
           "showTitle": true,
           "categoryId": "",
           "categoryName": "",
@@ -103059,12 +101894,12 @@ export const registry: CompiledRegistry = {
           "showBadges": true,
           "showViewAllButton": true,
           "viewAllButtonText": "View All Products",
-          "backgroundColor": "#f9fafb",
-          "textColor": "#111827",
+          "backgroundColor": "ui.surface",
+          "textColor": "text.primary",
           "cardStyle": "shadow",
           "borderRadius": "md",
-          "buttonColor": "#000000",
-          "buttonTextColor": "#ffffff",
+          "buttonColor": "brand.primary",
+          "buttonTextColor": "text.inverse",
           "buttonRadius": "medium",
           "loading": false,
           "error": ""
@@ -103073,14 +101908,7 @@ export const registry: CompiledRegistry = {
         "zones": [],
         "metaPath": "src\\puck\\components\\homepage\\CategoryProducts\\categoryproducts.meta.ts",
         "pageTypes": [
-          "HOMEPAGE",
-          "PRODUCT_PAGE",
-          "COLLECTION_PAGE",
-          "CATEGORY_PAGE",
-          "CART_PAGE",
-          "ORDER_CONFIRMATION_PAGE",
-          "FOOTER",
-          "CUSTOMER_SERVICE_PAGE"
+          "HOMEPAGE"
         ]
       },
       {
@@ -103463,31 +102291,31 @@ export const registry: CompiledRegistry = {
         },
         "defaultProps": {
           "sectionTitle": "Featured Products",
-          "sectionSubtitle": "Check out our most popular items",
+          "sectionSubtitle": "",
           "showTitle": true,
-          "displayMode": "carousel",
+          "displayMode": "grid",
           "productsPerRow": 4,
           "productsPerRowTablet": 2,
           "productsPerRowMobile": 1,
-          "maxProducts": 12,
+          "maxProducts": 8,
           "slidesPerView": 4,
           "slidesPerViewTablet": 3,
           "slidesPerViewMobile": 1,
           "spaceBetween": 24,
-          "autoplay": true,
+          "autoplay": false,
           "autoplayDelay": 3000,
-          "loop": true,
+          "loop": false,
           "navigation": true,
           "pagination": true,
           "paginationStyle": "dots",
           "productSource": "featured",
           "categoryId": "",
           "productIds": "",
-          "backgroundColor": "#ffffff",
-          "textColor": "#000000",
-          "cardStyle": "shadow",
+          "backgroundColor": "ui.background",
+          "textColor": "text.primary",
+          "cardStyle": "bordered",
           "showPrice": true,
-          "showAddToCart": true,
+          "showAddToCart": false,
           "buttonText": "Add to Cart",
           "loading": false,
           "error": ""
@@ -103496,14 +102324,7 @@ export const registry: CompiledRegistry = {
         "zones": [],
         "metaPath": "src\\puck\\components\\homepage\\FeaturedProducts\\featuredproducts.meta.ts",
         "pageTypes": [
-          "HOMEPAGE",
-          "PRODUCT_PAGE",
-          "COLLECTION_PAGE",
-          "CATEGORY_PAGE",
-          "CART_PAGE",
-          "ORDER_CONFIRMATION_PAGE",
-          "FOOTER",
-          "CUSTOMER_SERVICE_PAGE"
+          "HOMEPAGE"
         ]
       }
     ],
@@ -104234,8 +103055,8 @@ export const registry: CompiledRegistry = {
           "showCategoryName": true,
           "showProductCount": true,
           "imageAspectRatio": "square",
-          "backgroundColor": "#f9fafb",
-          "textColor": "#000000",
+          "backgroundColor": "ui.surface",
+          "textColor": "text.primary",
           "cardStyle": "shadow",
           "borderRadius": "lg",
           "hoverEffect": "scale",
@@ -104248,14 +103069,7 @@ export const registry: CompiledRegistry = {
         "zones": [],
         "metaPath": "src\\puck\\components\\homepage\\CategoriesGrid\\categoriesgrid.meta.ts",
         "pageTypes": [
-          "HOMEPAGE",
-          "PRODUCT_PAGE",
-          "COLLECTION_PAGE",
-          "CATEGORY_PAGE",
-          "CART_PAGE",
-          "ORDER_CONFIRMATION_PAGE",
-          "FOOTER",
-          "CUSTOMER_SERVICE_PAGE"
+          "HOMEPAGE"
         ]
       },
       {
@@ -104638,7 +103452,7 @@ export const registry: CompiledRegistry = {
         },
         "defaultProps": {
           "sectionTitle": "Shop by Category",
-          "sectionSubtitle": "Discover our curated collection",
+          "sectionSubtitle": "",
           "showTitle": true,
           "categoryId": "",
           "categoryName": "",
@@ -104663,12 +103477,12 @@ export const registry: CompiledRegistry = {
           "showBadges": true,
           "showViewAllButton": true,
           "viewAllButtonText": "View All Products",
-          "backgroundColor": "#f9fafb",
-          "textColor": "#111827",
+          "backgroundColor": "ui.surface",
+          "textColor": "text.primary",
           "cardStyle": "shadow",
           "borderRadius": "md",
-          "buttonColor": "#000000",
-          "buttonTextColor": "#ffffff",
+          "buttonColor": "brand.primary",
+          "buttonTextColor": "text.inverse",
           "buttonRadius": "medium",
           "loading": false,
           "error": ""
@@ -104677,14 +103491,7 @@ export const registry: CompiledRegistry = {
         "zones": [],
         "metaPath": "src\\puck\\components\\homepage\\CategoryProducts\\categoryproducts.meta.ts",
         "pageTypes": [
-          "HOMEPAGE",
-          "PRODUCT_PAGE",
-          "COLLECTION_PAGE",
-          "CATEGORY_PAGE",
-          "CART_PAGE",
-          "ORDER_CONFIRMATION_PAGE",
-          "FOOTER",
-          "CUSTOMER_SERVICE_PAGE"
+          "HOMEPAGE"
         ]
       },
       {
@@ -105067,31 +103874,31 @@ export const registry: CompiledRegistry = {
         },
         "defaultProps": {
           "sectionTitle": "Featured Products",
-          "sectionSubtitle": "Check out our most popular items",
+          "sectionSubtitle": "",
           "showTitle": true,
-          "displayMode": "carousel",
+          "displayMode": "grid",
           "productsPerRow": 4,
           "productsPerRowTablet": 2,
           "productsPerRowMobile": 1,
-          "maxProducts": 12,
+          "maxProducts": 8,
           "slidesPerView": 4,
           "slidesPerViewTablet": 3,
           "slidesPerViewMobile": 1,
           "spaceBetween": 24,
-          "autoplay": true,
+          "autoplay": false,
           "autoplayDelay": 3000,
-          "loop": true,
+          "loop": false,
           "navigation": true,
           "pagination": true,
           "paginationStyle": "dots",
           "productSource": "featured",
           "categoryId": "",
           "productIds": "",
-          "backgroundColor": "#ffffff",
-          "textColor": "#000000",
-          "cardStyle": "shadow",
+          "backgroundColor": "ui.background",
+          "textColor": "text.primary",
+          "cardStyle": "bordered",
           "showPrice": true,
-          "showAddToCart": true,
+          "showAddToCart": false,
           "buttonText": "Add to Cart",
           "loading": false,
           "error": ""
@@ -105100,14 +103907,7 @@ export const registry: CompiledRegistry = {
         "zones": [],
         "metaPath": "src\\puck\\components\\homepage\\FeaturedProducts\\featuredproducts.meta.ts",
         "pageTypes": [
-          "HOMEPAGE",
-          "PRODUCT_PAGE",
-          "COLLECTION_PAGE",
-          "CATEGORY_PAGE",
-          "CART_PAGE",
-          "ORDER_CONFIRMATION_PAGE",
-          "FOOTER",
-          "CUSTOMER_SERVICE_PAGE"
+          "HOMEPAGE"
         ]
       },
       {
@@ -106090,7 +104890,7 @@ export const registry: CompiledRegistry = {
           "fontSize": "base",
           "fontWeight": "normal",
           "textAlign": "left",
-          "textColor": "#374151",
+          "textColor": "text.secondary",
           "lineHeight": "normal",
           "marginTop": "0",
           "marginBottom": "4",
@@ -106723,12 +105523,7 @@ export const registry: CompiledRegistry = {
         "isContainer": false,
         "zones": [],
         "metaPath": "src\\puck\\components\\form\\formsubmitbutton.meta.ts",
-        "pageTypes": [
-          "HOMEPAGE",
-          "PRIVACY_POLICY_PAGE",
-          "TERMS_PAGE",
-          "CUSTOMER_SERVICE_PAGE"
-        ]
+        "pageTypes": []
       }
     ],
     "call-to-action": [
@@ -108529,12 +107324,7 @@ export const registry: CompiledRegistry = {
         "isContainer": false,
         "zones": [],
         "metaPath": "src\\puck\\components\\form\\formsubmitbutton.meta.ts",
-        "pageTypes": [
-          "HOMEPAGE",
-          "PRIVACY_POLICY_PAGE",
-          "TERMS_PAGE",
-          "CUSTOMER_SERVICE_PAGE"
-        ]
+        "pageTypes": []
       }
     ],
     "section-title": [
@@ -108861,7 +107651,7 @@ export const registry: CompiledRegistry = {
           "fontSize": "base",
           "fontWeight": "bold",
           "textAlign": "left",
-          "textColor": "#1f2937",
+          "textColor": "text.primary",
           "lineHeight": "normal",
           "marginTop": "0",
           "marginBottom": "md",
@@ -109214,7 +108004,7 @@ export const registry: CompiledRegistry = {
           "fontSize": "base",
           "fontWeight": "bold",
           "textAlign": "left",
-          "textColor": "#1f2937",
+          "textColor": "text.primary",
           "lineHeight": "normal",
           "marginTop": "0",
           "marginBottom": "md",
@@ -109567,7 +108357,7 @@ export const registry: CompiledRegistry = {
           "fontSize": "base",
           "fontWeight": "bold",
           "textAlign": "left",
-          "textColor": "#1f2937",
+          "textColor": "text.primary",
           "lineHeight": "normal",
           "marginTop": "0",
           "marginBottom": "md",
@@ -110120,14 +108910,14 @@ export const registry: CompiledRegistry = {
           "openInNewTab": false,
           "shadow": "md",
           "showBorder": false,
-          "borderColor": "#e5e5e5",
+          "borderColor": "ui.border",
           "borderWidth": 2,
           "hoverEffect": "none",
           "alignment": "center",
           "fontSize": "base",
           "fontWeight": "normal",
           "textAlign": "left",
-          "textColor": "#111827",
+          "textColor": "text.primary",
           "lineHeight": "normal",
           "marginTop": "0",
           "marginBottom": "md",
@@ -110562,19 +109352,19 @@ export const registry: CompiledRegistry = {
           "thumbnailsPerView": 5,
           "thumbnailSpacing": 12,
           "showNavigation": true,
-          "navigationColor": "#000000",
+          "navigationColor": "text.primary",
           "navigationSize": "md",
           "showPagination": false,
           "paginationType": "bullets",
-          "paginationColor": "#3b82f6",
+          "paginationColor": "brand.accent",
           "enableZoom": true,
           "maxZoomScale": 3,
           "loop": true,
           "spaceBetween": 10,
           "borderRadius": "md",
           "showBorder": true,
-          "borderColor": "#e5e5e5",
-          "backgroundColor": "#f9fafb",
+          "borderColor": "ui.border",
+          "backgroundColor": "ui.background",
           "marginTop": "0",
           "marginBottom": "4",
           "paddingX": "0",
@@ -111117,14 +109907,14 @@ export const registry: CompiledRegistry = {
           "openInNewTab": false,
           "shadow": "md",
           "showBorder": false,
-          "borderColor": "#e5e5e5",
+          "borderColor": "ui.border",
           "borderWidth": 2,
           "hoverEffect": "none",
           "alignment": "center",
           "fontSize": "base",
           "fontWeight": "normal",
           "textAlign": "left",
-          "textColor": "#111827",
+          "textColor": "text.primary",
           "lineHeight": "normal",
           "marginTop": "0",
           "marginBottom": "md",
@@ -111679,14 +110469,14 @@ export const registry: CompiledRegistry = {
           "openInNewTab": false,
           "shadow": "md",
           "showBorder": false,
-          "borderColor": "#e5e5e5",
+          "borderColor": "ui.border",
           "borderWidth": 2,
           "hoverEffect": "none",
           "alignment": "center",
           "fontSize": "base",
           "fontWeight": "normal",
           "textAlign": "left",
-          "textColor": "#111827",
+          "textColor": "text.primary",
           "lineHeight": "normal",
           "marginTop": "0",
           "marginBottom": "md",
@@ -112241,14 +111031,14 @@ export const registry: CompiledRegistry = {
           "openInNewTab": false,
           "shadow": "md",
           "showBorder": false,
-          "borderColor": "#e5e5e5",
+          "borderColor": "ui.border",
           "borderWidth": 2,
           "hoverEffect": "none",
           "alignment": "center",
           "fontSize": "base",
           "fontWeight": "normal",
           "textAlign": "left",
-          "textColor": "#111827",
+          "textColor": "text.primary",
           "lineHeight": "normal",
           "marginTop": "0",
           "marginBottom": "md",
@@ -113253,7 +112043,7 @@ export const registry: CompiledRegistry = {
           "fontSize": "base",
           "fontWeight": "normal",
           "textAlign": "left",
-          "textColor": "#374151",
+          "textColor": "text.secondary",
           "lineHeight": "relaxed",
           "marginTop": "0",
           "marginBottom": "4",
@@ -113660,7 +112450,7 @@ export const registry: CompiledRegistry = {
           "fontSize": "base",
           "fontWeight": "normal",
           "textAlign": "left",
-          "textColor": "#374151",
+          "textColor": "text.secondary",
           "lineHeight": "relaxed",
           "marginTop": "0",
           "marginBottom": "4",
@@ -113872,7 +112662,7 @@ export const registry: CompiledRegistry = {
           "fontSize": "base",
           "fontWeight": "normal",
           "textAlign": "left",
-          "textColor": "#4b5563",
+          "textColor": "text.secondary",
           "lineHeight": "normal",
           "marginTop": "md",
           "marginBottom": "md",
@@ -113883,11 +112673,7 @@ export const registry: CompiledRegistry = {
         "zones": [],
         "metaPath": "src\\puck\\components\\product\\ProductDescription\\productdescription.meta.ts",
         "pageTypes": [
-          "PRODUCT_PAGE",
-          "COLLECTION_PAGE",
-          "CART_PAGE",
-          "ORDER_CONFIRMATION_PAGE",
-          "PRODUCT_CARD"
+          "PRODUCT_PAGE"
         ]
       }
     ],
@@ -114267,7 +113053,7 @@ export const registry: CompiledRegistry = {
           "fontSize": "base",
           "fontWeight": "normal",
           "textAlign": "left",
-          "textColor": "#374151",
+          "textColor": "text.secondary",
           "lineHeight": "relaxed",
           "marginTop": "0",
           "marginBottom": "4",
@@ -114674,7 +113460,7 @@ export const registry: CompiledRegistry = {
           "fontSize": "base",
           "fontWeight": "normal",
           "textAlign": "left",
-          "textColor": "#374151",
+          "textColor": "text.secondary",
           "lineHeight": "relaxed",
           "marginTop": "0",
           "marginBottom": "4",
@@ -115081,7 +113867,7 @@ export const registry: CompiledRegistry = {
           "fontSize": "base",
           "fontWeight": "normal",
           "textAlign": "left",
-          "textColor": "#374151",
+          "textColor": "text.secondary",
           "lineHeight": "relaxed",
           "marginTop": "0",
           "marginBottom": "4",
@@ -115350,7 +114136,7 @@ export const registry: CompiledRegistry = {
           "fontSize": "base",
           "fontWeight": "normal",
           "textAlign": "left",
-          "textColor": "#374151",
+          "textColor": "text.secondary",
           "lineHeight": "relaxed",
           "marginTop": "0",
           "marginBottom": "md",
@@ -115617,7 +114403,7 @@ export const registry: CompiledRegistry = {
           "fontSize": "base",
           "fontWeight": "normal",
           "textAlign": "left",
-          "textColor": "#374151",
+          "textColor": "text.secondary",
           "lineHeight": "relaxed",
           "marginTop": "0",
           "marginBottom": "md",
@@ -115884,7 +114670,7 @@ export const registry: CompiledRegistry = {
           "fontSize": "base",
           "fontWeight": "normal",
           "textAlign": "left",
-          "textColor": "#374151",
+          "textColor": "text.secondary",
           "lineHeight": "relaxed",
           "marginTop": "0",
           "marginBottom": "md",
@@ -116151,7 +114937,7 @@ export const registry: CompiledRegistry = {
           "fontSize": "base",
           "fontWeight": "normal",
           "textAlign": "left",
-          "textColor": "#374151",
+          "textColor": "text.secondary",
           "lineHeight": "relaxed",
           "marginTop": "0",
           "marginBottom": "md",
@@ -116418,7 +115204,7 @@ export const registry: CompiledRegistry = {
           "fontSize": "base",
           "fontWeight": "normal",
           "textAlign": "left",
-          "textColor": "#374151",
+          "textColor": "text.secondary",
           "lineHeight": "relaxed",
           "marginTop": "0",
           "marginBottom": "md",
@@ -116901,7 +115687,7 @@ export const registry: CompiledRegistry = {
           "fontSize": "base",
           "fontWeight": "normal",
           "textAlign": "left",
-          "textColor": "#111827",
+          "textColor": "text.primary",
           "lineHeight": "normal",
           "marginTop": "0",
           "marginBottom": "4",
@@ -117386,7 +116172,7 @@ export const registry: CompiledRegistry = {
           "fontSize": "base",
           "fontWeight": "normal",
           "textAlign": "left",
-          "textColor": "#111827",
+          "textColor": "text.primary",
           "lineHeight": "normal",
           "marginTop": "0",
           "marginBottom": "4",
@@ -117595,6 +116381,7 @@ export const registry: CompiledRegistry = {
         "metaPath": "src\\puck\\components\\form\\formembed.meta.ts",
         "pageTypes": [
           "HOMEPAGE",
+          "FOOTER",
           "PRIVACY_POLICY_PAGE",
           "TERMS_PAGE",
           "CUSTOMER_SERVICE_PAGE"
@@ -117605,7 +116392,7 @@ export const registry: CompiledRegistry = {
         "aliases": [],
         "label": "Custom HTML",
         "description": "A freeform HTML/CSS section. Use for one-off layouts the rest of the catalog does not cover. Best-effort HTML sanitization is built in.",
-        "category": "homepage",
+        "category": "generic",
         "intent": [
           "custom",
           "embed",
@@ -117745,14 +116532,14 @@ export const registry: CompiledRegistry = {
         },
         "defaultProps": {
           "htmlContent": "<div class=\"custom-section\">\n  <h2>Custom HTML Section</h2>\n  <p>Add your custom HTML content here. You can include any HTML tags, inline styles, and even JavaScript.</p>\n  <button class=\"custom-btn\">Click Me</button>\n</div>",
-          "cssContent": ".custom-section {\n  text-align: center;\n}\n\n.custom-btn {\n  background-color: #3b82f6;\n  color: white;\n  padding: 12px 24px;\n  border: none;\n  border-radius: 8px;\n  cursor: pointer;\n  font-weight: 600;\n}\n\n.custom-btn:hover {\n  background-color: #2563eb;\n}",
+          "cssContent": ".custom-section {\n  text-align: center;\n}\n\n.custom-btn {\n  background-color: var(--theme-brand-accent, #ff6b6b);\n  color: white;\n  padding: 12px 24px;\n  border: none;\n  border-radius: 8px;\n  cursor: pointer;\n  font-weight: 600;\n}\n\n.custom-btn:hover {\n  background-color: var(--theme-brand-primary, #000000);\n}",
           "useContainer": true,
           "maxWidth": "lg",
           "paddingTop": 64,
           "paddingBottom": 64,
           "paddingLeft": 16,
           "paddingRight": 16,
-          "backgroundColor": "#ffffff",
+          "backgroundColor": "ui.background",
           "backgroundImage": "",
           "sanitizeHTML": true
         },
@@ -117764,9 +116551,16 @@ export const registry: CompiledRegistry = {
           "PRODUCT_PAGE",
           "COLLECTION_PAGE",
           "CATEGORY_PAGE",
+          "STORE_PAGE",
           "CART_PAGE",
+          "CHECKOUT_PAGE",
           "ORDER_CONFIRMATION_PAGE",
+          "HEADER",
           "FOOTER",
+          "PRODUCT_CARD",
+          "ACCOUNT_PAGE",
+          "PRIVACY_POLICY_PAGE",
+          "TERMS_PAGE",
           "CUSTOMER_SERVICE_PAGE"
         ]
       }
@@ -118225,7 +117019,7 @@ export const registry: CompiledRegistry = {
           "fontSize": "base",
           "fontWeight": "normal",
           "textAlign": "left",
-          "textColor": "#111827",
+          "textColor": "text.primary",
           "lineHeight": "normal",
           "marginTop": "0",
           "marginBottom": "4",
@@ -118710,7 +117504,7 @@ export const registry: CompiledRegistry = {
           "fontSize": "base",
           "fontWeight": "normal",
           "textAlign": "left",
-          "textColor": "#111827",
+          "textColor": "text.primary",
           "lineHeight": "normal",
           "marginTop": "0",
           "marginBottom": "4",
@@ -119195,7 +117989,7 @@ export const registry: CompiledRegistry = {
           "fontSize": "base",
           "fontWeight": "normal",
           "textAlign": "left",
-          "textColor": "#111827",
+          "textColor": "text.primary",
           "lineHeight": "normal",
           "marginTop": "0",
           "marginBottom": "4",
@@ -119570,6 +118364,7 @@ export const registry: CompiledRegistry = {
         "metaPath": "src\\puck\\components\\form\\formembed.meta.ts",
         "pageTypes": [
           "HOMEPAGE",
+          "FOOTER",
           "PRIVACY_POLICY_PAGE",
           "TERMS_PAGE",
           "CUSTOMER_SERVICE_PAGE"
@@ -119948,8 +118743,8 @@ export const registry: CompiledRegistry = {
           "hours": "Mon-Fri: 9:00 AM - 6:00 PM\nSat-Sun: 10:00 AM - 4:00 PM",
           "showIcons": true,
           "layout": "stacked",
-          "textColor": "#6b7280",
-          "iconColor": "#9ca3af",
+          "textColor": "text.muted",
+          "iconColor": "text.muted",
           "fontSize": "sm",
           "gap": "md",
           "marginTop": "0",
@@ -120254,8 +119049,8 @@ export const registry: CompiledRegistry = {
           "hours": "Mon-Fri: 9:00 AM - 6:00 PM\nSat-Sun: 10:00 AM - 4:00 PM",
           "showIcons": true,
           "layout": "stacked",
-          "textColor": "#6b7280",
-          "iconColor": "#9ca3af",
+          "textColor": "text.muted",
+          "iconColor": "text.muted",
           "fontSize": "sm",
           "gap": "md",
           "marginTop": "0",
@@ -120560,8 +119355,8 @@ export const registry: CompiledRegistry = {
           "hours": "Mon-Fri: 9:00 AM - 6:00 PM\nSat-Sun: 10:00 AM - 4:00 PM",
           "showIcons": true,
           "layout": "stacked",
-          "textColor": "#6b7280",
-          "iconColor": "#9ca3af",
+          "textColor": "text.muted",
+          "iconColor": "text.muted",
           "fontSize": "sm",
           "gap": "md",
           "marginTop": "0",
@@ -120866,8 +119661,8 @@ export const registry: CompiledRegistry = {
           "hours": "Mon-Fri: 9:00 AM - 6:00 PM\nSat-Sun: 10:00 AM - 4:00 PM",
           "showIcons": true,
           "layout": "stacked",
-          "textColor": "#6b7280",
-          "iconColor": "#9ca3af",
+          "textColor": "text.muted",
+          "iconColor": "text.muted",
           "fontSize": "sm",
           "gap": "md",
           "marginTop": "0",
@@ -121172,8 +119967,8 @@ export const registry: CompiledRegistry = {
           "hours": "Mon-Fri: 9:00 AM - 6:00 PM\nSat-Sun: 10:00 AM - 4:00 PM",
           "showIcons": true,
           "layout": "stacked",
-          "textColor": "#6b7280",
-          "iconColor": "#9ca3af",
+          "textColor": "text.muted",
+          "iconColor": "text.muted",
           "fontSize": "sm",
           "gap": "md",
           "marginTop": "0",
@@ -121478,8 +120273,8 @@ export const registry: CompiledRegistry = {
           "hours": "Mon-Fri: 9:00 AM - 6:00 PM\nSat-Sun: 10:00 AM - 4:00 PM",
           "showIcons": true,
           "layout": "stacked",
-          "textColor": "#6b7280",
-          "iconColor": "#9ca3af",
+          "textColor": "text.muted",
+          "iconColor": "text.muted",
           "fontSize": "sm",
           "gap": "md",
           "marginTop": "0",
@@ -121844,10 +120639,10 @@ export const registry: CompiledRegistry = {
           "fontSize": "sm",
           "fontWeight": "normal",
           "textAlign": "center",
-          "textColor": "#6b7280",
+          "textColor": "text.muted",
           "lineHeight": "normal",
           "showDivider": true,
-          "dividerColor": "#e5e7eb",
+          "dividerColor": "ui.border",
           "marginTop": "0",
           "marginBottom": "4",
           "paddingX": "0",
@@ -122210,10 +121005,10 @@ export const registry: CompiledRegistry = {
           "fontSize": "sm",
           "fontWeight": "normal",
           "textAlign": "center",
-          "textColor": "#6b7280",
+          "textColor": "text.muted",
           "lineHeight": "normal",
           "showDivider": true,
-          "dividerColor": "#e5e7eb",
+          "dividerColor": "ui.border",
           "marginTop": "0",
           "marginBottom": "4",
           "paddingX": "0",
@@ -122576,10 +121371,10 @@ export const registry: CompiledRegistry = {
           "fontSize": "sm",
           "fontWeight": "normal",
           "textAlign": "center",
-          "textColor": "#6b7280",
+          "textColor": "text.muted",
           "lineHeight": "normal",
           "showDivider": true,
-          "dividerColor": "#e5e7eb",
+          "dividerColor": "ui.border",
           "marginTop": "0",
           "marginBottom": "4",
           "paddingX": "0",
@@ -122942,10 +121737,10 @@ export const registry: CompiledRegistry = {
           "fontSize": "sm",
           "fontWeight": "normal",
           "textAlign": "center",
-          "textColor": "#6b7280",
+          "textColor": "text.muted",
           "lineHeight": "normal",
           "showDivider": true,
-          "dividerColor": "#e5e7eb",
+          "dividerColor": "ui.border",
           "marginTop": "0",
           "marginBottom": "4",
           "paddingX": "0",
@@ -123082,20 +121877,20 @@ export const registry: CompiledRegistry = {
         "defaultProps": {
           "links": [
             {
-              "text": "Link One",
-              "url": "#"
+              "text": "Store",
+              "url": "/store"
             },
             {
-              "text": "Link Two",
-              "url": "#"
+              "text": "Track your order",
+              "url": "/track-order"
             },
             {
-              "text": "Link Three",
-              "url": "#"
+              "text": "Customer service",
+              "url": "/customer-service"
             }
           ],
-          "color": "#6b7280",
-          "hoverColor": "#111827",
+          "color": "text.muted",
+          "hoverColor": "text.primary",
           "fontSize": "sm",
           "spacing": "md",
           "alignment": "left"
@@ -123476,10 +122271,10 @@ export const registry: CompiledRegistry = {
           ],
           "size": "md",
           "style": "circle",
-          "textColor": "#ffffff",
-          "hoverColor": "#3b82f6",
-          "backgroundColor": "#374151",
-          "hoverBackgroundColor": "#1f2937",
+          "textColor": "text.inverse",
+          "hoverColor": "brand.accent",
+          "backgroundColor": "brand.secondary",
+          "hoverBackgroundColor": "text.primary",
           "gap": "md",
           "alignment": "center",
           "marginTop": "0",
@@ -123779,10 +122574,10 @@ export const registry: CompiledRegistry = {
           ],
           "size": "md",
           "style": "circle",
-          "textColor": "#ffffff",
-          "hoverColor": "#3b82f6",
-          "backgroundColor": "#374151",
-          "hoverBackgroundColor": "#1f2937",
+          "textColor": "text.inverse",
+          "hoverColor": "brand.accent",
+          "backgroundColor": "brand.secondary",
+          "hoverBackgroundColor": "text.primary",
           "gap": "md",
           "alignment": "center",
           "marginTop": "0",
@@ -124082,10 +122877,10 @@ export const registry: CompiledRegistry = {
           ],
           "size": "md",
           "style": "circle",
-          "textColor": "#ffffff",
-          "hoverColor": "#3b82f6",
-          "backgroundColor": "#374151",
-          "hoverBackgroundColor": "#1f2937",
+          "textColor": "text.inverse",
+          "hoverColor": "brand.accent",
+          "backgroundColor": "brand.secondary",
+          "hoverBackgroundColor": "text.primary",
           "gap": "md",
           "alignment": "center",
           "marginTop": "0",
@@ -124385,10 +123180,10 @@ export const registry: CompiledRegistry = {
           ],
           "size": "md",
           "style": "circle",
-          "textColor": "#ffffff",
-          "hoverColor": "#3b82f6",
-          "backgroundColor": "#374151",
-          "hoverBackgroundColor": "#1f2937",
+          "textColor": "text.inverse",
+          "hoverColor": "brand.accent",
+          "backgroundColor": "brand.secondary",
+          "hoverBackgroundColor": "text.primary",
           "gap": "md",
           "alignment": "center",
           "marginTop": "0",
@@ -124688,10 +123483,10 @@ export const registry: CompiledRegistry = {
           ],
           "size": "md",
           "style": "circle",
-          "textColor": "#ffffff",
-          "hoverColor": "#3b82f6",
-          "backgroundColor": "#374151",
-          "hoverBackgroundColor": "#1f2937",
+          "textColor": "text.inverse",
+          "hoverColor": "brand.accent",
+          "backgroundColor": "brand.secondary",
+          "hoverBackgroundColor": "text.primary",
           "gap": "md",
           "alignment": "center",
           "marginTop": "0",
@@ -125119,12 +123914,7 @@ export const registry: CompiledRegistry = {
         "isContainer": false,
         "zones": [],
         "metaPath": "src\\puck\\components\\form\\formchoicefield.meta.ts",
-        "pageTypes": [
-          "HOMEPAGE",
-          "PRIVACY_POLICY_PAGE",
-          "TERMS_PAGE",
-          "CUSTOMER_SERVICE_PAGE"
-        ]
+        "pageTypes": []
       }
     ],
     "radio": [
@@ -125539,12 +124329,7 @@ export const registry: CompiledRegistry = {
         "isContainer": false,
         "zones": [],
         "metaPath": "src\\puck\\components\\form\\formchoicefield.meta.ts",
-        "pageTypes": [
-          "HOMEPAGE",
-          "PRIVACY_POLICY_PAGE",
-          "TERMS_PAGE",
-          "CUSTOMER_SERVICE_PAGE"
-        ]
+        "pageTypes": []
       }
     ],
     "checkbox": [
@@ -125959,12 +124744,7 @@ export const registry: CompiledRegistry = {
         "isContainer": false,
         "zones": [],
         "metaPath": "src\\puck\\components\\form\\formchoicefield.meta.ts",
-        "pageTypes": [
-          "HOMEPAGE",
-          "PRIVACY_POLICY_PAGE",
-          "TERMS_PAGE",
-          "CUSTOMER_SERVICE_PAGE"
-        ]
+        "pageTypes": []
       }
     ],
     "container": [
@@ -126275,12 +125055,7 @@ export const registry: CompiledRegistry = {
           "fields"
         ],
         "metaPath": "src\\puck\\components\\form\\formcontainer.meta.ts",
-        "pageTypes": [
-          "HOMEPAGE",
-          "PRIVACY_POLICY_PAGE",
-          "TERMS_PAGE",
-          "CUSTOMER_SERVICE_PAGE"
-        ]
+        "pageTypes": []
       },
       {
         "name": "Card",
@@ -126528,7 +125303,7 @@ export const registry: CompiledRegistry = {
           "shadow": "md",
           "border": true,
           "rounded": "lg",
-          "backgroundColor": "#ffffff",
+          "backgroundColor": "ui.background",
           "hoverEffect": true,
           "marginTop": "0",
           "marginBottom": "4",
@@ -127083,17 +125858,12 @@ export const registry: CompiledRegistry = {
           "marginTop": "2",
           "marginBottom": "2",
           "borderWidth": "",
-          "borderColor": "#e5e7eb"
+          "borderColor": "ui.border"
         },
         "isContainer": false,
         "zones": [],
         "metaPath": "src\\puck\\components\\form\\formdivider.meta.ts",
-        "pageTypes": [
-          "HOMEPAGE",
-          "PRIVACY_POLICY_PAGE",
-          "TERMS_PAGE",
-          "CUSTOMER_SERVICE_PAGE"
-        ]
+        "pageTypes": []
       },
       {
         "name": "Divider",
@@ -127306,7 +126076,7 @@ export const registry: CompiledRegistry = {
           "id": "divider-1",
           "style": "solid",
           "thickness": "1",
-          "textColor": "#e5e7eb",
+          "textColor": "ui.border",
           "width": "full",
           "marginTop": "md",
           "marginBottom": "md",
@@ -127544,7 +126314,7 @@ export const registry: CompiledRegistry = {
           "height": "md",
           "showDivider": false,
           "dividerStyle": "solid",
-          "dividerColor": "#e5e7eb",
+          "dividerColor": "ui.border",
           "marginTop": "0",
           "marginBottom": "4",
           "paddingX": "0",
@@ -127998,12 +126768,7 @@ export const registry: CompiledRegistry = {
         "isContainer": false,
         "zones": [],
         "metaPath": "src\\puck\\components\\form\\formfield.meta.ts",
-        "pageTypes": [
-          "HOMEPAGE",
-          "PRIVACY_POLICY_PAGE",
-          "TERMS_PAGE",
-          "CUSTOMER_SERVICE_PAGE"
-        ]
+        "pageTypes": []
       }
     ],
     "field": [
@@ -128432,12 +127197,7 @@ export const registry: CompiledRegistry = {
         "isContainer": false,
         "zones": [],
         "metaPath": "src\\puck\\components\\form\\formfield.meta.ts",
-        "pageTypes": [
-          "HOMEPAGE",
-          "PRIVACY_POLICY_PAGE",
-          "TERMS_PAGE",
-          "CUSTOMER_SERVICE_PAGE"
-        ]
+        "pageTypes": []
       }
     ],
     "instruction": [
@@ -128629,12 +127389,7 @@ export const registry: CompiledRegistry = {
         "isContainer": false,
         "zones": [],
         "metaPath": "src\\puck\\components\\form\\formheading.meta.ts",
-        "pageTypes": [
-          "HOMEPAGE",
-          "PRIVACY_POLICY_PAGE",
-          "TERMS_PAGE",
-          "CUSTOMER_SERVICE_PAGE"
-        ]
+        "pageTypes": []
       }
     ],
     "select": [
@@ -129046,12 +127801,7 @@ export const registry: CompiledRegistry = {
         "isContainer": false,
         "zones": [],
         "metaPath": "src\\puck\\components\\form\\formselectfield.meta.ts",
-        "pageTypes": [
-          "HOMEPAGE",
-          "PRIVACY_POLICY_PAGE",
-          "TERMS_PAGE",
-          "CUSTOMER_SERVICE_PAGE"
-        ]
+        "pageTypes": []
       }
     ],
     "dropdown": [
@@ -129463,12 +128213,7 @@ export const registry: CompiledRegistry = {
         "isContainer": false,
         "zones": [],
         "metaPath": "src\\puck\\components\\form\\formselectfield.meta.ts",
-        "pageTypes": [
-          "HOMEPAGE",
-          "PRIVACY_POLICY_PAGE",
-          "TERMS_PAGE",
-          "CUSTOMER_SERVICE_PAGE"
-        ]
+        "pageTypes": []
       },
       {
         "name": "MenuNavigation",
@@ -129799,8 +128544,8 @@ export const registry: CompiledRegistry = {
           "layout": "horizontal",
           "alignment": "center",
           "hoverEffect": "underline",
-          "textColor": "#111827",
-          "hoverColor": "#3b82f6",
+          "textColor": "text.primary",
+          "hoverColor": "brand.accent",
           "fontSize": "base",
           "fontWeight": "medium",
           "showDropdownArrows": true,
@@ -129809,8 +128554,8 @@ export const registry: CompiledRegistry = {
           "subMenuPosition": "right",
           "maxDepth": "3",
           "menuData": [],
-          "dropdownBackground": "#ffffff",
-          "dropdownBorder": "#e5e7eb",
+          "dropdownBackground": "ui.background",
+          "dropdownBorder": "ui.border",
           "dropdownShadow": "lg",
           "dropdownRadius": "md",
           "mobileBreakpoint": 768,
@@ -130170,12 +128915,6 @@ export const registry: CompiledRegistry = {
               "title": "Material & Care",
               "contentType": "material",
               "customContent": ""
-            },
-            {
-              "id": "shipping",
-              "title": "Shipping & Returns",
-              "contentType": "shipping",
-              "customContent": "<p>Free shipping on orders over $50. Returns accepted within 30 days.</p>"
             }
           ],
           "allowMultiple": false,
@@ -130186,11 +128925,7 @@ export const registry: CompiledRegistry = {
         "zones": [],
         "metaPath": "src\\puck\\components\\product\\ProductAccordion\\productaccordion.meta.ts",
         "pageTypes": [
-          "PRODUCT_PAGE",
-          "COLLECTION_PAGE",
-          "CART_PAGE",
-          "ORDER_CONFIRMATION_PAGE",
-          "PRODUCT_CARD"
+          "PRODUCT_PAGE"
         ]
       }
     ],
@@ -130539,12 +129274,6 @@ export const registry: CompiledRegistry = {
               "title": "Material & Care",
               "contentType": "material",
               "customContent": ""
-            },
-            {
-              "id": "shipping",
-              "title": "Shipping & Returns",
-              "contentType": "shipping",
-              "customContent": "<p>Free shipping on orders over $50. Returns accepted within 30 days.</p>"
             }
           ],
           "allowMultiple": false,
@@ -130555,11 +129284,7 @@ export const registry: CompiledRegistry = {
         "zones": [],
         "metaPath": "src\\puck\\components\\product\\ProductAccordion\\productaccordion.meta.ts",
         "pageTypes": [
-          "PRODUCT_PAGE",
-          "COLLECTION_PAGE",
-          "CART_PAGE",
-          "ORDER_CONFIRMATION_PAGE",
-          "PRODUCT_CARD"
+          "PRODUCT_PAGE"
         ]
       }
     ],
@@ -132722,8 +131447,8 @@ export const registry: CompiledRegistry = {
           "name": "John Doe",
           "size": "md",
           "shape": "circle",
-          "backgroundColor": "#6366f1",
-          "textColor": "#ffffff",
+          "backgroundColor": "brand.primary",
+          "textColor": "text.inverse",
           "showName": false,
           "namePosition": "right",
           "marginTop": "0",
@@ -133000,8 +131725,8 @@ export const registry: CompiledRegistry = {
           "name": "John Doe",
           "size": "md",
           "shape": "circle",
-          "backgroundColor": "#6366f1",
-          "textColor": "#ffffff",
+          "backgroundColor": "brand.primary",
+          "textColor": "text.inverse",
           "showName": false,
           "namePosition": "right",
           "marginTop": "0",
@@ -133278,8 +132003,8 @@ export const registry: CompiledRegistry = {
           "name": "John Doe",
           "size": "md",
           "shape": "circle",
-          "backgroundColor": "#6366f1",
-          "textColor": "#ffffff",
+          "backgroundColor": "brand.primary",
+          "textColor": "text.inverse",
           "showName": false,
           "namePosition": "right",
           "marginTop": "0",
@@ -135267,7 +133992,7 @@ export const registry: CompiledRegistry = {
           "shadow": "md",
           "border": true,
           "rounded": "lg",
-          "backgroundColor": "#ffffff",
+          "backgroundColor": "ui.background",
           "hoverEffect": true,
           "marginTop": "0",
           "marginBottom": "4",
@@ -135790,7 +134515,7 @@ export const registry: CompiledRegistry = {
           "shadow": "md",
           "border": true,
           "rounded": "lg",
-          "backgroundColor": "#ffffff",
+          "backgroundColor": "ui.background",
           "hoverEffect": true,
           "marginTop": "0",
           "marginBottom": "4",
@@ -136068,7 +134793,7 @@ export const registry: CompiledRegistry = {
           "shadow": "md",
           "border": true,
           "rounded": "lg",
-          "backgroundColor": "#ffffff",
+          "backgroundColor": "ui.background",
           "hoverEffect": true,
           "marginTop": "0",
           "marginBottom": "4",
@@ -136080,6 +134805,2281 @@ export const registry: CompiledRegistry = {
           "content"
         ],
         "metaPath": "src\\puck\\components\\generic\\Card\\card.meta.ts",
+        "pageTypes": [
+          "HOMEPAGE",
+          "PRODUCT_PAGE",
+          "COLLECTION_PAGE",
+          "CATEGORY_PAGE",
+          "STORE_PAGE",
+          "CART_PAGE",
+          "CHECKOUT_PAGE",
+          "ORDER_CONFIRMATION_PAGE",
+          "HEADER",
+          "FOOTER",
+          "PRODUCT_CARD",
+          "ACCOUNT_PAGE",
+          "PRIVACY_POLICY_PAGE",
+          "TERMS_PAGE",
+          "CUSTOMER_SERVICE_PAGE"
+        ]
+      }
+    ],
+    "custom": [
+      {
+        "name": "CustomHTML",
+        "aliases": [],
+        "label": "Custom HTML",
+        "description": "A freeform HTML/CSS section. Use for one-off layouts the rest of the catalog does not cover. Best-effort HTML sanitization is built in.",
+        "category": "generic",
+        "intent": [
+          "custom",
+          "embed",
+          "one-off",
+          "experimental",
+          "layout"
+        ],
+        "visualRole": "freeform",
+        "dataDeps": [],
+        "copyFields": [
+          "htmlContent",
+          "cssContent"
+        ],
+        "themeable": [
+          "backgroundColor"
+        ],
+        "a11yRisk": "medium",
+        "mobileBehavior": "responsive",
+        "searchTags": [
+          "custom",
+          "html",
+          "css",
+          "embed",
+          "one-off",
+          "escape-hatch",
+          "fallback"
+        ],
+        "propSchema": {
+          "htmlContent": {
+            "type": "string",
+            "description": "Free-form HTML content. Sanitized by default."
+          },
+          "cssContent": {
+            "type": "string",
+            "description": "Custom CSS injected via <style> tag."
+          },
+          "useContainer": {
+            "type": "boolean",
+            "required": true
+          },
+          "maxWidth": {
+            "type": "enum",
+            "options": [
+              "sm",
+              "md",
+              "lg",
+              "xl",
+              "2xl",
+              "full"
+            ]
+          },
+          "paddingTop": {
+            "type": "number",
+            "min": 0,
+            "max": 200
+          },
+          "paddingBottom": {
+            "type": "number",
+            "min": 0,
+            "max": 200
+          },
+          "paddingLeft": {
+            "type": "number",
+            "min": 0,
+            "max": 200
+          },
+          "paddingRight": {
+            "type": "number",
+            "min": 0,
+            "max": 200
+          },
+          "backgroundColor": {
+            "type": "string"
+          },
+          "backgroundImage": {
+            "type": "string"
+          },
+          "sanitizeHTML": {
+            "type": "boolean",
+            "required": true
+          }
+        },
+        "jsonSchema": {
+          "htmlContent": {
+            "type": "string",
+            "description": "Free-form HTML content. Sanitized by default."
+          },
+          "cssContent": {
+            "type": "string",
+            "description": "Custom CSS injected via <style> tag."
+          },
+          "useContainer": {
+            "type": "boolean",
+            "required": true
+          },
+          "maxWidth": {
+            "type": "enum",
+            "options": [
+              "sm",
+              "md",
+              "lg",
+              "xl",
+              "2xl",
+              "full"
+            ]
+          },
+          "paddingTop": {
+            "type": "number",
+            "min": 0,
+            "max": 200
+          },
+          "paddingBottom": {
+            "type": "number",
+            "min": 0,
+            "max": 200
+          },
+          "paddingLeft": {
+            "type": "number",
+            "min": 0,
+            "max": 200
+          },
+          "paddingRight": {
+            "type": "number",
+            "min": 0,
+            "max": 200
+          },
+          "backgroundColor": {
+            "type": "string"
+          },
+          "backgroundImage": {
+            "type": "string"
+          },
+          "sanitizeHTML": {
+            "type": "boolean",
+            "required": true
+          }
+        },
+        "defaultProps": {
+          "htmlContent": "<div class=\"custom-section\">\n  <h2>Custom HTML Section</h2>\n  <p>Add your custom HTML content here. You can include any HTML tags, inline styles, and even JavaScript.</p>\n  <button class=\"custom-btn\">Click Me</button>\n</div>",
+          "cssContent": ".custom-section {\n  text-align: center;\n}\n\n.custom-btn {\n  background-color: var(--theme-brand-accent, #ff6b6b);\n  color: white;\n  padding: 12px 24px;\n  border: none;\n  border-radius: 8px;\n  cursor: pointer;\n  font-weight: 600;\n}\n\n.custom-btn:hover {\n  background-color: var(--theme-brand-primary, #000000);\n}",
+          "useContainer": true,
+          "maxWidth": "lg",
+          "paddingTop": 64,
+          "paddingBottom": 64,
+          "paddingLeft": 16,
+          "paddingRight": 16,
+          "backgroundColor": "ui.background",
+          "backgroundImage": "",
+          "sanitizeHTML": true
+        },
+        "isContainer": false,
+        "zones": [],
+        "metaPath": "src\\puck\\components\\homepage\\CustomHTML\\customhtml.meta.ts",
+        "pageTypes": [
+          "HOMEPAGE",
+          "PRODUCT_PAGE",
+          "COLLECTION_PAGE",
+          "CATEGORY_PAGE",
+          "STORE_PAGE",
+          "CART_PAGE",
+          "CHECKOUT_PAGE",
+          "ORDER_CONFIRMATION_PAGE",
+          "HEADER",
+          "FOOTER",
+          "PRODUCT_CARD",
+          "ACCOUNT_PAGE",
+          "PRIVACY_POLICY_PAGE",
+          "TERMS_PAGE",
+          "CUSTOMER_SERVICE_PAGE"
+        ]
+      }
+    ],
+    "one-off": [
+      {
+        "name": "CustomHTML",
+        "aliases": [],
+        "label": "Custom HTML",
+        "description": "A freeform HTML/CSS section. Use for one-off layouts the rest of the catalog does not cover. Best-effort HTML sanitization is built in.",
+        "category": "generic",
+        "intent": [
+          "custom",
+          "embed",
+          "one-off",
+          "experimental",
+          "layout"
+        ],
+        "visualRole": "freeform",
+        "dataDeps": [],
+        "copyFields": [
+          "htmlContent",
+          "cssContent"
+        ],
+        "themeable": [
+          "backgroundColor"
+        ],
+        "a11yRisk": "medium",
+        "mobileBehavior": "responsive",
+        "searchTags": [
+          "custom",
+          "html",
+          "css",
+          "embed",
+          "one-off",
+          "escape-hatch",
+          "fallback"
+        ],
+        "propSchema": {
+          "htmlContent": {
+            "type": "string",
+            "description": "Free-form HTML content. Sanitized by default."
+          },
+          "cssContent": {
+            "type": "string",
+            "description": "Custom CSS injected via <style> tag."
+          },
+          "useContainer": {
+            "type": "boolean",
+            "required": true
+          },
+          "maxWidth": {
+            "type": "enum",
+            "options": [
+              "sm",
+              "md",
+              "lg",
+              "xl",
+              "2xl",
+              "full"
+            ]
+          },
+          "paddingTop": {
+            "type": "number",
+            "min": 0,
+            "max": 200
+          },
+          "paddingBottom": {
+            "type": "number",
+            "min": 0,
+            "max": 200
+          },
+          "paddingLeft": {
+            "type": "number",
+            "min": 0,
+            "max": 200
+          },
+          "paddingRight": {
+            "type": "number",
+            "min": 0,
+            "max": 200
+          },
+          "backgroundColor": {
+            "type": "string"
+          },
+          "backgroundImage": {
+            "type": "string"
+          },
+          "sanitizeHTML": {
+            "type": "boolean",
+            "required": true
+          }
+        },
+        "jsonSchema": {
+          "htmlContent": {
+            "type": "string",
+            "description": "Free-form HTML content. Sanitized by default."
+          },
+          "cssContent": {
+            "type": "string",
+            "description": "Custom CSS injected via <style> tag."
+          },
+          "useContainer": {
+            "type": "boolean",
+            "required": true
+          },
+          "maxWidth": {
+            "type": "enum",
+            "options": [
+              "sm",
+              "md",
+              "lg",
+              "xl",
+              "2xl",
+              "full"
+            ]
+          },
+          "paddingTop": {
+            "type": "number",
+            "min": 0,
+            "max": 200
+          },
+          "paddingBottom": {
+            "type": "number",
+            "min": 0,
+            "max": 200
+          },
+          "paddingLeft": {
+            "type": "number",
+            "min": 0,
+            "max": 200
+          },
+          "paddingRight": {
+            "type": "number",
+            "min": 0,
+            "max": 200
+          },
+          "backgroundColor": {
+            "type": "string"
+          },
+          "backgroundImage": {
+            "type": "string"
+          },
+          "sanitizeHTML": {
+            "type": "boolean",
+            "required": true
+          }
+        },
+        "defaultProps": {
+          "htmlContent": "<div class=\"custom-section\">\n  <h2>Custom HTML Section</h2>\n  <p>Add your custom HTML content here. You can include any HTML tags, inline styles, and even JavaScript.</p>\n  <button class=\"custom-btn\">Click Me</button>\n</div>",
+          "cssContent": ".custom-section {\n  text-align: center;\n}\n\n.custom-btn {\n  background-color: var(--theme-brand-accent, #ff6b6b);\n  color: white;\n  padding: 12px 24px;\n  border: none;\n  border-radius: 8px;\n  cursor: pointer;\n  font-weight: 600;\n}\n\n.custom-btn:hover {\n  background-color: var(--theme-brand-primary, #000000);\n}",
+          "useContainer": true,
+          "maxWidth": "lg",
+          "paddingTop": 64,
+          "paddingBottom": 64,
+          "paddingLeft": 16,
+          "paddingRight": 16,
+          "backgroundColor": "ui.background",
+          "backgroundImage": "",
+          "sanitizeHTML": true
+        },
+        "isContainer": false,
+        "zones": [],
+        "metaPath": "src\\puck\\components\\homepage\\CustomHTML\\customhtml.meta.ts",
+        "pageTypes": [
+          "HOMEPAGE",
+          "PRODUCT_PAGE",
+          "COLLECTION_PAGE",
+          "CATEGORY_PAGE",
+          "STORE_PAGE",
+          "CART_PAGE",
+          "CHECKOUT_PAGE",
+          "ORDER_CONFIRMATION_PAGE",
+          "HEADER",
+          "FOOTER",
+          "PRODUCT_CARD",
+          "ACCOUNT_PAGE",
+          "PRIVACY_POLICY_PAGE",
+          "TERMS_PAGE",
+          "CUSTOMER_SERVICE_PAGE"
+        ]
+      }
+    ],
+    "experimental": [
+      {
+        "name": "CustomHTML",
+        "aliases": [],
+        "label": "Custom HTML",
+        "description": "A freeform HTML/CSS section. Use for one-off layouts the rest of the catalog does not cover. Best-effort HTML sanitization is built in.",
+        "category": "generic",
+        "intent": [
+          "custom",
+          "embed",
+          "one-off",
+          "experimental",
+          "layout"
+        ],
+        "visualRole": "freeform",
+        "dataDeps": [],
+        "copyFields": [
+          "htmlContent",
+          "cssContent"
+        ],
+        "themeable": [
+          "backgroundColor"
+        ],
+        "a11yRisk": "medium",
+        "mobileBehavior": "responsive",
+        "searchTags": [
+          "custom",
+          "html",
+          "css",
+          "embed",
+          "one-off",
+          "escape-hatch",
+          "fallback"
+        ],
+        "propSchema": {
+          "htmlContent": {
+            "type": "string",
+            "description": "Free-form HTML content. Sanitized by default."
+          },
+          "cssContent": {
+            "type": "string",
+            "description": "Custom CSS injected via <style> tag."
+          },
+          "useContainer": {
+            "type": "boolean",
+            "required": true
+          },
+          "maxWidth": {
+            "type": "enum",
+            "options": [
+              "sm",
+              "md",
+              "lg",
+              "xl",
+              "2xl",
+              "full"
+            ]
+          },
+          "paddingTop": {
+            "type": "number",
+            "min": 0,
+            "max": 200
+          },
+          "paddingBottom": {
+            "type": "number",
+            "min": 0,
+            "max": 200
+          },
+          "paddingLeft": {
+            "type": "number",
+            "min": 0,
+            "max": 200
+          },
+          "paddingRight": {
+            "type": "number",
+            "min": 0,
+            "max": 200
+          },
+          "backgroundColor": {
+            "type": "string"
+          },
+          "backgroundImage": {
+            "type": "string"
+          },
+          "sanitizeHTML": {
+            "type": "boolean",
+            "required": true
+          }
+        },
+        "jsonSchema": {
+          "htmlContent": {
+            "type": "string",
+            "description": "Free-form HTML content. Sanitized by default."
+          },
+          "cssContent": {
+            "type": "string",
+            "description": "Custom CSS injected via <style> tag."
+          },
+          "useContainer": {
+            "type": "boolean",
+            "required": true
+          },
+          "maxWidth": {
+            "type": "enum",
+            "options": [
+              "sm",
+              "md",
+              "lg",
+              "xl",
+              "2xl",
+              "full"
+            ]
+          },
+          "paddingTop": {
+            "type": "number",
+            "min": 0,
+            "max": 200
+          },
+          "paddingBottom": {
+            "type": "number",
+            "min": 0,
+            "max": 200
+          },
+          "paddingLeft": {
+            "type": "number",
+            "min": 0,
+            "max": 200
+          },
+          "paddingRight": {
+            "type": "number",
+            "min": 0,
+            "max": 200
+          },
+          "backgroundColor": {
+            "type": "string"
+          },
+          "backgroundImage": {
+            "type": "string"
+          },
+          "sanitizeHTML": {
+            "type": "boolean",
+            "required": true
+          }
+        },
+        "defaultProps": {
+          "htmlContent": "<div class=\"custom-section\">\n  <h2>Custom HTML Section</h2>\n  <p>Add your custom HTML content here. You can include any HTML tags, inline styles, and even JavaScript.</p>\n  <button class=\"custom-btn\">Click Me</button>\n</div>",
+          "cssContent": ".custom-section {\n  text-align: center;\n}\n\n.custom-btn {\n  background-color: var(--theme-brand-accent, #ff6b6b);\n  color: white;\n  padding: 12px 24px;\n  border: none;\n  border-radius: 8px;\n  cursor: pointer;\n  font-weight: 600;\n}\n\n.custom-btn:hover {\n  background-color: var(--theme-brand-primary, #000000);\n}",
+          "useContainer": true,
+          "maxWidth": "lg",
+          "paddingTop": 64,
+          "paddingBottom": 64,
+          "paddingLeft": 16,
+          "paddingRight": 16,
+          "backgroundColor": "ui.background",
+          "backgroundImage": "",
+          "sanitizeHTML": true
+        },
+        "isContainer": false,
+        "zones": [],
+        "metaPath": "src\\puck\\components\\homepage\\CustomHTML\\customhtml.meta.ts",
+        "pageTypes": [
+          "HOMEPAGE",
+          "PRODUCT_PAGE",
+          "COLLECTION_PAGE",
+          "CATEGORY_PAGE",
+          "STORE_PAGE",
+          "CART_PAGE",
+          "CHECKOUT_PAGE",
+          "ORDER_CONFIRMATION_PAGE",
+          "HEADER",
+          "FOOTER",
+          "PRODUCT_CARD",
+          "ACCOUNT_PAGE",
+          "PRIVACY_POLICY_PAGE",
+          "TERMS_PAGE",
+          "CUSTOMER_SERVICE_PAGE"
+        ]
+      }
+    ],
+    "layout": [
+      {
+        "name": "CustomHTML",
+        "aliases": [],
+        "label": "Custom HTML",
+        "description": "A freeform HTML/CSS section. Use for one-off layouts the rest of the catalog does not cover. Best-effort HTML sanitization is built in.",
+        "category": "generic",
+        "intent": [
+          "custom",
+          "embed",
+          "one-off",
+          "experimental",
+          "layout"
+        ],
+        "visualRole": "freeform",
+        "dataDeps": [],
+        "copyFields": [
+          "htmlContent",
+          "cssContent"
+        ],
+        "themeable": [
+          "backgroundColor"
+        ],
+        "a11yRisk": "medium",
+        "mobileBehavior": "responsive",
+        "searchTags": [
+          "custom",
+          "html",
+          "css",
+          "embed",
+          "one-off",
+          "escape-hatch",
+          "fallback"
+        ],
+        "propSchema": {
+          "htmlContent": {
+            "type": "string",
+            "description": "Free-form HTML content. Sanitized by default."
+          },
+          "cssContent": {
+            "type": "string",
+            "description": "Custom CSS injected via <style> tag."
+          },
+          "useContainer": {
+            "type": "boolean",
+            "required": true
+          },
+          "maxWidth": {
+            "type": "enum",
+            "options": [
+              "sm",
+              "md",
+              "lg",
+              "xl",
+              "2xl",
+              "full"
+            ]
+          },
+          "paddingTop": {
+            "type": "number",
+            "min": 0,
+            "max": 200
+          },
+          "paddingBottom": {
+            "type": "number",
+            "min": 0,
+            "max": 200
+          },
+          "paddingLeft": {
+            "type": "number",
+            "min": 0,
+            "max": 200
+          },
+          "paddingRight": {
+            "type": "number",
+            "min": 0,
+            "max": 200
+          },
+          "backgroundColor": {
+            "type": "string"
+          },
+          "backgroundImage": {
+            "type": "string"
+          },
+          "sanitizeHTML": {
+            "type": "boolean",
+            "required": true
+          }
+        },
+        "jsonSchema": {
+          "htmlContent": {
+            "type": "string",
+            "description": "Free-form HTML content. Sanitized by default."
+          },
+          "cssContent": {
+            "type": "string",
+            "description": "Custom CSS injected via <style> tag."
+          },
+          "useContainer": {
+            "type": "boolean",
+            "required": true
+          },
+          "maxWidth": {
+            "type": "enum",
+            "options": [
+              "sm",
+              "md",
+              "lg",
+              "xl",
+              "2xl",
+              "full"
+            ]
+          },
+          "paddingTop": {
+            "type": "number",
+            "min": 0,
+            "max": 200
+          },
+          "paddingBottom": {
+            "type": "number",
+            "min": 0,
+            "max": 200
+          },
+          "paddingLeft": {
+            "type": "number",
+            "min": 0,
+            "max": 200
+          },
+          "paddingRight": {
+            "type": "number",
+            "min": 0,
+            "max": 200
+          },
+          "backgroundColor": {
+            "type": "string"
+          },
+          "backgroundImage": {
+            "type": "string"
+          },
+          "sanitizeHTML": {
+            "type": "boolean",
+            "required": true
+          }
+        },
+        "defaultProps": {
+          "htmlContent": "<div class=\"custom-section\">\n  <h2>Custom HTML Section</h2>\n  <p>Add your custom HTML content here. You can include any HTML tags, inline styles, and even JavaScript.</p>\n  <button class=\"custom-btn\">Click Me</button>\n</div>",
+          "cssContent": ".custom-section {\n  text-align: center;\n}\n\n.custom-btn {\n  background-color: var(--theme-brand-accent, #ff6b6b);\n  color: white;\n  padding: 12px 24px;\n  border: none;\n  border-radius: 8px;\n  cursor: pointer;\n  font-weight: 600;\n}\n\n.custom-btn:hover {\n  background-color: var(--theme-brand-primary, #000000);\n}",
+          "useContainer": true,
+          "maxWidth": "lg",
+          "paddingTop": 64,
+          "paddingBottom": 64,
+          "paddingLeft": 16,
+          "paddingRight": 16,
+          "backgroundColor": "ui.background",
+          "backgroundImage": "",
+          "sanitizeHTML": true
+        },
+        "isContainer": false,
+        "zones": [],
+        "metaPath": "src\\puck\\components\\homepage\\CustomHTML\\customhtml.meta.ts",
+        "pageTypes": [
+          "HOMEPAGE",
+          "PRODUCT_PAGE",
+          "COLLECTION_PAGE",
+          "CATEGORY_PAGE",
+          "STORE_PAGE",
+          "CART_PAGE",
+          "CHECKOUT_PAGE",
+          "ORDER_CONFIRMATION_PAGE",
+          "HEADER",
+          "FOOTER",
+          "PRODUCT_CARD",
+          "ACCOUNT_PAGE",
+          "PRIVACY_POLICY_PAGE",
+          "TERMS_PAGE",
+          "CUSTOMER_SERVICE_PAGE"
+        ]
+      },
+      {
+        "name": "Grid",
+        "aliases": [],
+        "label": "Grid",
+        "description": "Responsive grid with independent column controls per breakpoint (mobile / tablet / desktop) and configurable gap. Hosts a single DropZone (\"items\"). Tailwind responsive prefixes mobile/tablet/desktop based on selected counts.",
+        "category": "generic",
+        "intent": [
+          "grid",
+          "responsive-grid",
+          "tile",
+          "multi-column",
+          "responsive",
+          "layout"
+        ],
+        "visualRole": "block",
+        "dataDeps": [],
+        "copyFields": [],
+        "themeable": [],
+        "a11yRisk": "low",
+        "mobileBehavior": "responsive",
+        "searchTags": [
+          "grid",
+          "responsive",
+          "tile",
+          "multi-column",
+          "layout",
+          "dropzone"
+        ],
+        "propSchema": {
+          "columns": {
+            "type": "enum",
+            "required": true,
+            "options": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6"
+            ]
+          },
+          "tabletColumns": {
+            "type": "enum",
+            "required": true,
+            "options": [
+              "1",
+              "2",
+              "3",
+              "4"
+            ]
+          },
+          "mobileColumns": {
+            "type": "enum",
+            "required": true,
+            "options": [
+              "1",
+              "2"
+            ]
+          },
+          "gap": {
+            "type": "enum",
+            "required": true,
+            "options": [
+              "none",
+              "sm",
+              "md",
+              "lg",
+              "xl"
+            ]
+          },
+          "id": {
+            "type": "string",
+            "required": true,
+            "description": "ID."
+          },
+          "marginTop": {
+            "type": "enum",
+            "required": true,
+            "description": "Margin top.",
+            "options": [
+              "0",
+              "1",
+              "2",
+              "4",
+              "6",
+              "8"
+            ]
+          },
+          "marginBottom": {
+            "type": "enum",
+            "required": true,
+            "description": "Margin bottom.",
+            "options": [
+              "0",
+              "1",
+              "2",
+              "4",
+              "6",
+              "8"
+            ]
+          },
+          "paddingX": {
+            "type": "enum",
+            "required": true,
+            "description": "Padding X.",
+            "options": [
+              "0",
+              "1",
+              "2",
+              "4",
+              "6",
+              "8"
+            ]
+          },
+          "paddingY": {
+            "type": "enum",
+            "required": true,
+            "description": "Padding Y.",
+            "options": [
+              "0",
+              "1",
+              "2",
+              "4",
+              "6",
+              "8"
+            ]
+          }
+        },
+        "jsonSchema": {
+          "columns": {
+            "type": "enum",
+            "required": true,
+            "options": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6"
+            ]
+          },
+          "tabletColumns": {
+            "type": "enum",
+            "required": true,
+            "options": [
+              "1",
+              "2",
+              "3",
+              "4"
+            ]
+          },
+          "mobileColumns": {
+            "type": "enum",
+            "required": true,
+            "options": [
+              "1",
+              "2"
+            ]
+          },
+          "gap": {
+            "type": "enum",
+            "required": true,
+            "options": [
+              "none",
+              "sm",
+              "md",
+              "lg",
+              "xl"
+            ]
+          },
+          "id": {
+            "type": "string",
+            "required": true,
+            "description": "ID."
+          },
+          "marginTop": {
+            "type": "enum",
+            "required": true,
+            "description": "Margin top.",
+            "options": [
+              "0",
+              "1",
+              "2",
+              "4",
+              "6",
+              "8"
+            ]
+          },
+          "marginBottom": {
+            "type": "enum",
+            "required": true,
+            "description": "Margin bottom.",
+            "options": [
+              "0",
+              "1",
+              "2",
+              "4",
+              "6",
+              "8"
+            ]
+          },
+          "paddingX": {
+            "type": "enum",
+            "required": true,
+            "description": "Padding X.",
+            "options": [
+              "0",
+              "1",
+              "2",
+              "4",
+              "6",
+              "8"
+            ]
+          },
+          "paddingY": {
+            "type": "enum",
+            "required": true,
+            "description": "Padding Y.",
+            "options": [
+              "0",
+              "1",
+              "2",
+              "4",
+              "6",
+              "8"
+            ]
+          }
+        },
+        "defaultProps": {
+          "id": "grid-1",
+          "columns": "3",
+          "tabletColumns": "2",
+          "mobileColumns": "1",
+          "gap": "md",
+          "marginTop": "0",
+          "marginBottom": "4",
+          "paddingX": "0",
+          "paddingY": "0"
+        },
+        "isContainer": true,
+        "zones": [
+          "items"
+        ],
+        "metaPath": "src\\puck\\components\\generic\\Grid\\grid.meta.ts",
+        "pageTypes": [
+          "HOMEPAGE",
+          "PRODUCT_PAGE",
+          "COLLECTION_PAGE",
+          "CATEGORY_PAGE",
+          "STORE_PAGE",
+          "CART_PAGE",
+          "CHECKOUT_PAGE",
+          "ORDER_CONFIRMATION_PAGE",
+          "HEADER",
+          "FOOTER",
+          "PRODUCT_CARD",
+          "ACCOUNT_PAGE",
+          "PRIVACY_POLICY_PAGE",
+          "TERMS_PAGE",
+          "CUSTOMER_SERVICE_PAGE"
+        ]
+      },
+      {
+        "name": "Columns",
+        "aliases": [],
+        "label": "Columns",
+        "description": "Grid layout with 2/3/4 columns and per-ratio layout for 2-col mode (50/50, 60/40, 70/30, etc). Each column hosts a numbered DropZone (column-1, column-2...). Stacks on mobile unless disabled.",
+        "category": "layout",
+        "intent": [
+          "columns",
+          "grid",
+          "multi-column",
+          "row",
+          "layout"
+        ],
+        "visualRole": "block",
+        "dataDeps": [],
+        "copyFields": [],
+        "themeable": [],
+        "a11yRisk": "low",
+        "mobileBehavior": "responsive",
+        "searchTags": [
+          "columns",
+          "grid",
+          "layout",
+          "multi-column",
+          "dropzone",
+          "responsive"
+        ],
+        "propSchema": {
+          "columns": {
+            "type": "enum",
+            "required": true,
+            "options": [
+              "2",
+              "3",
+              "4"
+            ]
+          },
+          "layout": {
+            "type": "enum",
+            "options": [
+              "equal",
+              "60-40",
+              "40-60",
+              "70-30",
+              "30-70",
+              "50-50"
+            ]
+          },
+          "gap": {
+            "type": "enum",
+            "options": [
+              "none",
+              "sm",
+              "md",
+              "lg",
+              "xl"
+            ]
+          },
+          "mobileStack": {
+            "type": "boolean",
+            "required": true
+          },
+          "alignItems": {
+            "type": "enum",
+            "options": [
+              "start",
+              "center",
+              "end",
+              "stretch"
+            ]
+          },
+          "backgroundScheme": {
+            "type": "enum",
+            "required": true,
+            "description": "Color scheme.",
+            "options": [
+              "",
+              "light",
+              "dark",
+              "accent",
+              "subtle"
+            ]
+          },
+          "backgroundImage": {
+            "type": "string",
+            "required": true,
+            "description": "Background image URL (token-free)."
+          },
+          "backgroundSize": {
+            "type": "enum",
+            "required": true,
+            "description": "Background size.",
+            "options": [
+              "cover",
+              "contain",
+              "auto"
+            ]
+          },
+          "backgroundPosition": {
+            "type": "enum",
+            "required": true,
+            "description": "Background position.",
+            "options": [
+              "center",
+              "top",
+              "bottom",
+              "left",
+              "right",
+              "top left",
+              "top right",
+              "bottom left",
+              "bottom right"
+            ]
+          },
+          "overlayColor": {
+            "type": "color",
+            "required": true,
+            "description": "Overlay color (hex or theme token)."
+          },
+          "overlayOpacity": {
+            "type": "enum",
+            "required": true,
+            "description": "Overlay opacity.",
+            "options": [
+              "0",
+              "10",
+              "20",
+              "30",
+              "40",
+              "50",
+              "60",
+              "70",
+              "80",
+              "90",
+              "100"
+            ]
+          },
+          "gradientFrom": {
+            "type": "color",
+            "required": true,
+            "description": "Gradient from (hex or theme token)."
+          },
+          "gradientTo": {
+            "type": "color",
+            "required": true,
+            "description": "Gradient to (hex or theme token)."
+          },
+          "marginTop": {
+            "type": "enum",
+            "required": true,
+            "description": "Margin top.",
+            "options": [
+              "0",
+              "1",
+              "2",
+              "4",
+              "6",
+              "8"
+            ]
+          },
+          "marginBottom": {
+            "type": "enum",
+            "required": true,
+            "description": "Margin bottom.",
+            "options": [
+              "0",
+              "1",
+              "2",
+              "4",
+              "6",
+              "8"
+            ]
+          },
+          "paddingX": {
+            "type": "enum",
+            "required": true,
+            "description": "Padding X.",
+            "options": [
+              "0",
+              "1",
+              "2",
+              "4",
+              "6",
+              "8"
+            ]
+          },
+          "paddingY": {
+            "type": "enum",
+            "required": true,
+            "description": "Padding Y.",
+            "options": [
+              "0",
+              "1",
+              "2",
+              "4",
+              "6",
+              "8"
+            ]
+          },
+          "backgroundColor": {
+            "type": "string",
+            "required": true
+          }
+        },
+        "jsonSchema": {
+          "columns": {
+            "type": "enum",
+            "required": true,
+            "options": [
+              "2",
+              "3",
+              "4"
+            ]
+          },
+          "layout": {
+            "type": "enum",
+            "options": [
+              "equal",
+              "60-40",
+              "40-60",
+              "70-30",
+              "30-70",
+              "50-50"
+            ]
+          },
+          "gap": {
+            "type": "enum",
+            "options": [
+              "none",
+              "sm",
+              "md",
+              "lg",
+              "xl"
+            ]
+          },
+          "mobileStack": {
+            "type": "boolean",
+            "required": true
+          },
+          "alignItems": {
+            "type": "enum",
+            "options": [
+              "start",
+              "center",
+              "end",
+              "stretch"
+            ]
+          },
+          "backgroundScheme": {
+            "type": "enum",
+            "required": true,
+            "description": "Color scheme.",
+            "options": [
+              "",
+              "light",
+              "dark",
+              "accent",
+              "subtle"
+            ]
+          },
+          "backgroundImage": {
+            "type": "string",
+            "required": true,
+            "description": "Background image URL (token-free)."
+          },
+          "backgroundSize": {
+            "type": "enum",
+            "required": true,
+            "description": "Background size.",
+            "options": [
+              "cover",
+              "contain",
+              "auto"
+            ]
+          },
+          "backgroundPosition": {
+            "type": "enum",
+            "required": true,
+            "description": "Background position.",
+            "options": [
+              "center",
+              "top",
+              "bottom",
+              "left",
+              "right",
+              "top left",
+              "top right",
+              "bottom left",
+              "bottom right"
+            ]
+          },
+          "overlayColor": {
+            "type": "color",
+            "required": true,
+            "description": "Overlay color (hex or theme token)."
+          },
+          "overlayOpacity": {
+            "type": "enum",
+            "required": true,
+            "description": "Overlay opacity.",
+            "options": [
+              "0",
+              "10",
+              "20",
+              "30",
+              "40",
+              "50",
+              "60",
+              "70",
+              "80",
+              "90",
+              "100"
+            ]
+          },
+          "gradientFrom": {
+            "type": "color",
+            "required": true,
+            "description": "Gradient from (hex or theme token)."
+          },
+          "gradientTo": {
+            "type": "color",
+            "required": true,
+            "description": "Gradient to (hex or theme token)."
+          },
+          "marginTop": {
+            "type": "enum",
+            "required": true,
+            "description": "Margin top.",
+            "options": [
+              "0",
+              "1",
+              "2",
+              "4",
+              "6",
+              "8"
+            ]
+          },
+          "marginBottom": {
+            "type": "enum",
+            "required": true,
+            "description": "Margin bottom.",
+            "options": [
+              "0",
+              "1",
+              "2",
+              "4",
+              "6",
+              "8"
+            ]
+          },
+          "paddingX": {
+            "type": "enum",
+            "required": true,
+            "description": "Padding X.",
+            "options": [
+              "0",
+              "1",
+              "2",
+              "4",
+              "6",
+              "8"
+            ]
+          },
+          "paddingY": {
+            "type": "enum",
+            "required": true,
+            "description": "Padding Y.",
+            "options": [
+              "0",
+              "1",
+              "2",
+              "4",
+              "6",
+              "8"
+            ]
+          },
+          "backgroundColor": {
+            "type": "string",
+            "required": true
+          }
+        },
+        "defaultProps": {
+          "columns": "2",
+          "layout": "50-50",
+          "gap": "6",
+          "mobileStack": true,
+          "alignItems": "start",
+          "backgroundScheme": "",
+          "backgroundImage": "",
+          "backgroundSize": "cover",
+          "backgroundPosition": "center",
+          "overlayColor": "",
+          "overlayOpacity": "0",
+          "gradientFrom": "",
+          "gradientTo": "",
+          "backgroundColor": "",
+          "marginTop": "0",
+          "marginBottom": "0",
+          "paddingX": "0",
+          "paddingY": "0"
+        },
+        "isContainer": true,
+        "zones": [],
+        "dynamicZonePrefix": "column-",
+        "metaPath": "src\\puck\\components\\layout\\Columns\\columns.meta.ts",
+        "pageTypes": [
+          "HOMEPAGE",
+          "PRODUCT_PAGE",
+          "COLLECTION_PAGE",
+          "CATEGORY_PAGE",
+          "STORE_PAGE",
+          "CART_PAGE",
+          "CHECKOUT_PAGE",
+          "ORDER_CONFIRMATION_PAGE",
+          "HEADER",
+          "FOOTER",
+          "PRODUCT_CARD",
+          "ACCOUNT_PAGE",
+          "PRIVACY_POLICY_PAGE",
+          "TERMS_PAGE",
+          "CUSTOMER_SERVICE_PAGE"
+        ]
+      },
+      {
+        "name": "FlexColumn",
+        "aliases": [],
+        "label": "Flex Column",
+        "description": "Vertical flexbox column with justifyContent / alignItems / gap controls. Hosts a DropZone (\"flex-column-content\"). Optional fullHeight mode, min-height, padding, background color, and border radius. Renders with a faint dashed border to make the editable area visible in the canvas.",
+        "category": "layout",
+        "intent": [
+          "flex",
+          "column",
+          "vertical",
+          "stack",
+          "layout"
+        ],
+        "visualRole": "inline",
+        "dataDeps": [],
+        "copyFields": [],
+        "themeable": [
+          "backgroundColor"
+        ],
+        "a11yRisk": "low",
+        "mobileBehavior": "responsive",
+        "searchTags": [
+          "flex",
+          "column",
+          "vertical",
+          "stack",
+          "layout",
+          "dropzone",
+          "flexbox"
+        ],
+        "propSchema": {
+          "justifyContent": {
+            "type": "enum",
+            "options": [
+              "start",
+              "center",
+              "end",
+              "space-between",
+              "space-around",
+              "space-evenly"
+            ]
+          },
+          "alignItems": {
+            "type": "enum",
+            "options": [
+              "start",
+              "center",
+              "end",
+              "stretch"
+            ]
+          },
+          "gap": {
+            "type": "enum",
+            "options": [
+              "none",
+              "xs",
+              "sm",
+              "md",
+              "lg",
+              "xl"
+            ]
+          },
+          "fullHeight": {
+            "type": "boolean",
+            "required": true
+          },
+          "minHeight": {
+            "type": "string"
+          },
+          "padding": {
+            "type": "string"
+          },
+          "backgroundColor": {
+            "type": "string"
+          },
+          "borderRadius": {
+            "type": "string"
+          },
+          "backgroundScheme": {
+            "type": "enum",
+            "required": true,
+            "description": "Color scheme.",
+            "options": [
+              "",
+              "light",
+              "dark",
+              "accent",
+              "subtle"
+            ]
+          },
+          "backgroundImage": {
+            "type": "string",
+            "required": true,
+            "description": "Background image URL (token-free)."
+          },
+          "backgroundSize": {
+            "type": "enum",
+            "required": true,
+            "description": "Background size.",
+            "options": [
+              "cover",
+              "contain",
+              "auto"
+            ]
+          },
+          "backgroundPosition": {
+            "type": "enum",
+            "required": true,
+            "description": "Background position.",
+            "options": [
+              "center",
+              "top",
+              "bottom",
+              "left",
+              "right",
+              "top left",
+              "top right",
+              "bottom left",
+              "bottom right"
+            ]
+          },
+          "overlayColor": {
+            "type": "color",
+            "required": true,
+            "description": "Overlay color (hex or theme token)."
+          },
+          "overlayOpacity": {
+            "type": "enum",
+            "required": true,
+            "description": "Overlay opacity.",
+            "options": [
+              "0",
+              "10",
+              "20",
+              "30",
+              "40",
+              "50",
+              "60",
+              "70",
+              "80",
+              "90",
+              "100"
+            ]
+          },
+          "gradientFrom": {
+            "type": "color",
+            "required": true,
+            "description": "Gradient from (hex or theme token)."
+          },
+          "gradientTo": {
+            "type": "color",
+            "required": true,
+            "description": "Gradient to (hex or theme token)."
+          },
+          "marginTop": {
+            "type": "enum",
+            "required": true,
+            "description": "Margin top.",
+            "options": [
+              "0",
+              "1",
+              "2",
+              "4",
+              "6",
+              "8"
+            ]
+          },
+          "marginBottom": {
+            "type": "enum",
+            "required": true,
+            "description": "Margin bottom.",
+            "options": [
+              "0",
+              "1",
+              "2",
+              "4",
+              "6",
+              "8"
+            ]
+          },
+          "paddingX": {
+            "type": "enum",
+            "required": true,
+            "description": "Padding X.",
+            "options": [
+              "0",
+              "1",
+              "2",
+              "4",
+              "6",
+              "8"
+            ]
+          },
+          "paddingY": {
+            "type": "enum",
+            "required": true,
+            "description": "Padding Y.",
+            "options": [
+              "0",
+              "1",
+              "2",
+              "4",
+              "6",
+              "8"
+            ]
+          }
+        },
+        "jsonSchema": {
+          "justifyContent": {
+            "type": "enum",
+            "options": [
+              "start",
+              "center",
+              "end",
+              "space-between",
+              "space-around",
+              "space-evenly"
+            ]
+          },
+          "alignItems": {
+            "type": "enum",
+            "options": [
+              "start",
+              "center",
+              "end",
+              "stretch"
+            ]
+          },
+          "gap": {
+            "type": "enum",
+            "options": [
+              "none",
+              "xs",
+              "sm",
+              "md",
+              "lg",
+              "xl"
+            ]
+          },
+          "fullHeight": {
+            "type": "boolean",
+            "required": true
+          },
+          "minHeight": {
+            "type": "string"
+          },
+          "padding": {
+            "type": "string"
+          },
+          "backgroundColor": {
+            "type": "string"
+          },
+          "borderRadius": {
+            "type": "string"
+          },
+          "backgroundScheme": {
+            "type": "enum",
+            "required": true,
+            "description": "Color scheme.",
+            "options": [
+              "",
+              "light",
+              "dark",
+              "accent",
+              "subtle"
+            ]
+          },
+          "backgroundImage": {
+            "type": "string",
+            "required": true,
+            "description": "Background image URL (token-free)."
+          },
+          "backgroundSize": {
+            "type": "enum",
+            "required": true,
+            "description": "Background size.",
+            "options": [
+              "cover",
+              "contain",
+              "auto"
+            ]
+          },
+          "backgroundPosition": {
+            "type": "enum",
+            "required": true,
+            "description": "Background position.",
+            "options": [
+              "center",
+              "top",
+              "bottom",
+              "left",
+              "right",
+              "top left",
+              "top right",
+              "bottom left",
+              "bottom right"
+            ]
+          },
+          "overlayColor": {
+            "type": "color",
+            "required": true,
+            "description": "Overlay color (hex or theme token)."
+          },
+          "overlayOpacity": {
+            "type": "enum",
+            "required": true,
+            "description": "Overlay opacity.",
+            "options": [
+              "0",
+              "10",
+              "20",
+              "30",
+              "40",
+              "50",
+              "60",
+              "70",
+              "80",
+              "90",
+              "100"
+            ]
+          },
+          "gradientFrom": {
+            "type": "color",
+            "required": true,
+            "description": "Gradient from (hex or theme token)."
+          },
+          "gradientTo": {
+            "type": "color",
+            "required": true,
+            "description": "Gradient to (hex or theme token)."
+          },
+          "marginTop": {
+            "type": "enum",
+            "required": true,
+            "description": "Margin top.",
+            "options": [
+              "0",
+              "1",
+              "2",
+              "4",
+              "6",
+              "8"
+            ]
+          },
+          "marginBottom": {
+            "type": "enum",
+            "required": true,
+            "description": "Margin bottom.",
+            "options": [
+              "0",
+              "1",
+              "2",
+              "4",
+              "6",
+              "8"
+            ]
+          },
+          "paddingX": {
+            "type": "enum",
+            "required": true,
+            "description": "Padding X.",
+            "options": [
+              "0",
+              "1",
+              "2",
+              "4",
+              "6",
+              "8"
+            ]
+          },
+          "paddingY": {
+            "type": "enum",
+            "required": true,
+            "description": "Padding Y.",
+            "options": [
+              "0",
+              "1",
+              "2",
+              "4",
+              "6",
+              "8"
+            ]
+          }
+        },
+        "defaultProps": {
+          "justifyContent": "start",
+          "alignItems": "start",
+          "gap": "4",
+          "fullHeight": false,
+          "minHeight": "auto",
+          "backgroundScheme": "",
+          "backgroundImage": "",
+          "backgroundSize": "cover",
+          "backgroundPosition": "center",
+          "overlayColor": "",
+          "overlayOpacity": "0",
+          "gradientFrom": "",
+          "gradientTo": "",
+          "backgroundColor": "",
+          "marginTop": "0",
+          "marginBottom": "0",
+          "paddingX": "0",
+          "paddingY": "0",
+          "borderRadius": "none"
+        },
+        "isContainer": true,
+        "zones": [
+          "flex-column-content"
+        ],
+        "metaPath": "src\\puck\\components\\layout\\FlexColumn\\flexcolumn.meta.ts",
+        "pageTypes": [
+          "HOMEPAGE",
+          "PRODUCT_PAGE",
+          "COLLECTION_PAGE",
+          "CATEGORY_PAGE",
+          "STORE_PAGE",
+          "CART_PAGE",
+          "CHECKOUT_PAGE",
+          "ORDER_CONFIRMATION_PAGE",
+          "HEADER",
+          "FOOTER",
+          "PRODUCT_CARD",
+          "ACCOUNT_PAGE",
+          "PRIVACY_POLICY_PAGE",
+          "TERMS_PAGE",
+          "CUSTOMER_SERVICE_PAGE"
+        ]
+      },
+      {
+        "name": "FlexRow",
+        "aliases": [],
+        "label": "Flex Row",
+        "description": "Horizontal flexbox row with justifyContent / alignItems / gap / wrap controls. Hosts a single DropZone (\"flex-row-content\") that repeats the flex layout so children align with parent. Background color and border radius via inline styles.",
+        "category": "layout",
+        "intent": [
+          "flex",
+          "row",
+          "horizontal",
+          "inline",
+          "layout"
+        ],
+        "visualRole": "inline",
+        "dataDeps": [],
+        "copyFields": [],
+        "themeable": [
+          "backgroundColor"
+        ],
+        "a11yRisk": "low",
+        "mobileBehavior": "responsive",
+        "searchTags": [
+          "flex",
+          "row",
+          "horizontal",
+          "inline",
+          "layout",
+          "dropzone",
+          "flexbox"
+        ],
+        "propSchema": {
+          "justifyContent": {
+            "type": "enum",
+            "options": [
+              "start",
+              "center",
+              "end",
+              "space-between",
+              "space-around",
+              "space-evenly"
+            ]
+          },
+          "alignItems": {
+            "type": "enum",
+            "options": [
+              "start",
+              "center",
+              "end",
+              "stretch",
+              "baseline"
+            ]
+          },
+          "gap": {
+            "type": "enum",
+            "options": [
+              "none",
+              "xs",
+              "sm",
+              "md",
+              "lg",
+              "xl"
+            ]
+          },
+          "wrap": {
+            "type": "enum",
+            "options": [
+              "nowrap",
+              "wrap",
+              "wrap-reverse"
+            ]
+          },
+          "fullWidth": {
+            "type": "boolean",
+            "required": true
+          },
+          "maxWidth": {
+            "type": "string"
+          },
+          "padding": {
+            "type": "string"
+          },
+          "backgroundColor": {
+            "type": "string"
+          },
+          "borderRadius": {
+            "type": "string"
+          },
+          "backgroundScheme": {
+            "type": "enum",
+            "required": true,
+            "description": "Color scheme.",
+            "options": [
+              "",
+              "light",
+              "dark",
+              "accent",
+              "subtle"
+            ]
+          },
+          "backgroundImage": {
+            "type": "string",
+            "required": true,
+            "description": "Background image URL (token-free)."
+          },
+          "backgroundSize": {
+            "type": "enum",
+            "required": true,
+            "description": "Background size.",
+            "options": [
+              "cover",
+              "contain",
+              "auto"
+            ]
+          },
+          "backgroundPosition": {
+            "type": "enum",
+            "required": true,
+            "description": "Background position.",
+            "options": [
+              "center",
+              "top",
+              "bottom",
+              "left",
+              "right",
+              "top left",
+              "top right",
+              "bottom left",
+              "bottom right"
+            ]
+          },
+          "overlayColor": {
+            "type": "color",
+            "required": true,
+            "description": "Overlay color (hex or theme token)."
+          },
+          "overlayOpacity": {
+            "type": "enum",
+            "required": true,
+            "description": "Overlay opacity.",
+            "options": [
+              "0",
+              "10",
+              "20",
+              "30",
+              "40",
+              "50",
+              "60",
+              "70",
+              "80",
+              "90",
+              "100"
+            ]
+          },
+          "gradientFrom": {
+            "type": "color",
+            "required": true,
+            "description": "Gradient from (hex or theme token)."
+          },
+          "gradientTo": {
+            "type": "color",
+            "required": true,
+            "description": "Gradient to (hex or theme token)."
+          },
+          "marginTop": {
+            "type": "enum",
+            "required": true,
+            "description": "Margin top.",
+            "options": [
+              "0",
+              "1",
+              "2",
+              "4",
+              "6",
+              "8"
+            ]
+          },
+          "marginBottom": {
+            "type": "enum",
+            "required": true,
+            "description": "Margin bottom.",
+            "options": [
+              "0",
+              "1",
+              "2",
+              "4",
+              "6",
+              "8"
+            ]
+          },
+          "paddingX": {
+            "type": "enum",
+            "required": true,
+            "description": "Padding X.",
+            "options": [
+              "0",
+              "1",
+              "2",
+              "4",
+              "6",
+              "8"
+            ]
+          },
+          "paddingY": {
+            "type": "enum",
+            "required": true,
+            "description": "Padding Y.",
+            "options": [
+              "0",
+              "1",
+              "2",
+              "4",
+              "6",
+              "8"
+            ]
+          }
+        },
+        "jsonSchema": {
+          "justifyContent": {
+            "type": "enum",
+            "options": [
+              "start",
+              "center",
+              "end",
+              "space-between",
+              "space-around",
+              "space-evenly"
+            ]
+          },
+          "alignItems": {
+            "type": "enum",
+            "options": [
+              "start",
+              "center",
+              "end",
+              "stretch",
+              "baseline"
+            ]
+          },
+          "gap": {
+            "type": "enum",
+            "options": [
+              "none",
+              "xs",
+              "sm",
+              "md",
+              "lg",
+              "xl"
+            ]
+          },
+          "wrap": {
+            "type": "enum",
+            "options": [
+              "nowrap",
+              "wrap",
+              "wrap-reverse"
+            ]
+          },
+          "fullWidth": {
+            "type": "boolean",
+            "required": true
+          },
+          "maxWidth": {
+            "type": "string"
+          },
+          "padding": {
+            "type": "string"
+          },
+          "backgroundColor": {
+            "type": "string"
+          },
+          "borderRadius": {
+            "type": "string"
+          },
+          "backgroundScheme": {
+            "type": "enum",
+            "required": true,
+            "description": "Color scheme.",
+            "options": [
+              "",
+              "light",
+              "dark",
+              "accent",
+              "subtle"
+            ]
+          },
+          "backgroundImage": {
+            "type": "string",
+            "required": true,
+            "description": "Background image URL (token-free)."
+          },
+          "backgroundSize": {
+            "type": "enum",
+            "required": true,
+            "description": "Background size.",
+            "options": [
+              "cover",
+              "contain",
+              "auto"
+            ]
+          },
+          "backgroundPosition": {
+            "type": "enum",
+            "required": true,
+            "description": "Background position.",
+            "options": [
+              "center",
+              "top",
+              "bottom",
+              "left",
+              "right",
+              "top left",
+              "top right",
+              "bottom left",
+              "bottom right"
+            ]
+          },
+          "overlayColor": {
+            "type": "color",
+            "required": true,
+            "description": "Overlay color (hex or theme token)."
+          },
+          "overlayOpacity": {
+            "type": "enum",
+            "required": true,
+            "description": "Overlay opacity.",
+            "options": [
+              "0",
+              "10",
+              "20",
+              "30",
+              "40",
+              "50",
+              "60",
+              "70",
+              "80",
+              "90",
+              "100"
+            ]
+          },
+          "gradientFrom": {
+            "type": "color",
+            "required": true,
+            "description": "Gradient from (hex or theme token)."
+          },
+          "gradientTo": {
+            "type": "color",
+            "required": true,
+            "description": "Gradient to (hex or theme token)."
+          },
+          "marginTop": {
+            "type": "enum",
+            "required": true,
+            "description": "Margin top.",
+            "options": [
+              "0",
+              "1",
+              "2",
+              "4",
+              "6",
+              "8"
+            ]
+          },
+          "marginBottom": {
+            "type": "enum",
+            "required": true,
+            "description": "Margin bottom.",
+            "options": [
+              "0",
+              "1",
+              "2",
+              "4",
+              "6",
+              "8"
+            ]
+          },
+          "paddingX": {
+            "type": "enum",
+            "required": true,
+            "description": "Padding X.",
+            "options": [
+              "0",
+              "1",
+              "2",
+              "4",
+              "6",
+              "8"
+            ]
+          },
+          "paddingY": {
+            "type": "enum",
+            "required": true,
+            "description": "Padding Y.",
+            "options": [
+              "0",
+              "1",
+              "2",
+              "4",
+              "6",
+              "8"
+            ]
+          }
+        },
+        "defaultProps": {
+          "justifyContent": "space-between",
+          "alignItems": "center",
+          "gap": "4",
+          "wrap": "nowrap",
+          "fullWidth": true,
+          "backgroundScheme": "",
+          "backgroundImage": "",
+          "backgroundSize": "cover",
+          "backgroundPosition": "center",
+          "overlayColor": "",
+          "overlayOpacity": "0",
+          "gradientFrom": "",
+          "gradientTo": "",
+          "backgroundColor": "",
+          "marginTop": "0",
+          "marginBottom": "0",
+          "paddingX": "0",
+          "paddingY": "0",
+          "borderRadius": "none"
+        },
+        "isContainer": true,
+        "zones": [
+          "flex-row-content"
+        ],
+        "metaPath": "src\\puck\\components\\layout\\FlexRow\\flexrow.meta.ts",
         "pageTypes": [
           "HOMEPAGE",
           "PRODUCT_PAGE",
@@ -136311,7 +137311,7 @@ export const registry: CompiledRegistry = {
           "id": "divider-1",
           "style": "solid",
           "thickness": "1",
-          "textColor": "#e5e7eb",
+          "textColor": "ui.border",
           "width": "full",
           "marginTop": "md",
           "marginBottom": "md",
@@ -136552,7 +137552,7 @@ export const registry: CompiledRegistry = {
           "id": "divider-1",
           "style": "solid",
           "thickness": "1",
-          "textColor": "#e5e7eb",
+          "textColor": "ui.border",
           "width": "full",
           "marginTop": "md",
           "marginBottom": "md",
@@ -136790,7 +137790,7 @@ export const registry: CompiledRegistry = {
           "height": "md",
           "showDivider": false,
           "dividerStyle": "solid",
-          "dividerColor": "#e5e7eb",
+          "dividerColor": "ui.border",
           "marginTop": "0",
           "marginBottom": "4",
           "paddingX": "0",
@@ -137030,7 +138030,7 @@ export const registry: CompiledRegistry = {
           "id": "divider-1",
           "style": "solid",
           "thickness": "1",
-          "textColor": "#e5e7eb",
+          "textColor": "ui.border",
           "width": "full",
           "marginTop": "md",
           "marginBottom": "md",
@@ -138519,1737 +139519,6 @@ export const registry: CompiledRegistry = {
           "items"
         ],
         "metaPath": "src\\puck\\components\\generic\\Grid\\grid.meta.ts",
-        "pageTypes": [
-          "HOMEPAGE",
-          "PRODUCT_PAGE",
-          "COLLECTION_PAGE",
-          "CATEGORY_PAGE",
-          "STORE_PAGE",
-          "CART_PAGE",
-          "CHECKOUT_PAGE",
-          "ORDER_CONFIRMATION_PAGE",
-          "HEADER",
-          "FOOTER",
-          "PRODUCT_CARD",
-          "ACCOUNT_PAGE",
-          "PRIVACY_POLICY_PAGE",
-          "TERMS_PAGE",
-          "CUSTOMER_SERVICE_PAGE"
-        ]
-      }
-    ],
-    "layout": [
-      {
-        "name": "Grid",
-        "aliases": [],
-        "label": "Grid",
-        "description": "Responsive grid with independent column controls per breakpoint (mobile / tablet / desktop) and configurable gap. Hosts a single DropZone (\"items\"). Tailwind responsive prefixes mobile/tablet/desktop based on selected counts.",
-        "category": "generic",
-        "intent": [
-          "grid",
-          "responsive-grid",
-          "tile",
-          "multi-column",
-          "responsive",
-          "layout"
-        ],
-        "visualRole": "block",
-        "dataDeps": [],
-        "copyFields": [],
-        "themeable": [],
-        "a11yRisk": "low",
-        "mobileBehavior": "responsive",
-        "searchTags": [
-          "grid",
-          "responsive",
-          "tile",
-          "multi-column",
-          "layout",
-          "dropzone"
-        ],
-        "propSchema": {
-          "columns": {
-            "type": "enum",
-            "required": true,
-            "options": [
-              "1",
-              "2",
-              "3",
-              "4",
-              "5",
-              "6"
-            ]
-          },
-          "tabletColumns": {
-            "type": "enum",
-            "required": true,
-            "options": [
-              "1",
-              "2",
-              "3",
-              "4"
-            ]
-          },
-          "mobileColumns": {
-            "type": "enum",
-            "required": true,
-            "options": [
-              "1",
-              "2"
-            ]
-          },
-          "gap": {
-            "type": "enum",
-            "required": true,
-            "options": [
-              "none",
-              "sm",
-              "md",
-              "lg",
-              "xl"
-            ]
-          },
-          "id": {
-            "type": "string",
-            "required": true,
-            "description": "ID."
-          },
-          "marginTop": {
-            "type": "enum",
-            "required": true,
-            "description": "Margin top.",
-            "options": [
-              "0",
-              "1",
-              "2",
-              "4",
-              "6",
-              "8"
-            ]
-          },
-          "marginBottom": {
-            "type": "enum",
-            "required": true,
-            "description": "Margin bottom.",
-            "options": [
-              "0",
-              "1",
-              "2",
-              "4",
-              "6",
-              "8"
-            ]
-          },
-          "paddingX": {
-            "type": "enum",
-            "required": true,
-            "description": "Padding X.",
-            "options": [
-              "0",
-              "1",
-              "2",
-              "4",
-              "6",
-              "8"
-            ]
-          },
-          "paddingY": {
-            "type": "enum",
-            "required": true,
-            "description": "Padding Y.",
-            "options": [
-              "0",
-              "1",
-              "2",
-              "4",
-              "6",
-              "8"
-            ]
-          }
-        },
-        "jsonSchema": {
-          "columns": {
-            "type": "enum",
-            "required": true,
-            "options": [
-              "1",
-              "2",
-              "3",
-              "4",
-              "5",
-              "6"
-            ]
-          },
-          "tabletColumns": {
-            "type": "enum",
-            "required": true,
-            "options": [
-              "1",
-              "2",
-              "3",
-              "4"
-            ]
-          },
-          "mobileColumns": {
-            "type": "enum",
-            "required": true,
-            "options": [
-              "1",
-              "2"
-            ]
-          },
-          "gap": {
-            "type": "enum",
-            "required": true,
-            "options": [
-              "none",
-              "sm",
-              "md",
-              "lg",
-              "xl"
-            ]
-          },
-          "id": {
-            "type": "string",
-            "required": true,
-            "description": "ID."
-          },
-          "marginTop": {
-            "type": "enum",
-            "required": true,
-            "description": "Margin top.",
-            "options": [
-              "0",
-              "1",
-              "2",
-              "4",
-              "6",
-              "8"
-            ]
-          },
-          "marginBottom": {
-            "type": "enum",
-            "required": true,
-            "description": "Margin bottom.",
-            "options": [
-              "0",
-              "1",
-              "2",
-              "4",
-              "6",
-              "8"
-            ]
-          },
-          "paddingX": {
-            "type": "enum",
-            "required": true,
-            "description": "Padding X.",
-            "options": [
-              "0",
-              "1",
-              "2",
-              "4",
-              "6",
-              "8"
-            ]
-          },
-          "paddingY": {
-            "type": "enum",
-            "required": true,
-            "description": "Padding Y.",
-            "options": [
-              "0",
-              "1",
-              "2",
-              "4",
-              "6",
-              "8"
-            ]
-          }
-        },
-        "defaultProps": {
-          "id": "grid-1",
-          "columns": "3",
-          "tabletColumns": "2",
-          "mobileColumns": "1",
-          "gap": "md",
-          "marginTop": "0",
-          "marginBottom": "4",
-          "paddingX": "0",
-          "paddingY": "0"
-        },
-        "isContainer": true,
-        "zones": [
-          "items"
-        ],
-        "metaPath": "src\\puck\\components\\generic\\Grid\\grid.meta.ts",
-        "pageTypes": [
-          "HOMEPAGE",
-          "PRODUCT_PAGE",
-          "COLLECTION_PAGE",
-          "CATEGORY_PAGE",
-          "STORE_PAGE",
-          "CART_PAGE",
-          "CHECKOUT_PAGE",
-          "ORDER_CONFIRMATION_PAGE",
-          "HEADER",
-          "FOOTER",
-          "PRODUCT_CARD",
-          "ACCOUNT_PAGE",
-          "PRIVACY_POLICY_PAGE",
-          "TERMS_PAGE",
-          "CUSTOMER_SERVICE_PAGE"
-        ]
-      },
-      {
-        "name": "CustomHTML",
-        "aliases": [],
-        "label": "Custom HTML",
-        "description": "A freeform HTML/CSS section. Use for one-off layouts the rest of the catalog does not cover. Best-effort HTML sanitization is built in.",
-        "category": "homepage",
-        "intent": [
-          "custom",
-          "embed",
-          "one-off",
-          "experimental",
-          "layout"
-        ],
-        "visualRole": "freeform",
-        "dataDeps": [],
-        "copyFields": [
-          "htmlContent",
-          "cssContent"
-        ],
-        "themeable": [
-          "backgroundColor"
-        ],
-        "a11yRisk": "medium",
-        "mobileBehavior": "responsive",
-        "searchTags": [
-          "custom",
-          "html",
-          "css",
-          "embed",
-          "one-off",
-          "escape-hatch",
-          "fallback"
-        ],
-        "propSchema": {
-          "htmlContent": {
-            "type": "string",
-            "description": "Free-form HTML content. Sanitized by default."
-          },
-          "cssContent": {
-            "type": "string",
-            "description": "Custom CSS injected via <style> tag."
-          },
-          "useContainer": {
-            "type": "boolean",
-            "required": true
-          },
-          "maxWidth": {
-            "type": "enum",
-            "options": [
-              "sm",
-              "md",
-              "lg",
-              "xl",
-              "2xl",
-              "full"
-            ]
-          },
-          "paddingTop": {
-            "type": "number",
-            "min": 0,
-            "max": 200
-          },
-          "paddingBottom": {
-            "type": "number",
-            "min": 0,
-            "max": 200
-          },
-          "paddingLeft": {
-            "type": "number",
-            "min": 0,
-            "max": 200
-          },
-          "paddingRight": {
-            "type": "number",
-            "min": 0,
-            "max": 200
-          },
-          "backgroundColor": {
-            "type": "string"
-          },
-          "backgroundImage": {
-            "type": "string"
-          },
-          "sanitizeHTML": {
-            "type": "boolean",
-            "required": true
-          }
-        },
-        "jsonSchema": {
-          "htmlContent": {
-            "type": "string",
-            "description": "Free-form HTML content. Sanitized by default."
-          },
-          "cssContent": {
-            "type": "string",
-            "description": "Custom CSS injected via <style> tag."
-          },
-          "useContainer": {
-            "type": "boolean",
-            "required": true
-          },
-          "maxWidth": {
-            "type": "enum",
-            "options": [
-              "sm",
-              "md",
-              "lg",
-              "xl",
-              "2xl",
-              "full"
-            ]
-          },
-          "paddingTop": {
-            "type": "number",
-            "min": 0,
-            "max": 200
-          },
-          "paddingBottom": {
-            "type": "number",
-            "min": 0,
-            "max": 200
-          },
-          "paddingLeft": {
-            "type": "number",
-            "min": 0,
-            "max": 200
-          },
-          "paddingRight": {
-            "type": "number",
-            "min": 0,
-            "max": 200
-          },
-          "backgroundColor": {
-            "type": "string"
-          },
-          "backgroundImage": {
-            "type": "string"
-          },
-          "sanitizeHTML": {
-            "type": "boolean",
-            "required": true
-          }
-        },
-        "defaultProps": {
-          "htmlContent": "<div class=\"custom-section\">\n  <h2>Custom HTML Section</h2>\n  <p>Add your custom HTML content here. You can include any HTML tags, inline styles, and even JavaScript.</p>\n  <button class=\"custom-btn\">Click Me</button>\n</div>",
-          "cssContent": ".custom-section {\n  text-align: center;\n}\n\n.custom-btn {\n  background-color: #3b82f6;\n  color: white;\n  padding: 12px 24px;\n  border: none;\n  border-radius: 8px;\n  cursor: pointer;\n  font-weight: 600;\n}\n\n.custom-btn:hover {\n  background-color: #2563eb;\n}",
-          "useContainer": true,
-          "maxWidth": "lg",
-          "paddingTop": 64,
-          "paddingBottom": 64,
-          "paddingLeft": 16,
-          "paddingRight": 16,
-          "backgroundColor": "#ffffff",
-          "backgroundImage": "",
-          "sanitizeHTML": true
-        },
-        "isContainer": false,
-        "zones": [],
-        "metaPath": "src\\puck\\components\\homepage\\CustomHTML\\customhtml.meta.ts",
-        "pageTypes": [
-          "HOMEPAGE",
-          "PRODUCT_PAGE",
-          "COLLECTION_PAGE",
-          "CATEGORY_PAGE",
-          "CART_PAGE",
-          "ORDER_CONFIRMATION_PAGE",
-          "FOOTER",
-          "CUSTOMER_SERVICE_PAGE"
-        ]
-      },
-      {
-        "name": "Columns",
-        "aliases": [],
-        "label": "Columns",
-        "description": "Grid layout with 2/3/4 columns and per-ratio layout for 2-col mode (50/50, 60/40, 70/30, etc). Each column hosts a numbered DropZone (column-1, column-2...). Stacks on mobile unless disabled.",
-        "category": "layout",
-        "intent": [
-          "columns",
-          "grid",
-          "multi-column",
-          "row",
-          "layout"
-        ],
-        "visualRole": "block",
-        "dataDeps": [],
-        "copyFields": [],
-        "themeable": [],
-        "a11yRisk": "low",
-        "mobileBehavior": "responsive",
-        "searchTags": [
-          "columns",
-          "grid",
-          "layout",
-          "multi-column",
-          "dropzone",
-          "responsive"
-        ],
-        "propSchema": {
-          "columns": {
-            "type": "enum",
-            "required": true,
-            "options": [
-              "2",
-              "3",
-              "4"
-            ]
-          },
-          "layout": {
-            "type": "enum",
-            "options": [
-              "equal",
-              "60-40",
-              "40-60",
-              "70-30",
-              "30-70",
-              "50-50"
-            ]
-          },
-          "gap": {
-            "type": "enum",
-            "options": [
-              "none",
-              "sm",
-              "md",
-              "lg",
-              "xl"
-            ]
-          },
-          "mobileStack": {
-            "type": "boolean",
-            "required": true
-          },
-          "alignItems": {
-            "type": "enum",
-            "options": [
-              "start",
-              "center",
-              "end",
-              "stretch"
-            ]
-          },
-          "backgroundScheme": {
-            "type": "enum",
-            "required": true,
-            "description": "Color scheme.",
-            "options": [
-              "",
-              "light",
-              "dark",
-              "accent",
-              "subtle"
-            ]
-          },
-          "backgroundImage": {
-            "type": "string",
-            "required": true,
-            "description": "Background image URL (token-free)."
-          },
-          "backgroundSize": {
-            "type": "enum",
-            "required": true,
-            "description": "Background size.",
-            "options": [
-              "cover",
-              "contain",
-              "auto"
-            ]
-          },
-          "backgroundPosition": {
-            "type": "enum",
-            "required": true,
-            "description": "Background position.",
-            "options": [
-              "center",
-              "top",
-              "bottom",
-              "left",
-              "right",
-              "top left",
-              "top right",
-              "bottom left",
-              "bottom right"
-            ]
-          },
-          "overlayColor": {
-            "type": "color",
-            "required": true,
-            "description": "Overlay color (hex or theme token)."
-          },
-          "overlayOpacity": {
-            "type": "enum",
-            "required": true,
-            "description": "Overlay opacity.",
-            "options": [
-              "0",
-              "10",
-              "20",
-              "30",
-              "40",
-              "50",
-              "60",
-              "70",
-              "80",
-              "90",
-              "100"
-            ]
-          },
-          "gradientFrom": {
-            "type": "color",
-            "required": true,
-            "description": "Gradient from (hex or theme token)."
-          },
-          "gradientTo": {
-            "type": "color",
-            "required": true,
-            "description": "Gradient to (hex or theme token)."
-          },
-          "marginTop": {
-            "type": "enum",
-            "required": true,
-            "description": "Margin top.",
-            "options": [
-              "0",
-              "1",
-              "2",
-              "4",
-              "6",
-              "8"
-            ]
-          },
-          "marginBottom": {
-            "type": "enum",
-            "required": true,
-            "description": "Margin bottom.",
-            "options": [
-              "0",
-              "1",
-              "2",
-              "4",
-              "6",
-              "8"
-            ]
-          },
-          "paddingX": {
-            "type": "enum",
-            "required": true,
-            "description": "Padding X.",
-            "options": [
-              "0",
-              "1",
-              "2",
-              "4",
-              "6",
-              "8"
-            ]
-          },
-          "paddingY": {
-            "type": "enum",
-            "required": true,
-            "description": "Padding Y.",
-            "options": [
-              "0",
-              "1",
-              "2",
-              "4",
-              "6",
-              "8"
-            ]
-          },
-          "backgroundColor": {
-            "type": "string",
-            "required": true
-          }
-        },
-        "jsonSchema": {
-          "columns": {
-            "type": "enum",
-            "required": true,
-            "options": [
-              "2",
-              "3",
-              "4"
-            ]
-          },
-          "layout": {
-            "type": "enum",
-            "options": [
-              "equal",
-              "60-40",
-              "40-60",
-              "70-30",
-              "30-70",
-              "50-50"
-            ]
-          },
-          "gap": {
-            "type": "enum",
-            "options": [
-              "none",
-              "sm",
-              "md",
-              "lg",
-              "xl"
-            ]
-          },
-          "mobileStack": {
-            "type": "boolean",
-            "required": true
-          },
-          "alignItems": {
-            "type": "enum",
-            "options": [
-              "start",
-              "center",
-              "end",
-              "stretch"
-            ]
-          },
-          "backgroundScheme": {
-            "type": "enum",
-            "required": true,
-            "description": "Color scheme.",
-            "options": [
-              "",
-              "light",
-              "dark",
-              "accent",
-              "subtle"
-            ]
-          },
-          "backgroundImage": {
-            "type": "string",
-            "required": true,
-            "description": "Background image URL (token-free)."
-          },
-          "backgroundSize": {
-            "type": "enum",
-            "required": true,
-            "description": "Background size.",
-            "options": [
-              "cover",
-              "contain",
-              "auto"
-            ]
-          },
-          "backgroundPosition": {
-            "type": "enum",
-            "required": true,
-            "description": "Background position.",
-            "options": [
-              "center",
-              "top",
-              "bottom",
-              "left",
-              "right",
-              "top left",
-              "top right",
-              "bottom left",
-              "bottom right"
-            ]
-          },
-          "overlayColor": {
-            "type": "color",
-            "required": true,
-            "description": "Overlay color (hex or theme token)."
-          },
-          "overlayOpacity": {
-            "type": "enum",
-            "required": true,
-            "description": "Overlay opacity.",
-            "options": [
-              "0",
-              "10",
-              "20",
-              "30",
-              "40",
-              "50",
-              "60",
-              "70",
-              "80",
-              "90",
-              "100"
-            ]
-          },
-          "gradientFrom": {
-            "type": "color",
-            "required": true,
-            "description": "Gradient from (hex or theme token)."
-          },
-          "gradientTo": {
-            "type": "color",
-            "required": true,
-            "description": "Gradient to (hex or theme token)."
-          },
-          "marginTop": {
-            "type": "enum",
-            "required": true,
-            "description": "Margin top.",
-            "options": [
-              "0",
-              "1",
-              "2",
-              "4",
-              "6",
-              "8"
-            ]
-          },
-          "marginBottom": {
-            "type": "enum",
-            "required": true,
-            "description": "Margin bottom.",
-            "options": [
-              "0",
-              "1",
-              "2",
-              "4",
-              "6",
-              "8"
-            ]
-          },
-          "paddingX": {
-            "type": "enum",
-            "required": true,
-            "description": "Padding X.",
-            "options": [
-              "0",
-              "1",
-              "2",
-              "4",
-              "6",
-              "8"
-            ]
-          },
-          "paddingY": {
-            "type": "enum",
-            "required": true,
-            "description": "Padding Y.",
-            "options": [
-              "0",
-              "1",
-              "2",
-              "4",
-              "6",
-              "8"
-            ]
-          },
-          "backgroundColor": {
-            "type": "string",
-            "required": true
-          }
-        },
-        "defaultProps": {
-          "columns": "2",
-          "layout": "50-50",
-          "gap": "6",
-          "mobileStack": true,
-          "alignItems": "start",
-          "backgroundScheme": "",
-          "backgroundImage": "",
-          "backgroundSize": "cover",
-          "backgroundPosition": "center",
-          "overlayColor": "",
-          "overlayOpacity": "0",
-          "gradientFrom": "",
-          "gradientTo": "",
-          "backgroundColor": "",
-          "marginTop": "0",
-          "marginBottom": "0",
-          "paddingX": "0",
-          "paddingY": "0"
-        },
-        "isContainer": true,
-        "zones": [],
-        "dynamicZonePrefix": "column-",
-        "metaPath": "src\\puck\\components\\layout\\Columns\\columns.meta.ts",
-        "pageTypes": [
-          "HOMEPAGE",
-          "PRODUCT_PAGE",
-          "COLLECTION_PAGE",
-          "CATEGORY_PAGE",
-          "STORE_PAGE",
-          "CART_PAGE",
-          "CHECKOUT_PAGE",
-          "ORDER_CONFIRMATION_PAGE",
-          "HEADER",
-          "FOOTER",
-          "PRODUCT_CARD",
-          "ACCOUNT_PAGE",
-          "PRIVACY_POLICY_PAGE",
-          "TERMS_PAGE",
-          "CUSTOMER_SERVICE_PAGE"
-        ]
-      },
-      {
-        "name": "FlexColumn",
-        "aliases": [],
-        "label": "Flex Column",
-        "description": "Vertical flexbox column with justifyContent / alignItems / gap controls. Hosts a DropZone (\"flex-column-content\"). Optional fullHeight mode, min-height, padding, background color, and border radius. Renders with a faint dashed border to make the editable area visible in the canvas.",
-        "category": "layout",
-        "intent": [
-          "flex",
-          "column",
-          "vertical",
-          "stack",
-          "layout"
-        ],
-        "visualRole": "inline",
-        "dataDeps": [],
-        "copyFields": [],
-        "themeable": [
-          "backgroundColor"
-        ],
-        "a11yRisk": "low",
-        "mobileBehavior": "responsive",
-        "searchTags": [
-          "flex",
-          "column",
-          "vertical",
-          "stack",
-          "layout",
-          "dropzone",
-          "flexbox"
-        ],
-        "propSchema": {
-          "justifyContent": {
-            "type": "enum",
-            "options": [
-              "start",
-              "center",
-              "end",
-              "space-between",
-              "space-around",
-              "space-evenly"
-            ]
-          },
-          "alignItems": {
-            "type": "enum",
-            "options": [
-              "start",
-              "center",
-              "end",
-              "stretch"
-            ]
-          },
-          "gap": {
-            "type": "enum",
-            "options": [
-              "none",
-              "xs",
-              "sm",
-              "md",
-              "lg",
-              "xl"
-            ]
-          },
-          "fullHeight": {
-            "type": "boolean",
-            "required": true
-          },
-          "minHeight": {
-            "type": "string"
-          },
-          "padding": {
-            "type": "string"
-          },
-          "backgroundColor": {
-            "type": "string"
-          },
-          "borderRadius": {
-            "type": "string"
-          },
-          "backgroundScheme": {
-            "type": "enum",
-            "required": true,
-            "description": "Color scheme.",
-            "options": [
-              "",
-              "light",
-              "dark",
-              "accent",
-              "subtle"
-            ]
-          },
-          "backgroundImage": {
-            "type": "string",
-            "required": true,
-            "description": "Background image URL (token-free)."
-          },
-          "backgroundSize": {
-            "type": "enum",
-            "required": true,
-            "description": "Background size.",
-            "options": [
-              "cover",
-              "contain",
-              "auto"
-            ]
-          },
-          "backgroundPosition": {
-            "type": "enum",
-            "required": true,
-            "description": "Background position.",
-            "options": [
-              "center",
-              "top",
-              "bottom",
-              "left",
-              "right",
-              "top left",
-              "top right",
-              "bottom left",
-              "bottom right"
-            ]
-          },
-          "overlayColor": {
-            "type": "color",
-            "required": true,
-            "description": "Overlay color (hex or theme token)."
-          },
-          "overlayOpacity": {
-            "type": "enum",
-            "required": true,
-            "description": "Overlay opacity.",
-            "options": [
-              "0",
-              "10",
-              "20",
-              "30",
-              "40",
-              "50",
-              "60",
-              "70",
-              "80",
-              "90",
-              "100"
-            ]
-          },
-          "gradientFrom": {
-            "type": "color",
-            "required": true,
-            "description": "Gradient from (hex or theme token)."
-          },
-          "gradientTo": {
-            "type": "color",
-            "required": true,
-            "description": "Gradient to (hex or theme token)."
-          },
-          "marginTop": {
-            "type": "enum",
-            "required": true,
-            "description": "Margin top.",
-            "options": [
-              "0",
-              "1",
-              "2",
-              "4",
-              "6",
-              "8"
-            ]
-          },
-          "marginBottom": {
-            "type": "enum",
-            "required": true,
-            "description": "Margin bottom.",
-            "options": [
-              "0",
-              "1",
-              "2",
-              "4",
-              "6",
-              "8"
-            ]
-          },
-          "paddingX": {
-            "type": "enum",
-            "required": true,
-            "description": "Padding X.",
-            "options": [
-              "0",
-              "1",
-              "2",
-              "4",
-              "6",
-              "8"
-            ]
-          },
-          "paddingY": {
-            "type": "enum",
-            "required": true,
-            "description": "Padding Y.",
-            "options": [
-              "0",
-              "1",
-              "2",
-              "4",
-              "6",
-              "8"
-            ]
-          }
-        },
-        "jsonSchema": {
-          "justifyContent": {
-            "type": "enum",
-            "options": [
-              "start",
-              "center",
-              "end",
-              "space-between",
-              "space-around",
-              "space-evenly"
-            ]
-          },
-          "alignItems": {
-            "type": "enum",
-            "options": [
-              "start",
-              "center",
-              "end",
-              "stretch"
-            ]
-          },
-          "gap": {
-            "type": "enum",
-            "options": [
-              "none",
-              "xs",
-              "sm",
-              "md",
-              "lg",
-              "xl"
-            ]
-          },
-          "fullHeight": {
-            "type": "boolean",
-            "required": true
-          },
-          "minHeight": {
-            "type": "string"
-          },
-          "padding": {
-            "type": "string"
-          },
-          "backgroundColor": {
-            "type": "string"
-          },
-          "borderRadius": {
-            "type": "string"
-          },
-          "backgroundScheme": {
-            "type": "enum",
-            "required": true,
-            "description": "Color scheme.",
-            "options": [
-              "",
-              "light",
-              "dark",
-              "accent",
-              "subtle"
-            ]
-          },
-          "backgroundImage": {
-            "type": "string",
-            "required": true,
-            "description": "Background image URL (token-free)."
-          },
-          "backgroundSize": {
-            "type": "enum",
-            "required": true,
-            "description": "Background size.",
-            "options": [
-              "cover",
-              "contain",
-              "auto"
-            ]
-          },
-          "backgroundPosition": {
-            "type": "enum",
-            "required": true,
-            "description": "Background position.",
-            "options": [
-              "center",
-              "top",
-              "bottom",
-              "left",
-              "right",
-              "top left",
-              "top right",
-              "bottom left",
-              "bottom right"
-            ]
-          },
-          "overlayColor": {
-            "type": "color",
-            "required": true,
-            "description": "Overlay color (hex or theme token)."
-          },
-          "overlayOpacity": {
-            "type": "enum",
-            "required": true,
-            "description": "Overlay opacity.",
-            "options": [
-              "0",
-              "10",
-              "20",
-              "30",
-              "40",
-              "50",
-              "60",
-              "70",
-              "80",
-              "90",
-              "100"
-            ]
-          },
-          "gradientFrom": {
-            "type": "color",
-            "required": true,
-            "description": "Gradient from (hex or theme token)."
-          },
-          "gradientTo": {
-            "type": "color",
-            "required": true,
-            "description": "Gradient to (hex or theme token)."
-          },
-          "marginTop": {
-            "type": "enum",
-            "required": true,
-            "description": "Margin top.",
-            "options": [
-              "0",
-              "1",
-              "2",
-              "4",
-              "6",
-              "8"
-            ]
-          },
-          "marginBottom": {
-            "type": "enum",
-            "required": true,
-            "description": "Margin bottom.",
-            "options": [
-              "0",
-              "1",
-              "2",
-              "4",
-              "6",
-              "8"
-            ]
-          },
-          "paddingX": {
-            "type": "enum",
-            "required": true,
-            "description": "Padding X.",
-            "options": [
-              "0",
-              "1",
-              "2",
-              "4",
-              "6",
-              "8"
-            ]
-          },
-          "paddingY": {
-            "type": "enum",
-            "required": true,
-            "description": "Padding Y.",
-            "options": [
-              "0",
-              "1",
-              "2",
-              "4",
-              "6",
-              "8"
-            ]
-          }
-        },
-        "defaultProps": {
-          "justifyContent": "start",
-          "alignItems": "start",
-          "gap": "4",
-          "fullHeight": false,
-          "minHeight": "auto",
-          "backgroundScheme": "",
-          "backgroundImage": "",
-          "backgroundSize": "cover",
-          "backgroundPosition": "center",
-          "overlayColor": "",
-          "overlayOpacity": "0",
-          "gradientFrom": "",
-          "gradientTo": "",
-          "backgroundColor": "",
-          "marginTop": "0",
-          "marginBottom": "0",
-          "paddingX": "0",
-          "paddingY": "0",
-          "borderRadius": "none"
-        },
-        "isContainer": true,
-        "zones": [
-          "flex-column-content"
-        ],
-        "metaPath": "src\\puck\\components\\layout\\FlexColumn\\flexcolumn.meta.ts",
-        "pageTypes": [
-          "HOMEPAGE",
-          "PRODUCT_PAGE",
-          "COLLECTION_PAGE",
-          "CATEGORY_PAGE",
-          "STORE_PAGE",
-          "CART_PAGE",
-          "CHECKOUT_PAGE",
-          "ORDER_CONFIRMATION_PAGE",
-          "HEADER",
-          "FOOTER",
-          "PRODUCT_CARD",
-          "ACCOUNT_PAGE",
-          "PRIVACY_POLICY_PAGE",
-          "TERMS_PAGE",
-          "CUSTOMER_SERVICE_PAGE"
-        ]
-      },
-      {
-        "name": "FlexRow",
-        "aliases": [],
-        "label": "Flex Row",
-        "description": "Horizontal flexbox row with justifyContent / alignItems / gap / wrap controls. Hosts a single DropZone (\"flex-row-content\") that repeats the flex layout so children align with parent. Background color and border radius via inline styles.",
-        "category": "layout",
-        "intent": [
-          "flex",
-          "row",
-          "horizontal",
-          "inline",
-          "layout"
-        ],
-        "visualRole": "inline",
-        "dataDeps": [],
-        "copyFields": [],
-        "themeable": [
-          "backgroundColor"
-        ],
-        "a11yRisk": "low",
-        "mobileBehavior": "responsive",
-        "searchTags": [
-          "flex",
-          "row",
-          "horizontal",
-          "inline",
-          "layout",
-          "dropzone",
-          "flexbox"
-        ],
-        "propSchema": {
-          "justifyContent": {
-            "type": "enum",
-            "options": [
-              "start",
-              "center",
-              "end",
-              "space-between",
-              "space-around",
-              "space-evenly"
-            ]
-          },
-          "alignItems": {
-            "type": "enum",
-            "options": [
-              "start",
-              "center",
-              "end",
-              "stretch",
-              "baseline"
-            ]
-          },
-          "gap": {
-            "type": "enum",
-            "options": [
-              "none",
-              "xs",
-              "sm",
-              "md",
-              "lg",
-              "xl"
-            ]
-          },
-          "wrap": {
-            "type": "enum",
-            "options": [
-              "nowrap",
-              "wrap",
-              "wrap-reverse"
-            ]
-          },
-          "fullWidth": {
-            "type": "boolean",
-            "required": true
-          },
-          "maxWidth": {
-            "type": "string"
-          },
-          "padding": {
-            "type": "string"
-          },
-          "backgroundColor": {
-            "type": "string"
-          },
-          "borderRadius": {
-            "type": "string"
-          },
-          "backgroundScheme": {
-            "type": "enum",
-            "required": true,
-            "description": "Color scheme.",
-            "options": [
-              "",
-              "light",
-              "dark",
-              "accent",
-              "subtle"
-            ]
-          },
-          "backgroundImage": {
-            "type": "string",
-            "required": true,
-            "description": "Background image URL (token-free)."
-          },
-          "backgroundSize": {
-            "type": "enum",
-            "required": true,
-            "description": "Background size.",
-            "options": [
-              "cover",
-              "contain",
-              "auto"
-            ]
-          },
-          "backgroundPosition": {
-            "type": "enum",
-            "required": true,
-            "description": "Background position.",
-            "options": [
-              "center",
-              "top",
-              "bottom",
-              "left",
-              "right",
-              "top left",
-              "top right",
-              "bottom left",
-              "bottom right"
-            ]
-          },
-          "overlayColor": {
-            "type": "color",
-            "required": true,
-            "description": "Overlay color (hex or theme token)."
-          },
-          "overlayOpacity": {
-            "type": "enum",
-            "required": true,
-            "description": "Overlay opacity.",
-            "options": [
-              "0",
-              "10",
-              "20",
-              "30",
-              "40",
-              "50",
-              "60",
-              "70",
-              "80",
-              "90",
-              "100"
-            ]
-          },
-          "gradientFrom": {
-            "type": "color",
-            "required": true,
-            "description": "Gradient from (hex or theme token)."
-          },
-          "gradientTo": {
-            "type": "color",
-            "required": true,
-            "description": "Gradient to (hex or theme token)."
-          },
-          "marginTop": {
-            "type": "enum",
-            "required": true,
-            "description": "Margin top.",
-            "options": [
-              "0",
-              "1",
-              "2",
-              "4",
-              "6",
-              "8"
-            ]
-          },
-          "marginBottom": {
-            "type": "enum",
-            "required": true,
-            "description": "Margin bottom.",
-            "options": [
-              "0",
-              "1",
-              "2",
-              "4",
-              "6",
-              "8"
-            ]
-          },
-          "paddingX": {
-            "type": "enum",
-            "required": true,
-            "description": "Padding X.",
-            "options": [
-              "0",
-              "1",
-              "2",
-              "4",
-              "6",
-              "8"
-            ]
-          },
-          "paddingY": {
-            "type": "enum",
-            "required": true,
-            "description": "Padding Y.",
-            "options": [
-              "0",
-              "1",
-              "2",
-              "4",
-              "6",
-              "8"
-            ]
-          }
-        },
-        "jsonSchema": {
-          "justifyContent": {
-            "type": "enum",
-            "options": [
-              "start",
-              "center",
-              "end",
-              "space-between",
-              "space-around",
-              "space-evenly"
-            ]
-          },
-          "alignItems": {
-            "type": "enum",
-            "options": [
-              "start",
-              "center",
-              "end",
-              "stretch",
-              "baseline"
-            ]
-          },
-          "gap": {
-            "type": "enum",
-            "options": [
-              "none",
-              "xs",
-              "sm",
-              "md",
-              "lg",
-              "xl"
-            ]
-          },
-          "wrap": {
-            "type": "enum",
-            "options": [
-              "nowrap",
-              "wrap",
-              "wrap-reverse"
-            ]
-          },
-          "fullWidth": {
-            "type": "boolean",
-            "required": true
-          },
-          "maxWidth": {
-            "type": "string"
-          },
-          "padding": {
-            "type": "string"
-          },
-          "backgroundColor": {
-            "type": "string"
-          },
-          "borderRadius": {
-            "type": "string"
-          },
-          "backgroundScheme": {
-            "type": "enum",
-            "required": true,
-            "description": "Color scheme.",
-            "options": [
-              "",
-              "light",
-              "dark",
-              "accent",
-              "subtle"
-            ]
-          },
-          "backgroundImage": {
-            "type": "string",
-            "required": true,
-            "description": "Background image URL (token-free)."
-          },
-          "backgroundSize": {
-            "type": "enum",
-            "required": true,
-            "description": "Background size.",
-            "options": [
-              "cover",
-              "contain",
-              "auto"
-            ]
-          },
-          "backgroundPosition": {
-            "type": "enum",
-            "required": true,
-            "description": "Background position.",
-            "options": [
-              "center",
-              "top",
-              "bottom",
-              "left",
-              "right",
-              "top left",
-              "top right",
-              "bottom left",
-              "bottom right"
-            ]
-          },
-          "overlayColor": {
-            "type": "color",
-            "required": true,
-            "description": "Overlay color (hex or theme token)."
-          },
-          "overlayOpacity": {
-            "type": "enum",
-            "required": true,
-            "description": "Overlay opacity.",
-            "options": [
-              "0",
-              "10",
-              "20",
-              "30",
-              "40",
-              "50",
-              "60",
-              "70",
-              "80",
-              "90",
-              "100"
-            ]
-          },
-          "gradientFrom": {
-            "type": "color",
-            "required": true,
-            "description": "Gradient from (hex or theme token)."
-          },
-          "gradientTo": {
-            "type": "color",
-            "required": true,
-            "description": "Gradient to (hex or theme token)."
-          },
-          "marginTop": {
-            "type": "enum",
-            "required": true,
-            "description": "Margin top.",
-            "options": [
-              "0",
-              "1",
-              "2",
-              "4",
-              "6",
-              "8"
-            ]
-          },
-          "marginBottom": {
-            "type": "enum",
-            "required": true,
-            "description": "Margin bottom.",
-            "options": [
-              "0",
-              "1",
-              "2",
-              "4",
-              "6",
-              "8"
-            ]
-          },
-          "paddingX": {
-            "type": "enum",
-            "required": true,
-            "description": "Padding X.",
-            "options": [
-              "0",
-              "1",
-              "2",
-              "4",
-              "6",
-              "8"
-            ]
-          },
-          "paddingY": {
-            "type": "enum",
-            "required": true,
-            "description": "Padding Y.",
-            "options": [
-              "0",
-              "1",
-              "2",
-              "4",
-              "6",
-              "8"
-            ]
-          }
-        },
-        "defaultProps": {
-          "justifyContent": "space-between",
-          "alignItems": "center",
-          "gap": "4",
-          "wrap": "nowrap",
-          "fullWidth": true,
-          "backgroundScheme": "",
-          "backgroundImage": "",
-          "backgroundSize": "cover",
-          "backgroundPosition": "center",
-          "overlayColor": "",
-          "overlayOpacity": "0",
-          "gradientFrom": "",
-          "gradientTo": "",
-          "backgroundColor": "",
-          "marginTop": "0",
-          "marginBottom": "0",
-          "paddingX": "0",
-          "paddingY": "0",
-          "borderRadius": "none"
-        },
-        "isContainer": true,
-        "zones": [
-          "flex-row-content"
-        ],
-        "metaPath": "src\\puck\\components\\layout\\FlexRow\\flexrow.meta.ts",
         "pageTypes": [
           "HOMEPAGE",
           "PRODUCT_PAGE",
@@ -142643,7 +141912,7 @@ export const registry: CompiledRegistry = {
           "fontSize": "base",
           "fontWeight": "normal",
           "textAlign": "left",
-          "textColor": "#374151",
+          "textColor": "text.secondary",
           "lineHeight": "normal",
           "marginTop": "0",
           "marginBottom": "4",
@@ -143036,7 +142305,7 @@ export const registry: CompiledRegistry = {
           "fontSize": "base",
           "fontWeight": "normal",
           "textAlign": "left",
-          "textColor": "#374151",
+          "textColor": "text.secondary",
           "lineHeight": "normal",
           "marginTop": "0",
           "marginBottom": "4",
@@ -143429,7 +142698,7 @@ export const registry: CompiledRegistry = {
           "fontSize": "base",
           "fontWeight": "normal",
           "textAlign": "left",
-          "textColor": "#374151",
+          "textColor": "text.secondary",
           "lineHeight": "normal",
           "marginTop": "0",
           "marginBottom": "4",
@@ -143822,7 +143091,7 @@ export const registry: CompiledRegistry = {
           "fontSize": "base",
           "fontWeight": "normal",
           "textAlign": "left",
-          "textColor": "#374151",
+          "textColor": "text.secondary",
           "lineHeight": "normal",
           "marginTop": "0",
           "marginBottom": "4",
@@ -144215,7 +143484,7 @@ export const registry: CompiledRegistry = {
           "fontSize": "base",
           "fontWeight": "normal",
           "textAlign": "left",
-          "textColor": "#374151",
+          "textColor": "text.secondary",
           "lineHeight": "normal",
           "marginTop": "0",
           "marginBottom": "4",
@@ -144455,7 +143724,7 @@ export const registry: CompiledRegistry = {
           "height": "md",
           "showDivider": false,
           "dividerStyle": "solid",
-          "dividerColor": "#e5e7eb",
+          "dividerColor": "ui.border",
           "marginTop": "0",
           "marginBottom": "4",
           "paddingX": "0",
@@ -144694,7 +143963,7 @@ export const registry: CompiledRegistry = {
           "height": "md",
           "showDivider": false,
           "dividerStyle": "solid",
-          "dividerColor": "#e5e7eb",
+          "dividerColor": "ui.border",
           "marginTop": "0",
           "marginBottom": "4",
           "paddingX": "0",
@@ -144933,7 +144202,7 @@ export const registry: CompiledRegistry = {
           "height": "md",
           "showDivider": false,
           "dividerStyle": "solid",
-          "dividerColor": "#e5e7eb",
+          "dividerColor": "ui.border",
           "marginTop": "0",
           "marginBottom": "4",
           "paddingX": "0",
@@ -146222,8 +145491,8 @@ export const registry: CompiledRegistry = {
           "showCategoryName": true,
           "showProductCount": true,
           "imageAspectRatio": "square",
-          "backgroundColor": "#f9fafb",
-          "textColor": "#000000",
+          "backgroundColor": "ui.surface",
+          "textColor": "text.primary",
           "cardStyle": "shadow",
           "borderRadius": "lg",
           "hoverEffect": "scale",
@@ -146236,14 +145505,7 @@ export const registry: CompiledRegistry = {
         "zones": [],
         "metaPath": "src\\puck\\components\\homepage\\CategoriesGrid\\categoriesgrid.meta.ts",
         "pageTypes": [
-          "HOMEPAGE",
-          "PRODUCT_PAGE",
-          "COLLECTION_PAGE",
-          "CATEGORY_PAGE",
-          "CART_PAGE",
-          "ORDER_CONFIRMATION_PAGE",
-          "FOOTER",
-          "CUSTOMER_SERVICE_PAGE"
+          "HOMEPAGE"
         ]
       }
     ],
@@ -146520,8 +145782,8 @@ export const registry: CompiledRegistry = {
           "showCategoryName": true,
           "showProductCount": true,
           "imageAspectRatio": "square",
-          "backgroundColor": "#f9fafb",
-          "textColor": "#000000",
+          "backgroundColor": "ui.surface",
+          "textColor": "text.primary",
           "cardStyle": "shadow",
           "borderRadius": "lg",
           "hoverEffect": "scale",
@@ -146534,14 +145796,7 @@ export const registry: CompiledRegistry = {
         "zones": [],
         "metaPath": "src\\puck\\components\\homepage\\CategoriesGrid\\categoriesgrid.meta.ts",
         "pageTypes": [
-          "HOMEPAGE",
-          "PRODUCT_PAGE",
-          "COLLECTION_PAGE",
-          "CATEGORY_PAGE",
-          "CART_PAGE",
-          "ORDER_CONFIRMATION_PAGE",
-          "FOOTER",
-          "CUSTOMER_SERVICE_PAGE"
+          "HOMEPAGE"
         ]
       }
     ],
@@ -146818,8 +146073,8 @@ export const registry: CompiledRegistry = {
           "showCategoryName": true,
           "showProductCount": true,
           "imageAspectRatio": "square",
-          "backgroundColor": "#f9fafb",
-          "textColor": "#000000",
+          "backgroundColor": "ui.surface",
+          "textColor": "text.primary",
           "cardStyle": "shadow",
           "borderRadius": "lg",
           "hoverEffect": "scale",
@@ -146832,14 +146087,7 @@ export const registry: CompiledRegistry = {
         "zones": [],
         "metaPath": "src\\puck\\components\\homepage\\CategoriesGrid\\categoriesgrid.meta.ts",
         "pageTypes": [
-          "HOMEPAGE",
-          "PRODUCT_PAGE",
-          "COLLECTION_PAGE",
-          "CATEGORY_PAGE",
-          "CART_PAGE",
-          "ORDER_CONFIRMATION_PAGE",
-          "FOOTER",
-          "CUSTOMER_SERVICE_PAGE"
+          "HOMEPAGE"
         ]
       },
       {
@@ -147222,7 +146470,7 @@ export const registry: CompiledRegistry = {
         },
         "defaultProps": {
           "sectionTitle": "Shop by Category",
-          "sectionSubtitle": "Discover our curated collection",
+          "sectionSubtitle": "",
           "showTitle": true,
           "categoryId": "",
           "categoryName": "",
@@ -147247,12 +146495,12 @@ export const registry: CompiledRegistry = {
           "showBadges": true,
           "showViewAllButton": true,
           "viewAllButtonText": "View All Products",
-          "backgroundColor": "#f9fafb",
-          "textColor": "#111827",
+          "backgroundColor": "ui.surface",
+          "textColor": "text.primary",
           "cardStyle": "shadow",
           "borderRadius": "md",
-          "buttonColor": "#000000",
-          "buttonTextColor": "#ffffff",
+          "buttonColor": "brand.primary",
+          "buttonTextColor": "text.inverse",
           "buttonRadius": "medium",
           "loading": false,
           "error": ""
@@ -147261,14 +146509,7 @@ export const registry: CompiledRegistry = {
         "zones": [],
         "metaPath": "src\\puck\\components\\homepage\\CategoryProducts\\categoryproducts.meta.ts",
         "pageTypes": [
-          "HOMEPAGE",
-          "PRODUCT_PAGE",
-          "COLLECTION_PAGE",
-          "CATEGORY_PAGE",
-          "CART_PAGE",
-          "ORDER_CONFIRMATION_PAGE",
-          "FOOTER",
-          "CUSTOMER_SERVICE_PAGE"
+          "HOMEPAGE"
         ]
       }
     ],
@@ -147545,8 +146786,8 @@ export const registry: CompiledRegistry = {
           "showCategoryName": true,
           "showProductCount": true,
           "imageAspectRatio": "square",
-          "backgroundColor": "#f9fafb",
-          "textColor": "#000000",
+          "backgroundColor": "ui.surface",
+          "textColor": "text.primary",
           "cardStyle": "shadow",
           "borderRadius": "lg",
           "hoverEffect": "scale",
@@ -147559,14 +146800,7 @@ export const registry: CompiledRegistry = {
         "zones": [],
         "metaPath": "src\\puck\\components\\homepage\\CategoriesGrid\\categoriesgrid.meta.ts",
         "pageTypes": [
-          "HOMEPAGE",
-          "PRODUCT_PAGE",
-          "COLLECTION_PAGE",
-          "CATEGORY_PAGE",
-          "CART_PAGE",
-          "ORDER_CONFIRMATION_PAGE",
-          "FOOTER",
-          "CUSTOMER_SERVICE_PAGE"
+          "HOMEPAGE"
         ]
       }
     ],
@@ -147951,7 +147185,7 @@ export const registry: CompiledRegistry = {
         },
         "defaultProps": {
           "sectionTitle": "Shop by Category",
-          "sectionSubtitle": "Discover our curated collection",
+          "sectionSubtitle": "",
           "showTitle": true,
           "categoryId": "",
           "categoryName": "",
@@ -147976,12 +147210,12 @@ export const registry: CompiledRegistry = {
           "showBadges": true,
           "showViewAllButton": true,
           "viewAllButtonText": "View All Products",
-          "backgroundColor": "#f9fafb",
-          "textColor": "#111827",
+          "backgroundColor": "ui.surface",
+          "textColor": "text.primary",
           "cardStyle": "shadow",
           "borderRadius": "md",
-          "buttonColor": "#000000",
-          "buttonTextColor": "#ffffff",
+          "buttonColor": "brand.primary",
+          "buttonTextColor": "text.inverse",
           "buttonRadius": "medium",
           "loading": false,
           "error": ""
@@ -147990,14 +147224,7 @@ export const registry: CompiledRegistry = {
         "zones": [],
         "metaPath": "src\\puck\\components\\homepage\\CategoryProducts\\categoryproducts.meta.ts",
         "pageTypes": [
-          "HOMEPAGE",
-          "PRODUCT_PAGE",
-          "COLLECTION_PAGE",
-          "CATEGORY_PAGE",
-          "CART_PAGE",
-          "ORDER_CONFIRMATION_PAGE",
-          "FOOTER",
-          "CUSTOMER_SERVICE_PAGE"
+          "HOMEPAGE"
         ]
       }
     ],
@@ -148382,7 +147609,7 @@ export const registry: CompiledRegistry = {
         },
         "defaultProps": {
           "sectionTitle": "Shop by Category",
-          "sectionSubtitle": "Discover our curated collection",
+          "sectionSubtitle": "",
           "showTitle": true,
           "categoryId": "",
           "categoryName": "",
@@ -148407,12 +147634,12 @@ export const registry: CompiledRegistry = {
           "showBadges": true,
           "showViewAllButton": true,
           "viewAllButtonText": "View All Products",
-          "backgroundColor": "#f9fafb",
-          "textColor": "#111827",
+          "backgroundColor": "ui.surface",
+          "textColor": "text.primary",
           "cardStyle": "shadow",
           "borderRadius": "md",
-          "buttonColor": "#000000",
-          "buttonTextColor": "#ffffff",
+          "buttonColor": "brand.primary",
+          "buttonTextColor": "text.inverse",
           "buttonRadius": "medium",
           "loading": false,
           "error": ""
@@ -148421,14 +147648,7 @@ export const registry: CompiledRegistry = {
         "zones": [],
         "metaPath": "src\\puck\\components\\homepage\\CategoryProducts\\categoryproducts.meta.ts",
         "pageTypes": [
-          "HOMEPAGE",
-          "PRODUCT_PAGE",
-          "COLLECTION_PAGE",
-          "CATEGORY_PAGE",
-          "CART_PAGE",
-          "ORDER_CONFIRMATION_PAGE",
-          "FOOTER",
-          "CUSTOMER_SERVICE_PAGE"
+          "HOMEPAGE"
         ]
       },
       {
@@ -148811,31 +148031,31 @@ export const registry: CompiledRegistry = {
         },
         "defaultProps": {
           "sectionTitle": "Featured Products",
-          "sectionSubtitle": "Check out our most popular items",
+          "sectionSubtitle": "",
           "showTitle": true,
-          "displayMode": "carousel",
+          "displayMode": "grid",
           "productsPerRow": 4,
           "productsPerRowTablet": 2,
           "productsPerRowMobile": 1,
-          "maxProducts": 12,
+          "maxProducts": 8,
           "slidesPerView": 4,
           "slidesPerViewTablet": 3,
           "slidesPerViewMobile": 1,
           "spaceBetween": 24,
-          "autoplay": true,
+          "autoplay": false,
           "autoplayDelay": 3000,
-          "loop": true,
+          "loop": false,
           "navigation": true,
           "pagination": true,
           "paginationStyle": "dots",
           "productSource": "featured",
           "categoryId": "",
           "productIds": "",
-          "backgroundColor": "#ffffff",
-          "textColor": "#000000",
-          "cardStyle": "shadow",
+          "backgroundColor": "ui.background",
+          "textColor": "text.primary",
+          "cardStyle": "bordered",
           "showPrice": true,
-          "showAddToCart": true,
+          "showAddToCart": false,
           "buttonText": "Add to Cart",
           "loading": false,
           "error": ""
@@ -148844,21 +148064,14 @@ export const registry: CompiledRegistry = {
         "zones": [],
         "metaPath": "src\\puck\\components\\homepage\\FeaturedProducts\\featuredproducts.meta.ts",
         "pageTypes": [
-          "HOMEPAGE",
-          "PRODUCT_PAGE",
-          "COLLECTION_PAGE",
-          "CATEGORY_PAGE",
-          "CART_PAGE",
-          "ORDER_CONFIRMATION_PAGE",
-          "FOOTER",
-          "CUSTOMER_SERVICE_PAGE"
+          "HOMEPAGE"
         ]
       },
       {
         "name": "ContentSlider",
         "aliases": [],
         "label": "Content Slider (Swiper)",
-        "description": "Full-bleed content slider for hero banners, promos, and announcements. Each slide has title/description/button/background. Optional custom HTML per slide. Falls back to 3 mock slides. Uses SwiperBase for shared config.",
+        "description": "Full-bleed content slider for hero banners, promos, and announcements. Each slide has title/description/button/background. Optional custom HTML per slide. Starts without slides. Uses SwiperBase for shared config.",
         "category": "swiper",
         "intent": [
           "hero",
@@ -148880,6 +148093,7 @@ export const registry: CompiledRegistry = {
           "slides.backgroundColor",
           "slides.textColor",
           "slides.buttonColor",
+          "slides.buttonTextColor",
           "overlayColor"
         ],
         "a11yRisk": "medium",
@@ -149219,58 +148433,24 @@ export const registry: CompiledRegistry = {
           }
         },
         "defaultProps": {
-          "slides": [
-            {
-              "title": "Welcome to Our Store",
-              "description": "Discover amazing products and unbeatable deals",
-              "backgroundImage": "https://images.unsplash.com/photo-1441986300917-64674bd600d8",
-              "backgroundColor": "#1e293b",
-              "textColor": "#ffffff",
-              "buttonText": "Shop Now",
-              "buttonLink": "/shop",
-              "buttonColor": "#3b82f6",
-              "htmlContent": ""
-            },
-            {
-              "title": "New Collection",
-              "description": "Fresh styles for the season",
-              "backgroundImage": "https://images.unsplash.com/photo-1483985988355-763728e1935b",
-              "backgroundColor": "#0f172a",
-              "textColor": "#ffffff",
-              "buttonText": "Explore",
-              "buttonLink": "/collection",
-              "buttonColor": "#8b5cf6",
-              "htmlContent": ""
-            },
-            {
-              "title": "Special Offer",
-              "description": "Up to 50% off selected items",
-              "backgroundImage": "https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da",
-              "backgroundColor": "#7c2d12",
-              "textColor": "#ffffff",
-              "buttonText": "Get Deal",
-              "buttonLink": "/sale",
-              "buttonColor": "#ef4444",
-              "htmlContent": ""
-            }
-          ],
+          "slides": [],
           "slideHeight": "lg",
           "contentWidth": "contained",
           "contentPosition": "center",
           "effect": "fade",
           "showNavigation": true,
-          "navigationColor": "#ffffff",
+          "navigationColor": "text.inverse",
           "navigationPosition": "center",
           "showPagination": true,
           "paginationType": "bullets",
-          "paginationColor": "#ffffff",
+          "paginationColor": "text.inverse",
           "enableAutoplay": true,
           "autoplayDelay": 5000,
           "pauseOnHover": true,
           "loop": true,
           "speed": 600,
           "enableOverlay": true,
-          "overlayColor": "#000000",
+          "overlayColor": "ui.overlay",
           "overlayOpacity": 40,
           "marginTop": "0",
           "marginBottom": "4",
@@ -149694,19 +148874,19 @@ export const registry: CompiledRegistry = {
           "thumbnailsPerView": 5,
           "thumbnailSpacing": 12,
           "showNavigation": true,
-          "navigationColor": "#000000",
+          "navigationColor": "text.primary",
           "navigationSize": "md",
           "showPagination": false,
           "paginationType": "bullets",
-          "paginationColor": "#3b82f6",
+          "paginationColor": "brand.accent",
           "enableZoom": true,
           "maxZoomScale": 3,
           "loop": true,
           "spaceBetween": 10,
           "borderRadius": "md",
           "showBorder": true,
-          "borderColor": "#e5e5e5",
-          "backgroundColor": "#f9fafb",
+          "borderColor": "ui.border",
+          "backgroundColor": "ui.background",
           "marginTop": "0",
           "marginBottom": "4",
           "paddingX": "0",
@@ -150197,7 +149377,7 @@ export const registry: CompiledRegistry = {
           }
         },
         "defaultProps": {
-          "sectionTitle": "Popular Products",
+          "sectionTitle": "Featured products",
           "showTitle": true,
           "productSource": "featured",
           "productIds": "",
@@ -150211,10 +149391,10 @@ export const registry: CompiledRegistry = {
           "effect": "slide",
           "speed": 600,
           "navigation": true,
-          "navigationColor": "#000000",
+          "navigationColor": "text.primary",
           "pagination": true,
           "paginationType": "bullets",
-          "paginationColor": "#3b82f6",
+          "paginationColor": "brand.accent",
           "autoplay": false,
           "autoplayDelay": 3000,
           "pauseOnHover": true,
@@ -150226,8 +149406,8 @@ export const registry: CompiledRegistry = {
           "showProductPrice": true,
           "showAddToCart": true,
           "imageAspectRatio": "square",
-          "backgroundColor": "#ffffff",
-          "cardBackground": "#ffffff",
+          "backgroundColor": "ui.background",
+          "cardBackground": "ui.background",
           "cardBorderRadius": "lg",
           "cardShadow": true,
           "marginTop": "0",
@@ -150629,7 +149809,7 @@ export const registry: CompiledRegistry = {
         },
         "defaultProps": {
           "sectionTitle": "Shop by Category",
-          "sectionSubtitle": "Discover our curated collection",
+          "sectionSubtitle": "",
           "showTitle": true,
           "categoryId": "",
           "categoryName": "",
@@ -150654,12 +149834,12 @@ export const registry: CompiledRegistry = {
           "showBadges": true,
           "showViewAllButton": true,
           "viewAllButtonText": "View All Products",
-          "backgroundColor": "#f9fafb",
-          "textColor": "#111827",
+          "backgroundColor": "ui.surface",
+          "textColor": "text.primary",
           "cardStyle": "shadow",
           "borderRadius": "md",
-          "buttonColor": "#000000",
-          "buttonTextColor": "#ffffff",
+          "buttonColor": "brand.primary",
+          "buttonTextColor": "text.inverse",
           "buttonRadius": "medium",
           "loading": false,
           "error": ""
@@ -150668,14 +149848,7 @@ export const registry: CompiledRegistry = {
         "zones": [],
         "metaPath": "src\\puck\\components\\homepage\\CategoryProducts\\categoryproducts.meta.ts",
         "pageTypes": [
-          "HOMEPAGE",
-          "PRODUCT_PAGE",
-          "COLLECTION_PAGE",
-          "CATEGORY_PAGE",
-          "CART_PAGE",
-          "ORDER_CONFIRMATION_PAGE",
-          "FOOTER",
-          "CUSTOMER_SERVICE_PAGE"
+          "HOMEPAGE"
         ]
       }
     ],
@@ -150956,8 +150129,8 @@ export const registry: CompiledRegistry = {
           "showProductCount": true,
           "showDescription": false,
           "imageAspectRatio": "square",
-          "backgroundColor": "#f9fafb",
-          "textColor": "#000000",
+          "backgroundColor": "ui.surface",
+          "textColor": "text.primary",
           "cardStyle": "shadow",
           "borderRadius": "lg",
           "hoverEffect": "scale",
@@ -150970,14 +150143,7 @@ export const registry: CompiledRegistry = {
         "zones": [],
         "metaPath": "src\\puck\\components\\homepage\\CollectionsGrid\\collectionsgrid.meta.ts",
         "pageTypes": [
-          "HOMEPAGE",
-          "PRODUCT_PAGE",
-          "COLLECTION_PAGE",
-          "CATEGORY_PAGE",
-          "CART_PAGE",
-          "ORDER_CONFIRMATION_PAGE",
-          "FOOTER",
-          "CUSTOMER_SERVICE_PAGE"
+          "HOMEPAGE"
         ]
       }
     ],
@@ -151258,8 +150424,8 @@ export const registry: CompiledRegistry = {
           "showProductCount": true,
           "showDescription": false,
           "imageAspectRatio": "square",
-          "backgroundColor": "#f9fafb",
-          "textColor": "#000000",
+          "backgroundColor": "ui.surface",
+          "textColor": "text.primary",
           "cardStyle": "shadow",
           "borderRadius": "lg",
           "hoverEffect": "scale",
@@ -151272,14 +150438,7 @@ export const registry: CompiledRegistry = {
         "zones": [],
         "metaPath": "src\\puck\\components\\homepage\\CollectionsGrid\\collectionsgrid.meta.ts",
         "pageTypes": [
-          "HOMEPAGE",
-          "PRODUCT_PAGE",
-          "COLLECTION_PAGE",
-          "CATEGORY_PAGE",
-          "CART_PAGE",
-          "ORDER_CONFIRMATION_PAGE",
-          "FOOTER",
-          "CUSTOMER_SERVICE_PAGE"
+          "HOMEPAGE"
         ]
       },
       {
@@ -151766,34 +150925,34 @@ export const registry: CompiledRegistry = {
           }
         },
         "defaultProps": {
-          "title": "Welcome to Our Store",
-          "subtitle": "Discover Amazing Products",
-          "description": "Shop the latest trends and exclusive deals on premium products.",
+          "title": "Welcome to our store",
+          "subtitle": "Browse our products",
+          "description": "",
           "showPrimaryButton": true,
-          "primaryButtonText": "Shop Now",
-          "primaryButtonLink": "/products",
-          "showSecondaryButton": true,
-          "secondaryButtonText": "Learn More",
-          "secondaryButtonLink": "/about",
+          "primaryButtonText": "Shop all products",
+          "primaryButtonLink": "/store",
+          "showSecondaryButton": false,
+          "secondaryButtonText": "Contact us",
+          "secondaryButtonLink": "/customer-service",
           "showImage": true,
-          "imageUrl": "https://via.placeholder.com/1200x600?text=Hero+Image",
+          "imageUrl": "",
           "imagePosition": "right",
-          "imageAlt": "Hero Image",
+          "imageAlt": "",
           "fontSize": "5xl",
           "fontWeight": "bold",
           "lineHeight": "normal",
-          "textTransform": "uppercase",
-          "letterSpacing": "wide",
-          "textColor": "#ffffff",
+          "textTransform": "none",
+          "letterSpacing": "normal",
+          "textColor": "text.primary",
           "backgroundScheme": "",
           "backgroundImage": "",
           "backgroundSize": "cover",
           "backgroundPosition": "center",
-          "overlayColor": "#000000",
+          "overlayColor": "",
           "overlayOpacity": "40",
-          "gradientFrom": "#667eea",
-          "gradientTo": "#764ba2",
-          "backgroundColor": "#000000",
+          "gradientFrom": "",
+          "gradientTo": "",
+          "backgroundColor": "ui.background",
           "density": "spacious",
           "contentWidth": "wide",
           "contentAlign": "left",
@@ -151804,14 +150963,7 @@ export const registry: CompiledRegistry = {
         "zones": [],
         "metaPath": "src\\puck\\components\\homepage\\Hero\\hero.meta.ts",
         "pageTypes": [
-          "HOMEPAGE",
-          "PRODUCT_PAGE",
-          "COLLECTION_PAGE",
-          "CATEGORY_PAGE",
-          "CART_PAGE",
-          "ORDER_CONFIRMATION_PAGE",
-          "FOOTER",
-          "CUSTOMER_SERVICE_PAGE"
+          "HOMEPAGE"
         ]
       },
       {
@@ -151956,30 +151108,7 @@ export const registry: CompiledRegistry = {
           "subtitle": "",
           "layout": "2-column",
           "spacing": "md",
-          "banners": [
-            {
-              "id": "1",
-              "title": "New Collection",
-              "subtitle": "Shop the latest styles",
-              "imageUrl": "https://images.unsplash.com/photo-1483985988355-763728e1935b?w=600&h=400&fit=crop",
-              "ctaText": "Shop Now",
-              "ctaLink": "/store",
-              "overlayOpacity": 40,
-              "textColor": "#ffffff",
-              "textPosition": "bottom-left"
-            },
-            {
-              "id": "2",
-              "title": "Best Sellers",
-              "subtitle": "Top-rated products",
-              "imageUrl": "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=600&h=400&fit=crop",
-              "ctaText": "Explore",
-              "ctaLink": "/store",
-              "overlayOpacity": 40,
-              "textColor": "#ffffff",
-              "textPosition": "bottom-left"
-            }
-          ],
+          "banners": [],
           "borderRadius": "md",
           "hoverEffect": "zoom",
           "minHeight": "300px"
@@ -151988,14 +151117,7 @@ export const registry: CompiledRegistry = {
         "zones": [],
         "metaPath": "src\\puck\\components\\homepage\\PromotionalBannerGrid\\promotionalbannergrid.meta.ts",
         "pageTypes": [
-          "HOMEPAGE",
-          "PRODUCT_PAGE",
-          "COLLECTION_PAGE",
-          "CATEGORY_PAGE",
-          "CART_PAGE",
-          "ORDER_CONFIRMATION_PAGE",
-          "FOOTER",
-          "CUSTOMER_SERVICE_PAGE"
+          "HOMEPAGE"
         ]
       }
     ],
@@ -152185,20 +151307,20 @@ export const registry: CompiledRegistry = {
           }
         },
         "defaultProps": {
-          "title": "Limited Time Offer",
-          "subtitle": "Sale ends soon",
+          "title": "Offer ends",
+          "subtitle": "",
           "timerStyle": "boxes",
           "showDays": true,
           "showHours": true,
           "showMinutes": true,
           "showSeconds": true,
           "showCTA": true,
-          "ctaText": "Shop Now",
-          "ctaLink": "/sale",
-          "backgroundColor": "#000000",
-          "textColor": "#ffffff",
-          "timerColor": "#ffffff",
-          "accentColor": "#3b82f6",
+          "ctaText": "Shop now",
+          "ctaLink": "/store",
+          "backgroundColor": "brand.primary",
+          "textColor": "text.inverse",
+          "timerColor": "text.inverse",
+          "accentColor": "brand.accent",
           "spacing": "normal",
           "mode": "live"
         },
@@ -152206,14 +151328,7 @@ export const registry: CompiledRegistry = {
         "zones": [],
         "metaPath": "src\\puck\\components\\homepage\\CountdownTimer\\countdowntimer.meta.ts",
         "pageTypes": [
-          "HOMEPAGE",
-          "PRODUCT_PAGE",
-          "COLLECTION_PAGE",
-          "CATEGORY_PAGE",
-          "CART_PAGE",
-          "ORDER_CONFIRMATION_PAGE",
-          "FOOTER",
-          "CUSTOMER_SERVICE_PAGE"
+          "HOMEPAGE"
         ]
       }
     ],
@@ -152403,20 +151518,20 @@ export const registry: CompiledRegistry = {
           }
         },
         "defaultProps": {
-          "title": "Limited Time Offer",
-          "subtitle": "Sale ends soon",
+          "title": "Offer ends",
+          "subtitle": "",
           "timerStyle": "boxes",
           "showDays": true,
           "showHours": true,
           "showMinutes": true,
           "showSeconds": true,
           "showCTA": true,
-          "ctaText": "Shop Now",
-          "ctaLink": "/sale",
-          "backgroundColor": "#000000",
-          "textColor": "#ffffff",
-          "timerColor": "#ffffff",
-          "accentColor": "#3b82f6",
+          "ctaText": "Shop now",
+          "ctaLink": "/store",
+          "backgroundColor": "brand.primary",
+          "textColor": "text.inverse",
+          "timerColor": "text.inverse",
+          "accentColor": "brand.accent",
           "spacing": "normal",
           "mode": "live"
         },
@@ -152424,14 +151539,7 @@ export const registry: CompiledRegistry = {
         "zones": [],
         "metaPath": "src\\puck\\components\\homepage\\CountdownTimer\\countdowntimer.meta.ts",
         "pageTypes": [
-          "HOMEPAGE",
-          "PRODUCT_PAGE",
-          "COLLECTION_PAGE",
-          "CATEGORY_PAGE",
-          "CART_PAGE",
-          "ORDER_CONFIRMATION_PAGE",
-          "FOOTER",
-          "CUSTOMER_SERVICE_PAGE"
+          "HOMEPAGE"
         ]
       }
     ],
@@ -152621,20 +151729,20 @@ export const registry: CompiledRegistry = {
           }
         },
         "defaultProps": {
-          "title": "Limited Time Offer",
-          "subtitle": "Sale ends soon",
+          "title": "Offer ends",
+          "subtitle": "",
           "timerStyle": "boxes",
           "showDays": true,
           "showHours": true,
           "showMinutes": true,
           "showSeconds": true,
           "showCTA": true,
-          "ctaText": "Shop Now",
-          "ctaLink": "/sale",
-          "backgroundColor": "#000000",
-          "textColor": "#ffffff",
-          "timerColor": "#ffffff",
-          "accentColor": "#3b82f6",
+          "ctaText": "Shop now",
+          "ctaLink": "/store",
+          "backgroundColor": "brand.primary",
+          "textColor": "text.inverse",
+          "timerColor": "text.inverse",
+          "accentColor": "brand.accent",
           "spacing": "normal",
           "mode": "live"
         },
@@ -152642,14 +151750,7 @@ export const registry: CompiledRegistry = {
         "zones": [],
         "metaPath": "src\\puck\\components\\homepage\\CountdownTimer\\countdowntimer.meta.ts",
         "pageTypes": [
-          "HOMEPAGE",
-          "PRODUCT_PAGE",
-          "COLLECTION_PAGE",
-          "CATEGORY_PAGE",
-          "CART_PAGE",
-          "ORDER_CONFIRMATION_PAGE",
-          "FOOTER",
-          "CUSTOMER_SERVICE_PAGE"
+          "HOMEPAGE"
         ]
       },
       {
@@ -152940,7 +152041,7 @@ export const registry: CompiledRegistry = {
           "showSavingsBadge": true,
           "layout": "horizontal",
           "fontWeight": "semibold",
-          "textColor": "#111827",
+          "textColor": "text.primary",
           "marginTop": "0",
           "marginBottom": "4",
           "paddingX": "0",
@@ -152951,9 +152052,6 @@ export const registry: CompiledRegistry = {
         "metaPath": "src\\puck\\components\\product\\ProductPrice\\productprice.meta.ts",
         "pageTypes": [
           "PRODUCT_PAGE",
-          "COLLECTION_PAGE",
-          "CART_PAGE",
-          "ORDER_CONFIRMATION_PAGE",
           "PRODUCT_CARD"
         ]
       }
@@ -153144,20 +152242,20 @@ export const registry: CompiledRegistry = {
           }
         },
         "defaultProps": {
-          "title": "Limited Time Offer",
-          "subtitle": "Sale ends soon",
+          "title": "Offer ends",
+          "subtitle": "",
           "timerStyle": "boxes",
           "showDays": true,
           "showHours": true,
           "showMinutes": true,
           "showSeconds": true,
           "showCTA": true,
-          "ctaText": "Shop Now",
-          "ctaLink": "/sale",
-          "backgroundColor": "#000000",
-          "textColor": "#ffffff",
-          "timerColor": "#ffffff",
-          "accentColor": "#3b82f6",
+          "ctaText": "Shop now",
+          "ctaLink": "/store",
+          "backgroundColor": "brand.primary",
+          "textColor": "text.inverse",
+          "timerColor": "text.inverse",
+          "accentColor": "brand.accent",
           "spacing": "normal",
           "mode": "live"
         },
@@ -153165,14 +152263,7 @@ export const registry: CompiledRegistry = {
         "zones": [],
         "metaPath": "src\\puck\\components\\homepage\\CountdownTimer\\countdowntimer.meta.ts",
         "pageTypes": [
-          "HOMEPAGE",
-          "PRODUCT_PAGE",
-          "COLLECTION_PAGE",
-          "CATEGORY_PAGE",
-          "CART_PAGE",
-          "ORDER_CONFIRMATION_PAGE",
-          "FOOTER",
-          "CUSTOMER_SERVICE_PAGE"
+          "HOMEPAGE"
         ]
       }
     ],
@@ -153362,20 +152453,20 @@ export const registry: CompiledRegistry = {
           }
         },
         "defaultProps": {
-          "title": "Limited Time Offer",
-          "subtitle": "Sale ends soon",
+          "title": "Offer ends",
+          "subtitle": "",
           "timerStyle": "boxes",
           "showDays": true,
           "showHours": true,
           "showMinutes": true,
           "showSeconds": true,
           "showCTA": true,
-          "ctaText": "Shop Now",
-          "ctaLink": "/sale",
-          "backgroundColor": "#000000",
-          "textColor": "#ffffff",
-          "timerColor": "#ffffff",
-          "accentColor": "#3b82f6",
+          "ctaText": "Shop now",
+          "ctaLink": "/store",
+          "backgroundColor": "brand.primary",
+          "textColor": "text.inverse",
+          "timerColor": "text.inverse",
+          "accentColor": "brand.accent",
           "spacing": "normal",
           "mode": "live"
         },
@@ -153383,14 +152474,7 @@ export const registry: CompiledRegistry = {
         "zones": [],
         "metaPath": "src\\puck\\components\\homepage\\CountdownTimer\\countdowntimer.meta.ts",
         "pageTypes": [
-          "HOMEPAGE",
-          "PRODUCT_PAGE",
-          "COLLECTION_PAGE",
-          "CATEGORY_PAGE",
-          "CART_PAGE",
-          "ORDER_CONFIRMATION_PAGE",
-          "FOOTER",
-          "CUSTOMER_SERVICE_PAGE"
+          "HOMEPAGE"
         ]
       }
     ],
@@ -153580,20 +152664,20 @@ export const registry: CompiledRegistry = {
           }
         },
         "defaultProps": {
-          "title": "Limited Time Offer",
-          "subtitle": "Sale ends soon",
+          "title": "Offer ends",
+          "subtitle": "",
           "timerStyle": "boxes",
           "showDays": true,
           "showHours": true,
           "showMinutes": true,
           "showSeconds": true,
           "showCTA": true,
-          "ctaText": "Shop Now",
-          "ctaLink": "/sale",
-          "backgroundColor": "#000000",
-          "textColor": "#ffffff",
-          "timerColor": "#ffffff",
-          "accentColor": "#3b82f6",
+          "ctaText": "Shop now",
+          "ctaLink": "/store",
+          "backgroundColor": "brand.primary",
+          "textColor": "text.inverse",
+          "timerColor": "text.inverse",
+          "accentColor": "brand.accent",
           "spacing": "normal",
           "mode": "live"
         },
@@ -153601,530 +152685,7 @@ export const registry: CompiledRegistry = {
         "zones": [],
         "metaPath": "src\\puck\\components\\homepage\\CountdownTimer\\countdowntimer.meta.ts",
         "pageTypes": [
-          "HOMEPAGE",
-          "PRODUCT_PAGE",
-          "COLLECTION_PAGE",
-          "CATEGORY_PAGE",
-          "CART_PAGE",
-          "ORDER_CONFIRMATION_PAGE",
-          "FOOTER",
-          "CUSTOMER_SERVICE_PAGE"
-        ]
-      }
-    ],
-    "custom": [
-      {
-        "name": "CustomHTML",
-        "aliases": [],
-        "label": "Custom HTML",
-        "description": "A freeform HTML/CSS section. Use for one-off layouts the rest of the catalog does not cover. Best-effort HTML sanitization is built in.",
-        "category": "homepage",
-        "intent": [
-          "custom",
-          "embed",
-          "one-off",
-          "experimental",
-          "layout"
-        ],
-        "visualRole": "freeform",
-        "dataDeps": [],
-        "copyFields": [
-          "htmlContent",
-          "cssContent"
-        ],
-        "themeable": [
-          "backgroundColor"
-        ],
-        "a11yRisk": "medium",
-        "mobileBehavior": "responsive",
-        "searchTags": [
-          "custom",
-          "html",
-          "css",
-          "embed",
-          "one-off",
-          "escape-hatch",
-          "fallback"
-        ],
-        "propSchema": {
-          "htmlContent": {
-            "type": "string",
-            "description": "Free-form HTML content. Sanitized by default."
-          },
-          "cssContent": {
-            "type": "string",
-            "description": "Custom CSS injected via <style> tag."
-          },
-          "useContainer": {
-            "type": "boolean",
-            "required": true
-          },
-          "maxWidth": {
-            "type": "enum",
-            "options": [
-              "sm",
-              "md",
-              "lg",
-              "xl",
-              "2xl",
-              "full"
-            ]
-          },
-          "paddingTop": {
-            "type": "number",
-            "min": 0,
-            "max": 200
-          },
-          "paddingBottom": {
-            "type": "number",
-            "min": 0,
-            "max": 200
-          },
-          "paddingLeft": {
-            "type": "number",
-            "min": 0,
-            "max": 200
-          },
-          "paddingRight": {
-            "type": "number",
-            "min": 0,
-            "max": 200
-          },
-          "backgroundColor": {
-            "type": "string"
-          },
-          "backgroundImage": {
-            "type": "string"
-          },
-          "sanitizeHTML": {
-            "type": "boolean",
-            "required": true
-          }
-        },
-        "jsonSchema": {
-          "htmlContent": {
-            "type": "string",
-            "description": "Free-form HTML content. Sanitized by default."
-          },
-          "cssContent": {
-            "type": "string",
-            "description": "Custom CSS injected via <style> tag."
-          },
-          "useContainer": {
-            "type": "boolean",
-            "required": true
-          },
-          "maxWidth": {
-            "type": "enum",
-            "options": [
-              "sm",
-              "md",
-              "lg",
-              "xl",
-              "2xl",
-              "full"
-            ]
-          },
-          "paddingTop": {
-            "type": "number",
-            "min": 0,
-            "max": 200
-          },
-          "paddingBottom": {
-            "type": "number",
-            "min": 0,
-            "max": 200
-          },
-          "paddingLeft": {
-            "type": "number",
-            "min": 0,
-            "max": 200
-          },
-          "paddingRight": {
-            "type": "number",
-            "min": 0,
-            "max": 200
-          },
-          "backgroundColor": {
-            "type": "string"
-          },
-          "backgroundImage": {
-            "type": "string"
-          },
-          "sanitizeHTML": {
-            "type": "boolean",
-            "required": true
-          }
-        },
-        "defaultProps": {
-          "htmlContent": "<div class=\"custom-section\">\n  <h2>Custom HTML Section</h2>\n  <p>Add your custom HTML content here. You can include any HTML tags, inline styles, and even JavaScript.</p>\n  <button class=\"custom-btn\">Click Me</button>\n</div>",
-          "cssContent": ".custom-section {\n  text-align: center;\n}\n\n.custom-btn {\n  background-color: #3b82f6;\n  color: white;\n  padding: 12px 24px;\n  border: none;\n  border-radius: 8px;\n  cursor: pointer;\n  font-weight: 600;\n}\n\n.custom-btn:hover {\n  background-color: #2563eb;\n}",
-          "useContainer": true,
-          "maxWidth": "lg",
-          "paddingTop": 64,
-          "paddingBottom": 64,
-          "paddingLeft": 16,
-          "paddingRight": 16,
-          "backgroundColor": "#ffffff",
-          "backgroundImage": "",
-          "sanitizeHTML": true
-        },
-        "isContainer": false,
-        "zones": [],
-        "metaPath": "src\\puck\\components\\homepage\\CustomHTML\\customhtml.meta.ts",
-        "pageTypes": [
-          "HOMEPAGE",
-          "PRODUCT_PAGE",
-          "COLLECTION_PAGE",
-          "CATEGORY_PAGE",
-          "CART_PAGE",
-          "ORDER_CONFIRMATION_PAGE",
-          "FOOTER",
-          "CUSTOMER_SERVICE_PAGE"
-        ]
-      }
-    ],
-    "one-off": [
-      {
-        "name": "CustomHTML",
-        "aliases": [],
-        "label": "Custom HTML",
-        "description": "A freeform HTML/CSS section. Use for one-off layouts the rest of the catalog does not cover. Best-effort HTML sanitization is built in.",
-        "category": "homepage",
-        "intent": [
-          "custom",
-          "embed",
-          "one-off",
-          "experimental",
-          "layout"
-        ],
-        "visualRole": "freeform",
-        "dataDeps": [],
-        "copyFields": [
-          "htmlContent",
-          "cssContent"
-        ],
-        "themeable": [
-          "backgroundColor"
-        ],
-        "a11yRisk": "medium",
-        "mobileBehavior": "responsive",
-        "searchTags": [
-          "custom",
-          "html",
-          "css",
-          "embed",
-          "one-off",
-          "escape-hatch",
-          "fallback"
-        ],
-        "propSchema": {
-          "htmlContent": {
-            "type": "string",
-            "description": "Free-form HTML content. Sanitized by default."
-          },
-          "cssContent": {
-            "type": "string",
-            "description": "Custom CSS injected via <style> tag."
-          },
-          "useContainer": {
-            "type": "boolean",
-            "required": true
-          },
-          "maxWidth": {
-            "type": "enum",
-            "options": [
-              "sm",
-              "md",
-              "lg",
-              "xl",
-              "2xl",
-              "full"
-            ]
-          },
-          "paddingTop": {
-            "type": "number",
-            "min": 0,
-            "max": 200
-          },
-          "paddingBottom": {
-            "type": "number",
-            "min": 0,
-            "max": 200
-          },
-          "paddingLeft": {
-            "type": "number",
-            "min": 0,
-            "max": 200
-          },
-          "paddingRight": {
-            "type": "number",
-            "min": 0,
-            "max": 200
-          },
-          "backgroundColor": {
-            "type": "string"
-          },
-          "backgroundImage": {
-            "type": "string"
-          },
-          "sanitizeHTML": {
-            "type": "boolean",
-            "required": true
-          }
-        },
-        "jsonSchema": {
-          "htmlContent": {
-            "type": "string",
-            "description": "Free-form HTML content. Sanitized by default."
-          },
-          "cssContent": {
-            "type": "string",
-            "description": "Custom CSS injected via <style> tag."
-          },
-          "useContainer": {
-            "type": "boolean",
-            "required": true
-          },
-          "maxWidth": {
-            "type": "enum",
-            "options": [
-              "sm",
-              "md",
-              "lg",
-              "xl",
-              "2xl",
-              "full"
-            ]
-          },
-          "paddingTop": {
-            "type": "number",
-            "min": 0,
-            "max": 200
-          },
-          "paddingBottom": {
-            "type": "number",
-            "min": 0,
-            "max": 200
-          },
-          "paddingLeft": {
-            "type": "number",
-            "min": 0,
-            "max": 200
-          },
-          "paddingRight": {
-            "type": "number",
-            "min": 0,
-            "max": 200
-          },
-          "backgroundColor": {
-            "type": "string"
-          },
-          "backgroundImage": {
-            "type": "string"
-          },
-          "sanitizeHTML": {
-            "type": "boolean",
-            "required": true
-          }
-        },
-        "defaultProps": {
-          "htmlContent": "<div class=\"custom-section\">\n  <h2>Custom HTML Section</h2>\n  <p>Add your custom HTML content here. You can include any HTML tags, inline styles, and even JavaScript.</p>\n  <button class=\"custom-btn\">Click Me</button>\n</div>",
-          "cssContent": ".custom-section {\n  text-align: center;\n}\n\n.custom-btn {\n  background-color: #3b82f6;\n  color: white;\n  padding: 12px 24px;\n  border: none;\n  border-radius: 8px;\n  cursor: pointer;\n  font-weight: 600;\n}\n\n.custom-btn:hover {\n  background-color: #2563eb;\n}",
-          "useContainer": true,
-          "maxWidth": "lg",
-          "paddingTop": 64,
-          "paddingBottom": 64,
-          "paddingLeft": 16,
-          "paddingRight": 16,
-          "backgroundColor": "#ffffff",
-          "backgroundImage": "",
-          "sanitizeHTML": true
-        },
-        "isContainer": false,
-        "zones": [],
-        "metaPath": "src\\puck\\components\\homepage\\CustomHTML\\customhtml.meta.ts",
-        "pageTypes": [
-          "HOMEPAGE",
-          "PRODUCT_PAGE",
-          "COLLECTION_PAGE",
-          "CATEGORY_PAGE",
-          "CART_PAGE",
-          "ORDER_CONFIRMATION_PAGE",
-          "FOOTER",
-          "CUSTOMER_SERVICE_PAGE"
-        ]
-      }
-    ],
-    "experimental": [
-      {
-        "name": "CustomHTML",
-        "aliases": [],
-        "label": "Custom HTML",
-        "description": "A freeform HTML/CSS section. Use for one-off layouts the rest of the catalog does not cover. Best-effort HTML sanitization is built in.",
-        "category": "homepage",
-        "intent": [
-          "custom",
-          "embed",
-          "one-off",
-          "experimental",
-          "layout"
-        ],
-        "visualRole": "freeform",
-        "dataDeps": [],
-        "copyFields": [
-          "htmlContent",
-          "cssContent"
-        ],
-        "themeable": [
-          "backgroundColor"
-        ],
-        "a11yRisk": "medium",
-        "mobileBehavior": "responsive",
-        "searchTags": [
-          "custom",
-          "html",
-          "css",
-          "embed",
-          "one-off",
-          "escape-hatch",
-          "fallback"
-        ],
-        "propSchema": {
-          "htmlContent": {
-            "type": "string",
-            "description": "Free-form HTML content. Sanitized by default."
-          },
-          "cssContent": {
-            "type": "string",
-            "description": "Custom CSS injected via <style> tag."
-          },
-          "useContainer": {
-            "type": "boolean",
-            "required": true
-          },
-          "maxWidth": {
-            "type": "enum",
-            "options": [
-              "sm",
-              "md",
-              "lg",
-              "xl",
-              "2xl",
-              "full"
-            ]
-          },
-          "paddingTop": {
-            "type": "number",
-            "min": 0,
-            "max": 200
-          },
-          "paddingBottom": {
-            "type": "number",
-            "min": 0,
-            "max": 200
-          },
-          "paddingLeft": {
-            "type": "number",
-            "min": 0,
-            "max": 200
-          },
-          "paddingRight": {
-            "type": "number",
-            "min": 0,
-            "max": 200
-          },
-          "backgroundColor": {
-            "type": "string"
-          },
-          "backgroundImage": {
-            "type": "string"
-          },
-          "sanitizeHTML": {
-            "type": "boolean",
-            "required": true
-          }
-        },
-        "jsonSchema": {
-          "htmlContent": {
-            "type": "string",
-            "description": "Free-form HTML content. Sanitized by default."
-          },
-          "cssContent": {
-            "type": "string",
-            "description": "Custom CSS injected via <style> tag."
-          },
-          "useContainer": {
-            "type": "boolean",
-            "required": true
-          },
-          "maxWidth": {
-            "type": "enum",
-            "options": [
-              "sm",
-              "md",
-              "lg",
-              "xl",
-              "2xl",
-              "full"
-            ]
-          },
-          "paddingTop": {
-            "type": "number",
-            "min": 0,
-            "max": 200
-          },
-          "paddingBottom": {
-            "type": "number",
-            "min": 0,
-            "max": 200
-          },
-          "paddingLeft": {
-            "type": "number",
-            "min": 0,
-            "max": 200
-          },
-          "paddingRight": {
-            "type": "number",
-            "min": 0,
-            "max": 200
-          },
-          "backgroundColor": {
-            "type": "string"
-          },
-          "backgroundImage": {
-            "type": "string"
-          },
-          "sanitizeHTML": {
-            "type": "boolean",
-            "required": true
-          }
-        },
-        "defaultProps": {
-          "htmlContent": "<div class=\"custom-section\">\n  <h2>Custom HTML Section</h2>\n  <p>Add your custom HTML content here. You can include any HTML tags, inline styles, and even JavaScript.</p>\n  <button class=\"custom-btn\">Click Me</button>\n</div>",
-          "cssContent": ".custom-section {\n  text-align: center;\n}\n\n.custom-btn {\n  background-color: #3b82f6;\n  color: white;\n  padding: 12px 24px;\n  border: none;\n  border-radius: 8px;\n  cursor: pointer;\n  font-weight: 600;\n}\n\n.custom-btn:hover {\n  background-color: #2563eb;\n}",
-          "useContainer": true,
-          "maxWidth": "lg",
-          "paddingTop": 64,
-          "paddingBottom": 64,
-          "paddingLeft": 16,
-          "paddingRight": 16,
-          "backgroundColor": "#ffffff",
-          "backgroundImage": "",
-          "sanitizeHTML": true
-        },
-        "isContainer": false,
-        "zones": [],
-        "metaPath": "src\\puck\\components\\homepage\\CustomHTML\\customhtml.meta.ts",
-        "pageTypes": [
-          "HOMEPAGE",
-          "PRODUCT_PAGE",
-          "COLLECTION_PAGE",
-          "CATEGORY_PAGE",
-          "CART_PAGE",
-          "ORDER_CONFIRMATION_PAGE",
-          "FOOTER",
-          "CUSTOMER_SERVICE_PAGE"
+          "HOMEPAGE"
         ]
       }
     ],
@@ -154509,31 +153070,31 @@ export const registry: CompiledRegistry = {
         },
         "defaultProps": {
           "sectionTitle": "Featured Products",
-          "sectionSubtitle": "Check out our most popular items",
+          "sectionSubtitle": "",
           "showTitle": true,
-          "displayMode": "carousel",
+          "displayMode": "grid",
           "productsPerRow": 4,
           "productsPerRowTablet": 2,
           "productsPerRowMobile": 1,
-          "maxProducts": 12,
+          "maxProducts": 8,
           "slidesPerView": 4,
           "slidesPerViewTablet": 3,
           "slidesPerViewMobile": 1,
           "spaceBetween": 24,
-          "autoplay": true,
+          "autoplay": false,
           "autoplayDelay": 3000,
-          "loop": true,
+          "loop": false,
           "navigation": true,
           "pagination": true,
           "paginationStyle": "dots",
           "productSource": "featured",
           "categoryId": "",
           "productIds": "",
-          "backgroundColor": "#ffffff",
-          "textColor": "#000000",
-          "cardStyle": "shadow",
+          "backgroundColor": "ui.background",
+          "textColor": "text.primary",
+          "cardStyle": "bordered",
           "showPrice": true,
-          "showAddToCart": true,
+          "showAddToCart": false,
           "buttonText": "Add to Cart",
           "loading": false,
           "error": ""
@@ -154542,14 +153103,7 @@ export const registry: CompiledRegistry = {
         "zones": [],
         "metaPath": "src\\puck\\components\\homepage\\FeaturedProducts\\featuredproducts.meta.ts",
         "pageTypes": [
-          "HOMEPAGE",
-          "PRODUCT_PAGE",
-          "COLLECTION_PAGE",
-          "CATEGORY_PAGE",
-          "CART_PAGE",
-          "ORDER_CONFIRMATION_PAGE",
-          "FOOTER",
-          "CUSTOMER_SERVICE_PAGE"
+          "HOMEPAGE"
         ]
       },
       {
@@ -154694,30 +153248,7 @@ export const registry: CompiledRegistry = {
           "subtitle": "",
           "layout": "2-column",
           "spacing": "md",
-          "banners": [
-            {
-              "id": "1",
-              "title": "New Collection",
-              "subtitle": "Shop the latest styles",
-              "imageUrl": "https://images.unsplash.com/photo-1483985988355-763728e1935b?w=600&h=400&fit=crop",
-              "ctaText": "Shop Now",
-              "ctaLink": "/store",
-              "overlayOpacity": 40,
-              "textColor": "#ffffff",
-              "textPosition": "bottom-left"
-            },
-            {
-              "id": "2",
-              "title": "Best Sellers",
-              "subtitle": "Top-rated products",
-              "imageUrl": "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=600&h=400&fit=crop",
-              "ctaText": "Explore",
-              "ctaLink": "/store",
-              "overlayOpacity": 40,
-              "textColor": "#ffffff",
-              "textPosition": "bottom-left"
-            }
-          ],
+          "banners": [],
           "borderRadius": "md",
           "hoverEffect": "zoom",
           "minHeight": "300px"
@@ -154726,14 +153257,7 @@ export const registry: CompiledRegistry = {
         "zones": [],
         "metaPath": "src\\puck\\components\\homepage\\PromotionalBannerGrid\\promotionalbannergrid.meta.ts",
         "pageTypes": [
-          "HOMEPAGE",
-          "PRODUCT_PAGE",
-          "COLLECTION_PAGE",
-          "CATEGORY_PAGE",
-          "CART_PAGE",
-          "ORDER_CONFIRMATION_PAGE",
-          "FOOTER",
-          "CUSTOMER_SERVICE_PAGE"
+          "HOMEPAGE"
         ]
       },
       {
@@ -155209,7 +153733,7 @@ export const registry: CompiledRegistry = {
           }
         },
         "defaultProps": {
-          "sectionTitle": "Popular Products",
+          "sectionTitle": "Featured products",
           "showTitle": true,
           "productSource": "featured",
           "productIds": "",
@@ -155223,10 +153747,10 @@ export const registry: CompiledRegistry = {
           "effect": "slide",
           "speed": 600,
           "navigation": true,
-          "navigationColor": "#000000",
+          "navigationColor": "text.primary",
           "pagination": true,
           "paginationType": "bullets",
-          "paginationColor": "#3b82f6",
+          "paginationColor": "brand.accent",
           "autoplay": false,
           "autoplayDelay": 3000,
           "pauseOnHover": true,
@@ -155238,8 +153762,8 @@ export const registry: CompiledRegistry = {
           "showProductPrice": true,
           "showAddToCart": true,
           "imageAspectRatio": "square",
-          "backgroundColor": "#ffffff",
-          "cardBackground": "#ffffff",
+          "backgroundColor": "ui.background",
+          "cardBackground": "ui.background",
           "cardBorderRadius": "lg",
           "cardShadow": true,
           "marginTop": "0",
@@ -155641,31 +154165,31 @@ export const registry: CompiledRegistry = {
         },
         "defaultProps": {
           "sectionTitle": "Featured Products",
-          "sectionSubtitle": "Check out our most popular items",
+          "sectionSubtitle": "",
           "showTitle": true,
-          "displayMode": "carousel",
+          "displayMode": "grid",
           "productsPerRow": 4,
           "productsPerRowTablet": 2,
           "productsPerRowMobile": 1,
-          "maxProducts": 12,
+          "maxProducts": 8,
           "slidesPerView": 4,
           "slidesPerViewTablet": 3,
           "slidesPerViewMobile": 1,
           "spaceBetween": 24,
-          "autoplay": true,
+          "autoplay": false,
           "autoplayDelay": 3000,
-          "loop": true,
+          "loop": false,
           "navigation": true,
           "pagination": true,
           "paginationStyle": "dots",
           "productSource": "featured",
           "categoryId": "",
           "productIds": "",
-          "backgroundColor": "#ffffff",
-          "textColor": "#000000",
-          "cardStyle": "shadow",
+          "backgroundColor": "ui.background",
+          "textColor": "text.primary",
+          "cardStyle": "bordered",
           "showPrice": true,
-          "showAddToCart": true,
+          "showAddToCart": false,
           "buttonText": "Add to Cart",
           "loading": false,
           "error": ""
@@ -155674,14 +154198,7 @@ export const registry: CompiledRegistry = {
         "zones": [],
         "metaPath": "src\\puck\\components\\homepage\\FeaturedProducts\\featuredproducts.meta.ts",
         "pageTypes": [
-          "HOMEPAGE",
-          "PRODUCT_PAGE",
-          "COLLECTION_PAGE",
-          "CATEGORY_PAGE",
-          "CART_PAGE",
-          "ORDER_CONFIRMATION_PAGE",
-          "FOOTER",
-          "CUSTOMER_SERVICE_PAGE"
+          "HOMEPAGE"
         ]
       }
     ],
@@ -156066,31 +154583,31 @@ export const registry: CompiledRegistry = {
         },
         "defaultProps": {
           "sectionTitle": "Featured Products",
-          "sectionSubtitle": "Check out our most popular items",
+          "sectionSubtitle": "",
           "showTitle": true,
-          "displayMode": "carousel",
+          "displayMode": "grid",
           "productsPerRow": 4,
           "productsPerRowTablet": 2,
           "productsPerRowMobile": 1,
-          "maxProducts": 12,
+          "maxProducts": 8,
           "slidesPerView": 4,
           "slidesPerViewTablet": 3,
           "slidesPerViewMobile": 1,
           "spaceBetween": 24,
-          "autoplay": true,
+          "autoplay": false,
           "autoplayDelay": 3000,
-          "loop": true,
+          "loop": false,
           "navigation": true,
           "pagination": true,
           "paginationStyle": "dots",
           "productSource": "featured",
           "categoryId": "",
           "productIds": "",
-          "backgroundColor": "#ffffff",
-          "textColor": "#000000",
-          "cardStyle": "shadow",
+          "backgroundColor": "ui.background",
+          "textColor": "text.primary",
+          "cardStyle": "bordered",
           "showPrice": true,
-          "showAddToCart": true,
+          "showAddToCart": false,
           "buttonText": "Add to Cart",
           "loading": false,
           "error": ""
@@ -156099,14 +154616,7 @@ export const registry: CompiledRegistry = {
         "zones": [],
         "metaPath": "src\\puck\\components\\homepage\\FeaturedProducts\\featuredproducts.meta.ts",
         "pageTypes": [
-          "HOMEPAGE",
-          "PRODUCT_PAGE",
-          "COLLECTION_PAGE",
-          "CATEGORY_PAGE",
-          "CART_PAGE",
-          "ORDER_CONFIRMATION_PAGE",
-          "FOOTER",
-          "CUSTOMER_SERVICE_PAGE"
+          "HOMEPAGE"
         ]
       }
     ],
@@ -156595,34 +155105,34 @@ export const registry: CompiledRegistry = {
           }
         },
         "defaultProps": {
-          "title": "Welcome to Our Store",
-          "subtitle": "Discover Amazing Products",
-          "description": "Shop the latest trends and exclusive deals on premium products.",
+          "title": "Welcome to our store",
+          "subtitle": "Browse our products",
+          "description": "",
           "showPrimaryButton": true,
-          "primaryButtonText": "Shop Now",
-          "primaryButtonLink": "/products",
-          "showSecondaryButton": true,
-          "secondaryButtonText": "Learn More",
-          "secondaryButtonLink": "/about",
+          "primaryButtonText": "Shop all products",
+          "primaryButtonLink": "/store",
+          "showSecondaryButton": false,
+          "secondaryButtonText": "Contact us",
+          "secondaryButtonLink": "/customer-service",
           "showImage": true,
-          "imageUrl": "https://via.placeholder.com/1200x600?text=Hero+Image",
+          "imageUrl": "",
           "imagePosition": "right",
-          "imageAlt": "Hero Image",
+          "imageAlt": "",
           "fontSize": "5xl",
           "fontWeight": "bold",
           "lineHeight": "normal",
-          "textTransform": "uppercase",
-          "letterSpacing": "wide",
-          "textColor": "#ffffff",
+          "textTransform": "none",
+          "letterSpacing": "normal",
+          "textColor": "text.primary",
           "backgroundScheme": "",
           "backgroundImage": "",
           "backgroundSize": "cover",
           "backgroundPosition": "center",
-          "overlayColor": "#000000",
+          "overlayColor": "",
           "overlayOpacity": "40",
-          "gradientFrom": "#667eea",
-          "gradientTo": "#764ba2",
-          "backgroundColor": "#000000",
+          "gradientFrom": "",
+          "gradientTo": "",
+          "backgroundColor": "ui.background",
           "density": "spacious",
           "contentWidth": "wide",
           "contentAlign": "left",
@@ -156633,14 +155143,7 @@ export const registry: CompiledRegistry = {
         "zones": [],
         "metaPath": "src\\puck\\components\\homepage\\Hero\\hero.meta.ts",
         "pageTypes": [
-          "HOMEPAGE",
-          "PRODUCT_PAGE",
-          "COLLECTION_PAGE",
-          "CATEGORY_PAGE",
-          "CART_PAGE",
-          "ORDER_CONFIRMATION_PAGE",
-          "FOOTER",
-          "CUSTOMER_SERVICE_PAGE"
+          "HOMEPAGE"
         ]
       },
       {
@@ -156785,30 +155288,7 @@ export const registry: CompiledRegistry = {
           "subtitle": "",
           "layout": "2-column",
           "spacing": "md",
-          "banners": [
-            {
-              "id": "1",
-              "title": "New Collection",
-              "subtitle": "Shop the latest styles",
-              "imageUrl": "https://images.unsplash.com/photo-1483985988355-763728e1935b?w=600&h=400&fit=crop",
-              "ctaText": "Shop Now",
-              "ctaLink": "/store",
-              "overlayOpacity": 40,
-              "textColor": "#ffffff",
-              "textPosition": "bottom-left"
-            },
-            {
-              "id": "2",
-              "title": "Best Sellers",
-              "subtitle": "Top-rated products",
-              "imageUrl": "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=600&h=400&fit=crop",
-              "ctaText": "Explore",
-              "ctaLink": "/store",
-              "overlayOpacity": 40,
-              "textColor": "#ffffff",
-              "textPosition": "bottom-left"
-            }
-          ],
+          "banners": [],
           "borderRadius": "md",
           "hoverEffect": "zoom",
           "minHeight": "300px"
@@ -156817,14 +155297,7 @@ export const registry: CompiledRegistry = {
         "zones": [],
         "metaPath": "src\\puck\\components\\homepage\\PromotionalBannerGrid\\promotionalbannergrid.meta.ts",
         "pageTypes": [
-          "HOMEPAGE",
-          "PRODUCT_PAGE",
-          "COLLECTION_PAGE",
-          "CATEGORY_PAGE",
-          "CART_PAGE",
-          "ORDER_CONFIRMATION_PAGE",
-          "FOOTER",
-          "CUSTOMER_SERVICE_PAGE"
+          "HOMEPAGE"
         ]
       },
       {
@@ -157180,14 +155653,14 @@ export const registry: CompiledRegistry = {
           }
         },
         "defaultProps": {
-          "title": "Special Offer",
-          "description": "Get 20% off your first order",
-          "buttonText": "Shop Now",
-          "buttonHref": "#",
-          "backgroundColor": "#111827",
-          "textColor": "#ffffff",
-          "buttonColor": "#ffffff",
-          "buttonTextColor": "#111827",
+          "title": "Promotion",
+          "description": "",
+          "buttonText": "Shop now",
+          "buttonHref": "/store",
+          "backgroundColor": "brand.primary",
+          "textColor": "text.inverse",
+          "buttonColor": "ui.background",
+          "buttonTextColor": "text.primary",
           "borderRadius": "lg",
           "backgroundScheme": "",
           "backgroundImage": "",
@@ -157207,14 +155680,7 @@ export const registry: CompiledRegistry = {
         "zones": [],
         "metaPath": "src\\puck\\components\\homepage\\PromotionCard\\promotioncard.meta.ts",
         "pageTypes": [
-          "HOMEPAGE",
-          "PRODUCT_PAGE",
-          "COLLECTION_PAGE",
-          "CATEGORY_PAGE",
-          "CART_PAGE",
-          "ORDER_CONFIRMATION_PAGE",
-          "FOOTER",
-          "CUSTOMER_SERVICE_PAGE"
+          "HOMEPAGE"
         ]
       },
       {
@@ -157358,11 +155824,11 @@ export const registry: CompiledRegistry = {
           }
         },
         "defaultProps": {
-          "text": "Free shipping on orders over $50",
+          "text": "Welcome to our store",
           "linkText": "",
           "linkUrl": "",
-          "backgroundColor": "#000000",
-          "textColor": "#ffffff",
+          "backgroundColor": "brand.primary",
+          "textColor": "text.inverse",
           "alignment": "center",
           "fontSize": "sm",
           "paddingY": "md"
@@ -157812,11 +156278,11 @@ export const registry: CompiledRegistry = {
           "lineHeight": "normal",
           "textTransform": "uppercase",
           "letterSpacing": "wide",
-          "textColor": "#ffffff",
-          "inputBackground": "#ffffff",
-          "inputBorder": "#e5e5e5",
-          "buttonBackground": "button.primary.background",
-          "buttonTextColor": "#ffffff",
+          "textColor": "text.inverse",
+          "inputBackground": "ui.background",
+          "inputBorder": "ui.border",
+          "buttonBackground": "ui.background",
+          "buttonTextColor": "text.primary",
           "borderRadius": "md",
           "backgroundScheme": "",
           "backgroundImage": "",
@@ -157826,7 +156292,7 @@ export const registry: CompiledRegistry = {
           "overlayOpacity": "0",
           "gradientFrom": "",
           "gradientTo": "",
-          "backgroundColor": "#000000",
+          "backgroundColor": "brand.primary",
           "density": "comfortable",
           "contentWidth": "wide",
           "contentAlign": "center",
@@ -157837,14 +156303,7 @@ export const registry: CompiledRegistry = {
         "zones": [],
         "metaPath": "src\\puck\\components\\homepage\\Newsletter\\newsletter.meta.ts",
         "pageTypes": [
-          "HOMEPAGE",
-          "PRODUCT_PAGE",
-          "COLLECTION_PAGE",
-          "CATEGORY_PAGE",
-          "CART_PAGE",
-          "ORDER_CONFIRMATION_PAGE",
-          "FOOTER",
-          "CUSTOMER_SERVICE_PAGE"
+          "HOMEPAGE"
         ]
       }
     ],
@@ -158284,11 +156743,11 @@ export const registry: CompiledRegistry = {
           "lineHeight": "normal",
           "textTransform": "uppercase",
           "letterSpacing": "wide",
-          "textColor": "#ffffff",
-          "inputBackground": "#ffffff",
-          "inputBorder": "#e5e5e5",
-          "buttonBackground": "button.primary.background",
-          "buttonTextColor": "#ffffff",
+          "textColor": "text.inverse",
+          "inputBackground": "ui.background",
+          "inputBorder": "ui.border",
+          "buttonBackground": "ui.background",
+          "buttonTextColor": "text.primary",
           "borderRadius": "md",
           "backgroundScheme": "",
           "backgroundImage": "",
@@ -158298,7 +156757,7 @@ export const registry: CompiledRegistry = {
           "overlayOpacity": "0",
           "gradientFrom": "",
           "gradientTo": "",
-          "backgroundColor": "#000000",
+          "backgroundColor": "brand.primary",
           "density": "comfortable",
           "contentWidth": "wide",
           "contentAlign": "center",
@@ -158309,14 +156768,7 @@ export const registry: CompiledRegistry = {
         "zones": [],
         "metaPath": "src\\puck\\components\\homepage\\Newsletter\\newsletter.meta.ts",
         "pageTypes": [
-          "HOMEPAGE",
-          "PRODUCT_PAGE",
-          "COLLECTION_PAGE",
-          "CATEGORY_PAGE",
-          "CART_PAGE",
-          "ORDER_CONFIRMATION_PAGE",
-          "FOOTER",
-          "CUSTOMER_SERVICE_PAGE"
+          "HOMEPAGE"
         ]
       }
     ],
@@ -158756,11 +157208,11 @@ export const registry: CompiledRegistry = {
           "lineHeight": "normal",
           "textTransform": "uppercase",
           "letterSpacing": "wide",
-          "textColor": "#ffffff",
-          "inputBackground": "#ffffff",
-          "inputBorder": "#e5e5e5",
-          "buttonBackground": "button.primary.background",
-          "buttonTextColor": "#ffffff",
+          "textColor": "text.inverse",
+          "inputBackground": "ui.background",
+          "inputBorder": "ui.border",
+          "buttonBackground": "ui.background",
+          "buttonTextColor": "text.primary",
           "borderRadius": "md",
           "backgroundScheme": "",
           "backgroundImage": "",
@@ -158770,7 +157222,7 @@ export const registry: CompiledRegistry = {
           "overlayOpacity": "0",
           "gradientFrom": "",
           "gradientTo": "",
-          "backgroundColor": "#000000",
+          "backgroundColor": "brand.primary",
           "density": "comfortable",
           "contentWidth": "wide",
           "contentAlign": "center",
@@ -158781,14 +157233,7 @@ export const registry: CompiledRegistry = {
         "zones": [],
         "metaPath": "src\\puck\\components\\homepage\\Newsletter\\newsletter.meta.ts",
         "pageTypes": [
-          "HOMEPAGE",
-          "PRODUCT_PAGE",
-          "COLLECTION_PAGE",
-          "CATEGORY_PAGE",
-          "CART_PAGE",
-          "ORDER_CONFIRMATION_PAGE",
-          "FOOTER",
-          "CUSTOMER_SERVICE_PAGE"
+          "HOMEPAGE"
         ]
       }
     ],
@@ -159228,11 +157673,11 @@ export const registry: CompiledRegistry = {
           "lineHeight": "normal",
           "textTransform": "uppercase",
           "letterSpacing": "wide",
-          "textColor": "#ffffff",
-          "inputBackground": "#ffffff",
-          "inputBorder": "#e5e5e5",
-          "buttonBackground": "button.primary.background",
-          "buttonTextColor": "#ffffff",
+          "textColor": "text.inverse",
+          "inputBackground": "ui.background",
+          "inputBorder": "ui.border",
+          "buttonBackground": "ui.background",
+          "buttonTextColor": "text.primary",
           "borderRadius": "md",
           "backgroundScheme": "",
           "backgroundImage": "",
@@ -159242,7 +157687,7 @@ export const registry: CompiledRegistry = {
           "overlayOpacity": "0",
           "gradientFrom": "",
           "gradientTo": "",
-          "backgroundColor": "#000000",
+          "backgroundColor": "brand.primary",
           "density": "comfortable",
           "contentWidth": "wide",
           "contentAlign": "center",
@@ -159253,14 +157698,7 @@ export const registry: CompiledRegistry = {
         "zones": [],
         "metaPath": "src\\puck\\components\\homepage\\Newsletter\\newsletter.meta.ts",
         "pageTypes": [
-          "HOMEPAGE",
-          "PRODUCT_PAGE",
-          "COLLECTION_PAGE",
-          "CATEGORY_PAGE",
-          "CART_PAGE",
-          "ORDER_CONFIRMATION_PAGE",
-          "FOOTER",
-          "CUSTOMER_SERVICE_PAGE"
+          "HOMEPAGE"
         ]
       }
     ],
@@ -159700,11 +158138,11 @@ export const registry: CompiledRegistry = {
           "lineHeight": "normal",
           "textTransform": "uppercase",
           "letterSpacing": "wide",
-          "textColor": "#ffffff",
-          "inputBackground": "#ffffff",
-          "inputBorder": "#e5e5e5",
-          "buttonBackground": "button.primary.background",
-          "buttonTextColor": "#ffffff",
+          "textColor": "text.inverse",
+          "inputBackground": "ui.background",
+          "inputBorder": "ui.border",
+          "buttonBackground": "ui.background",
+          "buttonTextColor": "text.primary",
           "borderRadius": "md",
           "backgroundScheme": "",
           "backgroundImage": "",
@@ -159714,7 +158152,7 @@ export const registry: CompiledRegistry = {
           "overlayOpacity": "0",
           "gradientFrom": "",
           "gradientTo": "",
-          "backgroundColor": "#000000",
+          "backgroundColor": "brand.primary",
           "density": "comfortable",
           "contentWidth": "wide",
           "contentAlign": "center",
@@ -159725,14 +158163,7 @@ export const registry: CompiledRegistry = {
         "zones": [],
         "metaPath": "src\\puck\\components\\homepage\\Newsletter\\newsletter.meta.ts",
         "pageTypes": [
-          "HOMEPAGE",
-          "PRODUCT_PAGE",
-          "COLLECTION_PAGE",
-          "CATEGORY_PAGE",
-          "CART_PAGE",
-          "ORDER_CONFIRMATION_PAGE",
-          "FOOTER",
-          "CUSTOMER_SERVICE_PAGE"
+          "HOMEPAGE"
         ]
       }
     ],
@@ -159879,30 +158310,7 @@ export const registry: CompiledRegistry = {
           "subtitle": "",
           "layout": "2-column",
           "spacing": "md",
-          "banners": [
-            {
-              "id": "1",
-              "title": "New Collection",
-              "subtitle": "Shop the latest styles",
-              "imageUrl": "https://images.unsplash.com/photo-1483985988355-763728e1935b?w=600&h=400&fit=crop",
-              "ctaText": "Shop Now",
-              "ctaLink": "/store",
-              "overlayOpacity": 40,
-              "textColor": "#ffffff",
-              "textPosition": "bottom-left"
-            },
-            {
-              "id": "2",
-              "title": "Best Sellers",
-              "subtitle": "Top-rated products",
-              "imageUrl": "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=600&h=400&fit=crop",
-              "ctaText": "Explore",
-              "ctaLink": "/store",
-              "overlayOpacity": 40,
-              "textColor": "#ffffff",
-              "textPosition": "bottom-left"
-            }
-          ],
+          "banners": [],
           "borderRadius": "md",
           "hoverEffect": "zoom",
           "minHeight": "300px"
@@ -159911,14 +158319,7 @@ export const registry: CompiledRegistry = {
         "zones": [],
         "metaPath": "src\\puck\\components\\homepage\\PromotionalBannerGrid\\promotionalbannergrid.meta.ts",
         "pageTypes": [
-          "HOMEPAGE",
-          "PRODUCT_PAGE",
-          "COLLECTION_PAGE",
-          "CATEGORY_PAGE",
-          "CART_PAGE",
-          "ORDER_CONFIRMATION_PAGE",
-          "FOOTER",
-          "CUSTOMER_SERVICE_PAGE"
+          "HOMEPAGE"
         ]
       }
     ],
@@ -160276,14 +158677,14 @@ export const registry: CompiledRegistry = {
           }
         },
         "defaultProps": {
-          "title": "Special Offer",
-          "description": "Get 20% off your first order",
-          "buttonText": "Shop Now",
-          "buttonHref": "#",
-          "backgroundColor": "#111827",
-          "textColor": "#ffffff",
-          "buttonColor": "#ffffff",
-          "buttonTextColor": "#111827",
+          "title": "Promotion",
+          "description": "",
+          "buttonText": "Shop now",
+          "buttonHref": "/store",
+          "backgroundColor": "brand.primary",
+          "textColor": "text.inverse",
+          "buttonColor": "ui.background",
+          "buttonTextColor": "text.primary",
           "borderRadius": "lg",
           "backgroundScheme": "",
           "backgroundImage": "",
@@ -160303,14 +158704,7 @@ export const registry: CompiledRegistry = {
         "zones": [],
         "metaPath": "src\\puck\\components\\homepage\\PromotionCard\\promotioncard.meta.ts",
         "pageTypes": [
-          "HOMEPAGE",
-          "PRODUCT_PAGE",
-          "COLLECTION_PAGE",
-          "CATEGORY_PAGE",
-          "CART_PAGE",
-          "ORDER_CONFIRMATION_PAGE",
-          "FOOTER",
-          "CUSTOMER_SERVICE_PAGE"
+          "HOMEPAGE"
         ]
       }
     ],
@@ -160730,42 +159124,13 @@ export const registry: CompiledRegistry = {
           }
         },
         "defaultProps": {
-          "title": "Our Impact",
-          "subtitle": "Trusted by thousands",
+          "title": "Our impact",
+          "subtitle": "",
           "columns": "4",
-          "stats": [
-            {
-              "id": "1",
-              "number": "10K+",
-              "label": "Happy Customers",
-              "icon": "people",
-              "iconColor": "#3b82f6"
-            },
-            {
-              "id": "2",
-              "number": "500+",
-              "label": "Products",
-              "icon": "package",
-              "iconColor": "#3b82f6"
-            },
-            {
-              "id": "3",
-              "number": "50+",
-              "label": "Countries",
-              "icon": "globe",
-              "iconColor": "#3b82f6"
-            },
-            {
-              "id": "4",
-              "number": "99%",
-              "label": "Satisfaction",
-              "icon": "star",
-              "iconColor": "#3b82f6"
-            }
-          ],
-          "backgroundColor": "#ffffff",
-          "textColor": "#000000",
-          "numberColor": "#3b82f6",
+          "stats": [],
+          "backgroundColor": "ui.background",
+          "textColor": "text.primary",
+          "numberColor": "brand.accent",
           "showDividers": true,
           "borderRadius": "md",
           "backgroundScheme": "",
@@ -160786,21 +159151,14 @@ export const registry: CompiledRegistry = {
         "zones": [],
         "metaPath": "src\\puck\\components\\homepage\\StatsSection\\statssection.meta.ts",
         "pageTypes": [
-          "HOMEPAGE",
-          "PRODUCT_PAGE",
-          "COLLECTION_PAGE",
-          "CATEGORY_PAGE",
-          "CART_PAGE",
-          "ORDER_CONFIRMATION_PAGE",
-          "FOOTER",
-          "CUSTOMER_SERVICE_PAGE"
+          "HOMEPAGE"
         ]
       },
       {
         "name": "Testimonials",
         "aliases": [],
         "label": "Testimonials",
-        "description": "A grid or carousel of customer reviews with avatar, name, role, rating, and date. Currently uses hardcoded mock data — wire to a reviews collection when Medusa product reviews land.",
+        "description": "A grid or carousel of customer reviews. The reviews are written in the block (name, role, text, rating, optional avatar and date). A block with no reviews shows an empty state; it never shows reviews the merchant did not write.",
         "category": "homepage",
         "intent": [
           "social-proof",
@@ -160814,7 +159172,11 @@ export const registry: CompiledRegistry = {
         "dataDeps": [],
         "copyFields": [
           "sectionTitle",
-          "sectionSubtitle"
+          "sectionSubtitle",
+          "testimonials[].name",
+          "testimonials[].role",
+          "testimonials[].text",
+          "testimonials[].date"
         ],
         "themeable": [
           "backgroundColor",
@@ -160846,6 +159208,10 @@ export const registry: CompiledRegistry = {
           "showTitle": {
             "type": "boolean",
             "required": true
+          },
+          "testimonials": {
+            "type": "array",
+            "description": "The reviews to show: name, role, text, rating, avatar, date"
           },
           "displayMode": {
             "type": "enum",
@@ -161120,6 +159486,10 @@ export const registry: CompiledRegistry = {
             "type": "boolean",
             "required": true
           },
+          "testimonials": {
+            "type": "array",
+            "description": "The reviews to show: name, role, text, rating, avatar, date"
+          },
           "displayMode": {
             "type": "enum",
             "options": [
@@ -161381,10 +159751,11 @@ export const registry: CompiledRegistry = {
           }
         },
         "defaultProps": {
-          "sectionTitle": "What Our Customers Say",
-          "sectionSubtitle": "Real reviews from real customers",
+          "sectionTitle": "What customers say",
+          "sectionSubtitle": "",
           "showTitle": true,
-          "displayMode": "carousel",
+          "testimonials": [],
+          "displayMode": "grid",
           "layout": "card",
           "columns": 3,
           "columnsTablet": 2,
@@ -161394,9 +159765,9 @@ export const registry: CompiledRegistry = {
           "slidesPerViewTablet": 1,
           "slidesPerViewMobile": 1,
           "spaceBetween": 32,
-          "autoplay": true,
+          "autoplay": false,
           "autoplayDelay": 5000,
-          "loop": true,
+          "loop": false,
           "navigation": true,
           "pagination": true,
           "effect": "slide",
@@ -161405,10 +159776,10 @@ export const registry: CompiledRegistry = {
           "showRole": true,
           "showRating": true,
           "showDate": false,
-          "backgroundColor": "#f9fafb",
-          "textColor": "#000000",
-          "cardBackground": "#ffffff",
-          "accentColor": "#3b82f6",
+          "backgroundColor": "ui.surface",
+          "textColor": "text.primary",
+          "cardBackground": "ui.background",
+          "accentColor": "brand.accent",
           "borderRadius": "lg",
           "backgroundScheme": "",
           "backgroundImage": "",
@@ -161428,26 +159799,18 @@ export const registry: CompiledRegistry = {
         "zones": [],
         "metaPath": "src\\puck\\components\\homepage\\Testimonials\\testimonials.meta.ts",
         "pageTypes": [
-          "HOMEPAGE",
-          "PRODUCT_PAGE",
-          "COLLECTION_PAGE",
-          "CATEGORY_PAGE",
-          "CART_PAGE",
-          "ORDER_CONFIRMATION_PAGE",
-          "FOOTER",
-          "CUSTOMER_SERVICE_PAGE"
+          "HOMEPAGE"
         ]
       },
       {
         "name": "TrustBadges",
         "aliases": [],
         "label": "Trust Badges",
-        "description": "A row or grid of trust-signal badges with emoji icons, titles, and short descriptions (e.g. \"Free Shipping\", \"Secure Checkout\", \"24/7 Support\"). 13 icons available covering common e-commerce trust signals.",
+        "description": "A row or grid of short statements a store can keep, each with an outline icon, a title, a line of text and an optional link (for example \"Secure checkout\", \"Order tracking\", \"Customer support\"). 13 icons available. Promise nothing the store has not set, such as free shipping or a return period.",
         "category": "homepage",
         "intent": [
           "trust",
           "reassurance",
-          "shipping",
           "support",
           "security"
         ],
@@ -161457,7 +159820,8 @@ export const registry: CompiledRegistry = {
           "title",
           "subtitle",
           "badges[].title",
-          "badges[].description"
+          "badges[].description",
+          "badges[].linkText"
         ],
         "themeable": [
           "backgroundColor",
@@ -161864,42 +160228,39 @@ export const registry: CompiledRegistry = {
           }
         },
         "defaultProps": {
-          "title": "Why Shop With Us",
+          "title": "",
           "subtitle": "",
           "layout": "horizontal",
-          "columns": "4",
+          "columns": "3",
           "badges": [
             {
               "id": "1",
-              "icon": "truck",
-              "title": "Free Shipping",
-              "description": "On orders over $50",
-              "iconColor": "#3b82f6"
+              "icon": "lock",
+              "title": "Secure checkout",
+              "description": "Your order is placed over an encrypted connection.",
+              "iconColor": "brand.accent"
             },
             {
               "id": "2",
-              "icon": "shield",
-              "title": "Secure Checkout",
-              "description": "100% secure payment",
-              "iconColor": "#3b82f6"
+              "icon": "package",
+              "title": "Order tracking",
+              "description": "Follow your order from your account or with your order number.",
+              "iconColor": "brand.accent",
+              "link": "/track-order",
+              "linkText": "Track an order"
             },
             {
               "id": "3",
-              "icon": "refresh",
-              "title": "Easy Returns",
-              "description": "30-day return policy",
-              "iconColor": "#3b82f6"
-            },
-            {
-              "id": "4",
-              "icon": "support",
-              "title": "24/7 Support",
-              "description": "Here when you need us",
-              "iconColor": "#3b82f6"
+              "icon": "chat",
+              "title": "Customer support",
+              "description": "Questions about a product or an order? Write to us.",
+              "iconColor": "brand.accent",
+              "link": "/customer-service",
+              "linkText": "Contact us"
             }
           ],
-          "backgroundColor": "#ffffff",
-          "textColor": "#1f2937",
+          "backgroundColor": "ui.background",
+          "textColor": "text.primary",
           "showBorder": true,
           "borderRadius": "none",
           "backgroundScheme": "",
@@ -161920,14 +160281,7 @@ export const registry: CompiledRegistry = {
         "zones": [],
         "metaPath": "src\\puck\\components\\homepage\\TrustBadges\\trustbadges.meta.ts",
         "pageTypes": [
-          "HOMEPAGE",
-          "PRODUCT_PAGE",
-          "COLLECTION_PAGE",
-          "CATEGORY_PAGE",
-          "CART_PAGE",
-          "ORDER_CONFIRMATION_PAGE",
-          "FOOTER",
-          "CUSTOMER_SERVICE_PAGE"
+          "HOMEPAGE"
         ]
       }
     ],
@@ -162347,42 +160701,13 @@ export const registry: CompiledRegistry = {
           }
         },
         "defaultProps": {
-          "title": "Our Impact",
-          "subtitle": "Trusted by thousands",
+          "title": "Our impact",
+          "subtitle": "",
           "columns": "4",
-          "stats": [
-            {
-              "id": "1",
-              "number": "10K+",
-              "label": "Happy Customers",
-              "icon": "people",
-              "iconColor": "#3b82f6"
-            },
-            {
-              "id": "2",
-              "number": "500+",
-              "label": "Products",
-              "icon": "package",
-              "iconColor": "#3b82f6"
-            },
-            {
-              "id": "3",
-              "number": "50+",
-              "label": "Countries",
-              "icon": "globe",
-              "iconColor": "#3b82f6"
-            },
-            {
-              "id": "4",
-              "number": "99%",
-              "label": "Satisfaction",
-              "icon": "star",
-              "iconColor": "#3b82f6"
-            }
-          ],
-          "backgroundColor": "#ffffff",
-          "textColor": "#000000",
-          "numberColor": "#3b82f6",
+          "stats": [],
+          "backgroundColor": "ui.background",
+          "textColor": "text.primary",
+          "numberColor": "brand.accent",
           "showDividers": true,
           "borderRadius": "md",
           "backgroundScheme": "",
@@ -162403,14 +160728,7 @@ export const registry: CompiledRegistry = {
         "zones": [],
         "metaPath": "src\\puck\\components\\homepage\\StatsSection\\statssection.meta.ts",
         "pageTypes": [
-          "HOMEPAGE",
-          "PRODUCT_PAGE",
-          "COLLECTION_PAGE",
-          "CATEGORY_PAGE",
-          "CART_PAGE",
-          "ORDER_CONFIRMATION_PAGE",
-          "FOOTER",
-          "CUSTOMER_SERVICE_PAGE"
+          "HOMEPAGE"
         ]
       }
     ],
@@ -162830,42 +161148,13 @@ export const registry: CompiledRegistry = {
           }
         },
         "defaultProps": {
-          "title": "Our Impact",
-          "subtitle": "Trusted by thousands",
+          "title": "Our impact",
+          "subtitle": "",
           "columns": "4",
-          "stats": [
-            {
-              "id": "1",
-              "number": "10K+",
-              "label": "Happy Customers",
-              "icon": "people",
-              "iconColor": "#3b82f6"
-            },
-            {
-              "id": "2",
-              "number": "500+",
-              "label": "Products",
-              "icon": "package",
-              "iconColor": "#3b82f6"
-            },
-            {
-              "id": "3",
-              "number": "50+",
-              "label": "Countries",
-              "icon": "globe",
-              "iconColor": "#3b82f6"
-            },
-            {
-              "id": "4",
-              "number": "99%",
-              "label": "Satisfaction",
-              "icon": "star",
-              "iconColor": "#3b82f6"
-            }
-          ],
-          "backgroundColor": "#ffffff",
-          "textColor": "#000000",
-          "numberColor": "#3b82f6",
+          "stats": [],
+          "backgroundColor": "ui.background",
+          "textColor": "text.primary",
+          "numberColor": "brand.accent",
           "showDividers": true,
           "borderRadius": "md",
           "backgroundScheme": "",
@@ -162886,21 +161175,14 @@ export const registry: CompiledRegistry = {
         "zones": [],
         "metaPath": "src\\puck\\components\\homepage\\StatsSection\\statssection.meta.ts",
         "pageTypes": [
-          "HOMEPAGE",
-          "PRODUCT_PAGE",
-          "COLLECTION_PAGE",
-          "CATEGORY_PAGE",
-          "CART_PAGE",
-          "ORDER_CONFIRMATION_PAGE",
-          "FOOTER",
-          "CUSTOMER_SERVICE_PAGE"
+          "HOMEPAGE"
         ]
       },
       {
         "name": "Testimonials",
         "aliases": [],
         "label": "Testimonials",
-        "description": "A grid or carousel of customer reviews with avatar, name, role, rating, and date. Currently uses hardcoded mock data — wire to a reviews collection when Medusa product reviews land.",
+        "description": "A grid or carousel of customer reviews. The reviews are written in the block (name, role, text, rating, optional avatar and date). A block with no reviews shows an empty state; it never shows reviews the merchant did not write.",
         "category": "homepage",
         "intent": [
           "social-proof",
@@ -162914,7 +161196,11 @@ export const registry: CompiledRegistry = {
         "dataDeps": [],
         "copyFields": [
           "sectionTitle",
-          "sectionSubtitle"
+          "sectionSubtitle",
+          "testimonials[].name",
+          "testimonials[].role",
+          "testimonials[].text",
+          "testimonials[].date"
         ],
         "themeable": [
           "backgroundColor",
@@ -162946,6 +161232,10 @@ export const registry: CompiledRegistry = {
           "showTitle": {
             "type": "boolean",
             "required": true
+          },
+          "testimonials": {
+            "type": "array",
+            "description": "The reviews to show: name, role, text, rating, avatar, date"
           },
           "displayMode": {
             "type": "enum",
@@ -163220,6 +161510,10 @@ export const registry: CompiledRegistry = {
             "type": "boolean",
             "required": true
           },
+          "testimonials": {
+            "type": "array",
+            "description": "The reviews to show: name, role, text, rating, avatar, date"
+          },
           "displayMode": {
             "type": "enum",
             "options": [
@@ -163481,10 +161775,11 @@ export const registry: CompiledRegistry = {
           }
         },
         "defaultProps": {
-          "sectionTitle": "What Our Customers Say",
-          "sectionSubtitle": "Real reviews from real customers",
+          "sectionTitle": "What customers say",
+          "sectionSubtitle": "",
           "showTitle": true,
-          "displayMode": "carousel",
+          "testimonials": [],
+          "displayMode": "grid",
           "layout": "card",
           "columns": 3,
           "columnsTablet": 2,
@@ -163494,9 +161789,9 @@ export const registry: CompiledRegistry = {
           "slidesPerViewTablet": 1,
           "slidesPerViewMobile": 1,
           "spaceBetween": 32,
-          "autoplay": true,
+          "autoplay": false,
           "autoplayDelay": 5000,
-          "loop": true,
+          "loop": false,
           "navigation": true,
           "pagination": true,
           "effect": "slide",
@@ -163505,10 +161800,10 @@ export const registry: CompiledRegistry = {
           "showRole": true,
           "showRating": true,
           "showDate": false,
-          "backgroundColor": "#f9fafb",
-          "textColor": "#000000",
-          "cardBackground": "#ffffff",
-          "accentColor": "#3b82f6",
+          "backgroundColor": "ui.surface",
+          "textColor": "text.primary",
+          "cardBackground": "ui.background",
+          "accentColor": "brand.accent",
           "borderRadius": "lg",
           "backgroundScheme": "",
           "backgroundImage": "",
@@ -163528,14 +161823,7 @@ export const registry: CompiledRegistry = {
         "zones": [],
         "metaPath": "src\\puck\\components\\homepage\\Testimonials\\testimonials.meta.ts",
         "pageTypes": [
-          "HOMEPAGE",
-          "PRODUCT_PAGE",
-          "COLLECTION_PAGE",
-          "CATEGORY_PAGE",
-          "CART_PAGE",
-          "ORDER_CONFIRMATION_PAGE",
-          "FOOTER",
-          "CUSTOMER_SERVICE_PAGE"
+          "HOMEPAGE"
         ]
       },
       {
@@ -163641,18 +161929,14 @@ export const registry: CompiledRegistry = {
         "zones": [],
         "metaPath": "src\\puck\\components\\product\\ProductReviews\\productreviews.meta.ts",
         "pageTypes": [
-          "PRODUCT_PAGE",
-          "COLLECTION_PAGE",
-          "CART_PAGE",
-          "ORDER_CONFIRMATION_PAGE",
-          "PRODUCT_CARD"
+          "PRODUCT_PAGE"
         ]
       },
       {
         "name": "TestimonialCarousel",
         "aliases": [],
         "label": "Testimonial Carousel (Swiper)",
-        "description": "Customer-testimonial carousel with card/quote/minimal layout variants, optional avatars and star ratings. Falls back to 5 mock testimonials when items prop is omitted (Puck canvas preview). 5 lucide StarIcon replaced with inline SVG. Uses SwiperBase for shared Swiper config.",
+        "description": "Customer-testimonial carousel with card/quote/minimal layout variants, optional avatars and star ratings. The testimonials are written in the block, and none ship with it. 5 lucide StarIcon replaced with inline SVG. Uses SwiperBase for shared Swiper config.",
         "category": "swiper",
         "intent": [
           "testimonial",
@@ -163664,7 +161948,11 @@ export const registry: CompiledRegistry = {
         "dataDeps": [
           "items (optional)"
         ],
-        "copyFields": [],
+        "copyFields": [
+          "items.name",
+          "items.role",
+          "items.text"
+        ],
         "themeable": [
           "backgroundColor",
           "cardBackground",
@@ -163817,6 +162105,11 @@ export const registry: CompiledRegistry = {
             "type": "number",
             "required": true
           },
+          "items": {
+            "type": "array",
+            "required": true,
+            "description": "Testimonials."
+          },
           "marginTop": {
             "type": "enum",
             "required": true,
@@ -163981,6 +162274,11 @@ export const registry: CompiledRegistry = {
             "type": "number",
             "required": true
           },
+          "items": {
+            "type": "array",
+            "required": true,
+            "description": "Testimonials."
+          },
           "marginTop": {
             "type": "enum",
             "required": true,
@@ -164009,16 +162307,17 @@ export const registry: CompiledRegistry = {
           }
         },
         "defaultProps": {
+          "items": [],
           "layout": "card",
           "cardsPerView": 3,
           "cardsPerViewTablet": 2,
           "cardsPerViewMobile": 1,
           "effect": "slide",
           "showNavigation": true,
-          "navigationColor": "#1f2937",
+          "navigationColor": "text.primary",
           "showPagination": true,
           "paginationType": "bullets",
-          "paginationColor": "#3b82f6",
+          "paginationColor": "brand.accent",
           "enableAutoplay": true,
           "autoplayDelay": 5000,
           "pauseOnHover": true,
@@ -164028,10 +162327,10 @@ export const registry: CompiledRegistry = {
           "showAvatar": true,
           "showRating": true,
           "showRole": true,
-          "backgroundColor": "#f9fafb",
-          "cardBackground": "#ffffff",
-          "textColor": "#1f2937",
-          "accentColor": "#f59e0b",
+          "backgroundColor": "ui.surface",
+          "cardBackground": "ui.background",
+          "textColor": "text.primary",
+          "accentColor": "brand.accent",
           "borderRadius": "lg",
           "cardShadow": "md",
           "marginTop": "0",
@@ -164468,42 +162767,13 @@ export const registry: CompiledRegistry = {
           }
         },
         "defaultProps": {
-          "title": "Our Impact",
-          "subtitle": "Trusted by thousands",
+          "title": "Our impact",
+          "subtitle": "",
           "columns": "4",
-          "stats": [
-            {
-              "id": "1",
-              "number": "10K+",
-              "label": "Happy Customers",
-              "icon": "people",
-              "iconColor": "#3b82f6"
-            },
-            {
-              "id": "2",
-              "number": "500+",
-              "label": "Products",
-              "icon": "package",
-              "iconColor": "#3b82f6"
-            },
-            {
-              "id": "3",
-              "number": "50+",
-              "label": "Countries",
-              "icon": "globe",
-              "iconColor": "#3b82f6"
-            },
-            {
-              "id": "4",
-              "number": "99%",
-              "label": "Satisfaction",
-              "icon": "star",
-              "iconColor": "#3b82f6"
-            }
-          ],
-          "backgroundColor": "#ffffff",
-          "textColor": "#000000",
-          "numberColor": "#3b82f6",
+          "stats": [],
+          "backgroundColor": "ui.background",
+          "textColor": "text.primary",
+          "numberColor": "brand.accent",
           "showDividers": true,
           "borderRadius": "md",
           "backgroundScheme": "",
@@ -164524,14 +162794,7 @@ export const registry: CompiledRegistry = {
         "zones": [],
         "metaPath": "src\\puck\\components\\homepage\\StatsSection\\statssection.meta.ts",
         "pageTypes": [
-          "HOMEPAGE",
-          "PRODUCT_PAGE",
-          "COLLECTION_PAGE",
-          "CATEGORY_PAGE",
-          "CART_PAGE",
-          "ORDER_CONFIRMATION_PAGE",
-          "FOOTER",
-          "CUSTOMER_SERVICE_PAGE"
+          "HOMEPAGE"
         ]
       }
     ],
@@ -164951,42 +163214,13 @@ export const registry: CompiledRegistry = {
           }
         },
         "defaultProps": {
-          "title": "Our Impact",
-          "subtitle": "Trusted by thousands",
+          "title": "Our impact",
+          "subtitle": "",
           "columns": "4",
-          "stats": [
-            {
-              "id": "1",
-              "number": "10K+",
-              "label": "Happy Customers",
-              "icon": "people",
-              "iconColor": "#3b82f6"
-            },
-            {
-              "id": "2",
-              "number": "500+",
-              "label": "Products",
-              "icon": "package",
-              "iconColor": "#3b82f6"
-            },
-            {
-              "id": "3",
-              "number": "50+",
-              "label": "Countries",
-              "icon": "globe",
-              "iconColor": "#3b82f6"
-            },
-            {
-              "id": "4",
-              "number": "99%",
-              "label": "Satisfaction",
-              "icon": "star",
-              "iconColor": "#3b82f6"
-            }
-          ],
-          "backgroundColor": "#ffffff",
-          "textColor": "#000000",
-          "numberColor": "#3b82f6",
+          "stats": [],
+          "backgroundColor": "ui.background",
+          "textColor": "text.primary",
+          "numberColor": "brand.accent",
           "showDividers": true,
           "borderRadius": "md",
           "backgroundScheme": "",
@@ -165007,14 +163241,7 @@ export const registry: CompiledRegistry = {
         "zones": [],
         "metaPath": "src\\puck\\components\\homepage\\StatsSection\\statssection.meta.ts",
         "pageTypes": [
-          "HOMEPAGE",
-          "PRODUCT_PAGE",
-          "COLLECTION_PAGE",
-          "CATEGORY_PAGE",
-          "CART_PAGE",
-          "ORDER_CONFIRMATION_PAGE",
-          "FOOTER",
-          "CUSTOMER_SERVICE_PAGE"
+          "HOMEPAGE"
         ]
       }
     ],
@@ -165023,7 +163250,7 @@ export const registry: CompiledRegistry = {
         "name": "Testimonials",
         "aliases": [],
         "label": "Testimonials",
-        "description": "A grid or carousel of customer reviews with avatar, name, role, rating, and date. Currently uses hardcoded mock data — wire to a reviews collection when Medusa product reviews land.",
+        "description": "A grid or carousel of customer reviews. The reviews are written in the block (name, role, text, rating, optional avatar and date). A block with no reviews shows an empty state; it never shows reviews the merchant did not write.",
         "category": "homepage",
         "intent": [
           "social-proof",
@@ -165037,7 +163264,11 @@ export const registry: CompiledRegistry = {
         "dataDeps": [],
         "copyFields": [
           "sectionTitle",
-          "sectionSubtitle"
+          "sectionSubtitle",
+          "testimonials[].name",
+          "testimonials[].role",
+          "testimonials[].text",
+          "testimonials[].date"
         ],
         "themeable": [
           "backgroundColor",
@@ -165069,6 +163300,10 @@ export const registry: CompiledRegistry = {
           "showTitle": {
             "type": "boolean",
             "required": true
+          },
+          "testimonials": {
+            "type": "array",
+            "description": "The reviews to show: name, role, text, rating, avatar, date"
           },
           "displayMode": {
             "type": "enum",
@@ -165343,6 +163578,10 @@ export const registry: CompiledRegistry = {
             "type": "boolean",
             "required": true
           },
+          "testimonials": {
+            "type": "array",
+            "description": "The reviews to show: name, role, text, rating, avatar, date"
+          },
           "displayMode": {
             "type": "enum",
             "options": [
@@ -165604,10 +163843,11 @@ export const registry: CompiledRegistry = {
           }
         },
         "defaultProps": {
-          "sectionTitle": "What Our Customers Say",
-          "sectionSubtitle": "Real reviews from real customers",
+          "sectionTitle": "What customers say",
+          "sectionSubtitle": "",
           "showTitle": true,
-          "displayMode": "carousel",
+          "testimonials": [],
+          "displayMode": "grid",
           "layout": "card",
           "columns": 3,
           "columnsTablet": 2,
@@ -165617,9 +163857,9 @@ export const registry: CompiledRegistry = {
           "slidesPerViewTablet": 1,
           "slidesPerViewMobile": 1,
           "spaceBetween": 32,
-          "autoplay": true,
+          "autoplay": false,
           "autoplayDelay": 5000,
-          "loop": true,
+          "loop": false,
           "navigation": true,
           "pagination": true,
           "effect": "slide",
@@ -165628,10 +163868,10 @@ export const registry: CompiledRegistry = {
           "showRole": true,
           "showRating": true,
           "showDate": false,
-          "backgroundColor": "#f9fafb",
-          "textColor": "#000000",
-          "cardBackground": "#ffffff",
-          "accentColor": "#3b82f6",
+          "backgroundColor": "ui.surface",
+          "textColor": "text.primary",
+          "cardBackground": "ui.background",
+          "accentColor": "brand.accent",
           "borderRadius": "lg",
           "backgroundScheme": "",
           "backgroundImage": "",
@@ -165651,14 +163891,7 @@ export const registry: CompiledRegistry = {
         "zones": [],
         "metaPath": "src\\puck\\components\\homepage\\Testimonials\\testimonials.meta.ts",
         "pageTypes": [
-          "HOMEPAGE",
-          "PRODUCT_PAGE",
-          "COLLECTION_PAGE",
-          "CATEGORY_PAGE",
-          "CART_PAGE",
-          "ORDER_CONFIRMATION_PAGE",
-          "FOOTER",
-          "CUSTOMER_SERVICE_PAGE"
+          "HOMEPAGE"
         ]
       },
       {
@@ -165764,11 +163997,7 @@ export const registry: CompiledRegistry = {
         "zones": [],
         "metaPath": "src\\puck\\components\\product\\ProductReviews\\productreviews.meta.ts",
         "pageTypes": [
-          "PRODUCT_PAGE",
-          "COLLECTION_PAGE",
-          "CART_PAGE",
-          "ORDER_CONFIRMATION_PAGE",
-          "PRODUCT_CARD"
+          "PRODUCT_PAGE"
         ]
       }
     ],
@@ -165777,7 +164006,7 @@ export const registry: CompiledRegistry = {
         "name": "Testimonials",
         "aliases": [],
         "label": "Testimonials",
-        "description": "A grid or carousel of customer reviews with avatar, name, role, rating, and date. Currently uses hardcoded mock data — wire to a reviews collection when Medusa product reviews land.",
+        "description": "A grid or carousel of customer reviews. The reviews are written in the block (name, role, text, rating, optional avatar and date). A block with no reviews shows an empty state; it never shows reviews the merchant did not write.",
         "category": "homepage",
         "intent": [
           "social-proof",
@@ -165791,7 +164020,11 @@ export const registry: CompiledRegistry = {
         "dataDeps": [],
         "copyFields": [
           "sectionTitle",
-          "sectionSubtitle"
+          "sectionSubtitle",
+          "testimonials[].name",
+          "testimonials[].role",
+          "testimonials[].text",
+          "testimonials[].date"
         ],
         "themeable": [
           "backgroundColor",
@@ -165823,6 +164056,10 @@ export const registry: CompiledRegistry = {
           "showTitle": {
             "type": "boolean",
             "required": true
+          },
+          "testimonials": {
+            "type": "array",
+            "description": "The reviews to show: name, role, text, rating, avatar, date"
           },
           "displayMode": {
             "type": "enum",
@@ -166097,6 +164334,10 @@ export const registry: CompiledRegistry = {
             "type": "boolean",
             "required": true
           },
+          "testimonials": {
+            "type": "array",
+            "description": "The reviews to show: name, role, text, rating, avatar, date"
+          },
           "displayMode": {
             "type": "enum",
             "options": [
@@ -166358,10 +164599,11 @@ export const registry: CompiledRegistry = {
           }
         },
         "defaultProps": {
-          "sectionTitle": "What Our Customers Say",
-          "sectionSubtitle": "Real reviews from real customers",
+          "sectionTitle": "What customers say",
+          "sectionSubtitle": "",
           "showTitle": true,
-          "displayMode": "carousel",
+          "testimonials": [],
+          "displayMode": "grid",
           "layout": "card",
           "columns": 3,
           "columnsTablet": 2,
@@ -166371,9 +164613,9 @@ export const registry: CompiledRegistry = {
           "slidesPerViewTablet": 1,
           "slidesPerViewMobile": 1,
           "spaceBetween": 32,
-          "autoplay": true,
+          "autoplay": false,
           "autoplayDelay": 5000,
-          "loop": true,
+          "loop": false,
           "navigation": true,
           "pagination": true,
           "effect": "slide",
@@ -166382,10 +164624,10 @@ export const registry: CompiledRegistry = {
           "showRole": true,
           "showRating": true,
           "showDate": false,
-          "backgroundColor": "#f9fafb",
-          "textColor": "#000000",
-          "cardBackground": "#ffffff",
-          "accentColor": "#3b82f6",
+          "backgroundColor": "ui.surface",
+          "textColor": "text.primary",
+          "cardBackground": "ui.background",
+          "accentColor": "brand.accent",
           "borderRadius": "lg",
           "backgroundScheme": "",
           "backgroundImage": "",
@@ -166405,14 +164647,7 @@ export const registry: CompiledRegistry = {
         "zones": [],
         "metaPath": "src\\puck\\components\\homepage\\Testimonials\\testimonials.meta.ts",
         "pageTypes": [
-          "HOMEPAGE",
-          "PRODUCT_PAGE",
-          "COLLECTION_PAGE",
-          "CATEGORY_PAGE",
-          "CART_PAGE",
-          "ORDER_CONFIRMATION_PAGE",
-          "FOOTER",
-          "CUSTOMER_SERVICE_PAGE"
+          "HOMEPAGE"
         ]
       }
     ],
@@ -166421,7 +164656,7 @@ export const registry: CompiledRegistry = {
         "name": "Testimonials",
         "aliases": [],
         "label": "Testimonials",
-        "description": "A grid or carousel of customer reviews with avatar, name, role, rating, and date. Currently uses hardcoded mock data — wire to a reviews collection when Medusa product reviews land.",
+        "description": "A grid or carousel of customer reviews. The reviews are written in the block (name, role, text, rating, optional avatar and date). A block with no reviews shows an empty state; it never shows reviews the merchant did not write.",
         "category": "homepage",
         "intent": [
           "social-proof",
@@ -166435,7 +164670,11 @@ export const registry: CompiledRegistry = {
         "dataDeps": [],
         "copyFields": [
           "sectionTitle",
-          "sectionSubtitle"
+          "sectionSubtitle",
+          "testimonials[].name",
+          "testimonials[].role",
+          "testimonials[].text",
+          "testimonials[].date"
         ],
         "themeable": [
           "backgroundColor",
@@ -166467,6 +164706,10 @@ export const registry: CompiledRegistry = {
           "showTitle": {
             "type": "boolean",
             "required": true
+          },
+          "testimonials": {
+            "type": "array",
+            "description": "The reviews to show: name, role, text, rating, avatar, date"
           },
           "displayMode": {
             "type": "enum",
@@ -166741,6 +164984,10 @@ export const registry: CompiledRegistry = {
             "type": "boolean",
             "required": true
           },
+          "testimonials": {
+            "type": "array",
+            "description": "The reviews to show: name, role, text, rating, avatar, date"
+          },
           "displayMode": {
             "type": "enum",
             "options": [
@@ -167002,10 +165249,11 @@ export const registry: CompiledRegistry = {
           }
         },
         "defaultProps": {
-          "sectionTitle": "What Our Customers Say",
-          "sectionSubtitle": "Real reviews from real customers",
+          "sectionTitle": "What customers say",
+          "sectionSubtitle": "",
           "showTitle": true,
-          "displayMode": "carousel",
+          "testimonials": [],
+          "displayMode": "grid",
           "layout": "card",
           "columns": 3,
           "columnsTablet": 2,
@@ -167015,9 +165263,9 @@ export const registry: CompiledRegistry = {
           "slidesPerViewTablet": 1,
           "slidesPerViewMobile": 1,
           "spaceBetween": 32,
-          "autoplay": true,
+          "autoplay": false,
           "autoplayDelay": 5000,
-          "loop": true,
+          "loop": false,
           "navigation": true,
           "pagination": true,
           "effect": "slide",
@@ -167026,10 +165274,10 @@ export const registry: CompiledRegistry = {
           "showRole": true,
           "showRating": true,
           "showDate": false,
-          "backgroundColor": "#f9fafb",
-          "textColor": "#000000",
-          "cardBackground": "#ffffff",
-          "accentColor": "#3b82f6",
+          "backgroundColor": "ui.surface",
+          "textColor": "text.primary",
+          "cardBackground": "ui.background",
+          "accentColor": "brand.accent",
           "borderRadius": "lg",
           "backgroundScheme": "",
           "backgroundImage": "",
@@ -167049,14 +165297,7 @@ export const registry: CompiledRegistry = {
         "zones": [],
         "metaPath": "src\\puck\\components\\homepage\\Testimonials\\testimonials.meta.ts",
         "pageTypes": [
-          "HOMEPAGE",
-          "PRODUCT_PAGE",
-          "COLLECTION_PAGE",
-          "CATEGORY_PAGE",
-          "CART_PAGE",
-          "ORDER_CONFIRMATION_PAGE",
-          "FOOTER",
-          "CUSTOMER_SERVICE_PAGE"
+          "HOMEPAGE"
         ]
       }
     ],
@@ -167065,7 +165306,7 @@ export const registry: CompiledRegistry = {
         "name": "Testimonials",
         "aliases": [],
         "label": "Testimonials",
-        "description": "A grid or carousel of customer reviews with avatar, name, role, rating, and date. Currently uses hardcoded mock data — wire to a reviews collection when Medusa product reviews land.",
+        "description": "A grid or carousel of customer reviews. The reviews are written in the block (name, role, text, rating, optional avatar and date). A block with no reviews shows an empty state; it never shows reviews the merchant did not write.",
         "category": "homepage",
         "intent": [
           "social-proof",
@@ -167079,7 +165320,11 @@ export const registry: CompiledRegistry = {
         "dataDeps": [],
         "copyFields": [
           "sectionTitle",
-          "sectionSubtitle"
+          "sectionSubtitle",
+          "testimonials[].name",
+          "testimonials[].role",
+          "testimonials[].text",
+          "testimonials[].date"
         ],
         "themeable": [
           "backgroundColor",
@@ -167111,6 +165356,10 @@ export const registry: CompiledRegistry = {
           "showTitle": {
             "type": "boolean",
             "required": true
+          },
+          "testimonials": {
+            "type": "array",
+            "description": "The reviews to show: name, role, text, rating, avatar, date"
           },
           "displayMode": {
             "type": "enum",
@@ -167385,6 +165634,10 @@ export const registry: CompiledRegistry = {
             "type": "boolean",
             "required": true
           },
+          "testimonials": {
+            "type": "array",
+            "description": "The reviews to show: name, role, text, rating, avatar, date"
+          },
           "displayMode": {
             "type": "enum",
             "options": [
@@ -167646,10 +165899,11 @@ export const registry: CompiledRegistry = {
           }
         },
         "defaultProps": {
-          "sectionTitle": "What Our Customers Say",
-          "sectionSubtitle": "Real reviews from real customers",
+          "sectionTitle": "What customers say",
+          "sectionSubtitle": "",
           "showTitle": true,
-          "displayMode": "carousel",
+          "testimonials": [],
+          "displayMode": "grid",
           "layout": "card",
           "columns": 3,
           "columnsTablet": 2,
@@ -167659,9 +165913,9 @@ export const registry: CompiledRegistry = {
           "slidesPerViewTablet": 1,
           "slidesPerViewMobile": 1,
           "spaceBetween": 32,
-          "autoplay": true,
+          "autoplay": false,
           "autoplayDelay": 5000,
-          "loop": true,
+          "loop": false,
           "navigation": true,
           "pagination": true,
           "effect": "slide",
@@ -167670,10 +165924,10 @@ export const registry: CompiledRegistry = {
           "showRole": true,
           "showRating": true,
           "showDate": false,
-          "backgroundColor": "#f9fafb",
-          "textColor": "#000000",
-          "cardBackground": "#ffffff",
-          "accentColor": "#3b82f6",
+          "backgroundColor": "ui.surface",
+          "textColor": "text.primary",
+          "cardBackground": "ui.background",
+          "accentColor": "brand.accent",
           "borderRadius": "lg",
           "backgroundScheme": "",
           "backgroundImage": "",
@@ -167693,14 +165947,7 @@ export const registry: CompiledRegistry = {
         "zones": [],
         "metaPath": "src\\puck\\components\\homepage\\Testimonials\\testimonials.meta.ts",
         "pageTypes": [
-          "HOMEPAGE",
-          "PRODUCT_PAGE",
-          "COLLECTION_PAGE",
-          "CATEGORY_PAGE",
-          "CART_PAGE",
-          "ORDER_CONFIRMATION_PAGE",
-          "FOOTER",
-          "CUSTOMER_SERVICE_PAGE"
+          "HOMEPAGE"
         ]
       },
       {
@@ -167806,11 +166053,7 @@ export const registry: CompiledRegistry = {
         "zones": [],
         "metaPath": "src\\puck\\components\\product\\ProductReviews\\productreviews.meta.ts",
         "pageTypes": [
-          "PRODUCT_PAGE",
-          "COLLECTION_PAGE",
-          "CART_PAGE",
-          "ORDER_CONFIRMATION_PAGE",
-          "PRODUCT_CARD"
+          "PRODUCT_PAGE"
         ]
       }
     ],
@@ -167819,12 +166062,11 @@ export const registry: CompiledRegistry = {
         "name": "TrustBadges",
         "aliases": [],
         "label": "Trust Badges",
-        "description": "A row or grid of trust-signal badges with emoji icons, titles, and short descriptions (e.g. \"Free Shipping\", \"Secure Checkout\", \"24/7 Support\"). 13 icons available covering common e-commerce trust signals.",
+        "description": "A row or grid of short statements a store can keep, each with an outline icon, a title, a line of text and an optional link (for example \"Secure checkout\", \"Order tracking\", \"Customer support\"). 13 icons available. Promise nothing the store has not set, such as free shipping or a return period.",
         "category": "homepage",
         "intent": [
           "trust",
           "reassurance",
-          "shipping",
           "support",
           "security"
         ],
@@ -167834,7 +166076,8 @@ export const registry: CompiledRegistry = {
           "title",
           "subtitle",
           "badges[].title",
-          "badges[].description"
+          "badges[].description",
+          "badges[].linkText"
         ],
         "themeable": [
           "backgroundColor",
@@ -168241,42 +166484,39 @@ export const registry: CompiledRegistry = {
           }
         },
         "defaultProps": {
-          "title": "Why Shop With Us",
+          "title": "",
           "subtitle": "",
           "layout": "horizontal",
-          "columns": "4",
+          "columns": "3",
           "badges": [
             {
               "id": "1",
-              "icon": "truck",
-              "title": "Free Shipping",
-              "description": "On orders over $50",
-              "iconColor": "#3b82f6"
+              "icon": "lock",
+              "title": "Secure checkout",
+              "description": "Your order is placed over an encrypted connection.",
+              "iconColor": "brand.accent"
             },
             {
               "id": "2",
-              "icon": "shield",
-              "title": "Secure Checkout",
-              "description": "100% secure payment",
-              "iconColor": "#3b82f6"
+              "icon": "package",
+              "title": "Order tracking",
+              "description": "Follow your order from your account or with your order number.",
+              "iconColor": "brand.accent",
+              "link": "/track-order",
+              "linkText": "Track an order"
             },
             {
               "id": "3",
-              "icon": "refresh",
-              "title": "Easy Returns",
-              "description": "30-day return policy",
-              "iconColor": "#3b82f6"
-            },
-            {
-              "id": "4",
-              "icon": "support",
-              "title": "24/7 Support",
-              "description": "Here when you need us",
-              "iconColor": "#3b82f6"
+              "icon": "chat",
+              "title": "Customer support",
+              "description": "Questions about a product or an order? Write to us.",
+              "iconColor": "brand.accent",
+              "link": "/customer-service",
+              "linkText": "Contact us"
             }
           ],
-          "backgroundColor": "#ffffff",
-          "textColor": "#1f2937",
+          "backgroundColor": "ui.background",
+          "textColor": "text.primary",
           "showBorder": true,
           "borderRadius": "none",
           "backgroundScheme": "",
@@ -168297,14 +166537,7 @@ export const registry: CompiledRegistry = {
         "zones": [],
         "metaPath": "src\\puck\\components\\homepage\\TrustBadges\\trustbadges.meta.ts",
         "pageTypes": [
-          "HOMEPAGE",
-          "PRODUCT_PAGE",
-          "COLLECTION_PAGE",
-          "CATEGORY_PAGE",
-          "CART_PAGE",
-          "ORDER_CONFIRMATION_PAGE",
-          "FOOTER",
-          "CUSTOMER_SERVICE_PAGE"
+          "HOMEPAGE"
         ]
       }
     ],
@@ -168313,12 +166546,11 @@ export const registry: CompiledRegistry = {
         "name": "TrustBadges",
         "aliases": [],
         "label": "Trust Badges",
-        "description": "A row or grid of trust-signal badges with emoji icons, titles, and short descriptions (e.g. \"Free Shipping\", \"Secure Checkout\", \"24/7 Support\"). 13 icons available covering common e-commerce trust signals.",
+        "description": "A row or grid of short statements a store can keep, each with an outline icon, a title, a line of text and an optional link (for example \"Secure checkout\", \"Order tracking\", \"Customer support\"). 13 icons available. Promise nothing the store has not set, such as free shipping or a return period.",
         "category": "homepage",
         "intent": [
           "trust",
           "reassurance",
-          "shipping",
           "support",
           "security"
         ],
@@ -168328,7 +166560,8 @@ export const registry: CompiledRegistry = {
           "title",
           "subtitle",
           "badges[].title",
-          "badges[].description"
+          "badges[].description",
+          "badges[].linkText"
         ],
         "themeable": [
           "backgroundColor",
@@ -168735,42 +166968,39 @@ export const registry: CompiledRegistry = {
           }
         },
         "defaultProps": {
-          "title": "Why Shop With Us",
+          "title": "",
           "subtitle": "",
           "layout": "horizontal",
-          "columns": "4",
+          "columns": "3",
           "badges": [
             {
               "id": "1",
-              "icon": "truck",
-              "title": "Free Shipping",
-              "description": "On orders over $50",
-              "iconColor": "#3b82f6"
+              "icon": "lock",
+              "title": "Secure checkout",
+              "description": "Your order is placed over an encrypted connection.",
+              "iconColor": "brand.accent"
             },
             {
               "id": "2",
-              "icon": "shield",
-              "title": "Secure Checkout",
-              "description": "100% secure payment",
-              "iconColor": "#3b82f6"
+              "icon": "package",
+              "title": "Order tracking",
+              "description": "Follow your order from your account or with your order number.",
+              "iconColor": "brand.accent",
+              "link": "/track-order",
+              "linkText": "Track an order"
             },
             {
               "id": "3",
-              "icon": "refresh",
-              "title": "Easy Returns",
-              "description": "30-day return policy",
-              "iconColor": "#3b82f6"
-            },
-            {
-              "id": "4",
-              "icon": "support",
-              "title": "24/7 Support",
-              "description": "Here when you need us",
-              "iconColor": "#3b82f6"
+              "icon": "chat",
+              "title": "Customer support",
+              "description": "Questions about a product or an order? Write to us.",
+              "iconColor": "brand.accent",
+              "link": "/customer-service",
+              "linkText": "Contact us"
             }
           ],
-          "backgroundColor": "#ffffff",
-          "textColor": "#1f2937",
+          "backgroundColor": "ui.background",
+          "textColor": "text.primary",
           "showBorder": true,
           "borderRadius": "none",
           "backgroundScheme": "",
@@ -168791,14 +167021,7 @@ export const registry: CompiledRegistry = {
         "zones": [],
         "metaPath": "src\\puck\\components\\homepage\\TrustBadges\\trustbadges.meta.ts",
         "pageTypes": [
-          "HOMEPAGE",
-          "PRODUCT_PAGE",
-          "COLLECTION_PAGE",
-          "CATEGORY_PAGE",
-          "CART_PAGE",
-          "ORDER_CONFIRMATION_PAGE",
-          "FOOTER",
-          "CUSTOMER_SERVICE_PAGE"
+          "HOMEPAGE"
         ]
       }
     ],
@@ -168807,12 +167030,11 @@ export const registry: CompiledRegistry = {
         "name": "TrustBadges",
         "aliases": [],
         "label": "Trust Badges",
-        "description": "A row or grid of trust-signal badges with emoji icons, titles, and short descriptions (e.g. \"Free Shipping\", \"Secure Checkout\", \"24/7 Support\"). 13 icons available covering common e-commerce trust signals.",
+        "description": "A row or grid of short statements a store can keep, each with an outline icon, a title, a line of text and an optional link (for example \"Secure checkout\", \"Order tracking\", \"Customer support\"). 13 icons available. Promise nothing the store has not set, such as free shipping or a return period.",
         "category": "homepage",
         "intent": [
           "trust",
           "reassurance",
-          "shipping",
           "support",
           "security"
         ],
@@ -168822,7 +167044,8 @@ export const registry: CompiledRegistry = {
           "title",
           "subtitle",
           "badges[].title",
-          "badges[].description"
+          "badges[].description",
+          "badges[].linkText"
         ],
         "themeable": [
           "backgroundColor",
@@ -169229,42 +167452,39 @@ export const registry: CompiledRegistry = {
           }
         },
         "defaultProps": {
-          "title": "Why Shop With Us",
+          "title": "",
           "subtitle": "",
           "layout": "horizontal",
-          "columns": "4",
+          "columns": "3",
           "badges": [
             {
               "id": "1",
-              "icon": "truck",
-              "title": "Free Shipping",
-              "description": "On orders over $50",
-              "iconColor": "#3b82f6"
+              "icon": "lock",
+              "title": "Secure checkout",
+              "description": "Your order is placed over an encrypted connection.",
+              "iconColor": "brand.accent"
             },
             {
               "id": "2",
-              "icon": "shield",
-              "title": "Secure Checkout",
-              "description": "100% secure payment",
-              "iconColor": "#3b82f6"
+              "icon": "package",
+              "title": "Order tracking",
+              "description": "Follow your order from your account or with your order number.",
+              "iconColor": "brand.accent",
+              "link": "/track-order",
+              "linkText": "Track an order"
             },
             {
               "id": "3",
-              "icon": "refresh",
-              "title": "Easy Returns",
-              "description": "30-day return policy",
-              "iconColor": "#3b82f6"
-            },
-            {
-              "id": "4",
-              "icon": "support",
-              "title": "24/7 Support",
-              "description": "Here when you need us",
-              "iconColor": "#3b82f6"
+              "icon": "chat",
+              "title": "Customer support",
+              "description": "Questions about a product or an order? Write to us.",
+              "iconColor": "brand.accent",
+              "link": "/customer-service",
+              "linkText": "Contact us"
             }
           ],
-          "backgroundColor": "#ffffff",
-          "textColor": "#1f2937",
+          "backgroundColor": "ui.background",
+          "textColor": "text.primary",
           "showBorder": true,
           "borderRadius": "none",
           "backgroundScheme": "",
@@ -169285,14 +167505,7 @@ export const registry: CompiledRegistry = {
         "zones": [],
         "metaPath": "src\\puck\\components\\homepage\\TrustBadges\\trustbadges.meta.ts",
         "pageTypes": [
-          "HOMEPAGE",
-          "PRODUCT_PAGE",
-          "COLLECTION_PAGE",
-          "CATEGORY_PAGE",
-          "CART_PAGE",
-          "ORDER_CONFIRMATION_PAGE",
-          "FOOTER",
-          "CUSTOMER_SERVICE_PAGE"
+          "HOMEPAGE"
         ]
       }
     ],
@@ -176898,8 +175111,8 @@ export const registry: CompiledRegistry = {
           "showLabel": false,
           "label": "Account",
           "iconSize": "md",
-          "iconColor": "#000000",
-          "hoverColor": "#3b82f6",
+          "iconColor": "text.primary",
+          "hoverColor": "brand.accent",
           "style": "minimal",
           "linkTo": "/account",
           "signedInLink": "/account",
@@ -177057,8 +175270,8 @@ export const registry: CompiledRegistry = {
           "showLabel": false,
           "label": "Account",
           "iconSize": "md",
-          "iconColor": "#000000",
-          "hoverColor": "#3b82f6",
+          "iconColor": "text.primary",
+          "hoverColor": "brand.accent",
           "style": "minimal",
           "linkTo": "/account",
           "signedInLink": "/account",
@@ -177216,8 +175429,8 @@ export const registry: CompiledRegistry = {
           "showLabel": false,
           "label": "Account",
           "iconSize": "md",
-          "iconColor": "#000000",
-          "hoverColor": "#3b82f6",
+          "iconColor": "text.primary",
+          "hoverColor": "brand.accent",
           "style": "minimal",
           "linkTo": "/account",
           "signedInLink": "/account",
@@ -177375,11 +175588,11 @@ export const registry: CompiledRegistry = {
           }
         },
         "defaultProps": {
-          "text": "Free shipping on orders over $50",
+          "text": "Welcome to our store",
           "linkText": "",
           "linkUrl": "",
-          "backgroundColor": "#000000",
-          "textColor": "#ffffff",
+          "backgroundColor": "brand.primary",
+          "textColor": "text.inverse",
           "alignment": "center",
           "fontSize": "sm",
           "paddingY": "md"
@@ -177553,10 +175766,10 @@ export const registry: CompiledRegistry = {
           "showBadge": true,
           "badgePosition": "top-right",
           "iconSize": "md",
-          "iconColor": "#000000",
-          "hoverColor": "#3b82f6",
-          "badgeBackgroundColor": "#ef4444",
-          "badgeTextColor": "#ffffff",
+          "iconColor": "text.primary",
+          "hoverColor": "brand.accent",
+          "badgeBackgroundColor": "status.error",
+          "badgeTextColor": "text.inverse",
           "style": "minimal"
         },
         "isContainer": false,
@@ -177728,10 +175941,10 @@ export const registry: CompiledRegistry = {
           "showBadge": true,
           "badgePosition": "top-right",
           "iconSize": "md",
-          "iconColor": "#000000",
-          "hoverColor": "#3b82f6",
-          "badgeBackgroundColor": "#ef4444",
-          "badgeTextColor": "#ffffff",
+          "iconColor": "text.primary",
+          "hoverColor": "brand.accent",
+          "badgeBackgroundColor": "status.error",
+          "badgeTextColor": "text.inverse",
           "style": "minimal"
         },
         "isContainer": false,
@@ -178220,7 +176433,7 @@ export const registry: CompiledRegistry = {
           "iconSize": "md",
           "gap": "md",
           "alignment": "right",
-          "color": "#111827",
+          "color": "text.primary",
           "cartCount": 0
         },
         "isContainer": false,
@@ -178431,10 +176644,10 @@ export const registry: CompiledRegistry = {
           "fullWidth": false,
           "maxWidth": "400px",
           "borderRadius": "md",
-          "backgroundColor": "#ffffff",
-          "textColor": "#000000",
-          "borderColor": "#e5e7eb",
-          "focusBorderColor": "#3b82f6",
+          "backgroundColor": "ui.background",
+          "textColor": "text.primary",
+          "borderColor": "ui.border",
+          "focusBorderColor": "brand.accent",
           "showPopularSearches": false,
           "popularSearches": []
         },
@@ -178543,8 +176756,8 @@ export const registry: CompiledRegistry = {
         },
         "defaultProps": {
           "iconSize": "md",
-          "iconColor": "#000000",
-          "hoverColor": "#3b82f6",
+          "iconColor": "text.primary",
+          "hoverColor": "brand.accent",
           "style": "minimal",
           "openSearchOnClick": true
         },
@@ -178723,7 +176936,7 @@ export const registry: CompiledRegistry = {
           "text": "My Store",
           "textPosition": "right",
           "textSize": "xl",
-          "textColor": "#000000",
+          "textColor": "text.primary",
           "textWeight": "bold"
         },
         "isContainer": false,
@@ -178738,7 +176951,7 @@ export const registry: CompiledRegistry = {
         "name": "LogoCarousel",
         "aliases": [],
         "label": "Logo Carousel (Swiper)",
-        "description": "Auto-scrolling logo strip. Logo URLs (one per line) parsed from textarea field. Optional grayscale with color-on-hover, free mode for smooth scroll. Falls back to 8 mock logos when input is empty. Uses SwiperBase for shared Swiper config.",
+        "description": "Auto-scrolling logo strip. Logo URLs (one per line) parsed from textarea field. Optional grayscale with color-on-hover, free mode for smooth scroll. Starts without logos. Uses SwiperBase for shared Swiper config.",
         "category": "swiper",
         "intent": [
           "logo",
@@ -178990,6 +177203,7 @@ export const registry: CompiledRegistry = {
           }
         },
         "defaultProps": {
+          "logoUrls": "",
           "logosPerView": 6,
           "logosPerViewTablet": 4,
           "logosPerViewMobile": 2,
@@ -179001,10 +177215,10 @@ export const registry: CompiledRegistry = {
           "grayscale": true,
           "grayscaleHover": true,
           "logoMaxHeight": 60,
-          "backgroundColor": "#ffffff",
+          "backgroundColor": "ui.background",
           "logoBackgroundColor": "transparent",
           "showBorder": false,
-          "borderColor": "#e5e5e5",
+          "borderColor": "ui.border",
           "borderRadius": "none",
           "marginTop": "0",
           "marginBottom": "4",
@@ -179190,7 +177404,7 @@ export const registry: CompiledRegistry = {
           "text": "My Store",
           "textPosition": "right",
           "textSize": "xl",
-          "textColor": "#000000",
+          "textColor": "text.primary",
           "textWeight": "bold"
         },
         "isContainer": false,
@@ -179205,7 +177419,7 @@ export const registry: CompiledRegistry = {
         "name": "LogoCarousel",
         "aliases": [],
         "label": "Logo Carousel (Swiper)",
-        "description": "Auto-scrolling logo strip. Logo URLs (one per line) parsed from textarea field. Optional grayscale with color-on-hover, free mode for smooth scroll. Falls back to 8 mock logos when input is empty. Uses SwiperBase for shared Swiper config.",
+        "description": "Auto-scrolling logo strip. Logo URLs (one per line) parsed from textarea field. Optional grayscale with color-on-hover, free mode for smooth scroll. Starts without logos. Uses SwiperBase for shared Swiper config.",
         "category": "swiper",
         "intent": [
           "logo",
@@ -179457,6 +177671,7 @@ export const registry: CompiledRegistry = {
           }
         },
         "defaultProps": {
+          "logoUrls": "",
           "logosPerView": 6,
           "logosPerViewTablet": 4,
           "logosPerViewMobile": 2,
@@ -179468,10 +177683,10 @@ export const registry: CompiledRegistry = {
           "grayscale": true,
           "grayscaleHover": true,
           "logoMaxHeight": 60,
-          "backgroundColor": "#ffffff",
+          "backgroundColor": "ui.background",
           "logoBackgroundColor": "transparent",
           "showBorder": false,
-          "borderColor": "#e5e5e5",
+          "borderColor": "ui.border",
           "borderRadius": "none",
           "marginTop": "0",
           "marginBottom": "4",
@@ -179657,7 +177872,7 @@ export const registry: CompiledRegistry = {
           "text": "My Store",
           "textPosition": "right",
           "textSize": "xl",
-          "textColor": "#000000",
+          "textColor": "text.primary",
           "textWeight": "bold"
         },
         "isContainer": false,
@@ -179835,7 +178050,7 @@ export const registry: CompiledRegistry = {
           "text": "My Store",
           "textPosition": "right",
           "textSize": "xl",
-          "textColor": "#000000",
+          "textColor": "text.primary",
           "textWeight": "bold"
         },
         "isContainer": false,
@@ -180177,8 +178392,8 @@ export const registry: CompiledRegistry = {
           "layout": "horizontal",
           "alignment": "center",
           "hoverEffect": "underline",
-          "textColor": "#111827",
-          "hoverColor": "#3b82f6",
+          "textColor": "text.primary",
+          "hoverColor": "brand.accent",
           "fontSize": "base",
           "fontWeight": "medium",
           "showDropdownArrows": true,
@@ -180187,8 +178402,8 @@ export const registry: CompiledRegistry = {
           "subMenuPosition": "right",
           "maxDepth": "3",
           "menuData": [],
-          "dropdownBackground": "#ffffff",
-          "dropdownBorder": "#e5e7eb",
+          "dropdownBackground": "ui.background",
+          "dropdownBorder": "ui.border",
           "dropdownShadow": "lg",
           "dropdownRadius": "md",
           "mobileBreakpoint": 768,
@@ -180533,8 +178748,8 @@ export const registry: CompiledRegistry = {
           "layout": "horizontal",
           "alignment": "center",
           "hoverEffect": "underline",
-          "textColor": "#111827",
-          "hoverColor": "#3b82f6",
+          "textColor": "text.primary",
+          "hoverColor": "brand.accent",
           "fontSize": "base",
           "fontWeight": "medium",
           "showDropdownArrows": true,
@@ -180543,8 +178758,8 @@ export const registry: CompiledRegistry = {
           "subMenuPosition": "right",
           "maxDepth": "3",
           "menuData": [],
-          "dropdownBackground": "#ffffff",
-          "dropdownBorder": "#e5e7eb",
+          "dropdownBackground": "ui.background",
+          "dropdownBorder": "ui.border",
           "dropdownShadow": "lg",
           "dropdownRadius": "md",
           "mobileBreakpoint": 768,
@@ -181293,10 +179508,10 @@ export const registry: CompiledRegistry = {
           "fullWidth": false,
           "maxWidth": "400px",
           "borderRadius": "md",
-          "backgroundColor": "#ffffff",
-          "textColor": "#000000",
-          "borderColor": "#e5e7eb",
-          "focusBorderColor": "#3b82f6",
+          "backgroundColor": "ui.background",
+          "textColor": "text.primary",
+          "borderColor": "ui.border",
+          "focusBorderColor": "brand.accent",
           "showPopularSearches": false,
           "popularSearches": []
         },
@@ -181405,8 +179620,8 @@ export const registry: CompiledRegistry = {
         },
         "defaultProps": {
           "iconSize": "md",
-          "iconColor": "#000000",
-          "hoverColor": "#3b82f6",
+          "iconColor": "text.primary",
+          "hoverColor": "brand.accent",
           "style": "minimal",
           "openSearchOnClick": true
         },
@@ -181620,10 +179835,10 @@ export const registry: CompiledRegistry = {
           "fullWidth": false,
           "maxWidth": "400px",
           "borderRadius": "md",
-          "backgroundColor": "#ffffff",
-          "textColor": "#000000",
-          "borderColor": "#e5e7eb",
-          "focusBorderColor": "#3b82f6",
+          "backgroundColor": "ui.background",
+          "textColor": "text.primary",
+          "borderColor": "ui.border",
+          "focusBorderColor": "brand.accent",
           "showPopularSearches": false,
           "popularSearches": []
         },
@@ -181837,10 +180052,10 @@ export const registry: CompiledRegistry = {
           "fullWidth": false,
           "maxWidth": "400px",
           "borderRadius": "md",
-          "backgroundColor": "#ffffff",
-          "textColor": "#000000",
-          "borderColor": "#e5e7eb",
-          "focusBorderColor": "#3b82f6",
+          "backgroundColor": "ui.background",
+          "textColor": "text.primary",
+          "borderColor": "ui.border",
+          "focusBorderColor": "brand.accent",
           "showPopularSearches": false,
           "popularSearches": []
         },
@@ -181949,8 +180164,8 @@ export const registry: CompiledRegistry = {
         },
         "defaultProps": {
           "iconSize": "md",
-          "iconColor": "#000000",
-          "hoverColor": "#3b82f6",
+          "iconColor": "text.primary",
+          "hoverColor": "brand.accent",
           "style": "minimal",
           "openSearchOnClick": true
         },
@@ -182061,8 +180276,8 @@ export const registry: CompiledRegistry = {
         },
         "defaultProps": {
           "iconSize": "md",
-          "iconColor": "#000000",
-          "hoverColor": "#3b82f6",
+          "iconColor": "text.primary",
+          "hoverColor": "brand.accent",
           "style": "minimal",
           "openSearchOnClick": true
         },
@@ -182173,8 +180388,8 @@ export const registry: CompiledRegistry = {
         },
         "defaultProps": {
           "iconSize": "md",
-          "iconColor": "#000000",
-          "hoverColor": "#3b82f6",
+          "iconColor": "text.primary",
+          "hoverColor": "brand.accent",
           "style": "minimal",
           "openSearchOnClick": true
         },
@@ -182285,8 +180500,8 @@ export const registry: CompiledRegistry = {
         },
         "defaultProps": {
           "iconSize": "md",
-          "iconColor": "#000000",
-          "hoverColor": "#3b82f6",
+          "iconColor": "text.primary",
+          "hoverColor": "brand.accent",
           "style": "minimal",
           "openSearchOnClick": true
         },
@@ -182406,7 +180621,7 @@ export const registry: CompiledRegistry = {
           "label": "A confirmation email has been sent to",
           "showIcon": true,
           "fontSize": "sm",
-          "color": "#6b7280",
+          "color": "text.muted",
           "alignment": "center"
         },
         "isContainer": false,
@@ -182578,7 +180793,7 @@ export const registry: CompiledRegistry = {
         "defaultProps": {
           "label": "Placed on",
           "fontSize": "sm",
-          "color": "#6b7280",
+          "color": "text.muted",
           "alignment": "center"
         },
         "isContainer": false,
@@ -182705,7 +180920,7 @@ export const registry: CompiledRegistry = {
         "defaultProps": {
           "label": "Order",
           "fontSize": "lg",
-          "color": "#111827",
+          "color": "text.primary",
           "alignment": "center",
           "fontWeight": "semibold"
         },
@@ -182830,7 +181045,7 @@ export const registry: CompiledRegistry = {
         "defaultProps": {
           "label": "Total",
           "fontSize": "xl",
-          "color": "#111827",
+          "color": "text.primary",
           "alignment": "center",
           "fontWeight": "bold"
         },
@@ -182990,7 +181205,7 @@ export const registry: CompiledRegistry = {
         },
         "defaultProps": {
           "size": "xl",
-          "color": "#10b981",
+          "color": "status.success",
           "animate": false,
           "style": "standard"
         },
@@ -184091,12 +182306,6 @@ export const registry: CompiledRegistry = {
               "title": "Material & Care",
               "contentType": "material",
               "customContent": ""
-            },
-            {
-              "id": "shipping",
-              "title": "Shipping & Returns",
-              "contentType": "shipping",
-              "customContent": "<p>Free shipping on orders over $50. Returns accepted within 30 days.</p>"
             }
           ],
           "allowMultiple": false,
@@ -184107,11 +182316,7 @@ export const registry: CompiledRegistry = {
         "zones": [],
         "metaPath": "src\\puck\\components\\product\\ProductAccordion\\productaccordion.meta.ts",
         "pageTypes": [
-          "PRODUCT_PAGE",
-          "COLLECTION_PAGE",
-          "CART_PAGE",
-          "ORDER_CONFIRMATION_PAGE",
-          "PRODUCT_CARD"
+          "PRODUCT_PAGE"
         ]
       }
     ],
@@ -184965,7 +183170,7 @@ export const registry: CompiledRegistry = {
           "fontSize": "base",
           "fontWeight": "normal",
           "textAlign": "left",
-          "textColor": "#374151",
+          "textColor": "text.secondary",
           "lineHeight": "normal",
           "marginTop": "0",
           "marginBottom": "md",
@@ -184977,10 +183182,8 @@ export const registry: CompiledRegistry = {
         "metaPath": "src\\puck\\components\\product\\RelatedProducts\\relatedproducts.meta.ts",
         "pageTypes": [
           "PRODUCT_PAGE",
-          "COLLECTION_PAGE",
           "CART_PAGE",
-          "ORDER_CONFIRMATION_PAGE",
-          "PRODUCT_CARD"
+          "ORDER_CONFIRMATION_PAGE"
         ]
       }
     ],
@@ -185074,7 +183277,7 @@ export const registry: CompiledRegistry = {
         },
         "defaultProps": {
           "size": "xl",
-          "color": "#10b981",
+          "color": "status.success",
           "animate": false,
           "style": "standard"
         },
@@ -185441,9 +183644,6 @@ export const registry: CompiledRegistry = {
         "metaPath": "src\\puck\\components\\product\\AddToCart\\addtocart.meta.ts",
         "pageTypes": [
           "PRODUCT_PAGE",
-          "COLLECTION_PAGE",
-          "CART_PAGE",
-          "ORDER_CONFIRMATION_PAGE",
           "PRODUCT_CARD"
         ]
       }
@@ -185706,9 +183906,6 @@ export const registry: CompiledRegistry = {
         "metaPath": "src\\puck\\components\\product\\AddToCart\\addtocart.meta.ts",
         "pageTypes": [
           "PRODUCT_PAGE",
-          "COLLECTION_PAGE",
-          "CART_PAGE",
-          "ORDER_CONFIRMATION_PAGE",
           "PRODUCT_CARD"
         ]
       }
@@ -185798,11 +183995,7 @@ export const registry: CompiledRegistry = {
         "zones": [],
         "metaPath": "src\\puck\\components\\product\\BundledProductDetail\\bundledproductdetail.meta.ts",
         "pageTypes": [
-          "PRODUCT_PAGE",
-          "COLLECTION_PAGE",
-          "CART_PAGE",
-          "ORDER_CONFIRMATION_PAGE",
-          "PRODUCT_CARD"
+          "PRODUCT_PAGE"
         ]
       },
       {
@@ -185908,12 +184101,6 @@ export const registry: CompiledRegistry = {
               "title": "Material & Care",
               "contentType": "material",
               "customContent": ""
-            },
-            {
-              "id": "shipping",
-              "title": "Shipping & Returns",
-              "contentType": "shipping",
-              "customContent": "<p>Free shipping on orders over $50. Returns accepted within 30 days.</p>"
             }
           ],
           "allowMultiple": false,
@@ -185924,11 +184111,7 @@ export const registry: CompiledRegistry = {
         "zones": [],
         "metaPath": "src\\puck\\components\\product\\ProductAccordion\\productaccordion.meta.ts",
         "pageTypes": [
-          "PRODUCT_PAGE",
-          "COLLECTION_PAGE",
-          "CART_PAGE",
-          "ORDER_CONFIRMATION_PAGE",
-          "PRODUCT_CARD"
+          "PRODUCT_PAGE"
         ]
       },
       {
@@ -186023,11 +184206,7 @@ export const registry: CompiledRegistry = {
         "zones": [],
         "metaPath": "src\\puck\\components\\product\\ProductBreadcrumbs\\productbreadcrumbs.meta.ts",
         "pageTypes": [
-          "PRODUCT_PAGE",
-          "COLLECTION_PAGE",
-          "CART_PAGE",
-          "ORDER_CONFIRMATION_PAGE",
-          "PRODUCT_CARD"
+          "PRODUCT_PAGE"
         ]
       },
       {
@@ -186588,11 +184767,7 @@ export const registry: CompiledRegistry = {
         "zones": [],
         "metaPath": "src\\puck\\components\\product\\ProductCard\\productcard.meta.ts",
         "pageTypes": [
-          "PRODUCT_PAGE",
-          "COLLECTION_PAGE",
-          "CART_PAGE",
-          "ORDER_CONFIRMATION_PAGE",
-          "PRODUCT_CARD"
+          "PRODUCT_PAGE"
         ]
       },
       {
@@ -186777,7 +184952,7 @@ export const registry: CompiledRegistry = {
           "fontSize": "base",
           "fontWeight": "normal",
           "textAlign": "left",
-          "textColor": "#4b5563",
+          "textColor": "text.secondary",
           "lineHeight": "normal",
           "marginTop": "md",
           "marginBottom": "md",
@@ -186788,11 +184963,7 @@ export const registry: CompiledRegistry = {
         "zones": [],
         "metaPath": "src\\puck\\components\\product\\ProductDescription\\productdescription.meta.ts",
         "pageTypes": [
-          "PRODUCT_PAGE",
-          "COLLECTION_PAGE",
-          "CART_PAGE",
-          "ORDER_CONFIRMATION_PAGE",
-          "PRODUCT_CARD"
+          "PRODUCT_PAGE"
         ]
       },
       {
@@ -186916,11 +185087,7 @@ export const registry: CompiledRegistry = {
         "zones": [],
         "metaPath": "src\\puck\\components\\product\\ProductMetadata\\productmetadata.meta.ts",
         "pageTypes": [
-          "PRODUCT_PAGE",
-          "COLLECTION_PAGE",
-          "CART_PAGE",
-          "ORDER_CONFIRMATION_PAGE",
-          "PRODUCT_CARD"
+          "PRODUCT_PAGE"
         ]
       },
       {
@@ -187211,7 +185378,7 @@ export const registry: CompiledRegistry = {
           "showSavingsBadge": true,
           "layout": "horizontal",
           "fontWeight": "semibold",
-          "textColor": "#111827",
+          "textColor": "text.primary",
           "marginTop": "0",
           "marginBottom": "4",
           "paddingX": "0",
@@ -187222,9 +185389,6 @@ export const registry: CompiledRegistry = {
         "metaPath": "src\\puck\\components\\product\\ProductPrice\\productprice.meta.ts",
         "pageTypes": [
           "PRODUCT_PAGE",
-          "COLLECTION_PAGE",
-          "CART_PAGE",
-          "ORDER_CONFIRMATION_PAGE",
           "PRODUCT_CARD"
         ]
       },
@@ -187295,9 +185459,6 @@ export const registry: CompiledRegistry = {
         "metaPath": "src\\puck\\components\\product\\ProductRating\\productrating.meta.ts",
         "pageTypes": [
           "PRODUCT_PAGE",
-          "COLLECTION_PAGE",
-          "CART_PAGE",
-          "ORDER_CONFIRMATION_PAGE",
           "PRODUCT_CARD"
         ]
       },
@@ -187404,11 +185565,7 @@ export const registry: CompiledRegistry = {
         "zones": [],
         "metaPath": "src\\puck\\components\\product\\ProductReviews\\productreviews.meta.ts",
         "pageTypes": [
-          "PRODUCT_PAGE",
-          "COLLECTION_PAGE",
-          "CART_PAGE",
-          "ORDER_CONFIRMATION_PAGE",
-          "PRODUCT_CARD"
+          "PRODUCT_PAGE"
         ]
       },
       {
@@ -187712,7 +185869,7 @@ export const registry: CompiledRegistry = {
           "fontSize": "base",
           "fontWeight": "bold",
           "textAlign": "left",
-          "textColor": "#111827",
+          "textColor": "text.primary",
           "lineHeight": "normal",
           "marginTop": "0",
           "marginBottom": "md",
@@ -187724,9 +185881,6 @@ export const registry: CompiledRegistry = {
         "metaPath": "src\\puck\\components\\product\\ProductTitle\\producttitle.meta.ts",
         "pageTypes": [
           "PRODUCT_PAGE",
-          "COLLECTION_PAGE",
-          "CART_PAGE",
-          "ORDER_CONFIRMATION_PAGE",
           "PRODUCT_CARD"
         ]
       },
@@ -187877,9 +186031,6 @@ export const registry: CompiledRegistry = {
         "metaPath": "src\\puck\\components\\product\\ProductVariantSelector\\productvariantselector.meta.ts",
         "pageTypes": [
           "PRODUCT_PAGE",
-          "COLLECTION_PAGE",
-          "CART_PAGE",
-          "ORDER_CONFIRMATION_PAGE",
           "PRODUCT_CARD"
         ]
       },
@@ -188061,11 +186212,7 @@ export const registry: CompiledRegistry = {
         "zones": [],
         "metaPath": "src\\puck\\components\\product\\QuantitySelector\\quantityselector.meta.ts",
         "pageTypes": [
-          "PRODUCT_PAGE",
-          "COLLECTION_PAGE",
-          "CART_PAGE",
-          "ORDER_CONFIRMATION_PAGE",
-          "PRODUCT_CARD"
+          "PRODUCT_PAGE"
         ]
       },
       {
@@ -188180,9 +186327,6 @@ export const registry: CompiledRegistry = {
         "metaPath": "src\\puck\\components\\product\\StockIndicator\\stockindicator.meta.ts",
         "pageTypes": [
           "PRODUCT_PAGE",
-          "COLLECTION_PAGE",
-          "CART_PAGE",
-          "ORDER_CONFIRMATION_PAGE",
           "PRODUCT_CARD"
         ]
       },
@@ -188311,9 +186455,6 @@ export const registry: CompiledRegistry = {
         "metaPath": "src\\puck\\components\\product\\WishlistButton\\wishlistbutton.meta.ts",
         "pageTypes": [
           "PRODUCT_PAGE",
-          "COLLECTION_PAGE",
-          "CART_PAGE",
-          "ORDER_CONFIRMATION_PAGE",
           "PRODUCT_CARD"
         ]
       },
@@ -188790,7 +186931,7 @@ export const registry: CompiledRegistry = {
           }
         },
         "defaultProps": {
-          "sectionTitle": "Popular Products",
+          "sectionTitle": "Featured products",
           "showTitle": true,
           "productSource": "featured",
           "productIds": "",
@@ -188804,10 +186945,10 @@ export const registry: CompiledRegistry = {
           "effect": "slide",
           "speed": 600,
           "navigation": true,
-          "navigationColor": "#000000",
+          "navigationColor": "text.primary",
           "pagination": true,
           "paginationType": "bullets",
-          "paginationColor": "#3b82f6",
+          "paginationColor": "brand.accent",
           "autoplay": false,
           "autoplayDelay": 3000,
           "pauseOnHover": true,
@@ -188819,8 +186960,8 @@ export const registry: CompiledRegistry = {
           "showProductPrice": true,
           "showAddToCart": true,
           "imageAspectRatio": "square",
-          "backgroundColor": "#ffffff",
-          "cardBackground": "#ffffff",
+          "backgroundColor": "ui.background",
+          "cardBackground": "ui.background",
           "cardBorderRadius": "lg",
           "cardShadow": true,
           "marginTop": "0",
@@ -188926,11 +187067,7 @@ export const registry: CompiledRegistry = {
         "zones": [],
         "metaPath": "src\\puck\\components\\product\\BundledProductDetail\\bundledproductdetail.meta.ts",
         "pageTypes": [
-          "PRODUCT_PAGE",
-          "COLLECTION_PAGE",
-          "CART_PAGE",
-          "ORDER_CONFIRMATION_PAGE",
-          "PRODUCT_CARD"
+          "PRODUCT_PAGE"
         ]
       }
     ],
@@ -189019,11 +187156,7 @@ export const registry: CompiledRegistry = {
         "zones": [],
         "metaPath": "src\\puck\\components\\product\\BundledProductDetail\\bundledproductdetail.meta.ts",
         "pageTypes": [
-          "PRODUCT_PAGE",
-          "COLLECTION_PAGE",
-          "CART_PAGE",
-          "ORDER_CONFIRMATION_PAGE",
-          "PRODUCT_CARD"
+          "PRODUCT_PAGE"
         ]
       }
     ],
@@ -189112,11 +187245,7 @@ export const registry: CompiledRegistry = {
         "zones": [],
         "metaPath": "src\\puck\\components\\product\\BundledProductDetail\\bundledproductdetail.meta.ts",
         "pageTypes": [
-          "PRODUCT_PAGE",
-          "COLLECTION_PAGE",
-          "CART_PAGE",
-          "ORDER_CONFIRMATION_PAGE",
-          "PRODUCT_CARD"
+          "PRODUCT_PAGE"
         ]
       }
     ],
@@ -189224,12 +187353,6 @@ export const registry: CompiledRegistry = {
               "title": "Material & Care",
               "contentType": "material",
               "customContent": ""
-            },
-            {
-              "id": "shipping",
-              "title": "Shipping & Returns",
-              "contentType": "shipping",
-              "customContent": "<p>Free shipping on orders over $50. Returns accepted within 30 days.</p>"
             }
           ],
           "allowMultiple": false,
@@ -189240,11 +187363,7 @@ export const registry: CompiledRegistry = {
         "zones": [],
         "metaPath": "src\\puck\\components\\product\\ProductAccordion\\productaccordion.meta.ts",
         "pageTypes": [
-          "PRODUCT_PAGE",
-          "COLLECTION_PAGE",
-          "CART_PAGE",
-          "ORDER_CONFIRMATION_PAGE",
-          "PRODUCT_CARD"
+          "PRODUCT_PAGE"
         ]
       },
       {
@@ -189368,11 +187487,7 @@ export const registry: CompiledRegistry = {
         "zones": [],
         "metaPath": "src\\puck\\components\\product\\ProductMetadata\\productmetadata.meta.ts",
         "pageTypes": [
-          "PRODUCT_PAGE",
-          "COLLECTION_PAGE",
-          "CART_PAGE",
-          "ORDER_CONFIRMATION_PAGE",
-          "PRODUCT_CARD"
+          "PRODUCT_PAGE"
         ]
       }
     ],
@@ -189469,11 +187584,7 @@ export const registry: CompiledRegistry = {
         "zones": [],
         "metaPath": "src\\puck\\components\\product\\ProductBreadcrumbs\\productbreadcrumbs.meta.ts",
         "pageTypes": [
-          "PRODUCT_PAGE",
-          "COLLECTION_PAGE",
-          "CART_PAGE",
-          "ORDER_CONFIRMATION_PAGE",
-          "PRODUCT_CARD"
+          "PRODUCT_PAGE"
         ]
       }
     ],
@@ -190036,11 +188147,7 @@ export const registry: CompiledRegistry = {
         "zones": [],
         "metaPath": "src\\puck\\components\\product\\ProductCard\\productcard.meta.ts",
         "pageTypes": [
-          "PRODUCT_PAGE",
-          "COLLECTION_PAGE",
-          "CART_PAGE",
-          "ORDER_CONFIRMATION_PAGE",
-          "PRODUCT_CARD"
+          "PRODUCT_PAGE"
         ]
       }
     ],
@@ -190603,11 +188710,7 @@ export const registry: CompiledRegistry = {
         "zones": [],
         "metaPath": "src\\puck\\components\\product\\ProductCard\\productcard.meta.ts",
         "pageTypes": [
-          "PRODUCT_PAGE",
-          "COLLECTION_PAGE",
-          "CART_PAGE",
-          "ORDER_CONFIRMATION_PAGE",
-          "PRODUCT_CARD"
+          "PRODUCT_PAGE"
         ]
       }
     ],
@@ -191170,11 +189273,7 @@ export const registry: CompiledRegistry = {
         "zones": [],
         "metaPath": "src\\puck\\components\\product\\ProductCard\\productcard.meta.ts",
         "pageTypes": [
-          "PRODUCT_PAGE",
-          "COLLECTION_PAGE",
-          "CART_PAGE",
-          "ORDER_CONFIRMATION_PAGE",
-          "PRODUCT_CARD"
+          "PRODUCT_PAGE"
         ]
       }
     ],
@@ -191300,11 +189399,7 @@ export const registry: CompiledRegistry = {
         "zones": [],
         "metaPath": "src\\puck\\components\\product\\ProductMetadata\\productmetadata.meta.ts",
         "pageTypes": [
-          "PRODUCT_PAGE",
-          "COLLECTION_PAGE",
-          "CART_PAGE",
-          "ORDER_CONFIRMATION_PAGE",
-          "PRODUCT_CARD"
+          "PRODUCT_PAGE"
         ]
       }
     ],
@@ -191597,7 +189692,7 @@ export const registry: CompiledRegistry = {
           "showSavingsBadge": true,
           "layout": "horizontal",
           "fontWeight": "semibold",
-          "textColor": "#111827",
+          "textColor": "text.primary",
           "marginTop": "0",
           "marginBottom": "4",
           "paddingX": "0",
@@ -191608,9 +189703,6 @@ export const registry: CompiledRegistry = {
         "metaPath": "src\\puck\\components\\product\\ProductPrice\\productprice.meta.ts",
         "pageTypes": [
           "PRODUCT_PAGE",
-          "COLLECTION_PAGE",
-          "CART_PAGE",
-          "ORDER_CONFIRMATION_PAGE",
           "PRODUCT_CARD"
         ]
       }
@@ -191904,7 +189996,7 @@ export const registry: CompiledRegistry = {
           "showSavingsBadge": true,
           "layout": "horizontal",
           "fontWeight": "semibold",
-          "textColor": "#111827",
+          "textColor": "text.primary",
           "marginTop": "0",
           "marginBottom": "4",
           "paddingX": "0",
@@ -191915,9 +190007,6 @@ export const registry: CompiledRegistry = {
         "metaPath": "src\\puck\\components\\product\\ProductPrice\\productprice.meta.ts",
         "pageTypes": [
           "PRODUCT_PAGE",
-          "COLLECTION_PAGE",
-          "CART_PAGE",
-          "ORDER_CONFIRMATION_PAGE",
           "PRODUCT_CARD"
         ]
       }
@@ -191990,9 +190079,6 @@ export const registry: CompiledRegistry = {
         "metaPath": "src\\puck\\components\\product\\ProductRating\\productrating.meta.ts",
         "pageTypes": [
           "PRODUCT_PAGE",
-          "COLLECTION_PAGE",
-          "CART_PAGE",
-          "ORDER_CONFIRMATION_PAGE",
           "PRODUCT_CARD"
         ]
       }
@@ -192065,9 +190151,6 @@ export const registry: CompiledRegistry = {
         "metaPath": "src\\puck\\components\\product\\ProductRating\\productrating.meta.ts",
         "pageTypes": [
           "PRODUCT_PAGE",
-          "COLLECTION_PAGE",
-          "CART_PAGE",
-          "ORDER_CONFIRMATION_PAGE",
           "PRODUCT_CARD"
         ]
       }
@@ -192140,9 +190223,6 @@ export const registry: CompiledRegistry = {
         "metaPath": "src\\puck\\components\\product\\ProductRating\\productrating.meta.ts",
         "pageTypes": [
           "PRODUCT_PAGE",
-          "COLLECTION_PAGE",
-          "CART_PAGE",
-          "ORDER_CONFIRMATION_PAGE",
           "PRODUCT_CARD"
         ]
       }
@@ -192251,11 +190331,7 @@ export const registry: CompiledRegistry = {
         "zones": [],
         "metaPath": "src\\puck\\components\\product\\ProductReviews\\productreviews.meta.ts",
         "pageTypes": [
-          "PRODUCT_PAGE",
-          "COLLECTION_PAGE",
-          "CART_PAGE",
-          "ORDER_CONFIRMATION_PAGE",
-          "PRODUCT_CARD"
+          "PRODUCT_PAGE"
         ]
       }
     ],
@@ -192407,9 +190483,6 @@ export const registry: CompiledRegistry = {
         "metaPath": "src\\puck\\components\\product\\ProductVariantSelector\\productvariantselector.meta.ts",
         "pageTypes": [
           "PRODUCT_PAGE",
-          "COLLECTION_PAGE",
-          "CART_PAGE",
-          "ORDER_CONFIRMATION_PAGE",
           "PRODUCT_CARD"
         ]
       }
@@ -192562,9 +190635,6 @@ export const registry: CompiledRegistry = {
         "metaPath": "src\\puck\\components\\product\\ProductVariantSelector\\productvariantselector.meta.ts",
         "pageTypes": [
           "PRODUCT_PAGE",
-          "COLLECTION_PAGE",
-          "CART_PAGE",
-          "ORDER_CONFIRMATION_PAGE",
           "PRODUCT_CARD"
         ]
       }
@@ -192717,9 +190787,6 @@ export const registry: CompiledRegistry = {
         "metaPath": "src\\puck\\components\\product\\ProductVariantSelector\\productvariantselector.meta.ts",
         "pageTypes": [
           "PRODUCT_PAGE",
-          "COLLECTION_PAGE",
-          "CART_PAGE",
-          "ORDER_CONFIRMATION_PAGE",
           "PRODUCT_CARD"
         ]
       }
@@ -192872,9 +190939,6 @@ export const registry: CompiledRegistry = {
         "metaPath": "src\\puck\\components\\product\\ProductVariantSelector\\productvariantselector.meta.ts",
         "pageTypes": [
           "PRODUCT_PAGE",
-          "COLLECTION_PAGE",
-          "CART_PAGE",
-          "ORDER_CONFIRMATION_PAGE",
           "PRODUCT_CARD"
         ]
       }
@@ -192979,11 +191043,7 @@ export const registry: CompiledRegistry = {
         "zones": [],
         "metaPath": "src\\puck\\components\\product\\quantitypricingtable.meta.ts",
         "pageTypes": [
-          "PRODUCT_PAGE",
-          "COLLECTION_PAGE",
-          "CART_PAGE",
-          "ORDER_CONFIRMATION_PAGE",
-          "PRODUCT_CARD"
+          "PRODUCT_PAGE"
         ]
       }
     ],
@@ -193087,11 +191147,7 @@ export const registry: CompiledRegistry = {
         "zones": [],
         "metaPath": "src\\puck\\components\\product\\quantitypricingtable.meta.ts",
         "pageTypes": [
-          "PRODUCT_PAGE",
-          "COLLECTION_PAGE",
-          "CART_PAGE",
-          "ORDER_CONFIRMATION_PAGE",
-          "PRODUCT_CARD"
+          "PRODUCT_PAGE"
         ]
       }
     ],
@@ -193195,11 +191251,7 @@ export const registry: CompiledRegistry = {
         "zones": [],
         "metaPath": "src\\puck\\components\\product\\quantitypricingtable.meta.ts",
         "pageTypes": [
-          "PRODUCT_PAGE",
-          "COLLECTION_PAGE",
-          "CART_PAGE",
-          "ORDER_CONFIRMATION_PAGE",
-          "PRODUCT_CARD"
+          "PRODUCT_PAGE"
         ]
       },
       {
@@ -193380,11 +191432,7 @@ export const registry: CompiledRegistry = {
         "zones": [],
         "metaPath": "src\\puck\\components\\product\\QuantitySelector\\quantityselector.meta.ts",
         "pageTypes": [
-          "PRODUCT_PAGE",
-          "COLLECTION_PAGE",
-          "CART_PAGE",
-          "ORDER_CONFIRMATION_PAGE",
-          "PRODUCT_CARD"
+          "PRODUCT_PAGE"
         ]
       }
     ],
@@ -193488,11 +191536,7 @@ export const registry: CompiledRegistry = {
         "zones": [],
         "metaPath": "src\\puck\\components\\product\\quantitypricingtable.meta.ts",
         "pageTypes": [
-          "PRODUCT_PAGE",
-          "COLLECTION_PAGE",
-          "CART_PAGE",
-          "ORDER_CONFIRMATION_PAGE",
-          "PRODUCT_CARD"
+          "PRODUCT_PAGE"
         ]
       }
     ],
@@ -193596,11 +191640,7 @@ export const registry: CompiledRegistry = {
         "zones": [],
         "metaPath": "src\\puck\\components\\product\\quantitypricingtable.meta.ts",
         "pageTypes": [
-          "PRODUCT_PAGE",
-          "COLLECTION_PAGE",
-          "CART_PAGE",
-          "ORDER_CONFIRMATION_PAGE",
-          "PRODUCT_CARD"
+          "PRODUCT_PAGE"
         ]
       }
     ],
@@ -193783,11 +191823,7 @@ export const registry: CompiledRegistry = {
         "zones": [],
         "metaPath": "src\\puck\\components\\product\\QuantitySelector\\quantityselector.meta.ts",
         "pageTypes": [
-          "PRODUCT_PAGE",
-          "COLLECTION_PAGE",
-          "CART_PAGE",
-          "ORDER_CONFIRMATION_PAGE",
-          "PRODUCT_CARD"
+          "PRODUCT_PAGE"
         ]
       }
     ],
@@ -193970,11 +192006,7 @@ export const registry: CompiledRegistry = {
         "zones": [],
         "metaPath": "src\\puck\\components\\product\\QuantitySelector\\quantityselector.meta.ts",
         "pageTypes": [
-          "PRODUCT_PAGE",
-          "COLLECTION_PAGE",
-          "CART_PAGE",
-          "ORDER_CONFIRMATION_PAGE",
-          "PRODUCT_CARD"
+          "PRODUCT_PAGE"
         ]
       }
     ],
@@ -194350,7 +192382,7 @@ export const registry: CompiledRegistry = {
           "fontSize": "base",
           "fontWeight": "normal",
           "textAlign": "left",
-          "textColor": "#374151",
+          "textColor": "text.secondary",
           "lineHeight": "normal",
           "marginTop": "0",
           "marginBottom": "md",
@@ -194361,11 +192393,7 @@ export const registry: CompiledRegistry = {
         "zones": [],
         "metaPath": "src\\puck\\components\\product\\RecentlyViewedProducts\\recentlyviewedproducts.meta.ts",
         "pageTypes": [
-          "PRODUCT_PAGE",
-          "COLLECTION_PAGE",
-          "CART_PAGE",
-          "ORDER_CONFIRMATION_PAGE",
-          "PRODUCT_CARD"
+          "PRODUCT_PAGE"
         ]
       }
     ],
@@ -194741,7 +192769,7 @@ export const registry: CompiledRegistry = {
           "fontSize": "base",
           "fontWeight": "normal",
           "textAlign": "left",
-          "textColor": "#374151",
+          "textColor": "text.secondary",
           "lineHeight": "normal",
           "marginTop": "0",
           "marginBottom": "md",
@@ -194752,11 +192780,7 @@ export const registry: CompiledRegistry = {
         "zones": [],
         "metaPath": "src\\puck\\components\\product\\RecentlyViewedProducts\\recentlyviewedproducts.meta.ts",
         "pageTypes": [
-          "PRODUCT_PAGE",
-          "COLLECTION_PAGE",
-          "CART_PAGE",
-          "ORDER_CONFIRMATION_PAGE",
-          "PRODUCT_CARD"
+          "PRODUCT_PAGE"
         ]
       }
     ],
@@ -195132,7 +193156,7 @@ export const registry: CompiledRegistry = {
           "fontSize": "base",
           "fontWeight": "normal",
           "textAlign": "left",
-          "textColor": "#374151",
+          "textColor": "text.secondary",
           "lineHeight": "normal",
           "marginTop": "0",
           "marginBottom": "md",
@@ -195143,11 +193167,7 @@ export const registry: CompiledRegistry = {
         "zones": [],
         "metaPath": "src\\puck\\components\\product\\RecentlyViewedProducts\\recentlyviewedproducts.meta.ts",
         "pageTypes": [
-          "PRODUCT_PAGE",
-          "COLLECTION_PAGE",
-          "CART_PAGE",
-          "ORDER_CONFIRMATION_PAGE",
-          "PRODUCT_CARD"
+          "PRODUCT_PAGE"
         ]
       }
     ],
@@ -195609,7 +193629,7 @@ export const registry: CompiledRegistry = {
           "fontSize": "base",
           "fontWeight": "normal",
           "textAlign": "left",
-          "textColor": "#374151",
+          "textColor": "text.secondary",
           "lineHeight": "normal",
           "marginTop": "0",
           "marginBottom": "md",
@@ -195621,10 +193641,8 @@ export const registry: CompiledRegistry = {
         "metaPath": "src\\puck\\components\\product\\RelatedProducts\\relatedproducts.meta.ts",
         "pageTypes": [
           "PRODUCT_PAGE",
-          "COLLECTION_PAGE",
           "CART_PAGE",
-          "ORDER_CONFIRMATION_PAGE",
-          "PRODUCT_CARD"
+          "ORDER_CONFIRMATION_PAGE"
         ]
       }
     ],
@@ -196086,7 +194104,7 @@ export const registry: CompiledRegistry = {
           "fontSize": "base",
           "fontWeight": "normal",
           "textAlign": "left",
-          "textColor": "#374151",
+          "textColor": "text.secondary",
           "lineHeight": "normal",
           "marginTop": "0",
           "marginBottom": "md",
@@ -196098,10 +194116,8 @@ export const registry: CompiledRegistry = {
         "metaPath": "src\\puck\\components\\product\\RelatedProducts\\relatedproducts.meta.ts",
         "pageTypes": [
           "PRODUCT_PAGE",
-          "COLLECTION_PAGE",
           "CART_PAGE",
-          "ORDER_CONFIRMATION_PAGE",
-          "PRODUCT_CARD"
+          "ORDER_CONFIRMATION_PAGE"
         ]
       }
     ],
@@ -196563,7 +194579,7 @@ export const registry: CompiledRegistry = {
           "fontSize": "base",
           "fontWeight": "normal",
           "textAlign": "left",
-          "textColor": "#374151",
+          "textColor": "text.secondary",
           "lineHeight": "normal",
           "marginTop": "0",
           "marginBottom": "md",
@@ -196575,10 +194591,8 @@ export const registry: CompiledRegistry = {
         "metaPath": "src\\puck\\components\\product\\RelatedProducts\\relatedproducts.meta.ts",
         "pageTypes": [
           "PRODUCT_PAGE",
-          "COLLECTION_PAGE",
           "CART_PAGE",
-          "ORDER_CONFIRMATION_PAGE",
-          "PRODUCT_CARD"
+          "ORDER_CONFIRMATION_PAGE"
         ]
       },
       {
@@ -197054,7 +195068,7 @@ export const registry: CompiledRegistry = {
           }
         },
         "defaultProps": {
-          "sectionTitle": "Popular Products",
+          "sectionTitle": "Featured products",
           "showTitle": true,
           "productSource": "featured",
           "productIds": "",
@@ -197068,10 +195082,10 @@ export const registry: CompiledRegistry = {
           "effect": "slide",
           "speed": 600,
           "navigation": true,
-          "navigationColor": "#000000",
+          "navigationColor": "text.primary",
           "pagination": true,
           "paginationType": "bullets",
-          "paginationColor": "#3b82f6",
+          "paginationColor": "brand.accent",
           "autoplay": false,
           "autoplayDelay": 3000,
           "pauseOnHover": true,
@@ -197083,8 +195097,8 @@ export const registry: CompiledRegistry = {
           "showProductPrice": true,
           "showAddToCart": true,
           "imageAspectRatio": "square",
-          "backgroundColor": "#ffffff",
-          "cardBackground": "#ffffff",
+          "backgroundColor": "ui.background",
+          "cardBackground": "ui.background",
           "cardBorderRadius": "lg",
           "cardShadow": true,
           "marginTop": "0",
@@ -197218,9 +195232,6 @@ export const registry: CompiledRegistry = {
         "metaPath": "src\\puck\\components\\product\\StockIndicator\\stockindicator.meta.ts",
         "pageTypes": [
           "PRODUCT_PAGE",
-          "COLLECTION_PAGE",
-          "CART_PAGE",
-          "ORDER_CONFIRMATION_PAGE",
           "PRODUCT_CARD"
         ]
       }
@@ -197338,9 +195349,6 @@ export const registry: CompiledRegistry = {
         "metaPath": "src\\puck\\components\\product\\StockIndicator\\stockindicator.meta.ts",
         "pageTypes": [
           "PRODUCT_PAGE",
-          "COLLECTION_PAGE",
-          "CART_PAGE",
-          "ORDER_CONFIRMATION_PAGE",
           "PRODUCT_CARD"
         ]
       }
@@ -197458,9 +195466,6 @@ export const registry: CompiledRegistry = {
         "metaPath": "src\\puck\\components\\product\\StockIndicator\\stockindicator.meta.ts",
         "pageTypes": [
           "PRODUCT_PAGE",
-          "COLLECTION_PAGE",
-          "CART_PAGE",
-          "ORDER_CONFIRMATION_PAGE",
           "PRODUCT_CARD"
         ]
       }
@@ -197578,9 +195583,6 @@ export const registry: CompiledRegistry = {
         "metaPath": "src\\puck\\components\\product\\StockIndicator\\stockindicator.meta.ts",
         "pageTypes": [
           "PRODUCT_PAGE",
-          "COLLECTION_PAGE",
-          "CART_PAGE",
-          "ORDER_CONFIRMATION_PAGE",
           "PRODUCT_CARD"
         ]
       }
@@ -197711,9 +195713,6 @@ export const registry: CompiledRegistry = {
         "metaPath": "src\\puck\\components\\product\\WishlistButton\\wishlistbutton.meta.ts",
         "pageTypes": [
           "PRODUCT_PAGE",
-          "COLLECTION_PAGE",
-          "CART_PAGE",
-          "ORDER_CONFIRMATION_PAGE",
           "PRODUCT_CARD"
         ]
       }
@@ -197844,9 +195843,6 @@ export const registry: CompiledRegistry = {
         "metaPath": "src\\puck\\components\\product\\WishlistButton\\wishlistbutton.meta.ts",
         "pageTypes": [
           "PRODUCT_PAGE",
-          "COLLECTION_PAGE",
-          "CART_PAGE",
-          "ORDER_CONFIRMATION_PAGE",
           "PRODUCT_CARD"
         ]
       }
@@ -198042,7 +196038,7 @@ export const registry: CompiledRegistry = {
           "showImageCounter": true,
           "enableFullscreen": true,
           "imageFit": "cover",
-          "backgroundColor": "#ffffff"
+          "backgroundColor": "ui.background"
         },
         "isContainer": false,
         "zones": [],
@@ -198244,7 +196240,7 @@ export const registry: CompiledRegistry = {
           "autoHeight": false,
           "spacing": 16,
           "imageFit": "cover",
-          "backgroundColor": "#ffffff"
+          "backgroundColor": "ui.background"
         },
         "isContainer": false,
         "zones": [],
@@ -198442,7 +196438,7 @@ export const registry: CompiledRegistry = {
           "spacing": 16,
           "navigationStyle": "minimal",
           "imageFit": "cover",
-          "backgroundColor": "#ffffff"
+          "backgroundColor": "ui.background"
         },
         "isContainer": false,
         "zones": [],
@@ -198644,7 +196640,7 @@ export const registry: CompiledRegistry = {
           "showImageCounter": true,
           "enableFullscreen": true,
           "imageFit": "cover",
-          "backgroundColor": "#ffffff"
+          "backgroundColor": "ui.background"
         },
         "isContainer": false,
         "zones": [],
@@ -198846,7 +196842,7 @@ export const registry: CompiledRegistry = {
           "showImageCounter": true,
           "enableFullscreen": true,
           "imageFit": "cover",
-          "backgroundColor": "#ffffff"
+          "backgroundColor": "ui.background"
         },
         "isContainer": false,
         "zones": [],
@@ -199048,7 +197044,7 @@ export const registry: CompiledRegistry = {
           "showImageCounter": true,
           "enableFullscreen": true,
           "imageFit": "cover",
-          "backgroundColor": "#ffffff"
+          "backgroundColor": "ui.background"
         },
         "isContainer": false,
         "zones": [],
@@ -199250,7 +197246,7 @@ export const registry: CompiledRegistry = {
           "autoHeight": false,
           "spacing": 16,
           "imageFit": "cover",
-          "backgroundColor": "#ffffff"
+          "backgroundColor": "ui.background"
         },
         "isContainer": false,
         "zones": [],
@@ -199448,7 +197444,7 @@ export const registry: CompiledRegistry = {
           "spacing": 16,
           "navigationStyle": "minimal",
           "imageFit": "cover",
-          "backgroundColor": "#ffffff"
+          "backgroundColor": "ui.background"
         },
         "isContainer": false,
         "zones": [],
@@ -199462,7 +197458,7 @@ export const registry: CompiledRegistry = {
         "name": "ContentSlider",
         "aliases": [],
         "label": "Content Slider (Swiper)",
-        "description": "Full-bleed content slider for hero banners, promos, and announcements. Each slide has title/description/button/background. Optional custom HTML per slide. Falls back to 3 mock slides. Uses SwiperBase for shared config.",
+        "description": "Full-bleed content slider for hero banners, promos, and announcements. Each slide has title/description/button/background. Optional custom HTML per slide. Starts without slides. Uses SwiperBase for shared config.",
         "category": "swiper",
         "intent": [
           "hero",
@@ -199484,6 +197480,7 @@ export const registry: CompiledRegistry = {
           "slides.backgroundColor",
           "slides.textColor",
           "slides.buttonColor",
+          "slides.buttonTextColor",
           "overlayColor"
         ],
         "a11yRisk": "medium",
@@ -199823,58 +197820,24 @@ export const registry: CompiledRegistry = {
           }
         },
         "defaultProps": {
-          "slides": [
-            {
-              "title": "Welcome to Our Store",
-              "description": "Discover amazing products and unbeatable deals",
-              "backgroundImage": "https://images.unsplash.com/photo-1441986300917-64674bd600d8",
-              "backgroundColor": "#1e293b",
-              "textColor": "#ffffff",
-              "buttonText": "Shop Now",
-              "buttonLink": "/shop",
-              "buttonColor": "#3b82f6",
-              "htmlContent": ""
-            },
-            {
-              "title": "New Collection",
-              "description": "Fresh styles for the season",
-              "backgroundImage": "https://images.unsplash.com/photo-1483985988355-763728e1935b",
-              "backgroundColor": "#0f172a",
-              "textColor": "#ffffff",
-              "buttonText": "Explore",
-              "buttonLink": "/collection",
-              "buttonColor": "#8b5cf6",
-              "htmlContent": ""
-            },
-            {
-              "title": "Special Offer",
-              "description": "Up to 50% off selected items",
-              "backgroundImage": "https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da",
-              "backgroundColor": "#7c2d12",
-              "textColor": "#ffffff",
-              "buttonText": "Get Deal",
-              "buttonLink": "/sale",
-              "buttonColor": "#ef4444",
-              "htmlContent": ""
-            }
-          ],
+          "slides": [],
           "slideHeight": "lg",
           "contentWidth": "contained",
           "contentPosition": "center",
           "effect": "fade",
           "showNavigation": true,
-          "navigationColor": "#ffffff",
+          "navigationColor": "text.inverse",
           "navigationPosition": "center",
           "showPagination": true,
           "paginationType": "bullets",
-          "paginationColor": "#ffffff",
+          "paginationColor": "text.inverse",
           "enableAutoplay": true,
           "autoplayDelay": 5000,
           "pauseOnHover": true,
           "loop": true,
           "speed": 600,
           "enableOverlay": true,
-          "overlayColor": "#000000",
+          "overlayColor": "ui.overlay",
           "overlayOpacity": 40,
           "marginTop": "0",
           "marginBottom": "4",
@@ -200087,7 +198050,7 @@ export const registry: CompiledRegistry = {
           "autoHeight": false,
           "spacing": 16,
           "imageFit": "cover",
-          "backgroundColor": "#ffffff"
+          "backgroundColor": "ui.background"
         },
         "isContainer": false,
         "zones": [],
@@ -200287,7 +198250,7 @@ export const registry: CompiledRegistry = {
           "spacing": 16,
           "navigationStyle": "minimal",
           "imageFit": "cover",
-          "backgroundColor": "#ffffff"
+          "backgroundColor": "ui.background"
         },
         "isContainer": false,
         "zones": [],
@@ -200401,6 +198364,7 @@ export const registry: CompiledRegistry = {
         "metaPath": "src\\puck\\components\\storefront\\filterbar.meta.ts",
         "pageTypes": [
           "COLLECTION_PAGE",
+          "CATEGORY_PAGE",
           "STORE_PAGE"
         ]
       }
@@ -200508,6 +198472,7 @@ export const registry: CompiledRegistry = {
         "metaPath": "src\\puck\\components\\storefront\\filterbar.meta.ts",
         "pageTypes": [
           "COLLECTION_PAGE",
+          "CATEGORY_PAGE",
           "STORE_PAGE"
         ]
       }
@@ -200655,6 +198620,7 @@ export const registry: CompiledRegistry = {
         "metaPath": "src\\puck\\components\\storefront\\paginationbar.meta.ts",
         "pageTypes": [
           "COLLECTION_PAGE",
+          "CATEGORY_PAGE",
           "STORE_PAGE"
         ]
       }
@@ -200664,7 +198630,7 @@ export const registry: CompiledRegistry = {
         "name": "ContentSlider",
         "aliases": [],
         "label": "Content Slider (Swiper)",
-        "description": "Full-bleed content slider for hero banners, promos, and announcements. Each slide has title/description/button/background. Optional custom HTML per slide. Falls back to 3 mock slides. Uses SwiperBase for shared config.",
+        "description": "Full-bleed content slider for hero banners, promos, and announcements. Each slide has title/description/button/background. Optional custom HTML per slide. Starts without slides. Uses SwiperBase for shared config.",
         "category": "swiper",
         "intent": [
           "hero",
@@ -200686,6 +198652,7 @@ export const registry: CompiledRegistry = {
           "slides.backgroundColor",
           "slides.textColor",
           "slides.buttonColor",
+          "slides.buttonTextColor",
           "overlayColor"
         ],
         "a11yRisk": "medium",
@@ -201025,58 +198992,24 @@ export const registry: CompiledRegistry = {
           }
         },
         "defaultProps": {
-          "slides": [
-            {
-              "title": "Welcome to Our Store",
-              "description": "Discover amazing products and unbeatable deals",
-              "backgroundImage": "https://images.unsplash.com/photo-1441986300917-64674bd600d8",
-              "backgroundColor": "#1e293b",
-              "textColor": "#ffffff",
-              "buttonText": "Shop Now",
-              "buttonLink": "/shop",
-              "buttonColor": "#3b82f6",
-              "htmlContent": ""
-            },
-            {
-              "title": "New Collection",
-              "description": "Fresh styles for the season",
-              "backgroundImage": "https://images.unsplash.com/photo-1483985988355-763728e1935b",
-              "backgroundColor": "#0f172a",
-              "textColor": "#ffffff",
-              "buttonText": "Explore",
-              "buttonLink": "/collection",
-              "buttonColor": "#8b5cf6",
-              "htmlContent": ""
-            },
-            {
-              "title": "Special Offer",
-              "description": "Up to 50% off selected items",
-              "backgroundImage": "https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da",
-              "backgroundColor": "#7c2d12",
-              "textColor": "#ffffff",
-              "buttonText": "Get Deal",
-              "buttonLink": "/sale",
-              "buttonColor": "#ef4444",
-              "htmlContent": ""
-            }
-          ],
+          "slides": [],
           "slideHeight": "lg",
           "contentWidth": "contained",
           "contentPosition": "center",
           "effect": "fade",
           "showNavigation": true,
-          "navigationColor": "#ffffff",
+          "navigationColor": "text.inverse",
           "navigationPosition": "center",
           "showPagination": true,
           "paginationType": "bullets",
-          "paginationColor": "#ffffff",
+          "paginationColor": "text.inverse",
           "enableAutoplay": true,
           "autoplayDelay": 5000,
           "pauseOnHover": true,
           "loop": true,
           "speed": 600,
           "enableOverlay": true,
-          "overlayColor": "#000000",
+          "overlayColor": "ui.overlay",
           "overlayOpacity": 40,
           "marginTop": "0",
           "marginBottom": "4",
@@ -201101,7 +199034,7 @@ export const registry: CompiledRegistry = {
         "name": "ContentSlider",
         "aliases": [],
         "label": "Content Slider (Swiper)",
-        "description": "Full-bleed content slider for hero banners, promos, and announcements. Each slide has title/description/button/background. Optional custom HTML per slide. Falls back to 3 mock slides. Uses SwiperBase for shared config.",
+        "description": "Full-bleed content slider for hero banners, promos, and announcements. Each slide has title/description/button/background. Optional custom HTML per slide. Starts without slides. Uses SwiperBase for shared config.",
         "category": "swiper",
         "intent": [
           "hero",
@@ -201123,6 +199056,7 @@ export const registry: CompiledRegistry = {
           "slides.backgroundColor",
           "slides.textColor",
           "slides.buttonColor",
+          "slides.buttonTextColor",
           "overlayColor"
         ],
         "a11yRisk": "medium",
@@ -201462,58 +199396,24 @@ export const registry: CompiledRegistry = {
           }
         },
         "defaultProps": {
-          "slides": [
-            {
-              "title": "Welcome to Our Store",
-              "description": "Discover amazing products and unbeatable deals",
-              "backgroundImage": "https://images.unsplash.com/photo-1441986300917-64674bd600d8",
-              "backgroundColor": "#1e293b",
-              "textColor": "#ffffff",
-              "buttonText": "Shop Now",
-              "buttonLink": "/shop",
-              "buttonColor": "#3b82f6",
-              "htmlContent": ""
-            },
-            {
-              "title": "New Collection",
-              "description": "Fresh styles for the season",
-              "backgroundImage": "https://images.unsplash.com/photo-1483985988355-763728e1935b",
-              "backgroundColor": "#0f172a",
-              "textColor": "#ffffff",
-              "buttonText": "Explore",
-              "buttonLink": "/collection",
-              "buttonColor": "#8b5cf6",
-              "htmlContent": ""
-            },
-            {
-              "title": "Special Offer",
-              "description": "Up to 50% off selected items",
-              "backgroundImage": "https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da",
-              "backgroundColor": "#7c2d12",
-              "textColor": "#ffffff",
-              "buttonText": "Get Deal",
-              "buttonLink": "/sale",
-              "buttonColor": "#ef4444",
-              "htmlContent": ""
-            }
-          ],
+          "slides": [],
           "slideHeight": "lg",
           "contentWidth": "contained",
           "contentPosition": "center",
           "effect": "fade",
           "showNavigation": true,
-          "navigationColor": "#ffffff",
+          "navigationColor": "text.inverse",
           "navigationPosition": "center",
           "showPagination": true,
           "paginationType": "bullets",
-          "paginationColor": "#ffffff",
+          "paginationColor": "text.inverse",
           "enableAutoplay": true,
           "autoplayDelay": 5000,
           "pauseOnHover": true,
           "loop": true,
           "speed": 600,
           "enableOverlay": true,
-          "overlayColor": "#000000",
+          "overlayColor": "ui.overlay",
           "overlayOpacity": 40,
           "marginTop": "0",
           "marginBottom": "4",
@@ -201939,19 +199839,19 @@ export const registry: CompiledRegistry = {
           "thumbnailsPerView": 5,
           "thumbnailSpacing": 12,
           "showNavigation": true,
-          "navigationColor": "#000000",
+          "navigationColor": "text.primary",
           "navigationSize": "md",
           "showPagination": false,
           "paginationType": "bullets",
-          "paginationColor": "#3b82f6",
+          "paginationColor": "brand.accent",
           "enableZoom": true,
           "maxZoomScale": 3,
           "loop": true,
           "spaceBetween": 10,
           "borderRadius": "md",
           "showBorder": true,
-          "borderColor": "#e5e5e5",
-          "backgroundColor": "#f9fafb",
+          "borderColor": "ui.border",
+          "backgroundColor": "ui.background",
           "marginTop": "0",
           "marginBottom": "4",
           "paddingX": "0",
@@ -202376,19 +200276,19 @@ export const registry: CompiledRegistry = {
           "thumbnailsPerView": 5,
           "thumbnailSpacing": 12,
           "showNavigation": true,
-          "navigationColor": "#000000",
+          "navigationColor": "text.primary",
           "navigationSize": "md",
           "showPagination": false,
           "paginationType": "bullets",
-          "paginationColor": "#3b82f6",
+          "paginationColor": "brand.accent",
           "enableZoom": true,
           "maxZoomScale": 3,
           "loop": true,
           "spaceBetween": 10,
           "borderRadius": "md",
           "showBorder": true,
-          "borderColor": "#e5e5e5",
-          "backgroundColor": "#f9fafb",
+          "borderColor": "ui.border",
+          "backgroundColor": "ui.background",
           "marginTop": "0",
           "marginBottom": "4",
           "paddingX": "0",
@@ -202412,7 +200312,7 @@ export const registry: CompiledRegistry = {
         "name": "LogoCarousel",
         "aliases": [],
         "label": "Logo Carousel (Swiper)",
-        "description": "Auto-scrolling logo strip. Logo URLs (one per line) parsed from textarea field. Optional grayscale with color-on-hover, free mode for smooth scroll. Falls back to 8 mock logos when input is empty. Uses SwiperBase for shared Swiper config.",
+        "description": "Auto-scrolling logo strip. Logo URLs (one per line) parsed from textarea field. Optional grayscale with color-on-hover, free mode for smooth scroll. Starts without logos. Uses SwiperBase for shared Swiper config.",
         "category": "swiper",
         "intent": [
           "logo",
@@ -202664,6 +200564,7 @@ export const registry: CompiledRegistry = {
           }
         },
         "defaultProps": {
+          "logoUrls": "",
           "logosPerView": 6,
           "logosPerViewTablet": 4,
           "logosPerViewMobile": 2,
@@ -202675,10 +200576,10 @@ export const registry: CompiledRegistry = {
           "grayscale": true,
           "grayscaleHover": true,
           "logoMaxHeight": 60,
-          "backgroundColor": "#ffffff",
+          "backgroundColor": "ui.background",
           "logoBackgroundColor": "transparent",
           "showBorder": false,
-          "borderColor": "#e5e5e5",
+          "borderColor": "ui.border",
           "borderRadius": "none",
           "marginTop": "0",
           "marginBottom": "4",
@@ -202703,7 +200604,7 @@ export const registry: CompiledRegistry = {
         "name": "LogoCarousel",
         "aliases": [],
         "label": "Logo Carousel (Swiper)",
-        "description": "Auto-scrolling logo strip. Logo URLs (one per line) parsed from textarea field. Optional grayscale with color-on-hover, free mode for smooth scroll. Falls back to 8 mock logos when input is empty. Uses SwiperBase for shared Swiper config.",
+        "description": "Auto-scrolling logo strip. Logo URLs (one per line) parsed from textarea field. Optional grayscale with color-on-hover, free mode for smooth scroll. Starts without logos. Uses SwiperBase for shared Swiper config.",
         "category": "swiper",
         "intent": [
           "logo",
@@ -202955,6 +200856,7 @@ export const registry: CompiledRegistry = {
           }
         },
         "defaultProps": {
+          "logoUrls": "",
           "logosPerView": 6,
           "logosPerViewTablet": 4,
           "logosPerViewMobile": 2,
@@ -202966,10 +200868,10 @@ export const registry: CompiledRegistry = {
           "grayscale": true,
           "grayscaleHover": true,
           "logoMaxHeight": 60,
-          "backgroundColor": "#ffffff",
+          "backgroundColor": "ui.background",
           "logoBackgroundColor": "transparent",
           "showBorder": false,
-          "borderColor": "#e5e5e5",
+          "borderColor": "ui.border",
           "borderRadius": "none",
           "marginTop": "0",
           "marginBottom": "4",
@@ -203463,7 +201365,7 @@ export const registry: CompiledRegistry = {
           }
         },
         "defaultProps": {
-          "sectionTitle": "Popular Products",
+          "sectionTitle": "Featured products",
           "showTitle": true,
           "productSource": "featured",
           "productIds": "",
@@ -203477,10 +201379,10 @@ export const registry: CompiledRegistry = {
           "effect": "slide",
           "speed": 600,
           "navigation": true,
-          "navigationColor": "#000000",
+          "navigationColor": "text.primary",
           "pagination": true,
           "paginationType": "bullets",
-          "paginationColor": "#3b82f6",
+          "paginationColor": "brand.accent",
           "autoplay": false,
           "autoplayDelay": 3000,
           "pauseOnHover": true,
@@ -203492,8 +201394,8 @@ export const registry: CompiledRegistry = {
           "showProductPrice": true,
           "showAddToCart": true,
           "imageAspectRatio": "square",
-          "backgroundColor": "#ffffff",
-          "cardBackground": "#ffffff",
+          "backgroundColor": "ui.background",
+          "cardBackground": "ui.background",
           "cardBorderRadius": "lg",
           "cardShadow": true,
           "marginTop": "0",
@@ -203519,7 +201421,7 @@ export const registry: CompiledRegistry = {
         "name": "TestimonialCarousel",
         "aliases": [],
         "label": "Testimonial Carousel (Swiper)",
-        "description": "Customer-testimonial carousel with card/quote/minimal layout variants, optional avatars and star ratings. Falls back to 5 mock testimonials when items prop is omitted (Puck canvas preview). 5 lucide StarIcon replaced with inline SVG. Uses SwiperBase for shared Swiper config.",
+        "description": "Customer-testimonial carousel with card/quote/minimal layout variants, optional avatars and star ratings. The testimonials are written in the block, and none ship with it. 5 lucide StarIcon replaced with inline SVG. Uses SwiperBase for shared Swiper config.",
         "category": "swiper",
         "intent": [
           "testimonial",
@@ -203531,7 +201433,11 @@ export const registry: CompiledRegistry = {
         "dataDeps": [
           "items (optional)"
         ],
-        "copyFields": [],
+        "copyFields": [
+          "items.name",
+          "items.role",
+          "items.text"
+        ],
         "themeable": [
           "backgroundColor",
           "cardBackground",
@@ -203683,6 +201589,11 @@ export const registry: CompiledRegistry = {
           "paddingX": {
             "type": "number",
             "required": true
+          },
+          "items": {
+            "type": "array",
+            "required": true,
+            "description": "Testimonials."
           },
           "marginTop": {
             "type": "enum",
@@ -203848,6 +201759,11 @@ export const registry: CompiledRegistry = {
             "type": "number",
             "required": true
           },
+          "items": {
+            "type": "array",
+            "required": true,
+            "description": "Testimonials."
+          },
           "marginTop": {
             "type": "enum",
             "required": true,
@@ -203876,16 +201792,17 @@ export const registry: CompiledRegistry = {
           }
         },
         "defaultProps": {
+          "items": [],
           "layout": "card",
           "cardsPerView": 3,
           "cardsPerViewTablet": 2,
           "cardsPerViewMobile": 1,
           "effect": "slide",
           "showNavigation": true,
-          "navigationColor": "#1f2937",
+          "navigationColor": "text.primary",
           "showPagination": true,
           "paginationType": "bullets",
-          "paginationColor": "#3b82f6",
+          "paginationColor": "brand.accent",
           "enableAutoplay": true,
           "autoplayDelay": 5000,
           "pauseOnHover": true,
@@ -203895,10 +201812,10 @@ export const registry: CompiledRegistry = {
           "showAvatar": true,
           "showRating": true,
           "showRole": true,
-          "backgroundColor": "#f9fafb",
-          "cardBackground": "#ffffff",
-          "textColor": "#1f2937",
-          "accentColor": "#f59e0b",
+          "backgroundColor": "ui.surface",
+          "cardBackground": "ui.background",
+          "textColor": "text.primary",
+          "accentColor": "brand.accent",
           "borderRadius": "lg",
           "cardShadow": "md",
           "marginTop": "0",
@@ -203924,7 +201841,7 @@ export const registry: CompiledRegistry = {
         "name": "TestimonialCarousel",
         "aliases": [],
         "label": "Testimonial Carousel (Swiper)",
-        "description": "Customer-testimonial carousel with card/quote/minimal layout variants, optional avatars and star ratings. Falls back to 5 mock testimonials when items prop is omitted (Puck canvas preview). 5 lucide StarIcon replaced with inline SVG. Uses SwiperBase for shared Swiper config.",
+        "description": "Customer-testimonial carousel with card/quote/minimal layout variants, optional avatars and star ratings. The testimonials are written in the block, and none ship with it. 5 lucide StarIcon replaced with inline SVG. Uses SwiperBase for shared Swiper config.",
         "category": "swiper",
         "intent": [
           "testimonial",
@@ -203936,7 +201853,11 @@ export const registry: CompiledRegistry = {
         "dataDeps": [
           "items (optional)"
         ],
-        "copyFields": [],
+        "copyFields": [
+          "items.name",
+          "items.role",
+          "items.text"
+        ],
         "themeable": [
           "backgroundColor",
           "cardBackground",
@@ -204088,6 +202009,11 @@ export const registry: CompiledRegistry = {
           "paddingX": {
             "type": "number",
             "required": true
+          },
+          "items": {
+            "type": "array",
+            "required": true,
+            "description": "Testimonials."
           },
           "marginTop": {
             "type": "enum",
@@ -204253,6 +202179,11 @@ export const registry: CompiledRegistry = {
             "type": "number",
             "required": true
           },
+          "items": {
+            "type": "array",
+            "required": true,
+            "description": "Testimonials."
+          },
           "marginTop": {
             "type": "enum",
             "required": true,
@@ -204281,16 +202212,17 @@ export const registry: CompiledRegistry = {
           }
         },
         "defaultProps": {
+          "items": [],
           "layout": "card",
           "cardsPerView": 3,
           "cardsPerViewTablet": 2,
           "cardsPerViewMobile": 1,
           "effect": "slide",
           "showNavigation": true,
-          "navigationColor": "#1f2937",
+          "navigationColor": "text.primary",
           "showPagination": true,
           "paginationType": "bullets",
-          "paginationColor": "#3b82f6",
+          "paginationColor": "brand.accent",
           "enableAutoplay": true,
           "autoplayDelay": 5000,
           "pauseOnHover": true,
@@ -204300,10 +202232,10 @@ export const registry: CompiledRegistry = {
           "showAvatar": true,
           "showRating": true,
           "showRole": true,
-          "backgroundColor": "#f9fafb",
-          "cardBackground": "#ffffff",
-          "textColor": "#1f2937",
-          "accentColor": "#f59e0b",
+          "backgroundColor": "ui.surface",
+          "cardBackground": "ui.background",
+          "textColor": "text.primary",
+          "accentColor": "brand.accent",
           "borderRadius": "lg",
           "cardShadow": "md",
           "marginTop": "0",
@@ -204342,8 +202274,7 @@ export const registry: CompiledRegistry = {
       "custom",
       "product",
       "product-image-gallery",
-      "swiper",
-      "homepage"
+      "swiper"
     ],
     "COLLECTION_PAGE": [
       "layout",
@@ -204352,9 +202283,7 @@ export const registry: CompiledRegistry = {
       "custom",
       "collection",
       "swiper",
-      "storefront",
-      "product",
-      "homepage"
+      "storefront"
     ],
     "CATEGORY_PAGE": [
       "layout",
@@ -204364,7 +202293,7 @@ export const registry: CompiledRegistry = {
       "category",
       "collection",
       "swiper",
-      "homepage"
+      "storefront"
     ],
     "STORE_PAGE": [
       "layout",
@@ -204380,9 +202309,7 @@ export const registry: CompiledRegistry = {
       "content",
       "generic",
       "custom",
-      "cart",
-      "product",
-      "homepage"
+      "cart"
     ],
     "CHECKOUT_PAGE": [
       "layout",
@@ -204397,9 +202324,7 @@ export const registry: CompiledRegistry = {
       "content",
       "generic",
       "custom",
-      "order",
-      "product",
-      "homepage"
+      "order"
     ],
     "HEADER": [
       "layout",
@@ -204415,15 +202340,13 @@ export const registry: CompiledRegistry = {
       "custom",
       "navigation",
       "footer",
-      "content",
-      "homepage"
+      "form"
     ],
     "PRODUCT_CARD": [
       "layout",
       "content",
       "generic",
       "custom",
-      "product",
       "product-image-gallery",
       "swiper"
     ],
@@ -204453,7 +202376,6 @@ export const registry: CompiledRegistry = {
       "content",
       "generic",
       "custom",
-      "homepage",
       "form"
     ],
     "HOME_PAGE": [

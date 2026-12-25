@@ -30,7 +30,7 @@ export const customerEmailFields: ComponentConfig<CustomerEmailProps>['fields'] 
 export const CustomerEmail: ComponentConfig<CustomerEmailProps> = {
   label: 'Customer Email',
   fields: customerEmailFields,
-  defaultProps: { label: 'A confirmation email has been sent to', showIcon: true, fontSize: 'sm', color: '#6b7280', alignment: 'center' },
+  defaultProps: { label: 'A confirmation email has been sent to', showIcon: true, fontSize: 'sm', color: 'text.muted', alignment: 'center' },
   render: ({ label, showIcon, fontSize, color, alignment, email }) => (
     <p
       className={`flex items-center gap-2 ${ALIGN[alignment] || 'justify-center text-center'} ${FONT[fontSize] || 'text-sm'} m-0`}

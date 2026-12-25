@@ -62,11 +62,12 @@ const getContent = (section, product) => {
 export const ProductAccordion = {
     label: 'Product Accordion',
     fields: allFields,
+    // No shipping section by default: what a store promises about shipping and returns is its own
+    // to write, and a new block carries no such promise (E12-T03).
     defaultProps: {
         sections: [
             { id: 'description', title: 'Product Details', contentType: 'description', customContent: '' },
             { id: 'material', title: 'Material & Care', contentType: 'material', customContent: '' },
-            { id: 'shipping', title: 'Shipping & Returns', contentType: 'shipping', customContent: '<p>Free shipping on orders over $50. Returns accepted within 30 days.</p>' },
         ],
         allowMultiple: false,
         defaultOpen: 'description',

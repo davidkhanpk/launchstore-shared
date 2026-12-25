@@ -63,7 +63,7 @@ export const RelatedProducts = {
         gridColumns: '4',
         containerPadding: 'md',
         ...defaultTypographyProps,
-        textColor: '#374151',
+        textColor: 'text.secondary',
         ...defaultLayoutProps,
         marginBottom: 'md',
     },

@@ -159,13 +159,14 @@ export const Newsletter: ComponentConfig<NewsletterProps> = {
     lineHeight: 'normal',
     textTransform: 'uppercase',
     letterSpacing: 'wide',
-    textColor: '#ffffff',
+    textColor: 'text.inverse',
 
-    // Component-specific form styling
-    inputBackground: '#ffffff',
-    inputBorder: '#e5e5e5',
-    buttonBackground: 'button.primary.background',
-    buttonTextColor: '#ffffff',
+    // Component-specific form styling. The band takes the brand color, so the
+    // button takes the page's own colors to stand out on it (E12-T03, D81).
+    inputBackground: 'ui.background',
+    inputBorder: 'ui.border',
+    buttonBackground: 'ui.background',
+    buttonTextColor: 'text.primary',
     borderRadius: 'md',
 
     // Background (shared section control model)
@@ -177,7 +178,7 @@ export const Newsletter: ComponentConfig<NewsletterProps> = {
     overlayOpacity: '0',
     gradientFrom: '',
     gradientTo: '',
-    backgroundColor: '#000000',
+    backgroundColor: 'brand.primary',
 
     // Section layout (shared)
     density: 'comfortable',
@@ -261,8 +262,8 @@ export const Newsletter: ComponentConfig<NewsletterProps> = {
                   required={props.nameRequired}
                   className={`w-full px-4 py-3 ${RADIUS_CLASSES[props.borderRadius] || 'rounded-lg'} border-2`}
                   style={{
-                    backgroundColor: props.inputBackground,
-                    borderColor: props.inputBorder,
+                    backgroundColor: resolveColor(props.inputBackground),
+                    borderColor: resolveColor(props.inputBorder),
                   }}
                 />
               )}
@@ -274,8 +275,8 @@ export const Newsletter: ComponentConfig<NewsletterProps> = {
                   required
                   className={`${props.layout === 'inline' ? 'flex-1 min-w-0' : 'w-full'} px-4 py-3 ${RADIUS_CLASSES[props.borderRadius] || 'rounded-lg'} border-2`}
                   style={{
-                    backgroundColor: props.inputBackground,
-                    borderColor: props.inputBorder,
+                    backgroundColor: resolveColor(props.inputBackground),
+                    borderColor: resolveColor(props.inputBorder),
                   }}
                 />
 
@@ -283,8 +284,8 @@ export const Newsletter: ComponentConfig<NewsletterProps> = {
                   type="submit"
                   className={`${props.layout === 'inline' ? '' : 'w-full'} px-8 py-3 font-semibold ${RADIUS_CLASSES[props.borderRadius] || 'rounded-lg'} hover:opacity-90 transition`}
                   style={{
-                    backgroundColor: props.buttonBackground,
-                    color: props.buttonTextColor,
+                    backgroundColor: resolveColor(props.buttonBackground),
+                    color: resolveColor(props.buttonTextColor),
                   }}
                 >
                   {props.buttonText}

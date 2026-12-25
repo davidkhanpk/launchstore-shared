@@ -52,7 +52,7 @@ export const Spacer: ComponentConfig<SpacerProps> = {
     height: 'md',
     showDivider: false,
     dividerStyle: 'solid',
-    dividerColor: '#e5e7eb',
+    dividerColor: 'ui.border',
     ...defaultLayoutProps,
   } as SpacerProps,
   render: (rawProps: any) => {

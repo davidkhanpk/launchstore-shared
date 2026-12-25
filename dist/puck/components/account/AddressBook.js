@@ -1,13 +1,14 @@
 import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
+import { resolveColor } from '../../../theme/resolveColor';
 const RADIO_YES_NO = [{ label: 'Yes', value: true }, { label: 'No', value: false }];
 const addressBookFields = {
     layout: { type: 'select', label: 'Layout', options: [{ label: 'Grid', value: 'grid' }, { label: 'List', value: 'list' }] },
     showAddButton: { type: 'radio', label: 'Show Add Button', options: RADIO_YES_NO },
     showTypeLabels: { type: 'radio', label: 'Show Type Labels', options: RADIO_YES_NO },
     maxAddresses: { type: 'number', label: 'Max Addresses' },
-    backgroundColor: { type: 'text', label: 'Background Color' },
-    cardBackgroundColor: { type: 'text', label: 'Card Background Color' },
-    textColor: { type: 'text', label: 'Text Color' },
+    backgroundColor: { type: 'text', label: 'Background Color (hex or theme token)' },
+    cardBackgroundColor: { type: 'text', label: 'Card Background Color (hex or theme token)' },
+    textColor: { type: 'text', label: 'Text Color (hex or theme token)' },
     addButtonText: { type: 'text', label: 'Add Button Text' },
     editButtonText: { type: 'text', label: 'Edit Button Text' },
     deleteButtonText: { type: 'text', label: 'Delete Button Text' },
@@ -26,9 +27,13 @@ const MapPin = ({ size = 16 }) => (_jsxs("svg", { width: size, height: size, vie
 export const AddressBook = {
     label: 'Address Book',
     fields: addressBookFields,
-    defaultProps: { layout: 'grid', showAddButton: true, showTypeLabels: true, maxAddresses: 10, backgroundColor: '#f9fafb', cardBackgroundColor: '#ffffff', textColor: '#111827', addButtonText: 'Add New Address', editButtonText: 'Edit', deleteButtonText: 'Delete', setDefaultText: 'Set as Default', defaultBadgeText: 'Default', emptyStateText: 'No addresses saved' },
+    defaultProps: { layout: 'grid', showAddButton: true, showTypeLabels: true, maxAddresses: 10, backgroundColor: 'ui.surface', cardBackgroundColor: 'ui.background', textColor: 'text.primary', addButtonText: 'Add New Address', editButtonText: 'Edit', deleteButtonText: 'Delete', setDefaultText: 'Set as Default', defaultBadgeText: 'Default', emptyStateText: 'No addresses saved' },
     render: (raw) => {
-        const { layout = 'grid', showAddButton, showTypeLabels, backgroundColor = '#f9fafb', cardBackgroundColor = '#ffffff', textColor = '#111827', addButtonText = 'Add New Address', editButtonText = 'Edit', deleteButtonText = 'Delete', setDefaultText = 'Set as Default', defaultBadgeText = 'Default', emptyStateText = 'No addresses saved' } = raw;
+        const { layout = 'grid', showAddButton, showTypeLabels, backgroundColor: backgroundColorValue = 'ui.surface', cardBackgroundColor: cardBackgroundColorValue = 'ui.background', textColor: textColorValue = 'text.primary', addButtonText = 'Add New Address', editButtonText = 'Edit', deleteButtonText = 'Delete', setDefaultText = 'Set as Default', defaultBadgeText = 'Default', emptyStateText = 'No addresses saved' } = raw;
+        // Colors are hex codes or theme token paths (D81).
+        const backgroundColor = resolveColor(backgroundColorValue);
+        const cardBackgroundColor = resolveColor(cardBackgroundColorValue);
+        const textColor = resolveColor(textColorValue);
         const addresses = raw.addresses ?? [];
         const onAdd = raw.onAdd ?? (() => { });
         const onEdit = (id) => raw.onEdit ? raw.onEdit(id) : (() => { });

@@ -52,7 +52,41 @@ src/
 ```
 
 The category is the folder under `components/`: `homepage`, `product`, `collection`,
-`form`, `navigation`, and so on. It decides where a block is offered.
+`form`, `navigation`, and so on. It decides where a block is offered. Three blocks
+are placed by name as well: see "Which page holds a block".
+
+## Which page holds a block
+
+`src/puck/page-type-scoping.ts` is the one rule, read by the editor's Add panel,
+the storefront and the backend's theme validator.
+
+Every page holds `layout`, `content`, `generic` and `custom`. Beyond those:
+
+| Page type | Also holds |
+|---|---|
+| `HOMEPAGE` | `homepage`, `swiper`, `form` |
+| `PRODUCT_PAGE` | `product`, `product-image-gallery`, `swiper` |
+| `COLLECTION_PAGE`, `STORE_PAGE` | `collection`, `swiper`, `storefront` |
+| `CATEGORY_PAGE` | `category`, `collection`, `swiper`, `storefront` |
+| `CART_PAGE` | `cart` |
+| `CHECKOUT_PAGE` | `cart`, `checkout` |
+| `ORDER_CONFIRMATION_PAGE` | `order` |
+| `HEADER` | `navigation` |
+| `FOOTER` | `navigation`, `footer`, `form` |
+| `PRODUCT_CARD` | `product-image-gallery`, `swiper`, and of `product` only `ProductTitle`, `ProductPrice`, `ProductRating`, `ProductVariantSelector`, `AddToCart`, `WishlistButton`, `StockIndicator` |
+| `ACCOUNT_PAGE` | `account` |
+| `PRIVACY_POLICY_PAGE`, `TERMS_PAGE`, `CUSTOMER_SERVICE_PAGE` | `form` |
+
+Three rules are about one block and not a category:
+
+- On a page, `form` means `FormEmbed` alone. The form fields belong inside a form.
+- The product card holds the seven product blocks above and no other.
+- `RelatedProducts` sits on the cart and on the order confirmation too.
+
+`categoriesForPageType(pageType)` gives the categories of a page type.
+`isBlockOnPageType(category, name, pageType)` and `pageTypesOfBlock(category, name)`
+apply the rules by name. The registry holds both: `byPageType` lists the categories
+of a page type, and `pageTypes` on a block is read from its category and its name.
 
 ## The registry
 
@@ -84,6 +118,33 @@ it the color of the token on the default theme as its fallback:
 on the storefront and on the canvas of the theme editor. Elsewhere the fallback is
 what shows.
 
+**The default of a color prop is a token path, not a fixed color**, so a block that
+is dropped on a page follows the theme. A render passes a color prop through
+`resolveColor` before it reaches a style. That includes a color that goes into a
+style sheet or into a string of its own, and an alpha tint, which is
+`color-mix(in srgb, <resolved color> 10%, transparent)`: a token resolves to a
+`var()` expression, which an appended hex suffix would corrupt.
+
+## Defaults
+
+The defaults of a block are what a merchant gets by dropping it on a page, so they
+must hold for every store:
+
+- **Copy** that makes no claim. A default does not promise a shipping fee, a return
+  window, a discount or a delivery time; those are the merchant's to state. A block
+  that shows reviews or badges starts with what the merchant writes in it, or with
+  facts that hold for every store, and shows an empty state when it has nothing.
+- **Links** to pages every store has: `/store`, `/categories`, `/collections`,
+  `/search`, `/cart`, `/checkout`, `/account`, `/track-order`, `/customer-service`,
+  `/privacy-policy`, `/terms-of-use`, and the product, collection and category pages.
+  Not to a page a store may not have created, and not to `#`.
+- **Colors** as token paths, as above.
+- **A still layout** by default. A grid does not move under the pointer, and nothing
+  plays by itself.
+
+Blocks that were written before this rule and do not meet it yet are listed in the
+default-theme epic of the platform (`docs/themes/epics/E12-default-theme.md`).
+
 ## Server code
 
 - The root of the package evaluates every block. In a server module it is its entry
@@ -107,12 +168,13 @@ install from GitHub does not build.
 
 ## Add or change a block
 
-1. Write the block in its category, with its fields and its defaults.
+1. Write the block in its category, with its fields and its defaults ("Defaults"
+   above).
 2. Write its meta next to it: the name, the label, a description, the category and
    the intents. Do not list the props there unless the meta must say something of
    one the block does not.
-3. `npm run build`. The block is in the registry, on the page types its category
-   allows (`src/puck/page-type-scoping.ts`).
+3. `npm run build`. The block is in the registry, on the page types the rule gives
+   its category and its name ("Which page holds a block").
 4. In a consumer, a test checks that every block of the registry is registered.
 
 ## Release

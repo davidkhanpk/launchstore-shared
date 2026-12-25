@@ -26,7 +26,7 @@ import { join, dirname, basename, relative, sep } from 'node:path';
 import { pathToFileURL, fileURLToPath } from 'node:url';
 import { z } from 'zod';
 import ts from 'typescript';
-import { RULE_PAGE_TYPES, categoriesForPageType, pageTypesOfCategory } from '../src/puck/page-type-scoping';
+import { RULE_PAGE_TYPES, categoriesForPageType, pageTypesOfBlock } from '../src/puck/page-type-scoping';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -86,7 +86,7 @@ interface CompiledEntry {
   label: string;
   description: string;
   category: string;
-  /** The page types of a theme that hold this block, from its category (E09-T01). Filled in `main`. */
+  /** The page types of a theme that hold this block, from its category and its name (E09-T01, E12-T03). Filled in `main`. */
   pageTypes?: string[];
   intent: string[];
   visualRole?: string;
@@ -722,8 +722,10 @@ async function main() {
 
   // Which pages hold each block comes from the one rule, not from a copy in a consumer (E09-T01).
   // The backend reads only this file, so the rule travels in it: whole, with the page types
-  // of the old editors, which it still scopes.
-  for (const e of entries) e.pageTypes = pageTypesOfCategory(e.category);
+  // of the old editors, which it still scopes. A block's own `pageTypes` are the rule for that
+  // block, name included (E12-T03): the seven product blocks of the product card, the form
+  // fields that never sit on a page, the blocks that go beyond their category.
+  for (const e of entries) e.pageTypes = pageTypesOfBlock(e.category, e.name);
   const byPageType: Record<string, readonly string[]> = {};
   for (const pageType of RULE_PAGE_TYPES) {
     byPageType[pageType] = categoriesForPageType(pageType) as readonly string[];

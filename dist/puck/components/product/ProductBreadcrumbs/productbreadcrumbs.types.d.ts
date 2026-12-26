@@ -4,5 +4,9 @@ export interface ProductBreadcrumbsProps {
     showHomeIcon: boolean;
     separator: ProductBreadcrumbsSeparator;
     textTransform: ProductBreadcrumbsTransform;
+    marginTop?: string;
+    marginBottom?: string;
+    paddingX?: string;
+    paddingY?: string;
 }
 //# sourceMappingURL=productbreadcrumbs.types.d.ts.map

@@ -3,6 +3,9 @@ import type { ComponentConfig } from '@puckeditor/core';
 import type { ProductBreadcrumbsProps, ProductBreadcrumbsSeparator, ProductBreadcrumbsTransform } from './productbreadcrumbs.types';
 import type { ProductData } from '../ProductData';
 import {
+  buildLayoutClasses,
+  defaultLayoutProps,
+  sharedLayoutFields,
 } from '../../../design-system';
 
 const HomeSvg = ({ size = 16 }: { size?: number }) => (
@@ -53,14 +56,17 @@ const allFields = {
       { label: 'Capitalize', value: 'capitalize' },
     ],
   },
+  // The shared layout fields — the one block of the product page that sat at
+  // the raw edge of the page because it had no padding controls at all.
+  ...sharedLayoutFields,
 };
 
 export const ProductBreadcrumbs: ComponentConfig<ProductBreadcrumbsWithProduct> = {
   label: 'Product Breadcrumbs',
   fields: allFields as any,
-  defaultProps: { showHomeIcon: true, separator: 'arrow', textTransform: 'none' } as ProductBreadcrumbsProps,
+  defaultProps: { showHomeIcon: true, separator: 'arrow', textTransform: 'none', ...defaultLayoutProps } as ProductBreadcrumbsProps,
   render: (rawProps: any) => {
-    const { showHomeIcon, separator, textTransform, product } = rawProps as ProductBreadcrumbsWithProduct;
+    const { showHomeIcon, separator, textTransform, product, marginTop, marginBottom, paddingX, paddingY } = rawProps as ProductBreadcrumbsWithProduct;
     if (!product) return <></>;
 
     const crumbs: { label: string; href: string }[] = [
@@ -84,7 +90,10 @@ export const ProductBreadcrumbs: ComponentConfig<ProductBreadcrumbsWithProduct> 
     const transformCls = TRANSFORM[(textTransform as ProductBreadcrumbsTransform) || 'none'] || '';
 
     return (
-      <nav className="product-breadcrumbs mb-4" aria-label="Breadcrumb">
+      <nav
+        className={`product-breadcrumbs ${buildLayoutClasses({ marginTop, marginBottom, paddingX, paddingY })}`}
+        aria-label="Breadcrumb"
+      >
         <ol className="flex items-center gap-2 text-sm flex-wrap">
           {crumbs.map((crumb, index) => {
             const isFirst = index === 0;

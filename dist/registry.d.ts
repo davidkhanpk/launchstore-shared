@@ -40,7 +40,7 @@ export interface CompiledRegistry {
 }
 export const registry: CompiledRegistry = {
   "version": "1.0.0",
-  "generatedAt": "2026-12-25T15:02:46.329Z",
+  "generatedAt": "2026-12-26T10:24:36.704Z",
   "total": 135,
   "entries": [
     {
@@ -25711,6 +25711,58 @@ export const registry: CompiledRegistry = {
         "product": {
           "type": "object",
           "required": false
+        },
+        "marginTop": {
+          "type": "enum",
+          "required": true,
+          "description": "Margin top.",
+          "options": [
+            "0",
+            "1",
+            "2",
+            "4",
+            "6",
+            "8"
+          ]
+        },
+        "marginBottom": {
+          "type": "enum",
+          "required": true,
+          "description": "Margin bottom.",
+          "options": [
+            "0",
+            "1",
+            "2",
+            "4",
+            "6",
+            "8"
+          ]
+        },
+        "paddingX": {
+          "type": "enum",
+          "required": true,
+          "description": "Padding X.",
+          "options": [
+            "0",
+            "1",
+            "2",
+            "4",
+            "6",
+            "8"
+          ]
+        },
+        "paddingY": {
+          "type": "enum",
+          "required": true,
+          "description": "Padding Y.",
+          "options": [
+            "0",
+            "1",
+            "2",
+            "4",
+            "6",
+            "8"
+          ]
         }
       },
       "jsonSchema": {
@@ -25739,12 +25791,68 @@ export const registry: CompiledRegistry = {
         "product": {
           "type": "object",
           "required": false
+        },
+        "marginTop": {
+          "type": "enum",
+          "required": true,
+          "description": "Margin top.",
+          "options": [
+            "0",
+            "1",
+            "2",
+            "4",
+            "6",
+            "8"
+          ]
+        },
+        "marginBottom": {
+          "type": "enum",
+          "required": true,
+          "description": "Margin bottom.",
+          "options": [
+            "0",
+            "1",
+            "2",
+            "4",
+            "6",
+            "8"
+          ]
+        },
+        "paddingX": {
+          "type": "enum",
+          "required": true,
+          "description": "Padding X.",
+          "options": [
+            "0",
+            "1",
+            "2",
+            "4",
+            "6",
+            "8"
+          ]
+        },
+        "paddingY": {
+          "type": "enum",
+          "required": true,
+          "description": "Padding Y.",
+          "options": [
+            "0",
+            "1",
+            "2",
+            "4",
+            "6",
+            "8"
+          ]
         }
       },
       "defaultProps": {
         "showHomeIcon": true,
         "separator": "arrow",
-        "textTransform": "none"
+        "textTransform": "none",
+        "marginTop": "0",
+        "marginBottom": "4",
+        "paddingX": "0",
+        "paddingY": "0"
       },
       "isContainer": false,
       "zones": [],
@@ -57581,6 +57689,58 @@ export const registry: CompiledRegistry = {
           "product": {
             "type": "object",
             "required": false
+          },
+          "marginTop": {
+            "type": "enum",
+            "required": true,
+            "description": "Margin top.",
+            "options": [
+              "0",
+              "1",
+              "2",
+              "4",
+              "6",
+              "8"
+            ]
+          },
+          "marginBottom": {
+            "type": "enum",
+            "required": true,
+            "description": "Margin bottom.",
+            "options": [
+              "0",
+              "1",
+              "2",
+              "4",
+              "6",
+              "8"
+            ]
+          },
+          "paddingX": {
+            "type": "enum",
+            "required": true,
+            "description": "Padding X.",
+            "options": [
+              "0",
+              "1",
+              "2",
+              "4",
+              "6",
+              "8"
+            ]
+          },
+          "paddingY": {
+            "type": "enum",
+            "required": true,
+            "description": "Padding Y.",
+            "options": [
+              "0",
+              "1",
+              "2",
+              "4",
+              "6",
+              "8"
+            ]
           }
         },
         "jsonSchema": {
@@ -57609,12 +57769,68 @@ export const registry: CompiledRegistry = {
           "product": {
             "type": "object",
             "required": false
+          },
+          "marginTop": {
+            "type": "enum",
+            "required": true,
+            "description": "Margin top.",
+            "options": [
+              "0",
+              "1",
+              "2",
+              "4",
+              "6",
+              "8"
+            ]
+          },
+          "marginBottom": {
+            "type": "enum",
+            "required": true,
+            "description": "Margin bottom.",
+            "options": [
+              "0",
+              "1",
+              "2",
+              "4",
+              "6",
+              "8"
+            ]
+          },
+          "paddingX": {
+            "type": "enum",
+            "required": true,
+            "description": "Padding X.",
+            "options": [
+              "0",
+              "1",
+              "2",
+              "4",
+              "6",
+              "8"
+            ]
+          },
+          "paddingY": {
+            "type": "enum",
+            "required": true,
+            "description": "Padding Y.",
+            "options": [
+              "0",
+              "1",
+              "2",
+              "4",
+              "6",
+              "8"
+            ]
           }
         },
         "defaultProps": {
           "showHomeIcon": true,
           "separator": "arrow",
-          "textTransform": "none"
+          "textTransform": "none",
+          "marginTop": "0",
+          "marginBottom": "4",
+          "paddingX": "0",
+          "paddingY": "0"
         },
         "isContainer": false,
         "zones": [],
@@ -81940,6 +82156,58 @@ export const registry: CompiledRegistry = {
           "product": {
             "type": "object",
             "required": false
+          },
+          "marginTop": {
+            "type": "enum",
+            "required": true,
+            "description": "Margin top.",
+            "options": [
+              "0",
+              "1",
+              "2",
+              "4",
+              "6",
+              "8"
+            ]
+          },
+          "marginBottom": {
+            "type": "enum",
+            "required": true,
+            "description": "Margin bottom.",
+            "options": [
+              "0",
+              "1",
+              "2",
+              "4",
+              "6",
+              "8"
+            ]
+          },
+          "paddingX": {
+            "type": "enum",
+            "required": true,
+            "description": "Padding X.",
+            "options": [
+              "0",
+              "1",
+              "2",
+              "4",
+              "6",
+              "8"
+            ]
+          },
+          "paddingY": {
+            "type": "enum",
+            "required": true,
+            "description": "Padding Y.",
+            "options": [
+              "0",
+              "1",
+              "2",
+              "4",
+              "6",
+              "8"
+            ]
           }
         },
         "jsonSchema": {
@@ -81968,12 +82236,68 @@ export const registry: CompiledRegistry = {
           "product": {
             "type": "object",
             "required": false
+          },
+          "marginTop": {
+            "type": "enum",
+            "required": true,
+            "description": "Margin top.",
+            "options": [
+              "0",
+              "1",
+              "2",
+              "4",
+              "6",
+              "8"
+            ]
+          },
+          "marginBottom": {
+            "type": "enum",
+            "required": true,
+            "description": "Margin bottom.",
+            "options": [
+              "0",
+              "1",
+              "2",
+              "4",
+              "6",
+              "8"
+            ]
+          },
+          "paddingX": {
+            "type": "enum",
+            "required": true,
+            "description": "Padding X.",
+            "options": [
+              "0",
+              "1",
+              "2",
+              "4",
+              "6",
+              "8"
+            ]
+          },
+          "paddingY": {
+            "type": "enum",
+            "required": true,
+            "description": "Padding Y.",
+            "options": [
+              "0",
+              "1",
+              "2",
+              "4",
+              "6",
+              "8"
+            ]
           }
         },
         "defaultProps": {
           "showHomeIcon": true,
           "separator": "arrow",
-          "textTransform": "none"
+          "textTransform": "none",
+          "marginTop": "0",
+          "marginBottom": "4",
+          "paddingX": "0",
+          "paddingY": "0"
         },
         "isContainer": false,
         "zones": [],
@@ -82914,6 +83238,58 @@ export const registry: CompiledRegistry = {
           "product": {
             "type": "object",
             "required": false
+          },
+          "marginTop": {
+            "type": "enum",
+            "required": true,
+            "description": "Margin top.",
+            "options": [
+              "0",
+              "1",
+              "2",
+              "4",
+              "6",
+              "8"
+            ]
+          },
+          "marginBottom": {
+            "type": "enum",
+            "required": true,
+            "description": "Margin bottom.",
+            "options": [
+              "0",
+              "1",
+              "2",
+              "4",
+              "6",
+              "8"
+            ]
+          },
+          "paddingX": {
+            "type": "enum",
+            "required": true,
+            "description": "Padding X.",
+            "options": [
+              "0",
+              "1",
+              "2",
+              "4",
+              "6",
+              "8"
+            ]
+          },
+          "paddingY": {
+            "type": "enum",
+            "required": true,
+            "description": "Padding Y.",
+            "options": [
+              "0",
+              "1",
+              "2",
+              "4",
+              "6",
+              "8"
+            ]
           }
         },
         "jsonSchema": {
@@ -82942,12 +83318,68 @@ export const registry: CompiledRegistry = {
           "product": {
             "type": "object",
             "required": false
+          },
+          "marginTop": {
+            "type": "enum",
+            "required": true,
+            "description": "Margin top.",
+            "options": [
+              "0",
+              "1",
+              "2",
+              "4",
+              "6",
+              "8"
+            ]
+          },
+          "marginBottom": {
+            "type": "enum",
+            "required": true,
+            "description": "Margin bottom.",
+            "options": [
+              "0",
+              "1",
+              "2",
+              "4",
+              "6",
+              "8"
+            ]
+          },
+          "paddingX": {
+            "type": "enum",
+            "required": true,
+            "description": "Padding X.",
+            "options": [
+              "0",
+              "1",
+              "2",
+              "4",
+              "6",
+              "8"
+            ]
+          },
+          "paddingY": {
+            "type": "enum",
+            "required": true,
+            "description": "Padding Y.",
+            "options": [
+              "0",
+              "1",
+              "2",
+              "4",
+              "6",
+              "8"
+            ]
           }
         },
         "defaultProps": {
           "showHomeIcon": true,
           "separator": "arrow",
-          "textTransform": "none"
+          "textTransform": "none",
+          "marginTop": "0",
+          "marginBottom": "4",
+          "paddingX": "0",
+          "paddingY": "0"
         },
         "isContainer": false,
         "zones": [],
@@ -184167,6 +184599,58 @@ export const registry: CompiledRegistry = {
           "product": {
             "type": "object",
             "required": false
+          },
+          "marginTop": {
+            "type": "enum",
+            "required": true,
+            "description": "Margin top.",
+            "options": [
+              "0",
+              "1",
+              "2",
+              "4",
+              "6",
+              "8"
+            ]
+          },
+          "marginBottom": {
+            "type": "enum",
+            "required": true,
+            "description": "Margin bottom.",
+            "options": [
+              "0",
+              "1",
+              "2",
+              "4",
+              "6",
+              "8"
+            ]
+          },
+          "paddingX": {
+            "type": "enum",
+            "required": true,
+            "description": "Padding X.",
+            "options": [
+              "0",
+              "1",
+              "2",
+              "4",
+              "6",
+              "8"
+            ]
+          },
+          "paddingY": {
+            "type": "enum",
+            "required": true,
+            "description": "Padding Y.",
+            "options": [
+              "0",
+              "1",
+              "2",
+              "4",
+              "6",
+              "8"
+            ]
           }
         },
         "jsonSchema": {
@@ -184195,12 +184679,68 @@ export const registry: CompiledRegistry = {
           "product": {
             "type": "object",
             "required": false
+          },
+          "marginTop": {
+            "type": "enum",
+            "required": true,
+            "description": "Margin top.",
+            "options": [
+              "0",
+              "1",
+              "2",
+              "4",
+              "6",
+              "8"
+            ]
+          },
+          "marginBottom": {
+            "type": "enum",
+            "required": true,
+            "description": "Margin bottom.",
+            "options": [
+              "0",
+              "1",
+              "2",
+              "4",
+              "6",
+              "8"
+            ]
+          },
+          "paddingX": {
+            "type": "enum",
+            "required": true,
+            "description": "Padding X.",
+            "options": [
+              "0",
+              "1",
+              "2",
+              "4",
+              "6",
+              "8"
+            ]
+          },
+          "paddingY": {
+            "type": "enum",
+            "required": true,
+            "description": "Padding Y.",
+            "options": [
+              "0",
+              "1",
+              "2",
+              "4",
+              "6",
+              "8"
+            ]
           }
         },
         "defaultProps": {
           "showHomeIcon": true,
           "separator": "arrow",
-          "textTransform": "none"
+          "textTransform": "none",
+          "marginTop": "0",
+          "marginBottom": "4",
+          "paddingX": "0",
+          "paddingY": "0"
         },
         "isContainer": false,
         "zones": [],
@@ -187545,6 +188085,58 @@ export const registry: CompiledRegistry = {
           "product": {
             "type": "object",
             "required": false
+          },
+          "marginTop": {
+            "type": "enum",
+            "required": true,
+            "description": "Margin top.",
+            "options": [
+              "0",
+              "1",
+              "2",
+              "4",
+              "6",
+              "8"
+            ]
+          },
+          "marginBottom": {
+            "type": "enum",
+            "required": true,
+            "description": "Margin bottom.",
+            "options": [
+              "0",
+              "1",
+              "2",
+              "4",
+              "6",
+              "8"
+            ]
+          },
+          "paddingX": {
+            "type": "enum",
+            "required": true,
+            "description": "Padding X.",
+            "options": [
+              "0",
+              "1",
+              "2",
+              "4",
+              "6",
+              "8"
+            ]
+          },
+          "paddingY": {
+            "type": "enum",
+            "required": true,
+            "description": "Padding Y.",
+            "options": [
+              "0",
+              "1",
+              "2",
+              "4",
+              "6",
+              "8"
+            ]
           }
         },
         "jsonSchema": {
@@ -187573,12 +188165,68 @@ export const registry: CompiledRegistry = {
           "product": {
             "type": "object",
             "required": false
+          },
+          "marginTop": {
+            "type": "enum",
+            "required": true,
+            "description": "Margin top.",
+            "options": [
+              "0",
+              "1",
+              "2",
+              "4",
+              "6",
+              "8"
+            ]
+          },
+          "marginBottom": {
+            "type": "enum",
+            "required": true,
+            "description": "Margin bottom.",
+            "options": [
+              "0",
+              "1",
+              "2",
+              "4",
+              "6",
+              "8"
+            ]
+          },
+          "paddingX": {
+            "type": "enum",
+            "required": true,
+            "description": "Padding X.",
+            "options": [
+              "0",
+              "1",
+              "2",
+              "4",
+              "6",
+              "8"
+            ]
+          },
+          "paddingY": {
+            "type": "enum",
+            "required": true,
+            "description": "Padding Y.",
+            "options": [
+              "0",
+              "1",
+              "2",
+              "4",
+              "6",
+              "8"
+            ]
           }
         },
         "defaultProps": {
           "showHomeIcon": true,
           "separator": "arrow",
-          "textTransform": "none"
+          "textTransform": "none",
+          "marginTop": "0",
+          "marginBottom": "4",
+          "paddingX": "0",
+          "paddingY": "0"
         },
         "isContainer": false,
         "zones": [],

@@ -2,14 +2,12 @@ import type { ComponentConfig } from '@puckeditor/core';
 export interface CollectionHeroProps {
     showImage: boolean;
     showTitle: boolean;
-    showDescription: boolean;
     /** 'standard' renders a solid headline; 'luxury' lightens + widens + uppercases it. */
     style: 'standard' | 'luxury';
     backgroundColor: string;
     textColor: string;
     /** Collection context (consumer-provided at render time). */
     title?: string;
-    description?: string;
     image?: string;
     backgroundScheme?: string;
     backgroundImage?: string;

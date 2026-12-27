@@ -120,8 +120,8 @@ export const CategoryHero: ComponentConfig<CategoryHeroProps> = {
               {title || '{{ category.name }}'}
             </h1>
           )}
-          {showDescription && (
-            <p className="mt-2 text-base opacity-90">{description || 'Browse our collection'}</p>
+          {showDescription && description && (
+            <p className="mt-2 text-base opacity-90">{description}</p>
           )}
         </div>
       </SectionShell>

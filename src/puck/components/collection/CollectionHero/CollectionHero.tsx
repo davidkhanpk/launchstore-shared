@@ -10,14 +10,12 @@ import {
 export interface CollectionHeroProps {
   showImage: boolean;
   showTitle: boolean;
-  showDescription: boolean;
   /** 'standard' renders a solid headline; 'luxury' lightens + widens + uppercases it. */
   style: 'standard' | 'luxury';
   backgroundColor: string;
   textColor: string;
   /** Collection context (consumer-provided at render time). */
   title?: string;
-  description?: string;
   image?: string;
 
   // Background (shared section control model: image > gradient > scheme > color)
@@ -46,7 +44,6 @@ const TEXT_ALIGN: Record<string, string> = {
 export const collectionHeroFields: ComponentConfig<CollectionHeroProps>['fields'] = {
   showImage: { type: 'radio', label: 'Show Image', options: [{ label: 'Yes', value: true }, { label: 'No', value: false }] },
   showTitle: { type: 'radio', label: 'Show Title', options: [{ label: 'Yes', value: true }, { label: 'No', value: false }] },
-  showDescription: { type: 'radio', label: 'Show Description', options: [{ label: 'Yes', value: true }, { label: 'No', value: false }] },
   style: {
     type: 'select', label: 'Style',
     options: [{ label: 'Standard', value: 'standard' }, { label: 'Luxury', value: 'luxury' }],
@@ -63,7 +60,6 @@ export const CollectionHero: ComponentConfig<CollectionHeroProps> = {
   defaultProps: {
     showImage: true,
     showTitle: true,
-    showDescription: true,
     style: 'standard',
     backgroundColor: 'brand.primary',
     textColor: 'text.inverse',
@@ -82,8 +78,8 @@ export const CollectionHero: ComponentConfig<CollectionHeroProps> = {
     minHeight: 'lg',
   },
   render: ({
-    showImage, showTitle, showDescription, style, backgroundColor, textColor,
-    title, description, image,
+    showImage, showTitle, style, backgroundColor, textColor,
+    title, image,
     backgroundScheme, backgroundImage, backgroundSize, backgroundPosition,
     overlayColor, overlayOpacity, gradientFrom, gradientTo,
     density, contentWidth, contentAlign, verticalAlign, minHeight,
@@ -119,9 +115,6 @@ export const CollectionHero: ComponentConfig<CollectionHeroProps> = {
             <h1 className={`font-bold ${style === 'luxury' ? 'text-4xl font-light tracking-wide' : 'text-3xl'}`}>
               {title || '{{ collection.title }}'}
             </h1>
-          )}
-          {showDescription && (
-            <p className="mt-2 text-base opacity-90">{description || '{{ collection.description }}'}</p>
           )}
         </div>
       </SectionShell>
